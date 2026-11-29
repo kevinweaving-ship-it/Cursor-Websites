@@ -54,6 +54,7 @@ After close:
 - The card must not say Live.
 - The card must not say Upcoming.
 - If results are known, the button is Full Results.
+- On the host club URL (`/club/{slug}`) and on `/events`, the event is a **past** event. It is not left in Upcoming or Live because `end_date` is still today. Past Events / Regattas Hosted is where it belongs, with Full Results when a results table exists. A multi-day event stays live on the days before the last day, including after 18:30. An event that has not started stays upcoming.
 
 The clock check uses the real Johannesburg today. Do not apply 18:30 to a historical date inside a unit test, or old fixtures that are “still that day” will flip closed.
 
