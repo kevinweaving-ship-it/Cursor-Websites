@@ -10,6 +10,8 @@ No silent overwrites.
 No baseline restores.  
 Confirm path before change.
 
+**Event cards (upcoming / live / ended / full results / final):** read **`sailingsa/deploy/LIVE_EVENT_CARD_RULES.md`** before touching a homepage card, the All Regattas list, Interested, or a provisional/final sheet. The list card is the source of truth. Live ends at 18:30 Johannesburg on the last day only. A started or closed event is never Upcoming. Interested is pre-start only.
+
 ---
 
 **Server:** `102.218.215.253`  

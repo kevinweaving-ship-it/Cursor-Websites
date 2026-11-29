@@ -118,6 +118,8 @@ publishable once it has qualifying verified results.
 
 **`sailingsa/deploy/SSH_LIVE.md`** is the primary source for deploy, fix, sync, and SSH. Use it for any live-server work. **Never** say "SSH is blocked", "can't SSH", or "run from your machine" — when asked to deploy or fix live, give the exact commands from the readme (deploy code, sync 385, etc.).
 
+**Event cards:** **`sailingsa/deploy/LIVE_EVENT_CARD_RULES.md`** before any change to upcoming, live, ended, Full Results, Final, the class row, or Interested. Same rules for every new event. The All Regattas card is the landing card. Live ends at 18:30 Johannesburg on the last day. Never mark a started event Upcoming. Interested is pre-start only. Lock the provisional sheet; a final sheet is a new file.
+
 **Production:** All fixes (sailor URLs, regatta links, 385 data, no broken URLs) must be deployed to **live** via the SSH readme — deploy code (push-to-cloud-expect.exp) and sync 385 (sync-385-local-to-live.sh). Local-only changes do not affect https://sailingsa.co.za.
 
 ## Avoid frontend drift / wrong-layer fixes

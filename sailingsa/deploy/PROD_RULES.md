@@ -207,6 +207,20 @@ Once that rule is written inside the repo, Cursor stops improvising.
 
 ---
 
+## Event card stages (mandatory)
+
+Upcoming, live, ended, Full Results, and Final are one pipeline. Do not invent a second card on the landing page, and do not hardcode a regatta id.
+
+Full rules: **`sailingsa/deploy/LIVE_EVENT_CARD_RULES.md`**.
+
+- Live ends at **18:30 Africa/Johannesburg on the last day**. Earlier days of a multi-day event stay live all day.
+- **Upcoming** only before the start date. A started or closed event is never Upcoming.
+- Closed, with a results table: button is **Full Results**. Provisional is the sheet, not the button. **Final** is a later sheet and does not turn the card back to Live.
+- Landing card = the All Regattas card for that event.
+- Class row as soon as one race is scored and more than one class sailed. No event logo used as a class chip. No “open fleet” label.
+- **+ Interested** only before the start date. Hide it once the event is live or entries are closed.
+- Keep the first provisional sheet read-only. A final sheet is a new file.
+
 ## Parser / class strings (mandatory)
 
 - **Keep exact class string from PDF.** Do not normalize or “fix” class names in the parser. Examples: `RS Tera Sport`, `RS Tera Pro`, `RS Tera Sport Plus` are distinct; preserve exactly as in the source.
