@@ -5,7 +5,14 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from sailingsa.tools.gsc_daily.sitemap_coverage import _bucket, render_lines, run, url_family
+from sailingsa.tools.gsc_daily.sitemap_coverage import (
+    _bucket,
+    inspect_ui_url,
+    phone_request_lines,
+    render_lines,
+    run,
+    url_family,
+)
 
 
 def test_bucket():
@@ -46,6 +53,12 @@ def test_run_with_injected_inspect():
         lines = "\n".join(render_lines(out))
         assert "REAL SITEMAP" in lines
         assert "indexed 2" in lines
+        phone = "\n".join(phone_request_lines(out))
+        assert "Request indexing" in phone
+        assert "2026-11-23" in phone
+        assert "search-console/inspect" in inspect_ui_url(
+            "https://sailingsa.co.za/sailing-roundup/issues/2026-11-23/"
+        )
 
 
 if __name__ == "__main__":

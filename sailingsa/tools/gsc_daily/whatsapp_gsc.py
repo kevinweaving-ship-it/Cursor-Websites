@@ -34,9 +34,10 @@ def compact_text(payload: dict) -> str:
         lines.append("Sitemap: not available from API this run")
     cov = payload.get("sitemap_coverage") or {}
     if cov.get("summary") or cov.get("sitemap_urls") is not None:
-        from .sitemap_coverage import render_lines as _cov_lines
+        from .sitemap_coverage import phone_request_lines, render_lines as _cov_lines
 
         lines.extend(_cov_lines(cov))
+        lines.extend(phone_request_lines(cov))
     sub = payload.get("sitemap_submit")
     if isinstance(sub, list):
         bad = [row for row in sub if not row.get("ok")]

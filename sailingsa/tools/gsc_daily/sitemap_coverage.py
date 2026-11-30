@@ -16,10 +16,10 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
 
-from .config import ROOT_SITEMAP, SITE, SITEMAP_COVERAGE_BUDGET, server_data_root
+from .config import GSC_INSPECT_UI, ROOT_SITEMAP, SITE, SITEMAP_COVERAGE_BUDGET, server_data_root
 from .manual_queue import enqueue
 
 SAST = ZoneInfo("Africa/Johannesburg")
@@ -223,6 +223,33 @@ def summary(root: Path) -> dict:
         "other": int(buckets.get("other") or 0) + int(buckets.get("error") or 0),
         "unknown_examples": unknown,
     }
+
+
+def inspect_ui_url(url: str) -> str:
+    """Phone-tappable Search Console inspect page. Request indexing is on that screen."""
+    return f"{GSC_INSPECT_UI}&id={quote(url, safe='')}"
+
+
+PHONE_FAMILIES = ("roundup", "regatta", "sailor", "class", "club", "core")
+
+
+def phone_request_lines(payload: dict, limit: int = 6) -> list[str]:
+    s = payload.get("summary") or payload
+    examples = list(s.get("unknown_examples") or [])
+    picked = [u for u in examples if url_family(u) in PHONE_FAMILIES]
+    picked.sort(
+        key=lambda u: PHONE_FAMILIES.index(url_family(u))
+        if url_family(u) in PHONE_FAMILIES
+        else 99
+    )
+    picked = picked[:limit]
+    if not picked:
+        return []
+    lines = ["Phone: tap each, then Request indexing"]
+    for u in picked:
+        lines.append(u.replace(SITE, "") or "/")
+        lines.append(inspect_ui_url(u))
+    return lines
 
 
 def render_lines(payload: dict) -> list[str]:
