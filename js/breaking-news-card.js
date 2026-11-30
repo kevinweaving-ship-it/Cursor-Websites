@@ -984,8 +984,7 @@
   function bnSailorHref(name, sasId) {
     var base = bnSlugFromName(name);
     if (!base) return '';
-    var sid = String(sasId || '').trim();
-    return '/sailor/' + encodeURIComponent(/^\d+$/.test(sid) ? base + '-' + sid : base);
+    return '/sailor/' + encodeURIComponent(base);
   }
 
   function bnSailorLinkHtml(name, sasId) {
