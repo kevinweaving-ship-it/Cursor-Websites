@@ -91,12 +91,24 @@
       var budgetExhausted = false;
       var parent = inner || col;
       var gap = parseFloat(window.getComputedStyle(parent).rowGap) || 12;
+      col.querySelectorAll(".sa-home-regatta-host-name").forEach(function (name) {
+        if (name.clientWidth < 40) return;
+        var size = 12;
+        name.style.fontSize = size + "px";
+        var guard = 0;
+        while (name.scrollWidth > name.clientWidth + 1 && size > 8 && guard < 12) {
+          size -= 0.5;
+          name.style.fontSize = size + "px";
+          guard++;
+        }
+      });
       cards.forEach(function (card, i) {
         var cardHeight = card.getBoundingClientRect().height;
         var next = used + (count ? gap : 0) + cardHeight;
-        var fits = i < 4;
+        var withinBudget = !sideBySide || height < 80 || next <= height + 2;
+        var fits = !budgetExhausted && withinBudget && count < 4;
         if (fits) { used = next; count++; }
-        else { card.hidden = true; if (sideBySide) budgetExhausted = true; }
+        else { card.hidden = true; budgetExhausted = true; }
       });
       col.dataset.visibleCount = String(count);
       col.dataset.heightBudget = String(height);
