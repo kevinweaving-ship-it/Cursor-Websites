@@ -145,6 +145,8 @@
     "#landing-top-card .landing-roundup-viewport{min-height:0!important;transition:height .15s ease}",
     "#landing-top-card .landing-roundup-series{margin:0 0 6px!important;padding:0!important;font:700 11px/1.25 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#786142}",
     "#landing-top-card .landing-roundup-title{margin:0!important;padding:0!important;font:700 24px/1.15 Georgia,serif!important;letter-spacing:normal!important;white-space:normal!important;color:#001f3f}",
+    "#landing-top-card .landing-roundup-title .roundup-lead-event{font-size:1.12em!important}",
+    "#landing-top-card .landing-roundup-title .roundup-other-events{font-size:0.8em!important}",
     "#landing-top-card .landing-roundup-date{margin:8px 0 0!important;padding:0!important;font:600 13px/1.35 system-ui,sans-serif!important}",
     "#landing-top-card .landing-roundup-hero{margin:12px 0 0!important;padding:0!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;background:transparent!important}",
     "#landing-top-card .landing-roundup-hero img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}",
@@ -320,6 +322,17 @@
     img.setAttribute("src", img.getAttribute("data-hero-src"));
   }
 
+  function headlineHtml(title) {
+    // The headline leads with the event that has the most entries. That name is larger.
+    var t = String(title || "").trim();
+    var comma = t.indexOf(",");
+    if (comma < 1) return htmlEscape(t);
+    var lead = t.slice(0, comma).trim();
+    var rest = t.slice(comma + 1).trim();
+    if (!lead || !rest) return htmlEscape(t);
+    return '<span class="roundup-lead-event">' + htmlEscape(lead) + '</span>, <span class="roundup-other-events">' + htmlEscape(rest) + '</span>';
+  }
+
   function fillCard(root, hero, opts) {
     var eager = !!(opts && opts.eager);
     root.setAttribute("data-issue-url", hero.pageUrl);
@@ -332,7 +345,7 @@
       (hero.html ? '<div class="landing-roundup-hero">' + hero.html + '</div>' : '') +
       (hero.caption ? '<p class="landing-top-card-caption"></p>' : '') +
       '<p class="landing-roundup-more"><span>Read the full roundup \u2192</span></p>';
-    root.querySelector(".landing-roundup-title").textContent = hero.title;
+    root.querySelector(".landing-roundup-title").innerHTML = headlineHtml(hero.title);
     root.querySelector(".landing-roundup-date").textContent = hero.date;
     var captionNode = root.querySelector(".landing-top-card-caption");
     if (captionNode) captionNode.textContent = hero.caption;
