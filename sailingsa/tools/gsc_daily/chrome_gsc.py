@@ -106,10 +106,13 @@ class QuotaHit(RuntimeError):
         self.retry_after = retry_after
 
 
-def inspect_ui_url(page_url: str) -> str:
-    return (
-        f"{GSC_INSPECT_UI}&id={urllib.parse.quote(page_url, safe='')}"
-    )
+def inspect_ui_url(page_url: str, inspect_link: str | None = None) -> str:
+    # id= must be Google's inspect token from inspectionResultLink, never the page URL.
+    # Putting the page URL in id= 404s on search.google.com.
+    link = (inspect_link or "").strip()
+    if link.startswith("https://search.google.com/search-console/inspect"):
+        return link
+    return GSC_INSPECT_UI
 
 
 def is_login(url: str) -> bool:
@@ -333,10 +336,16 @@ class ChromeSession:
                 shot=str(path or ""),
             )
 
-    def inspect_and_request(self, page_url: str, dest: Path | None = None, skip_click: bool = False) -> dict:
+    def inspect_and_request(
+        self,
+        page_url: str,
+        dest: Path | None = None,
+        skip_click: bool = False,
+        inspect_link: str | None = None,
+    ) -> dict:
         dest = dest or server_data_root()
         shot = dest / "gsc-ui-last.png"
-        self.open(inspect_ui_url(page_url))
+        self.open(inspect_ui_url(page_url, inspect_link))
         text = ""
         kind = "unknown"
         deadline = time.time() + 55
