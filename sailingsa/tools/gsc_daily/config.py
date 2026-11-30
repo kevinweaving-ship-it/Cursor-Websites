@@ -65,6 +65,8 @@ GSC_OAUTH_SCOPE = GSC_OAUTH_SCOPE_WRITE
 GSC_WEBMASTERS = "https://www.googleapis.com/webmasters/v3"
 GSC_INSPECT = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 INSPECT_BUDGET = 80
+# Extra URL Inspection calls against the real sitemap (not the Page Indexing leftover list).
+SITEMAP_COVERAGE_BUDGET = 40
 SERVER_DATA_ROOT = Path("/var/lib/sailingsa/gsc-daily")
 SERVER_SECRET_DIR = Path("/etc/sailingsa/gsc")
 ROOT_SITEMAP = "https://sailingsa.co.za/sitemap.xml"

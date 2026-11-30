@@ -18,12 +18,14 @@ from urllib.parse import urlparse
 
 from .autofix import run as run_autofix
 from .classify import HUMAN, OK, REAL, STALE, classify, issue_key_from_inspect
-from .config import GSC_RESOURCE, INSPECT_BUDGET, SITE, server_data_root
+from .config import GSC_RESOURCE, INSPECT_BUDGET, SITE, SITEMAP_COVERAGE_BUDGET, server_data_root
 from .probe_live import load_sitemap_urls, save_probes, test_urls
 from .server_api import inspect_url, list_sitemaps, list_sites, search_analytics_totals, submit_published_sitemaps
 from .server_auth import NeedGoogleConsent, access_token
 from .seo_health import evaluate_health, health_lines, write_health
 from .page_indexing import probe_families, render_lines as page_indexing_lines, write_page_indexing
+from .sitemap_coverage import render_lines as sitemap_coverage_lines
+from .sitemap_coverage import run as run_sitemap_coverage
 from .pagespeed import render_lines as pagespeed_lines
 from .pagespeed import run as run_pagespeed
 from .rich_results import audit_web_root, render_lines as rich_results_lines
@@ -164,6 +166,18 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as e:
                 inspections[url] = {"error": f"{type(e).__name__}: {e}"}
     google["inspections"] = {u: inspections.get(u) for u in urls}
+
+    coverage = {"summary": {}, "inspected_now": [], "enqueued": 0}
+    if token:
+        try:
+            coverage = run_sitemap_coverage(
+                token=token,
+                root=root,
+                budget=SITEMAP_COVERAGE_BUDGET,
+                locs=sitemap or None,
+            )
+        except Exception as exc:
+            coverage = {"error": f"{type(exc).__name__}: {exc}"[:240], "summary": {}}
 
     probes = test_urls(urls, sitemap)
     for p in probes:
@@ -316,6 +330,7 @@ def main(argv: list[str] | None = None) -> int:
         "sitemap": _sitemap_summary(google.get("sitemaps") or []),
         "search_analytics": google.get("search_analytics") or {},
         "inspect_summary": {"n": sum(1 for v in inspections.values() if v), "pass": pass_n, "not_indexed": not_idx},
+        "sitemap_coverage": coverage,
         "priority": {
             "urls": priority,
             "rows": [
@@ -424,6 +439,8 @@ def main(argv: list[str] | None = None) -> int:
         f"Priority: {[(r.get('verdict'), (r.get('coverage') or '')[:32], r.get('url')) for r in (payload.get('priority') or {}).get('rows') or []]}",
         "",
         *health_lines(health),
+        "",
+        *sitemap_coverage_lines(coverage),
         "",
         *page_indexing_lines(page_idx),
         "",

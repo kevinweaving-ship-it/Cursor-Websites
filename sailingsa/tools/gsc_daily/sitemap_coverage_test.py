@@ -1,0 +1,54 @@
+"""Sitemap coverage inspects real locs, not Page Indexing leftovers."""
+
+from __future__ import annotations
+
+import tempfile
+from pathlib import Path
+
+from sailingsa.tools.gsc_daily.sitemap_coverage import _bucket, render_lines, run, url_family
+
+
+def test_bucket():
+    assert _bucket("Submitted and indexed") == "indexed"
+    assert _bucket("URL is unknown to Google") == "unknown"
+    assert _bucket("Discovered - currently not indexed") == "discovered"
+    assert url_family("https://sailingsa.co.za/sailor/lara-dugas") == "sailor"
+    assert url_family("https://sailingsa.co.za/sailing-roundup/issues/2026-11-23/") == "roundup"
+
+
+def test_run_with_injected_inspect():
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        locs = [
+            "https://sailingsa.co.za/sailor/lara-dugas",
+            "https://sailingsa.co.za/class/ilca-7",
+            "https://sailingsa.co.za/sailing-roundup/issues/2026-11-23/",
+        ]
+
+        def inspect(url: str):
+            if "2026-11-23" in url:
+                return {"indexStatusResult": {"coverageState": "URL is unknown to Google", "verdict": "NEUTRAL"}}
+            return {
+                "indexStatusResult": {
+                    "coverageState": "Submitted and indexed",
+                    "verdict": "PASS",
+                    "lastCrawlTime": "2026-11-29T00:00:00Z",
+                }
+            }
+
+        out = run(token="x", root=root, budget=10, inspect=inspect, locs=locs)
+        s = out["summary"]
+        assert s["sitemap_urls"] == 3
+        assert s["sampled"] == 3
+        assert s["indexed"] == 2
+        assert s["unknown"] == 1
+        assert out["enqueued"] == 1
+        lines = "\n".join(render_lines(out))
+        assert "REAL SITEMAP" in lines
+        assert "indexed 2" in lines
+
+
+if __name__ == "__main__":
+    test_bucket()
+    test_run_with_injected_inspect()
+    print("ok")
