@@ -1724,7 +1724,7 @@ def _directory_classes():
                 if cid is None or not name:
                     continue
                 slug = _class_canonical_slug(name) if name else ""
-                path = f"/class/{cid}-{slug}" if slug else f"/class/{cid}"
+                path = _class_public_path(cid, name, slug)
                 out.append((name, path))
         finally:
             cur.close()
@@ -13728,7 +13728,7 @@ def patch_result(request: Request, result_id: int, p: ResultPatch):
         if cn and cid is not None:
             canon = _class_canonical_slug(cn)
             cid_int = int(cid)
-            out_row["class_path"] = f"/class/{cid_int}-{canon}" if canon else f"/class/{cid_int}"
+            out_row["class_path"] = _class_public_path(cid_int, cn, canon)
     return {"ok": True, "result": out_row}
 
 
@@ -14500,7 +14500,7 @@ def test_class_aggregate_page(class_id: int):
 
     class_name = (data.get("class_name") or "").strip()
     cslug = _class_canonical_slug(class_name)
-    class_path = f"/class/{class_id}-{cslug}" if cslug else f"/class/{class_id}"
+    class_path = _class_public_path(class_id, class_name, cslug)
     base = _canonical_base_url()
 
     def a(rel: str, label: str) -> str:
@@ -19636,7 +19636,7 @@ async def api_super_admin_classes_search(
         cname = (r.get("class_name") or "").strip()
         canon = _class_canonical_slug(cname)
         cid_int = int(cid)
-        class_path = f"/class/{cid_int}-{canon}" if canon else f"/class/{cid_int}"
+        class_path = _class_public_path(cid_int, cname, canon)
         out.append({"class_id": cid_int, "class_name": cname, "class_path": class_path})
     if qn and len(out) > 1:
         ql = qn.lower()
@@ -21228,13 +21228,9 @@ def _slug_from_name(full_name: str) -> str:
 
 
 def _sailor_canonical_slug(full_name: str, sas_id: str, has_duplicate: bool) -> str:
-    """Canonical slug: name-only unless duplicate names exist, then name-sas_id."""
+    """Public sailor URL slug = name only. Never append SAS id."""
     base = _slug_from_name(full_name)
-    if not base:
-        return f"sailor-{sas_id}" if sas_id else "sailor"
-    if has_duplicate and sas_id:
-        return f"{base}-{sas_id}"
-    return base
+    return base or "sailor"
 
 
 def _batch_sailor_slugs_for_sas_ids(sas_ids: list):
@@ -21539,12 +21535,24 @@ def _normalise_class_slug_for_lookup(slug: str) -> str:
 
 
 def _class_canonical_slug(class_name: str) -> str:
-    """Build canonical URL slug from class_name: lowercase, spaces to hyphens, alphanumeric + hyphen only."""
+    """Build canonical URL slug from class_name: lowercase, spaces to hyphens; keep dots (ILCA 4.7 → ilca-4.7)."""
     if not class_name or not isinstance(class_name, str):
         return ""
     s = class_name.strip().lower().replace(" ", "-")
-    s = re.sub(r"[^a-z0-9-]", "", s)
+    s = re.sub(r"[^a-z0-9.-]", "", s)
     return s.strip("-") or ""
+
+
+def _class_public_path(class_id=None, class_name: str = "", slug: str = "") -> str:
+    """Public class URL: /class/{slug} only. NEVER /class/{id}-{slug}."""
+    s = (slug or "").strip().strip("/")
+    if not s and class_name:
+        s = _class_canonical_slug(class_name)
+    if s and re.match(r"^\d+-", s):
+        s = s.split("-", 1)[1]
+    if s:
+        return f"/class/{s}"
+    return "/classes"
 
 
 def _get_class_by_name_slug(slug: str):
@@ -21852,7 +21860,7 @@ def _seo_discovery_pairs_fetch():
                     if cid is None or not name:
                         continue
                     cslug = _class_canonical_slug(name)
-                    path = f"/class/{cid}-{cslug}" if cslug else f"/class/{cid}"
+                    path = _class_public_path(cid, name, cslug)
                     pairs.append((path, name[:100]))
         finally:
             cur.close()
@@ -22205,7 +22213,7 @@ def serve_class_spa(class_slug: str):
     if not class_id or not class_name:
         raise HTTPException(status_code=404, detail="Class not found")
     canonical_slug = _class_canonical_slug(class_name or "")
-    canonical_path = f"/class/{class_id}-{canonical_slug}" if canonical_slug else f"/class/{class_id}"
+    canonical_path = _class_public_path(class_id, class_name, canonical_slug)
     req_slug = (class_slug or "").strip().lower()
     canon_slug = canonical_path.split("/class/", 1)[-1].lower()
     if req_slug != canon_slug:
@@ -23988,7 +23996,7 @@ def _render_result_sheet_fleet(
         if rcid is not None and (class_name_raw or "").strip():
             cn = (class_name_raw or "").strip()
             canon = _class_canonical_slug(cn)
-            cpath = f"/class/{int(rcid)}-{canon}" if canon else f"/class/{int(rcid)}"
+            cpath = _class_public_path(int(rcid), cn, canon)
             class_xin = (
                 f' data-resolved-class-id="{html_module.escape(str(int(rcid)), quote=True)}"'
                 f' data-original-resolved-class-id="{html_module.escape(str(int(rcid)), quote=True)}"'
@@ -25485,7 +25493,7 @@ def api_class_resolve_slug(slug: str):
     if not class_id:
         raise HTTPException(status_code=404, detail="Class not found")
     canon = _class_canonical_slug(class_name or "")
-    canonical_path = f"/class/{class_id}-{canon}" if canon else f"/class/{class_id}"
+    canonical_path = _class_public_path(class_id, class_name, canon)
     return {"class_id": int(class_id), "canonical_path": canonical_path}
 
 

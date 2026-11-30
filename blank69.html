@@ -5709,8 +5709,7 @@
   function blankSailorHref(name, sasId) {
     var base = blankSlugFromName(name);
     if (!base) return '';
-    var sid = String(sasId || '').trim();
-    return '/sailor/' + encodeURIComponent(/^\d+$/.test(sid) ? (base + '-' + sid) : base);
+    return '/sailor/' + encodeURIComponent(base);
   }
 
   function blankSailorLinkHtml(name, sasId) {
@@ -10208,14 +10207,14 @@
       var name = row.class_name || '';
       var slug = generateSlug(name);
       if (cid != null && cid !== '') {
-        return slug ? ('/class/' + encodeURIComponent(String(cid) + '-' + slug)) : ('/class/' + encodeURIComponent(String(cid)));
+        return slug ? ('/class/' + encodeURIComponent(slug)) : '';
       }
       var low = String(name).toLowerCase();
       for (var ci = 0; ci < classesCache.length; ci++) {
         var c = classesCache[ci];
         if (String(c.class_name || '').toLowerCase() === low && c.class_id != null) {
           var sg = generateSlug(c.class_name);
-          return '/class/' + encodeURIComponent(String(c.class_id) + '-' + sg);
+          return '/class/' + encodeURIComponent(sg);
         }
       }
       return '';
@@ -10413,7 +10412,7 @@
       var title = row.class_name || 'Class';
       var cid = row.class_id;
       var slug = generateSlug(row.class_name);
-      var path = slug ? ('/class/' + encodeURIComponent(String(cid) + '-' + slug)) : ('/class/' + encodeURIComponent(String(cid)));
+      var path = slug ? ('/class/' + encodeURIComponent(slug)) : '';
       html += card('class', 'classes.png', title, 'Class · ID ' + String(cid), 'data-class-href="' + escapeHtml(path) + '"');
     });
 
@@ -10440,7 +10439,7 @@
     var name = [row.first_names, row.surname].filter(Boolean).join(' ').trim();
     var base = generateSlug(name);
     if (base) {
-      window.location.href = '/sailor/' + encodeURIComponent(/^\d+$/.test(id) ? (base + '-' + id) : base);
+      window.location.href = '/sailor/' + encodeURIComponent(base);
       return;
     }
     window.location.href = '/';
