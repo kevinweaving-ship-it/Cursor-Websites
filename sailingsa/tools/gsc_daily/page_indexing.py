@@ -3,15 +3,19 @@
 Official Search Console API has no Page Indexing report (no cohort
 totals, example lists, or Validate Fix). Do not click Validate Fix.
 
-The counts are the sc-domain:sailingsa.co.za snapshot Kevin pasted
-2026-10-29. They are excluded/junk + selection, not 6,000 good pages
-waiting. Live probes check that the URL families behind each reason
-still behave as we intend.
+The visible counts are the sc-domain:sailingsa.co.za snapshot Kevin pasted
+2026-11-27 (GSC last update 27/11/2026). Rows 11–14 were not in that paste;
+those four keep the 2026-11-16 counts. They are excluded/junk + selection,
+not thousands of good pages waiting. Live probes check that the URL
+families behind each reason still behave as we intend.
+
+Do not click Validate Fix.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import ssl
 import urllib.error
 import urllib.request
@@ -27,7 +31,7 @@ SAST = ZoneInfo("Africa/Johannesburg")
 UA = "SailingSA-GSC-Daily/1.0"
 CTX = ssl.create_default_context()
 
-SNAPSHOT_DATE = "2026-10-29"
+SNAPSHOT_DATE = "2026-11-27"
 GSC_PAGES = (
     "https://search.google.com/search-console/index"
     "?resource_id=sc-domain%3Asailingsa.co.za"
@@ -40,19 +44,20 @@ SNAPSHOT = [
         "key": "page_with_redirect",
         "label": "Page with redirect",
         "source": "website",
-        "pages": 3795,
+        "pages": 3821,
         "action": "keep",
         "meaning": (
             "Old aliases we 301: /sailor/{sas-id}, /sailor/{name}-{id}, "
             "/class/{id}-{slug}, uppercase /club/, old /regatta slugs, "
-            "www/http, /home, /regatta → /events."
+            "www/http, /home, /regatta → /events, "
+            "/events-logos/{slug}/{year} → /events-logos/{slug}."
         ),
     },
     {
         "key": "not_found_404",
         "label": "Not found (404)",
         "source": "website",
-        "pages": 1199,
+        "pages": 1269,
         "action": "keep",
         "meaning": (
             "Dead or junk URLs: /sailor/unknown, boat-as-sailor slugs, "
@@ -60,40 +65,47 @@ SNAPSHOT = [
         ),
     },
     {
-        "key": "duplicate_no_canonical",
-        "label": "Duplicate without user-selected canonical",
-        "source": "website",
-        "pages": 408,
-        "action": "fix",
-        "meaning": (
-            "/boats and /boat/{slug} 200 with no rel=canonical. Other "
-            "thin 200s without a canonical tag."
-        ),
-    },
-    {
         "key": "excluded_noindex",
         "label": "Excluded by ‘noindex’ tag",
         "source": "website",
-        "pages": 337,
+        "pages": 865,
         "action": "keep",
-        "meaning": "Admin/test/soft-fail HTML. Stay noindex.",
+        "meaning": (
+            "/dev-1, admin/page-directory, empty boats, PDF reports, "
+            "soft-fail HTML, and 83 /events-logos/{slug} gold pages "
+            "(thin vs /regatta hubs; noindex, follow on purpose). "
+            "653→865 is Google finding those logo pages, not a new block."
+        ),
     },
     {
         "key": "blocked_robots",
         "label": "Blocked by robots.txt",
         "source": "website",
-        "pages": 299,
+        "pages": 617,
         "action": "keep",
         "meaning": (
             "/api/ (except /api/og/ and /api/club-logo/), /auth/, /admin/, "
-            "/login, /test/, /dev-1, /signup.html, /profiles."
+            "/login, /test/, /profiles, roundup *.json. /dev-1 is noindex, "
+            "not robots-blocked."
+        ),
+    },
+    {
+        "key": "duplicate_no_canonical",
+        "label": "Duplicate without user-selected canonical",
+        "source": "website",
+        "pages": 427,
+        "action": "wait",
+        "meaning": (
+            "Historical cohort awaiting recrawl (444→427). Boat routes now "
+            "emit self-canonicals, and all 256 static marketplace detail "
+            "pages were repaired on 2026-11-22."
         ),
     },
     {
         "key": "alternative_canonical",
         "label": "Alternative page with proper canonical tag",
         "source": "website",
-        "pages": 143,
+        "pages": 128,
         "action": "keep",
         "meaning": "/index.html and /temp-landing 200 with canonical to /.",
     },
@@ -101,7 +113,7 @@ SNAPSHOT = [
         "key": "soft_404",
         "label": "Soft 404",
         "source": "website",
-        "pages": 59,
+        "pages": 99,
         "action": "watch",
         "meaning": "Thin 200s Google treats as empty (e.g. /class/505).",
     },
@@ -109,15 +121,19 @@ SNAPSHOT = [
         "key": "server_error_5xx",
         "label": "Server error (5xx)",
         "source": "website",
-        "pages": 45,
+        "pages": 43,
         "action": "watch",
-        "meaning": "Historical API restarts. Current Googlebot logs: 0 5xx.",
+        "meaning": (
+            "Historical API restarts. Googlebot 29 Nov 2026: 3×502 during "
+            "uvicorn boot (/boat-name/silphyde, /boat/hobie-tiger-2784, "
+            "/api/og/regatta/2020-03-16-winter-2019.png). Not standing 5xx."
+        ),
     },
     {
         "key": "forbidden_403",
         "label": "Blocked due to access forbidden (403)",
         "source": "website",
-        "pages": 12,
+        "pages": 11,
         "action": "keep",
         "meaning": "/admin and similar. Stay 403.",
     },
@@ -125,47 +141,71 @@ SNAPSHOT = [
         "key": "other_4xx",
         "label": "Blocked due to other 4xx issue",
         "source": "website",
-        "pages": 0,
+        "pages": 4,
         "action": "watch",
-        "meaning": "Count was incomplete on the pasted GSC table.",
+        "meaning": (
+            "GET-only HTML answers 405 on HEAD. Googlebot logged HEAD 405 "
+            "on /boats, /events-logos/tsc-cape-classic, /dev-1. GET is 200."
+        ),
     },
     {
         "key": "redirect_error",
+        "snapshot_date": "2026-11-16",
         "label": "Redirect error",
         "source": "website",
         "pages": 3,
         "action": "watch",
-        "meaning": "Rare multi-hop old slugs. Chains now end 200.",
+        "meaning": "Rare multi-hop old slugs. Chains now end 200. Not in the 27 Nov paste (row 11 of 14).",
     },
     {
         "key": "crawled_not_indexed",
+        "snapshot_date": "2026-11-16",
         "label": "Crawled - currently not indexed",
         "source": "google",
         "pages": 829,
         "action": "wait",
         "meaning": (
             "Fetched and allowed, not selected. Mostly sailor profiles "
-            "and some class/club hubs. Quality, not a crawl block."
+            "and some class/club hubs. Quality, not a crawl block. "
+            "Not in the 27 Nov paste (row 12 of 14)."
         ),
     },
     {
         "key": "google_chose_canonical",
+        "snapshot_date": "2026-11-16",
         "label": "Duplicate, Google chose different canonical than user",
         "source": "google",
         "pages": 484,
         "action": "wait",
         "meaning": (
             "We 301 + emit lowercase /club/{code}; Google still prefers "
-            "an old uppercase URL until recrawl."
+            "an old uppercase URL until recrawl. Not in the 27 Nov paste "
+            "(row 13 of 14)."
         ),
     },
     {
         "key": "discovered_not_indexed",
+        "snapshot_date": "2026-11-16",
         "label": "Discovered – currently not indexed",
         "source": "google",
         "pages": 104,
         "action": "wait",
-        "meaning": "Validation already Passed. Queue is shrinking.",
+        "meaning": (
+            "Validation already Passed. Queue is shrinking. Not in the "
+            "27 Nov paste (row 14 of 14)."
+        ),
+    },
+]
+
+# Separate GSC "Improve page appearance" table, not a Why-pages row.
+APPEARANCE = [
+    {
+        "key": "indexed_blocked_robots",
+        "label": "Indexed, though blocked by robots.txt",
+        "source": "website",
+        "pages": 0,
+        "action": "keep",
+        "meaning": "Zero. Indexed public pages are not robots-blocked.",
     },
 ]
 
@@ -203,11 +243,17 @@ def _hit(url: str) -> dict:
 
 def _has_canonical(body: bytes) -> str:
     html = body.decode("utf-8", "replace")
-    import re
-
     m = re.search(r'rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', html, re.I)
     if not m:
         m = re.search(r'href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']', html, re.I)
+    return m.group(1) if m else ""
+
+
+def _has_robots_meta(body: bytes) -> str:
+    html = body.decode("utf-8", "replace")
+    m = re.search(r'name=["\']robots["\'][^>]*content=["\']([^"\']+)', html, re.I)
+    if not m:
+        m = re.search(r'content=["\']([^"\']+)["\'][^>]*name=["\']robots["\']', html, re.I)
     return m.group(1) if m else ""
 
 
@@ -244,6 +290,16 @@ def expect_200_canonical_to(url_or_path: str) -> Callable[[dict], bool]:
             return False
         canon = row.get("canonical") or ""
         return canon.rstrip("/") == want.rstrip("/") or canon.endswith(want)
+
+    return _ok
+
+
+def expect_200_noindex() -> Callable[[dict], bool]:
+    def _ok(row: dict) -> bool:
+        if int(row.get("status") or 0) != 200:
+            return False
+        blob = f"{row.get('xrobots') or ''} {row.get('robots_meta') or ''}".lower()
+        return "noindex" in blob
 
     return _ok
 
@@ -286,6 +342,12 @@ FAMILY_PROBES = [
         "note": "/regatta directory → /events",
     },
     {
+        "path": "/events-logos/ilca-nationals/2025",
+        "bucket": "page_with_redirect",
+        "ok": lambda r: expect_redirect(r, "/events-logos/ilca-nationals"),
+        "note": "event-logo year child → named-event parent",
+    },
+    {
         "path": "/sailor/unknown",
         "bucket": "not_found_404",
         "ok": expect_status(404),
@@ -294,16 +356,32 @@ FAMILY_PROBES = [
     {
         "path": "/boats",
         "bucket": "duplicate_no_canonical",
-        "ok": expect_status(200),
-        "note": "boats directory 200; add rel=canonical when renderer is patched",
-        "gap_if_no_canonical": True,
+        "ok": expect_200_canonical_to("https://sailingsa.co.za/boats"),
+        "note": "boats directory must be 200 with self-canonical",
     },
     {
         "path": "/boat/extra-906",
         "bucket": "duplicate_no_canonical",
-        "ok": expect_status(200),
-        "note": "boat page 200; add rel=canonical when renderer is patched",
-        "gap_if_no_canonical": True,
+        "ok": expect_200_canonical_to("https://sailingsa.co.za/boat/extra-906"),
+        "note": "boat detail must be 200 with self-canonical",
+    },
+    {
+        "path": "/marketplace/l/0161f13c0315/",
+        "bucket": "duplicate_no_canonical",
+        "ok": expect_200_canonical_to("https://sailingsa.co.za/marketplace/l/0161f13c0315/"),
+        "note": "marketplace detail must be 200 with self-canonical",
+    },
+    {
+        "path": "/events-logos/tsc-cape-classic",
+        "bucket": "excluded_noindex",
+        "ok": expect_200_noindex(),
+        "note": "named-event logo page stays noindex vs /regatta hub",
+    },
+    {
+        "path": "/dev-1",
+        "bucket": "excluded_noindex",
+        "ok": expect_200_noindex(),
+        "note": "/dev-1 stays noindex (not robots-blocked)",
     },
     {
         "path": "/admin/",
@@ -371,6 +449,7 @@ def probe_families(hit: Callable[[str], dict] | None = None) -> dict:
         url = SITE.rstrip("/") + spec["path"]
         raw = do_hit(url)
         raw["canonical"] = _has_canonical(raw.get("body") or b"")
+        raw["robots_meta"] = _has_robots_meta(raw.get("body") or b"")
         raw.pop("body", None)
         ok = False
         try:
@@ -384,6 +463,8 @@ def probe_families(hit: Callable[[str], dict] | None = None) -> dict:
             "status": raw.get("status"),
             "location": raw.get("location") or "",
             "canonical": raw.get("canonical") or "",
+            "robots_meta": raw.get("robots_meta") or "",
+            "xrobots": raw.get("xrobots") or "",
             "ok": ok,
             "known": bool(spec.get("known")),
             "error": raw.get("error") or "",
@@ -406,6 +487,7 @@ def probe_families(hit: Callable[[str], dict] | None = None) -> dict:
         "snapshot": SNAPSHOT,
         "snapshot_total": snapshot_total(),
         "by_action": snapshot_by_action(),
+        "appearance": APPEARANCE,
         "families": rows,
         "broken": broken,
         "known_gaps": known,
@@ -413,46 +495,21 @@ def probe_families(hit: Callable[[str], dict] | None = None) -> dict:
 
 
 def render_lines(payload: dict) -> list[str]:
+    """Daily output: report live probes, never repeat archival GSC counts as current."""
+    families = payload.get("families") or []
+    passed = sum(1 for row in families if row.get("ok"))
+    failed = [row for row in families if not row.get("ok")]
     lines = [
-        f"Page Indexing {payload.get('snapshot_date')}: "
-        f"{payload.get('snapshot_total')} excluded URLs "
-        f"(not {payload.get('snapshot_total')} good pages waiting)"
+        f"Live Page Indexing family checks: {passed}/{len(families)} passed",
+        f"Historical GSC UI snapshot dated {payload.get('snapshot_date')}: archived reference only; NOT current coverage.",
+        "Current coverage must be derived from fresh Google index inspections, not archival counts.",
     ]
-    by = payload.get("by_action") or {}
-    lines.append(
-        "  keep {keep} | wait {wait} | watch {watch} | fix {fix}".format(
-            keep=by.get("keep", 0),
-            wait=by.get("wait", 0),
-            watch=by.get("watch", 0),
-            fix=by.get("fix", 0),
-        )
-    )
-    interesting = (
-        "page_with_redirect",
-        "not_found_404",
-        "crawled_not_indexed",
-        "discovered_not_indexed",
-        "duplicate_no_canonical",
-        "blocked_robots",
-    )
-    bits = []
-    for row in payload.get("snapshot") or []:
-        if row["key"] in interesting:
-            bits.append(f"{row['pages']} {row['label'].split()[0].lower()}")
-    if bits:
-        lines.append("  " + " | ".join(bits))
-    broken = payload.get("broken") or []
-    if broken:
-        lines.append("  FAMILY BROKEN: " + "; ".join(broken[:6]))
+    if failed:
+        lines.append("  FAMILY BROKEN: " + "; ".join(
+            f"{r.get('path')} {r.get('status')}" for r in failed[:8]
+        ))
     else:
-        lines.append(
-            "  families OK"
-            + (
-                f" | known gaps {len(payload.get('known_gaps') or [])}"
-                if payload.get("known_gaps")
-                else ""
-            )
-        )
+        lines.append("  families OK")
     return lines
 
 

@@ -33,6 +33,7 @@ from .manual_queue import (
 SAST = ZoneInfo("Africa/Johannesburg")
 WRAPPER = Path("/usr/local/sbin/sailingsa-gsc-manual-index")
 KEVIN_ACTION = "KEVIN-ACTION.txt"
+KEVIN_COOLDOWN_HOURS = 12
 
 
 def _utcnow() -> datetime:
@@ -81,6 +82,13 @@ def wake_worker() -> None:
         start_new_session=True,
         env=env,
     )
+
+
+def pause_for_kevin(root: Path) -> str:
+    """Do not reopen Chrome every sqlite/path wake after a sign-in wall."""
+    retry = (_utcnow() + timedelta(hours=KEVIN_COOLDOWN_HOURS)).isoformat()
+    set_quota(root, retry, "need_kevin")
+    return retry
 
 
 def _alert_kevin(root: Path, action: str, extra: dict | None = None) -> Path:
@@ -281,7 +289,9 @@ def run(*, budget: int = 8, root: Path | None = None, reconcile_only: bool = Fal
                             exc.action,
                             {"url": url, "hostpath": exc.hostpath, "title": exc.title, "shot": exc.shot},
                         )
+                        retry = pause_for_kevin(root)
                         payload["stopped"] = "need_kevin"
+                        payload["quota_retry_after"] = retry
                         payload["kevin_action"] = exc.action
                         payload["kevin_file"] = str(path)
                         payload["hostpath"] = exc.hostpath
@@ -290,12 +300,16 @@ def run(*, budget: int = 8, root: Path | None = None, reconcile_only: bool = Fal
                         break
         except NeedKevin as exc:
             path = _alert_kevin(root, exc.action, {"hostpath": exc.hostpath, "title": exc.title, "shot": exc.shot})
+            retry = pause_for_kevin(root)
             payload["stopped"] = "need_kevin"
+            payload["quota_retry_after"] = retry
             payload["kevin_action"] = exc.action
             payload["kevin_file"] = str(path)
         except RuntimeError as exc:
             path = _alert_kevin(root, f"Search Console Chrome failed: {exc}"[:400])
+            retry = pause_for_kevin(root)
             payload["stopped"] = "need_kevin"
+            payload["quota_retry_after"] = retry
             payload["kevin_action"] = str(exc)[:400]
             payload["kevin_file"] = str(path)
         write_admin_snapshot(root)
