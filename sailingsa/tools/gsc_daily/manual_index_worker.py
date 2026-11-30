@@ -118,6 +118,7 @@ def _inspect_api(url: str) -> dict:
         "verdict": st.get("verdict") or "",
         "last_crawl": st.get("lastCrawlTime") or "",
         "canonical": st.get("googleCanonical") or "",
+        "inspect_link": result.get("inspectionResultLink") or "",
         "raw": result,
     }
 
@@ -182,6 +183,7 @@ def process_url(session, root: Path, url: str) -> dict:
         "accepted": False,
         "indexed": False,
     }
+    api: dict = {}
     try:
         api = _inspect_api(url)
         result["api_coverage"] = api.get("coverage") or ""
@@ -207,7 +209,12 @@ def process_url(session, root: Path, url: str) -> dict:
         # Clicked recently but not confirmed — inspect UI only, do not click again.
         result["dedup"] = True
 
-    ui = session.inspect_and_request(url, dest=root, skip_click=bool(result.get("dedup")))
+    ui = session.inspect_and_request(
+        url,
+        dest=root,
+        skip_click=bool(result.get("dedup")),
+        inspect_link=api.get("inspect_link") or None,
+    )
     result["google_response"] = ui.get("google_response") or ui.get("outcome") or ""
     result["ui_coverage"] = ui.get("coverage") or ""
     result["snippet"] = ui.get("snippet") or ""

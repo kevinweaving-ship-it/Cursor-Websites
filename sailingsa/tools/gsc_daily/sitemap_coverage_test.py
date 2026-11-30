@@ -34,7 +34,16 @@ def test_run_with_injected_inspect():
 
         def inspect(url: str):
             if "2026-11-23" in url:
-                return {"indexStatusResult": {"coverageState": "URL is unknown to Google", "verdict": "NEUTRAL"}}
+                return {
+                    "indexStatusResult": {
+                        "coverageState": "URL is unknown to Google",
+                        "verdict": "NEUTRAL",
+                    },
+                    "inspectionResultLink": (
+                        "https://search.google.com/search-console/inspect"
+                        "?resource_id=sc-domain:sailingsa.co.za&id=TESTTOKEN"
+                    ),
+                }
             return {
                 "indexStatusResult": {
                     "coverageState": "Submitted and indexed",
@@ -56,8 +65,12 @@ def test_run_with_injected_inspect():
         phone = "\n".join(phone_request_lines(out))
         assert "Request indexing" in phone
         assert "2026-11-23" in phone
-        assert "search-console/inspect" in inspect_ui_url(
-            "https://sailingsa.co.za/sailing-roundup/issues/2026-11-23/"
+        assert "id=TESTTOKEN" in phone
+        assert "id=https%3A" not in phone
+        assert inspect_ui_url("https://sailingsa.co.za/foo").endswith("sailingsa.co.za")
+        assert "id=TESTTOKEN" in inspect_ui_url(
+            "https://search.google.com/search-console/inspect"
+            "?resource_id=sc-domain:sailingsa.co.za&id=TESTTOKEN"
         )
 
 

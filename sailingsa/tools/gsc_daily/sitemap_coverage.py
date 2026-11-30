@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from .config import GSC_INSPECT_UI, ROOT_SITEMAP, SITE, SITEMAP_COVERAGE_BUDGET, server_data_root
@@ -93,9 +93,13 @@ def _connect(root: Path) -> sqlite3.Connection:
             coverage TEXT,
             bucket TEXT,
             last_crawl TEXT,
-            verdict TEXT
+            verdict TEXT,
+            inspect_link TEXT
         )"""
     )
+    cols = {row[1] for row in db.execute("PRAGMA table_info(coverage)")}
+    if "inspect_link" not in cols:
+        db.execute("ALTER TABLE coverage ADD COLUMN inspect_link TEXT")
     return db
 
 
@@ -182,13 +186,20 @@ def next_batch(root: Path, budget: int) -> list[str]:
     return out
 
 
-def record(root: Path, url: str, coverage: str, last_crawl: str, verdict: str) -> None:
+def record(
+    root: Path,
+    url: str,
+    coverage: str,
+    last_crawl: str,
+    verdict: str,
+    inspect_link: str = "",
+) -> None:
     bucket = _bucket(coverage)
     with _connect(root) as db:
         db.execute(
-            """UPDATE coverage SET last_inspect=?, coverage=?, bucket=?, last_crawl=?, verdict=?
+            """UPDATE coverage SET last_inspect=?, coverage=?, bucket=?, last_crawl=?, verdict=?, inspect_link=?
                WHERE url=?""",
-            (_iso(), coverage, bucket, last_crawl, verdict, url),
+            (_iso(), coverage, bucket, last_crawl, verdict, inspect_link or "", url),
         )
 
 
@@ -206,13 +217,16 @@ def summary(root: Path) -> dict:
                 "SELECT bucket FROM coverage WHERE url!='_meta' AND in_sitemap=1 AND last_inspect IS NOT NULL"
             )
         )
-        unknown = [
-            r["url"]
-            for r in db.execute(
-                "SELECT url FROM coverage WHERE in_sitemap=1 AND bucket IN ('unknown','discovered') "
+        unknown_rows = list(
+            db.execute(
+                "SELECT url, inspect_link FROM coverage WHERE in_sitemap=1 AND bucket IN ('unknown','discovered') "
                 "ORDER BY last_inspect DESC LIMIT 20"
             )
-        ]
+        )
+        unknown = [r["url"] for r in unknown_rows]
+        unknown_links = {
+            r["url"]: r["inspect_link"] for r in unknown_rows if r["inspect_link"]
+        }
     return {
         "sitemap_urls": sitemap_n,
         "sampled": sampled,
@@ -222,12 +236,16 @@ def summary(root: Path) -> dict:
         "crawled_not_indexed": int(buckets.get("crawled_not_indexed") or 0),
         "other": int(buckets.get("other") or 0) + int(buckets.get("error") or 0),
         "unknown_examples": unknown,
+        "unknown_links": unknown_links,
     }
 
 
-def inspect_ui_url(url: str) -> str:
-    """Phone-tappable Search Console inspect page. Request indexing is on that screen."""
-    return f"{GSC_INSPECT_UI}&id={quote(url, safe='')}"
+def inspect_ui_url(inspect_link: str | None = None) -> str:
+    """Real Search Console inspect URL. Never put the page URL in id= — that 404s."""
+    link = (inspect_link or "").strip()
+    if link.startswith("https://search.google.com/search-console/inspect"):
+        return link
+    return GSC_INSPECT_UI
 
 
 PHONE_FAMILIES = ("roundup", "regatta", "sailor", "class", "club", "core")
@@ -236,6 +254,7 @@ PHONE_FAMILIES = ("roundup", "regatta", "sailor", "class", "club", "core")
 def phone_request_lines(payload: dict, limit: int = 6) -> list[str]:
     s = payload.get("summary") or payload
     examples = list(s.get("unknown_examples") or [])
+    links = dict(s.get("unknown_links") or {})
     picked = [u for u in examples if url_family(u) in PHONE_FAMILIES]
     picked.sort(
         key=lambda u: PHONE_FAMILIES.index(url_family(u))
@@ -248,7 +267,7 @@ def phone_request_lines(payload: dict, limit: int = 6) -> list[str]:
     lines = ["Phone: tap each, then Request indexing"]
     for u in picked:
         lines.append(u.replace(SITE, "") or "/")
-        lines.append(inspect_ui_url(u))
+        lines.append(inspect_ui_url(links.get(u)))
     return lines
 
 
@@ -306,12 +325,20 @@ def run(
             coverage = st.get("coverageState") or raw.get("error") or ""
             last_crawl = st.get("lastCrawlTime") or ""
             verdict = st.get("verdict") or ""
+            inspect_link = raw.get("inspectionResultLink") or ""
         except Exception as exc:
             coverage = f"ERR {type(exc).__name__}: {exc}"[:180]
             last_crawl = ""
             verdict = ""
-        record(root, url, coverage, last_crawl, verdict)
-        rec = {"url": url, "coverage": coverage, "bucket": _bucket(coverage), "last_crawl": last_crawl}
+            inspect_link = ""
+        record(root, url, coverage, last_crawl, verdict, inspect_link)
+        rec = {
+            "url": url,
+            "coverage": coverage,
+            "bucket": _bucket(coverage),
+            "last_crawl": last_crawl,
+            "inspect_link": inspect_link,
+        }
         out["inspected_now"].append(rec)
         if rec["bucket"] in ("unknown", "discovered"):
             waiting.append(url)
