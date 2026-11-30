@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sailingsa.tools.gsc_daily.chrome_gsc import classify_text
-from sailingsa.tools.gsc_daily.manual_index_worker import acquire_lock
+from sailingsa.tools.gsc_daily.manual_index_worker import acquire_lock, pause_for_kevin
 from sailingsa.tools.gsc_daily.manual_queue import (
     connect,
     enqueue,
@@ -98,6 +98,15 @@ class QueuePersistTests(unittest.TestCase):
             set_quota(root, (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), "expired")
             self.assertFalse(quota_pause(root))
             self.assertTrue(next_urls(root, 10))
+
+    def test_need_kevin_pauses_further_chrome_opens(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            enqueue(root, ["https://sailingsa.co.za/sailing-roundup/issues/2026-11-23/"])
+            retry = pause_for_kevin(root)
+            self.assertTrue(quota_pause(root))
+            self.assertGreater(retry, datetime.now(timezone.utc).isoformat())
+            self.assertEqual(next_urls(root, 10), [])
 
     def test_accepted_is_not_indexed(self):
         with tempfile.TemporaryDirectory() as td:
