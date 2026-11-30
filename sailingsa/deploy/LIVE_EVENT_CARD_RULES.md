@@ -4,6 +4,8 @@
 
 The **All Regattas list card is the source of truth.** The landing card for the same event is that same card (same dates, entries, class row, button). Do not invent a second layout, a shorter date, or a different button on the landing page.
 
+The homepage column is the next **4** events that have not started, soonest start date first. Do not pin a later event above an earlier one. Each card shows the start–end date and the entries icon and count, including **0 Entries**. Do not strip that line when the count is zero. The days-to-go pill has left padding so the number is not against the pill edge. The host line is the full club name.
+
 Timezone for every rule below is **Africa/Johannesburg (SAST, UTC+2)**.
 
 ---
