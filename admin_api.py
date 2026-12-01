@@ -33,7 +33,10 @@ from admin_support import (
     ADMIN_LIVE_HOSTNAME,
     DASHBOARD_DATA_HEADERS,
     MAIN_API_URL,
+    _ADMIN_NOINDEX_HEADERS,
+    _ADMIN_SUPER_ADMIN_PATHS,
     _admin_active_sailors,
+    _admin_deny_response,
     _admin_list_classes,
     _admin_list_clubs,
     _admin_list_races,
@@ -42,6 +45,7 @@ from admin_support import (
     _admin_list_sailors,
     _admin_offline_sessions,
     _admin_online_users_full,
+    _admin_path_key,
     _admin_user_session_history,
     _batch_sailor_slugs_for_sas_ids,
     _get_session_role,
@@ -51,6 +55,10 @@ from admin_support import (
     _admin_readonly_pass_fail,
     _admin_scraper_cards,
     _admin_scrape_status_list,
+    _is_admin_request_path,
+    _role_is_admin,
+    _role_is_super_admin_value,
+    _session_role_is_super_admin,
     admin_sas_registry_card_context,
     admin_audit_fallback_text,
     admin_read_log_tail,
@@ -99,17 +107,37 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def _admin_auth_middleware(request: Request, call_next):
+    """Require an admin session for every /admin path; super_admin for data/restart."""
+    path = request.url.path or ""
+    if not _is_admin_request_path(path):
+        return await call_next(request)
+    role = _get_session_role(request)
+    if not _role_is_admin(role):
+        return _admin_deny_response(request, logged_in=bool(role))
+    if _admin_path_key(path) in _ADMIN_SUPER_ADMIN_PATHS and not _role_is_super_admin_value(role):
+        return _admin_deny_response(request, super_admin=True, logged_in=True)
+    response = await call_next(request)
+    for k, v in _ADMIN_NOINDEX_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
+
+
 def _require_admin_role(request: Request) -> str:
     role = _get_session_role(request)
-    if not role or role not in ("super_admin", "admin"):
+    if not _role_is_admin(role):
         raise HTTPException(status_code=403, detail="Admin access required.")
     return role
 
 
+def _require_super_admin_role(request: Request) -> None:
+    if not _session_role_is_super_admin(request):
+        raise HTTPException(status_code=403, detail="Super admin required")
+
+
 def _admin_dashboard_page_impl(request: Request):
-    role = _get_session_role(request)
-    if not role or role not in ("super_admin", "admin"):
-        raise HTTPException(status_code=403, detail="Admin access required.")
+    _require_admin_role(request)
 
     conn = None
     cur = None
@@ -133,6 +161,7 @@ def _admin_dashboard_page_impl(request: Request):
         )
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         resp.headers["Pragma"] = "no-cache"
+        resp.headers["X-Robots-Tag"] = "noindex, nofollow"
         return resp
     finally:
         if cur:
@@ -270,7 +299,7 @@ def admin_api_panel_sas_registry_recent(request: Request, limit: int = 5):
 
 @app.get("/admin/dashboard-data")
 def admin_dashboard_data(request: Request):
-    _require_admin_role(request)
+    _require_super_admin_role(request)
     base = _admin_dashboard_data_base()
     site_stats = _get_site_stats()
     if not table_exists("user_sessions"):
@@ -340,7 +369,7 @@ def admin_api_scrape_status(request: Request):
 def admin_api_run_scrape(request: Request, body: RunScrapeBody):
     if socket.gethostname() != ADMIN_LIVE_HOSTNAME:
         raise HTTPException(status_code=403, detail="Admin dashboard disabled on local environment.")
-    _require_admin_role(request)
+    _require_super_admin_role(request)
     key = (body.scrape or "").strip()
     out = admin_trigger_scrape(key)
     if not out.get("ok"):
@@ -564,9 +593,7 @@ def admin_list_registered_users(request: Request):
 def restart_api(request: Request):
     if socket.gethostname() != ADMIN_LIVE_HOSTNAME:
         raise HTTPException(status_code=403, detail="Admin dashboard disabled on local environment.")
-    role = _get_session_role(request)
-    if not role or role not in ("super_admin", "admin"):
-        raise HTTPException(status_code=403, detail="Admin access required.")
+    _require_super_admin_role(request)
     subprocess.Popen(
         ["/usr/bin/sudo", "systemctl", "restart", "sailingsa-api"],
         stdout=subprocess.DEVNULL,
