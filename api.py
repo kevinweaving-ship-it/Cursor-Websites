@@ -7792,19 +7792,31 @@ def _redirect_class_directory_trailing_slash():
     return RedirectResponse(url="/classes", status_code=301)
 
 
+def _html_not_found_page(kind: str) -> HTMLResponse:
+    """Public entity 404 as HTML (not JSON) so crawlers get a real 404 page."""
+    label = html_module.escape(kind or "Page")
+    return HTMLResponse(
+        "<html><head><meta name=\"robots\" content=\"noindex, nofollow\">"
+        f"<title>{label} not found | SailingSA</title></head>"
+        f"<body><p>{label} not found</p></body></html>",
+        status_code=404,
+        headers={"X-Robots-Tag": "noindex, nofollow"},
+    )
+
+
 @app.get("/sailor/{slug}")
 @app.head("/sailor/{slug}")
 def _sailor_spa(slug: str, request: Request):
     raw = (slug or "").strip().lower()
     if raw in {"general-public", "generalpublic"} or raw.startswith("pub_") or raw.startswith("pub-"):
-        raise HTTPException(status_code=404, detail="Sailor not found")
+        return _html_not_found_page("Sailor")
     name, canonical_slug = _get_sailor_name_by_slug(slug)
     if not name or not canonical_slug:
         sid = _get_sas_id_by_slug(slug)
         if sid:
             name, canonical_slug = _get_sailor_by_sas_id_for_redirect(str(sid))
     if not name or not canonical_slug:
-        raise HTTPException(status_code=404, detail="Sailor not found")
+        return _html_not_found_page("Sailor")
     if slug.strip().lower() != canonical_slug.lower():
         return RedirectResponse(url=f"/sailor/{canonical_slug}", status_code=301)
     return serve_dev1_rank_page(request, sailor=canonical_slug, resolved_name=name)
@@ -28059,7 +28071,7 @@ def boat_page(boat_ref: str, request: Request):
         boat_canonical = f"https://sailingsa.co.za{canonical_path or request.url.path}"
         html = html.replace("</head>", f'<link rel="canonical" href="{esc(boat_canonical)}">\n</head>', 1)
         boat_headers = {}
-        if not results:
+        if len(results) < 2:
             html = _upsert_robots_meta(html, "noindex, follow")
             boat_headers["X-Robots-Tag"] = "noindex, follow"
         return HTMLResponse(content=html, headers=boat_headers or None)
@@ -56518,6 +56530,8 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         sailor_first = _name_parts[0] if _name_parts else ""
         sailor_last = _name_parts[1] if len(_name_parts) > 1 else ""
         sailor_slug = override_slug
+    if (override_slug or override_sas) and not str(sailor_name or "").strip() and not str(final_sas or "").strip():
+        return _html_not_found_page("Sailor")
     # SSL rank/points + profile URL from sas_id_personal (mirror SSA block on right)
     ssl_profile_href: str = ""
     try:
@@ -57491,18 +57505,63 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
     import json as _json_logo_ssot
     _dev1_class_logo_ssot_js = _json_logo_ssot.dumps(_build_class_logo_ssot_map(), separators=(",", ":"))
     _dev1_club_logo_ssot_js = _json_logo_ssot.dumps(_build_club_logo_ssot_map(), separators=(",", ":"))
-    _dev1_er_ssr_inner = '<p class="dev1-er-empty">Loading…</p>'
+    def _ssr_sailor_recent_results_html(rows) -> str:
+        """Plain recent-results list for crawlers. SPA replaces #dev1-er-list."""
+        items = []
+        seen = set()
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            rid = str(row.get("regatta_id") or "").strip()
+            name = str(row.get("event_name") or row.get("regatta_name") or "").strip()
+            if not rid or not name or rid in seen:
+                continue
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", rid) or rid in (".", ".."):
+                continue
+            seen.add(rid)
+            klass = str(
+                row.get("class_canonical")
+                or row.get("class_original")
+                or row.get("class_name")
+                or ""
+            ).strip()
+            rank = row.get("rank")
+            pos = str(rank).strip() if rank is not None and str(rank).strip() else ""
+            date_s = str(row.get("start_date") or row.get("regatta_date") or row.get("end_date") or "")[:10]
+            meta = " · ".join(part for part in (klass, pos, date_s) if part)
+            items.append(
+                '<div class="dev1-er-row">'
+                '<span class="dev1-er-name"><a href="/regatta/'
+                + html_module.escape(rid, quote=True)
+                + '">'
+                + html_module.escape(name)
+                + "</a></span>"
+                + ('<span class="dev1-er-meta">' + html_module.escape(meta) + "</span>" if meta else "")
+                + "</div>"
+            )
+            if len(items) >= 10:
+                break
+        if not items:
+            return '<p class="dev1-er-empty">No recorded results.</p>'
+        return "".join(items)
+
+    _ssr_rows = []
+    if final_sas:
+        try:
+            _mr = api_member_results(str(final_sas).strip(), request)
+            if isinstance(_mr, dict):
+                _ssr_rows = list(_mr.get("results") or [])
+        except Exception as _mr_err:
+            print(f"[sailor SSR results] {type(_mr_err).__name__}: {_mr_err}", flush=True)
+    _dev1_er_ssr_inner = _ssr_sailor_recent_results_html(_ssr_rows)
     _sailor_seo_title = ""
     _sailor_seo_desc = ""
     _sailor_seo_club = ""
     try:
         from seo_public_enhancements import ssr_sailor_results_list, sailor_seo_meta
-        _ssr_rows = []
-        if final_sas:
-            _mr = api_member_results(str(final_sas).strip(), request)
-            if isinstance(_mr, dict):
-                _ssr_rows = list(_mr.get("results") or [])
-        _dev1_er_ssr_inner = ssr_sailor_results_list(_ssr_rows)
+        _mod_html = ssr_sailor_results_list(_ssr_rows)
+        if _mod_html and "Loading" not in str(_mod_html):
+            _dev1_er_ssr_inner = _mod_html
         _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta((sailor_name or "Sailor").strip(), _ssr_rows)
         _sailor_seo_club = str((_sailor_seo_extra or {}).get("club") or "")
     except Exception as _ssr_err:
@@ -59339,6 +59398,100 @@ def serve_sailor_spa(slug: str):
         return HTMLResponse(content=_HTML_SOFT_FAIL_200, status_code=200, media_type="text/html")
 
 
+def _ssr_optimist_subfleet_html() -> str:
+    """Bounded A/B/C fleet facts for the parent Optimist class page. Does not merge identities."""
+    fleet_ids: list[int] = []
+    fleet_meta: dict[int, tuple[str, str]] = {}
+    for slug, label in (("optimist-a", "Optimist A"), ("optimist-b", "Optimist B"), ("optimist-c", "Optimist C")):
+        cid, cname = _resolve_class_slug_to_class_id(slug)
+        if cid is None:
+            continue
+        fleet_ids.append(int(cid))
+        fleet_meta[int(cid)] = (cname or label, slug)
+    if not fleet_ids:
+        return ""
+    conn = None
+    rows = []
+    counts: dict[int, dict] = {}
+    try:
+        conn = get_db_connection()
+        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+            cur.execute(
+                """
+                SELECT res.class_id,
+                       COUNT(DISTINCT res.regatta_id) AS nreg,
+                       COUNT(*)::int AS nres
+                FROM results res
+                WHERE res.class_id = ANY(%s) AND res.raced = TRUE
+                GROUP BY res.class_id
+                """,
+                (fleet_ids,),
+            )
+            for r in cur.fetchall() or []:
+                counts[int(r["class_id"])] = r
+            cur.execute(
+                """
+                SELECT c.class_id, c.class_name,
+                       r.regatta_id, r.event_name AS regatta_name,
+                       COALESCE(r.end_date, r.start_date)::text AS start_date
+                FROM results res
+                JOIN regattas r ON r.regatta_id = res.regatta_id
+                JOIN classes c ON c.class_id = res.class_id
+                WHERE res.class_id = ANY(%s) AND res.raced = TRUE
+                GROUP BY c.class_id, c.class_name, r.regatta_id, r.event_name, r.start_date, r.end_date
+                ORDER BY COALESCE(r.end_date, r.start_date) DESC NULLS LAST, r.regatta_id DESC
+                LIMIT 30
+                """,
+                (fleet_ids,),
+            )
+            rows = list(cur.fetchall() or [])
+    except Exception as err:
+        print(f"[class SSR optimist fleets] {type(err).__name__}: {err}", flush=True)
+        return ""
+    finally:
+        if conn is not None:
+            try:
+                return_db_connection(conn)
+            except Exception:
+                pass
+    sections = []
+    by_class: dict[int, list] = {}
+    for row in rows:
+        by_class.setdefault(int(row["class_id"]), []).append(row)
+    for cid in fleet_ids:
+        label, slug = fleet_meta[cid]
+        nreg = int((counts.get(cid) or {}).get("nreg") or 0)
+        nres = int((counts.get(cid) or {}).get("nres") or 0)
+        event_lis = []
+        seen = set()
+        for ev in by_class.get(cid, []):
+            rid = str(ev.get("regatta_id") or "").strip()
+            name = str(ev.get("regatta_name") or "").strip()
+            if not rid or not name or rid in seen:
+                continue
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", rid) or rid in (".", ".."):
+                continue
+            seen.add(rid)
+            event_lis.append(
+                '<li><a href="/regatta/' + quote(rid, safe="") + '">'
+                + html_module.escape(name) + "</a> ("
+                + html_module.escape(str(ev.get("start_date") or "date unavailable")[:10])
+                + ")</li>"
+            )
+        inner = (
+            "<h3>" + html_module.escape(label) + "</h3>"
+            '<p><a href="/class/' + html_module.escape(slug, quote=True) + '">'
+            + html_module.escape(label) + " class page</a> — "
+            + str(nreg) + " regattas, " + str(nres) + " recorded results.</p>"
+        )
+        if event_lis:
+            inner += "<ul>" + "".join(event_lis) + "</ul>"
+        sections.append(inner)
+    if not sections:
+        return ""
+    return "<section><h2>Optimist A / B / C fleets</h2>" + "".join(sections) + "</section>"
+
+
 def serve_class_spa(class_slug: str):
     """Serve class route with server-side canonical/title tags for crawlers."""
     if not os.path.isfile(_INDEX_SAILOR_SPA_PATH):
@@ -59383,6 +59536,15 @@ def serve_class_spa(class_slug: str):
     try:
         with open(_INDEX_SAILOR_SPA_PATH, "r", encoding="utf-8", errors="replace") as f:
             html = f.read()
+        # Keep server-rendered class text visible until the SPA heading paints.
+        # The template's unconditional hide makes Google see an empty page if fetch fails.
+        html = re.sub(
+            r'<style[^>]*id=["\']ssa-hide-ssr-entity["\'][^>]*>.*?</style>',
+            "",
+            html,
+            count=1,
+            flags=re.I | re.S,
+        )
         escaped_name = html_module.escape(class_name)
         seo_title = f"{escaped_name} - Class | SailingSA"
         seo_desc = f"Official SailingSA class page for {escaped_name}. Regattas, sailors and race activity."
@@ -59442,6 +59604,7 @@ def serve_class_spa(class_slug: str):
                 for _fleet_slug, _fleet_label in (("optimist-a", "Optimist A"), ("optimist-b", "Optimist B"), ("optimist-c", "Optimist C")):
                     _fleet_links.append('<li><a href="/class/' + _fleet_slug + '">' + _fleet_label + '</a></li>')
                 _ssr_parts.append("<section><h2>Optimist fleets</h2><p>Optimist racing results are recorded under separate A, B and C fleet classes.</p><ul>" + "".join(_fleet_links) + "</ul></section>")
+                _ssr_parts.append(_ssr_optimist_subfleet_html())
             _ssr_extra = "".join(_ssr_parts)
             _nreg = int(_class_data.get("total_regattas") or 0)
             _nrace = int(_class_data.get("total_races") or 0)
@@ -59469,8 +59632,11 @@ def serve_class_spa(class_slug: str):
             )
         except Exception as _ssr_err:
             print(f"[class SSR data] {type(_ssr_err).__name__}: {_ssr_err}", flush=True)
-        from seo_public_enhancements import strip_site_organization_ld
-        html = strip_site_organization_ld(html)
+        try:
+            from seo_public_enhancements import strip_site_organization_ld
+            html = strip_site_organization_ld(html)
+        except Exception as _seo_mod_err:
+            print(f"[class SSR seo module] {type(_seo_mod_err).__name__}: {_seo_mod_err}", flush=True)
         _class_ld = {
             "@context": "https://schema.org",
             "@type": "SportsOrganization",
