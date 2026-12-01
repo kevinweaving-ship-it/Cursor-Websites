@@ -8400,9 +8400,12 @@ def _directory_clubs_page():
         "Groups and associations without a standalone club facility are listed in a separate section at the bottom."
     )
     inner = _directory_logo_grid_inner_html("Clubs", about, grid)
-    _fb_clubs_head = _fb_og_head_for('directory', 'clubs', 'Clubs | SailingSA', about, _canonical_base_url() + '/clubs', source_url='/assets/logos/sailingsa-logo.png')
-    extra_head = "<style>" + _directory_logo_grid_extra_css() + "</style>"
-    resp = _html_with_gold_header("Clubs | SailingSA", inner, extra_head)
+    _fb_clubs_head = _fb_og_head_for('directory', 'clubs', 'South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA', about, _canonical_base_url() + '/clubs', source_url='/assets/logos/sailingsa-logo.png')
+    extra_head = (
+        '<meta name="description" content="South African sailing clubs with the events, sailors, and regatta results linked to each venue.">'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header("South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA", inner, extra_head)
     html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
     import facebook_og as _fb
     html = _fb.inject_facebook_head(html, _fb_clubs_head)
@@ -8468,9 +8471,12 @@ def _directory_classes_page(request: Request):
             ccd = d.pop("ccd")
             about, grid = ccd.classes_page_parts(items, **d)
             inner = _directory_logo_grid_inner_html("Classes", about, grid)
-            _fb_classes_head = _fb_og_head_for('directory', 'classes', 'Classes | SailingSA', about, _canonical_base_url() + '/classes', source_url='/assets/logos/sailingsa-logo.png')
-            extra_head = "<style>" + _directory_logo_grid_extra_css() + ccd.classes_directory_extra_css() + "</style>"
-            resp = _html_with_gold_header("Classes | SailingSA", inner, extra_head)
+            _fb_classes_head = _fb_og_head_for('directory', 'classes', 'South African Sailing Classes — Results and Standings | SailingSA', about, _canonical_base_url() + '/classes', source_url='/assets/logos/sailingsa-logo.png')
+            extra_head = (
+                '<meta name="description" content="South African sailing classes with results, standings, and the sailors racing each class.">'
+                "<style>" + _directory_logo_grid_extra_css() + ccd.classes_directory_extra_css() + "</style>"
+            )
+            resp = _html_with_gold_header("South African Sailing Classes — Results and Standings | SailingSA", inner, extra_head)
             html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
             import facebook_og as _fb
             html = _fb.inject_facebook_head(html, _fb_classes_head)
