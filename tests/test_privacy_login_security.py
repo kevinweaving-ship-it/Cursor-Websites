@@ -8,6 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import json as _json
+
 try:
     from fastapi import FastAPI, Request
     from fastapi.responses import JSONResponse
@@ -17,6 +19,15 @@ except ImportError:  # pragma: no cover
     Request = None
     JSONResponse = None
     TestClient = None
+
+
+class _StubJSONResponse:
+    """Stdlib stand-in so extracted helpers work with no FastAPI installed."""
+
+    def __init__(self, content, status_code=200, **kwargs):
+        self.status_code = status_code
+        self.body = _json.dumps(content).encode("utf-8")
+        self.content = content
 
 ROOT = Path(__file__).resolve().parents[1]
 API_PY = ROOT / "api.py"
@@ -74,7 +85,8 @@ def _load_privacy_helpers():
         "time": time,
         "deque": __import__("collections").deque,
         "threading": __import__("threading"),
-        "JSONResponse": JSONResponse,
+        "json": _json,
+        "JSONResponse": JSONResponse if callable(JSONResponse) else _StubJSONResponse,
         "Request": Request,
         "Optional": object,
     }
@@ -110,13 +122,13 @@ class PrivacySourceTests(unittest.TestCase):
         self.assertIn("UPDATE user_accounts SET admin_visible_password = NULL", text)
         self.assertIn("NOT run by deploy", text)
 
-    def test_login_sets_httponly_session_cookie(self):
+    def test_login_does_not_set_httponly_session_cookie(self):
         src = _api_src()
         login = src.split('async def login(request: Request):', 1)[1].split("@app.get(\"/auth/logout\")", 1)[0]
-        self.assertIn('key="session"', login)
-        self.assertIn("httponly=True", login)
-        self.assertIn("secure=True", login)
-        self.assertIn('samesite="lax"', login)
+        before_remember = login.split("if remember_raw:", 1)[0]
+        self.assertNotIn('key="session"', before_remember)
+        self.assertNotIn("httponly=True", before_remember)
+        self.assertNotIn("set_cookie", before_remember)
         self.assertIn('"session": session_token', login)
 
     def test_session_query_param_still_supported(self):
@@ -236,6 +248,13 @@ class RedactAndRateTests(unittest.TestCase):
         resp = self.ns["_auth_rate_429"]()
         self.assertEqual(resp.status_code, 429)
         self.assertIn("15 minutes", resp.body.decode("utf-8"))
+
+    def test_auth_rate_429_when_jsonresponse_is_none(self):
+        self.ns["JSONResponse"] = None
+        resp = self.ns["_auth_rate_429"]()
+        self.assertEqual(resp.status_code, 429)
+        self.assertIn("15 minutes", resp.body.decode("utf-8"))
+        self.assertIn("Too many attempts", resp.body.decode("utf-8"))
 
     def test_claim_limit_is_three(self):
         keys = ["claimwa:ip:9.9.9.9", "claimwa:num:0821111111", "claimwa:sas:15737"]

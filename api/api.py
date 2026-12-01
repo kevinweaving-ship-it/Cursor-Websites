@@ -1731,10 +1731,16 @@ def _auth_rate_note_keys(keys, window_s):
 
 
 def _auth_rate_429(message=None):
-    return JSONResponse(
-        {"success": False, "ok": False, "error": message or _AUTH_RATE_FRIENDLY},
-        status_code=429,
-    )
+    payload = {"success": False, "ok": False, "error": message or _AUTH_RATE_FRIENDLY}
+    jr = globals().get("JSONResponse")
+    if callable(jr):
+        return jr(payload, status_code=429)
+    import json as _json
+    class _RateLimitResponse:
+        def __init__(self, content, status_code=429):
+            self.status_code = status_code
+            self.body = _json.dumps(content).encode("utf-8")
+    return _RateLimitResponse(payload)
 
 
 def _derive_device_type(user_agent: str) -> str:
@@ -53483,6 +53489,9 @@ async def login(request: Request):
                 login_method=str(account.get("login_method") or "username"),
                 display_name=str(full_name or first_name or ""),
             )
+        # Do not set an HttpOnly `session` cookie here. Live JS (session.js,
+        # extracted scripts, claim popup) writes and clears it via document.cookie;
+        # HttpOnly would ignore JS logout and account-switch writes.
         resp = JSONResponse({
             "success": True,
             "session": session_token,
@@ -53495,15 +53504,6 @@ async def login(request: Request):
                 "full_name": full_name
             }
         })
-        resp.set_cookie(
-            key="session",
-            value=session_token,
-            max_age=int(timedelta(days=30).total_seconds()),
-            path="/",
-            httponly=True,
-            secure=True,
-            samesite="lax",
-        )
         if remember_raw:
             resp.set_cookie(
                 "ssa_remember",
