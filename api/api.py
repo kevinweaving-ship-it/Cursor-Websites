@@ -1170,7 +1170,7 @@ app = FastAPI(title="Regatta API")
 
 # Trailing-slash 307s were FastAPI redirect_slashes. Google needs 301 for
 # no-slash canonicals (/events/, /club/hmyc/). Do not strip directories
-# that canonically end in a slash (/sailing-roundup/, /guides/<slug>/).
+# that canonically end in a slash (/sailing-roundup/, /marketplace/, /guides/<slug>/).
 try:
     from utils.canonical_slash import no_slash_canonical_redirect_path as _no_slash_canonical_redirect_path
 except Exception:
@@ -1179,6 +1179,8 @@ except Exception:
         if len(raw) < 2 or raw == "/" or not raw.endswith("/"):
             return None
         if raw.startswith("/sailing-roundup/"):
+            return None
+        if raw.startswith("/marketplace/"):
             return None
         if re.fullmatch(r"/guides/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/", raw):
             return None
@@ -7707,6 +7709,9 @@ def _yearly_events_page_html() -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Yearly Events – SailingSA</title>
+  <meta name="description" content="{html_module.escape(_YEARLY_EVENTS_SEO_DESC, quote=True)}">
+  <meta property="og:title" content="Yearly Events – SailingSA">
+  <meta property="og:description" content="{html_module.escape(_YEARLY_EVENTS_SEO_DESC, quote=True)}">
   <link rel="canonical" href="https://sailingsa.co.za/yearly-events">
   <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/main.css">
@@ -7760,6 +7765,22 @@ def _yearly_events_page_html() -> str:
 @app.get("/yearly-events", response_class=HTMLResponse)
 def yearly_events_page():
     return HTMLResponse(_yearly_events_page_html())
+
+
+@app.get("/marketplace/", response_class=HTMLResponse)
+@app.head("/marketplace/", include_in_schema=False)
+def marketplace_index_seo():
+    """Keep the live marketplace snapshot; rewrite title/meta/og only."""
+    html = _read_web_html("marketplace", "index.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="marketplace index not found")
+    html = _upsert_seo_head(
+        html,
+        title=_MARKETPLACE_SEO_TITLE,
+        description=_MARKETPLACE_SEO_DESC,
+        canonical="https://sailingsa.co.za/marketplace/",
+    )
+    return HTMLResponse(html)
 
 
 @app.get("/events/type/{slug}", response_class=HTMLResponse)
@@ -8455,8 +8476,18 @@ def _directory_logo_grid_page_html(page_title: str, canonical_path: str, about: 
 
 
 
-def _directory_page_html(title: str, items: list, href_key: str, page_title: str):
-    """Build full HTML for a directory page. items = [(display_name, slug_or_path), ...]. href_key = 'sailor'|'regatta'|'club'|'class' (for link path)."""
+def _directory_page_html(
+    title: str,
+    items: list,
+    href_key: str,
+    page_title: str,
+    document_title: Optional[str] = None,
+    meta_description: Optional[str] = None,
+):
+    """Build full HTML for a directory page. items = [(display_name, slug_or_path), ...]. href_key = 'sailor'|'regatta'|'club'|'class' (for link path).
+
+    page_title is the visible H1. document_title/meta_description are <title>/og/meta only.
+    """
     about_by_page = {
         "sailor": "Search all South African sailors with complete regatta results, rankings, and performance history. SailingSA is the most comprehensive South African sailing results database for sailors.",
         "regatta": "Explore all South African sailing regattas with full race results, rankings, and performance history. SailingSA is the most complete South African regatta results database.",
@@ -8465,11 +8496,14 @@ def _directory_page_html(title: str, items: list, href_key: str, page_title: str
         "boat-name": "Browse South African sailing boats by name with regatta history and sailors who have raced on each yacht. SailingSA tracks boat names from official regatta results.",
     }
     about_text = about_by_page.get(href_key, "")
+    seo_title = (document_title or page_title).strip() or page_title
+    seo_desc = (meta_description or about_text or (page_title + " on SailingSA")).strip()
     header = """<!DOCTYPE html>
 <html lang="en-US">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>""" + html_module.escape(page_title) + """</title>
-""" + _fb_og_head_for("directory", href_key, html_module.escape(page_title) + " | SailingSA", html_module.escape(about_text or page_title + " on SailingSA."), _canonical_base_url() + html_module.escape(title), source_url="/assets/logos/sailingsa-logo.png") + """
+<title>""" + html_module.escape(seo_title) + """</title>
+<meta name="description" content="""" + html_module.escape(seo_desc, quote=True) + """">
+""" + _fb_og_head_for("directory", href_key, seo_title, seo_desc, _canonical_base_url() + title, source_url="/assets/logos/sailingsa-logo.png") + """
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/main.css">
 <style>.dir-page{max-width:950px;margin:0 auto;padding:40px 20px;}.dir-page h1{font-size:1.5rem;color:#001f3f;margin-bottom:0.75rem;}.dir-page h2{font-size:1.1rem;color:#001f3f;margin:1rem 0 0.4rem;}.dir-page ul{list-style:none;padding:0;margin:0;}.dir-page li{margin:0.25rem 0;}.dir-page a{color:#001f3f;font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;gap:6px;}.dir-page a:hover{color:#e65100;}.dir-page img.row-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;}.page-about-block{margin:0 0 1rem 0;padding:0.85rem 1rem;border:1px solid #dbe5ef;border-radius:8px;background:#f8fbff;color:#1e293b;line-height:1.45;font-size:0.95rem;}</style>
@@ -8524,7 +8558,16 @@ def _directory_page_html(title: str, items: list, href_key: str, page_title: str
 def _directory_sailors_page():
     """Directory: all sailors, alphabetical by first letter. Links to /sailor/{slug}."""
     items = _directory_sailors()
-    return HTMLResponse(_directory_page_html("/sailors", items, "sailor", "South African Sailors"))
+    return HTMLResponse(
+        _directory_page_html(
+            "/sailors",
+            items,
+            "sailor",
+            "South African Sailors",
+            document_title=_SAILORS_SEO_TITLE,
+            meta_description=_SAILORS_SEO_DESC,
+        )
+    )
 
 
 @app.head("/sailors")
@@ -8537,7 +8580,14 @@ def _directory_sailors_page_head():
 def _directory_regattas_page():
     """Directory: all regattas. Links to /regatta/{slug}. Canonical is /events (keep this page reachable)."""
     items = _directory_regattas()
-    html = _directory_page_html("/regattas", items, "regatta", "Regattas")
+    html = _directory_page_html(
+        "/regattas",
+        items,
+        "regatta",
+        "Regattas",
+        document_title=_REGATTAS_SEO_TITLE,
+        meta_description=_REGATTAS_SEO_DESC,
+    )
     html = _upsert_canonical_link(html, "https://sailingsa.co.za/events")
     return HTMLResponse(html)
 
@@ -8552,12 +8602,19 @@ def _directory_clubs_page():
         "Groups and associations without a standalone club facility are listed in a separate section at the bottom."
     )
     inner = _directory_logo_grid_inner_html("Clubs", about, grid)
-    _fb_clubs_head = _fb_og_head_for('directory', 'clubs', 'South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA', about, _canonical_base_url() + '/clubs', source_url='/assets/logos/sailingsa-logo.png')
+    _fb_clubs_head = _fb_og_head_for(
+        "directory",
+        "clubs",
+        _CLUBS_SEO_TITLE,
+        _CLUBS_SEO_DESC,
+        _canonical_base_url() + "/clubs",
+        source_url="/assets/logos/sailingsa-logo.png",
+    )
     extra_head = (
-        '<meta name="description" content="South African sailing clubs with the events, sailors, and regatta results linked to each venue.">'
+        f'<meta name="description" content="{html_module.escape(_CLUBS_SEO_DESC, quote=True)}">'
         "<style>" + _directory_logo_grid_extra_css() + "</style>"
     )
-    resp = _html_with_gold_header("South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA", inner, extra_head)
+    resp = _html_with_gold_header(_CLUBS_SEO_TITLE, inner, extra_head)
     html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
     import facebook_og as _fb
     html = _fb.inject_facebook_head(html, _fb_clubs_head)
@@ -9599,6 +9656,106 @@ def _upsert_robots_meta(html: str, content: str) -> str:
     if "</head>" in body:
         return body.replace("</head>", meta + "</head>", 1)
     return meta + body
+
+
+def _upsert_seo_head(
+    html: str,
+    *,
+    title: str,
+    description: str,
+    canonical: Optional[str] = None,
+) -> str:
+    """Replace <title>, meta description, og:title and og:description. Body unchanged."""
+    body = html or ""
+    et = html_module.escape(title)
+    ed = html_module.escape(description, quote=True)
+    if re.search(r"<title>[^<]*</title>", body, flags=re.I):
+        body = re.sub(r"<title>[^<]*</title>", f"<title>{et}</title>", body, count=1, flags=re.I)
+    desc_tag = f'<meta name="description" content="{ed}">'
+    desc_pat = re.compile(r'<meta\s+[^>]*name=["\']description["\'][^>]*>', flags=re.I)
+    if desc_pat.search(body):
+        body = desc_pat.sub(desc_tag, body, count=1)
+    elif re.search(r"</head>", body, flags=re.I):
+        body = re.sub(r"</head>", desc_tag + "</head>", body, count=1, flags=re.I)
+    else:
+        body = desc_tag + body
+
+    def _upsert_attr_meta(src: str, attr: str, key: str, tag: str) -> str:
+        pat = re.compile(
+            rf'<meta\s+[^>]*{attr}=["\']{re.escape(key)}["\'][^>]*>',
+            flags=re.I,
+        )
+        if pat.search(src):
+            return pat.sub(tag, src, count=1)
+        if re.search(r"</head>", src, flags=re.I):
+            return re.sub(r"</head>", tag + "</head>", src, count=1, flags=re.I)
+        return tag + src
+
+    body = _upsert_attr_meta(body, "property", "og:title", f'<meta property="og:title" content="{et}">')
+    body = _upsert_attr_meta(body, "property", "og:description", f'<meta property="og:description" content="{ed}">')
+    tw_title_pat = re.compile(r'<meta\s+[^>]*name=["\']twitter:title["\'][^>]*>', flags=re.I)
+    if tw_title_pat.search(body):
+        body = tw_title_pat.sub(f'<meta name="twitter:title" content="{et}">', body, count=1)
+    tw_desc_pat = re.compile(r'<meta\s+[^>]*name=["\']twitter:description["\'][^>]*>', flags=re.I)
+    if tw_desc_pat.search(body):
+        body = tw_desc_pat.sub(f'<meta name="twitter:description" content="{ed}">', body, count=1)
+    if canonical:
+        body = _upsert_canonical_link(body, canonical)
+    return body
+
+
+_MARKETPLACE_SEO_TITLE = "Boats & Sailing Gear for Sale in South Africa | SailingSA"
+_MARKETPLACE_SEO_DESC = (
+    "Dinghies, Hobie, ILCA/Laser, Optimist and keelboats for sale in South Africa, "
+    "plus sailing gear classifieds on SailingSA."
+)
+_SAILORS_SEO_TITLE = "South African Sailors – Results & Rankings | SailingSA"
+_SAILORS_SEO_DESC = (
+    "South African sailors with regatta results, rankings and performance history on SailingSA."
+)
+_REGATTAS_SEO_TITLE = "Sailing Regattas & Results in South Africa | SailingSA"
+_REGATTAS_SEO_DESC = (
+    "Regatta results and the 2026/2027 South African sailing calendar. "
+    "Browse SA sailing events, race results and host clubs on SailingSA."
+)
+_CLUBS_SEO_TITLE = "Sailing & Yacht Clubs in South Africa | SailingSA"
+_CLUBS_SEO_DESC = (
+    "Sailing and yacht clubs across South Africa — Cape Town, Gauteng/Vaal, "
+    "KwaZulu-Natal, Eastern Cape and the Garden Route — with sailors and "
+    "regatta results on SailingSA."
+)
+_YEARLY_EVENTS_SEO_DESC = (
+    "Annual South African sailing events including Lipton Cup, Mykonos, "
+    "Vasco da Gama, Youth Nationals and other yearly fixtures on SailingSA."
+)
+
+
+def _read_web_html(*parts: str) -> str:
+    """Read a static HTML file from the web root without changing it on disk."""
+    rel = Path(*parts)
+    bases = []
+    try:
+        bases.append(_static_dir())
+    except Exception:
+        pass
+    for extra in ("WEB_ROOT",):
+        try:
+            bases.append(str(globals().get(extra) or ""))
+        except Exception:
+            pass
+    bases.extend(["/var/www/sailingsa", str(Path(__file__).resolve().parent.parent)])
+    seen = set()
+    for base in bases:
+        if not base or base in seen:
+            continue
+        seen.add(base)
+        path = Path(base) / rel
+        try:
+            if path.is_file():
+                return path.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+    return ""
 
 
 def _events_logos_detail_response(html: str) -> HTMLResponse:
@@ -71215,6 +71372,101 @@ def _club_page_profile_dict(club_id: int, cur=None) -> dict:
     return out
 
 
+def _club_seo_place(profile: dict) -> str:
+    """Town or region for club SEO titles. Address first, then province. No invented place names."""
+    prof = profile or {}
+    prov = str(prof.get("province") or "").strip()
+    addr = str(prof.get("address") or "").replace("\r", "\n")
+    skip_pfx = ("p.o", "po box", "p o box", "postal", "private bag")
+    for raw_line in addr.split("\n"):
+        line = raw_line.strip().strip(",")
+        if not line:
+            continue
+        low = line.lower()
+        if any(low.startswith(p) for p in skip_pfx):
+            continue
+        parts = [p.strip() for p in line.split(",") if p.strip()]
+        cleaned = []
+        for part in parts:
+            pl = part.lower()
+            if re.fullmatch(r"\d{4}", part):
+                continue
+            if pl in {"south africa", "sa", "rsa"}:
+                continue
+            if prov and pl == prov.lower():
+                continue
+            if any(pl.startswith(p) for p in skip_pfx):
+                continue
+            cleaned.append(part)
+        if len(cleaned) >= 2:
+            return cleaned[1] if len(cleaned[1]) <= 40 else cleaned[0]
+        if cleaned:
+            return cleaned[0]
+    return prov
+
+
+def _club_page_seo_title_desc(
+    cn: str,
+    ca: str,
+    profile: dict,
+    class_items: Optional[list] = None,
+    past_regattas: Optional[list] = None,
+) -> tuple:
+    """SEO <title>/description for /club/<slug>. Fall back to the current title when place is missing."""
+    if cn and ca and ca.lower() != cn.lower():
+        fallback_title = f"{cn} ({ca}) — results & events | SailingSA"
+    else:
+        fallback_title = f"{(cn or ca or 'Club')} — results & events | SailingSA"
+    place = _club_seo_place(profile or {})
+    name = (cn or ca or "Club").strip()
+    if name and place:
+        title = f"{name} – Sailing Club in {place} | SailingSA"
+        if len(title) > 65 and ca and ca.strip() and ca.strip().lower() != name.lower():
+            shorter = f"{ca.strip()} – Sailing Club in {place} | SailingSA"
+            if len(shorter) <= 65:
+                title = shorter
+        if len(title) > 70:
+            title = fallback_title
+    else:
+        title = fallback_title
+
+    who = cn or ca or "This club"
+    loc_bits = []
+    town = place
+    prov = str((profile or {}).get("province") or "").strip()
+    if town:
+        loc_bits.append(town)
+    if prov and prov.lower() not in (town or "").lower():
+        loc_bits.append(prov)
+    desc = f"{who} sailing club"
+    if loc_bits:
+        desc += " in " + ", ".join(loc_bits)
+    desc += "."
+    labels = []
+    for it in class_items or []:
+        lab = str((it or {}).get("label") or "").strip()
+        if lab and lab not in labels:
+            labels.append(lab)
+        if len(labels) >= 6:
+            break
+    if labels:
+        desc += " Classes: " + ", ".join(labels) + "."
+    recent = []
+    for card in past_regattas or []:
+        n = str((card or {}).get("display_title") or (card or {}).get("event_name") or "").strip()
+        if n and n not in recent:
+            recent.append(n)
+        if len(recent) >= 2:
+            break
+    if recent:
+        desc += " Recent regattas: " + "; ".join(recent) + "."
+    elif not labels:
+        desc += " Sailors and regatta results on SailingSA."
+    if len(desc) > 170:
+        desc = desc[:167].rsplit(" ", 1)[0] + "…"
+    return title, desc
+
+
 def _club_page_class_href(class_id, class_name: str) -> str:
     """Canonical /class/{slug} only (no class_id in URL)."""
     return _class_public_path(class_id, class_name)
@@ -72898,46 +73150,19 @@ def _serve_club_page_impl(slug: str, club: tuple):
         f"{regattas_section_html}"
         "</div>"
     )
-    if cn and ca and ca.lower() != cn.lower():
-        _fb_club_title = f"{cn} ({ca}) — results & events | SailingSA"
-    else:
-        _fb_club_title = f"{(cn or ca or 'Club')} — results & events | SailingSA"
     _club_prof = {}
     try:
         _club_prof = _club_page_profile_dict(int(club_id)) or {}
     except Exception:
         _club_prof = {}
-    _about = str(_club_prof.get("about_text") or "").strip()
-    _venue_bits = []
-    _addr = ""
-    if _club_prof.get("address"):
-        _addr = str(_club_prof.get("address")).split("\n")[0].strip()
-        if _addr:
-            _venue_bits.append(_addr)
-    _prov = str(_club_prof.get("province") or "").strip()
-    if _prov and _prov.lower() not in _addr.lower():
-        _venue_bits.append(_prov)
-    _venue = ", ".join([b for b in _venue_bits if b])
-    if not _venue and _about:
-        _venue = re.split(r"(?<=[.!?])\s+", _about, maxsplit=1)[0].strip()
-        if len(_venue) > 120:
-            _venue = _venue[:117].rsplit(" ", 1)[0] + "…"
-    _recent_ev = ""
-    for _c in (past_regattas or []):
-        _recent_ev = str((_c or {}).get("display_title") or (_c or {}).get("event_name") or "").strip()
-        if _recent_ev:
-            break
-    _who = cn or ca or "This club"
-    _fb_club_desc = f"{_who} sailing club"
-    if _venue:
-        _fb_club_desc += f" at {_venue}"
-    _fb_club_desc += "."
-    if _recent_ev:
-        _fb_club_desc += f" Recent event: {_recent_ev}."
-    else:
-        _fb_club_desc += " Sailors and regatta results on SailingSA."
-    if len(_fb_club_desc) > 170:
-        _fb_club_desc = _fb_club_desc[:167].rsplit(" ", 1)[0] + "…"
+    _club_classes = []
+    try:
+        _club_classes = _club_page_top_class_logos(int(club_id), limit=8) or []
+    except Exception:
+        _club_classes = []
+    _fb_club_title, _fb_club_desc = _club_page_seo_title_desc(
+        cn, ca, _club_prof, _club_classes, past_regattas
+    )
     json_ld["url"] = canonical_url
     json_ld["description"] = _fb_club_desc
     _fb_club_head = _fb_og_head_for("club", slug, _fb_club_title, _fb_club_desc, canonical_url, source_path=_club_logo_disk_path((ca or "").strip()))

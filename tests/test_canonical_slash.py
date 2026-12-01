@@ -20,6 +20,8 @@ class CanonicalSlashTests(unittest.TestCase):
     def test_canonical_slash_directories_untouched(self):
         self.assertIsNone(dest("/sailing-roundup/"))
         self.assertIsNone(dest("/sailing-roundup/issues/2026-11-30/"))
+        self.assertIsNone(dest("/marketplace/"))
+        self.assertIsNone(dest("/marketplace/l/abc/"))
         self.assertIsNone(dest("/guides/ilca/"))
         self.assertIsNone(dest("/guides/some-guide/"))
 
