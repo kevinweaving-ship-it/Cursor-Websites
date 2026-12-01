@@ -28,8 +28,7 @@
     }
 
     function passwordBlock(data) {
-        var stored = String((data && data.stored_password) || '').trim();
-        var shown = '<input data-k="stored_password" readonly value="' + esc(stored) + '">';
+        var shown = '<input data-k="stored_password" readonly value="—">';
         return (
             '<div class="ssa-user-pw">' +
             '<div class="ssa-uf"><span class="k">Password</span>' + shown + '</div>' +
@@ -98,14 +97,7 @@
             return;
         }
         var vis = card.querySelector('[data-k="stored_password"]');
-        if (vis) vis.value = pw;
-        else {
-            var v = card.querySelector('.ssa-user-pw .v');
-            if (v && v.parentNode) {
-                v.parentNode.innerHTML =
-                    '<span class="k">Password</span><input data-k="stored_password" readonly value="' + esc(pw) + '">';
-            }
-        }
+        if (vis) vis.value = '—';
         if (inp) inp.value = '';
         btn.textContent = 'Password reset';
         setTimeout(function () {

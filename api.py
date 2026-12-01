@@ -22,7 +22,7 @@ from functools import lru_cache, wraps, cmp_to_key
 from datetime import datetime, timedelta, timezone, date
 from zoneinfo import ZoneInfo
 import uuid
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 import logging
 import feedparser
 import httpx
@@ -1676,6 +1676,67 @@ def _get_client_ip(request: Request) -> str:
     if request.client:
         return str(request.client.host) if getattr(request.client, "host", None) else ""
     return ""
+
+
+# In-memory auth rate limits (per process/worker; not shared across uvicorn workers).
+_AUTH_RATE_LOCK = threading.Lock()
+_AUTH_RATE_HITS = {}
+_AUTH_LOGIN_LIMIT = 5
+_AUTH_LOGIN_WINDOW_S = 15 * 60
+_AUTH_SEND_LIMIT = 5
+_AUTH_SEND_WINDOW_S = 15 * 60
+_CLAIM_WA_LIMIT = 3
+_CLAIM_WA_WINDOW_S = 60 * 60
+_AUTH_RATE_FRIENDLY = "Too many attempts. Please try again in 15 minutes."
+_CLAIM_WA_FRIENDLY = "Too many verification codes. Please try again in an hour."
+
+
+def _auth_rate_prune_locked(dq, now, window_s):
+    while dq and now - dq[0] > window_s:
+        dq.popleft()
+
+
+def _auth_rate_count(key, window_s):
+    now = time.time()
+    with _AUTH_RATE_LOCK:
+        dq = _AUTH_RATE_HITS.get(key)
+        if not dq:
+            return 0
+        _auth_rate_prune_locked(dq, now, window_s)
+        return len(dq)
+
+
+def _auth_rate_add(key, window_s):
+    now = time.time()
+    with _AUTH_RATE_LOCK:
+        dq = _AUTH_RATE_HITS.setdefault(key, deque())
+        _auth_rate_prune_locked(dq, now, window_s)
+        dq.append(now)
+        return len(dq)
+
+
+def _auth_rate_keys(kind, ip, ident):
+    ip_s = str(ip or "unknown").strip() or "unknown"
+    id_s = str(ident or "-").strip().lower() or "-"
+    return [f"{kind}:ip:{ip_s}", f"{kind}:id:{id_s}"]
+
+
+def _auth_rate_blocked(keys, limit, window_s) -> bool:
+    return any(_auth_rate_count(k, window_s) >= limit for k in keys)
+
+
+def _auth_rate_note_keys(keys, window_s):
+    for k in keys:
+        _auth_rate_add(k, window_s)
+
+
+def _auth_rate_429(message=None):
+    payload = {"success": False, "ok": False, "error": message or _AUTH_RATE_FRIENDLY}
+    if callable(JSONResponse):
+        return JSONResponse(payload, status_code=429)
+    import json as _json
+    body = _json.dumps(payload).encode("utf-8")
+    return type("RateLimitResponse", (), {"status_code": 429, "body": body})()
 
 
 def _derive_device_type(user_agent: str) -> str:
@@ -8268,6 +8329,36 @@ async def api_claim_whatsapp_send_code(request: Request):
         sas_id = _get_sailor_sas_id_from_slug(slug)
     if not sas_id:
         return JSONResponse({"error": "Sailor not found"}, status_code=404)
+    ip = _get_client_ip(request)
+    claim_keys = [
+        f"claimwa:ip:{ip or 'unknown'}",
+        f"claimwa:num:{local}",
+        f"claimwa:sas:{sas_id}",
+    ]
+    if _auth_rate_blocked(claim_keys, _CLAIM_WA_LIMIT, _CLAIM_WA_WINDOW_S):
+        return _auth_rate_429(_CLAIM_WA_FRIENDLY)
+    _auth_rate_note_keys(claim_keys, _CLAIM_WA_WINDOW_S)
+    on_file = ""
+    try:
+        conn_f = get_db_connection()
+        cur_f = conn_f.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        try:
+            cur_f.execute(
+                "SELECT phone_primary FROM public.sas_id_personal WHERE sa_sailing_id::text = %s LIMIT 1",
+                (str(sas_id),),
+            )
+            row_f = cur_f.fetchone() or {}
+            on_file = _sa_whatsapp_local(row_f.get("phone_primary"))
+        finally:
+            cur_f.close()
+            return_db_connection(conn_f)
+    except Exception:
+        on_file = ""
+    if not on_file or on_file != local:
+        return JSONResponse(
+            {"error": "WhatsApp number does not match the number on file for this sailor"},
+            status_code=400,
+        )
     try:
         _cid, code = _auth_id.issue_pin_challenge(
             store,
@@ -32319,6 +32410,93 @@ def _session_admin_club_id(request: Request):
         return None
 
 
+_SAILOR_PII_KEYS = (
+    "email",
+    "phone_primary",
+    "phone",
+    "whatsapp",
+    "age",
+    "date_of_birth",
+    "dob",
+)
+
+
+def _club_codes_for_id(club_id) -> set:
+    if club_id is None:
+        return set()
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+        try:
+            cur.execute(
+                """
+                SELECT LOWER(COALESCE(club_abbrev, '')), LOWER(COALESCE(club_code, ''))
+                FROM public.clubs
+                WHERE club_id = %s
+                LIMIT 1
+                """,
+                (int(club_id),),
+            )
+            row = cur.fetchone()
+            out = set()
+            if row:
+                for val in row:
+                    s = str(val or "").strip().lower()
+                    if s:
+                        out.add(s)
+            return out
+        finally:
+            cur.close()
+            return_db_connection(conn)
+    except Exception:
+        return set()
+
+
+def _viewer_may_see_sailor_pii(request, sailor_sas_id, sailor_club_code=None) -> bool:
+    """Owner, site admin/super_admin, or club admin of that sailor's club."""
+    if request is None:
+        return False
+    try:
+        role = _get_session_role(request)
+    except Exception:
+        role = None
+    if _role_is_admin(role):
+        return True
+    try:
+        sess = str(_get_session_sas_id(request) or "").strip()
+    except Exception:
+        sess = ""
+    target = str(sailor_sas_id or "").strip()
+    if sess and target and sess == target:
+        return True
+    if not _session_role_is_club_admin(request):
+        return False
+    code = str(sailor_club_code or "").strip().lower()
+    if not code:
+        return False
+    return code in _club_codes_for_id(_session_admin_club_id(request))
+
+
+def _redact_sailor_pii(data):
+    if not isinstance(data, dict):
+        return data
+    out = dict(data)
+    for k in _SAILOR_PII_KEYS:
+        if k in out:
+            out[k] = None
+    return out
+
+
+def _session_is_standings_privileged(request) -> bool:
+    if request is None:
+        return False
+    try:
+        role = _get_session_role(request)
+    except Exception:
+        role = None
+    return _role_is_admin(role) or _session_role_is_club_admin(request)
+
+
 def _row_get(row, key, index=0):
     """Read a column from a tuple or RealDictRow (live pool cursors are RealDict)."""
     if row is None:
@@ -41187,7 +41365,7 @@ def api_sailor_claim_status(
 
 
 @app.get("/api/sailor/{sailor_id}")
-def api_sailor_details(sailor_id: str):
+def api_sailor_details(sailor_id: str, request: Request):
     """Get full sailor details by SA ID, Temp ID, or slug (e.g. tristan-gress) for tooltip/profile."""
     # If not numeric and not TMP, treat as slug so /api/sailor/tristan-gress works like /api/sailor/8612
     if sailor_id and not sailor_id.isdigit() and not sailor_id.upper().startswith("TMP"):
@@ -41252,7 +41430,10 @@ def api_sailor_details(sailor_id: str):
                 """, (sailor_id,))
                 row = cur.fetchone()
                 if row:
-                    return dict(row)
+                    data = dict(row)
+                    if not _viewer_may_see_sailor_pii(request, data.get("sa_id") or sailor_id, data.get("club")):
+                        data = _redact_sailor_pii(data)
+                    return data
     
     return {"error": "Sailor not found"}
 
@@ -42995,6 +43176,7 @@ def api_standings_db(
                     raise
             rows = cur.fetchall()
             standings = []
+            privileged = _session_is_standings_privileged(request)
             for row in rows:
                 r = {
                     'sailor_id': row['sailor_id'],
@@ -43008,6 +43190,8 @@ def api_standings_db(
                     'year_of_birth': row.get('year_of_birth'),
                     'age': row.get('age'),
                 }
+                if not privileged:
+                    r.pop('age', None)
                 r['ranking_score'] = row.get('ranking_score') if has_score else None
                 standings.append(r)
             cur.execute("""
@@ -52994,6 +53178,10 @@ async def auth_challenge_send(request: Request):
         return JSONResponse({"error": "auth module missing"}, status_code=500)
     channel = str(body.get("channel") or "email").strip()
     dest = str(body.get("destination") or body.get("email") or body.get("whatsapp") or "").strip()
+    send_keys = _auth_rate_keys("send", _get_client_ip(request), dest)
+    if _auth_rate_blocked(send_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
+        return _auth_rate_429()
+    _auth_rate_note_keys(send_keys, _AUTH_SEND_WINDOW_S)
     purpose = str(body.get("purpose") or "login").strip()
     kind = str(body.get("kind") or "pin").strip().lower()
     try:
@@ -53112,19 +53300,8 @@ async def auth_remember_resume(request: Request):
 
 
 def _remember_admin_password(cur, sas_id, password) -> None:
-    """Keep the real password for Super Admin /users. Login still uses the hash."""
-    pw = str(password or "")
-    sas = str(sas_id or "").strip()
-    if not pw or not sas:
-        return
-    cur.execute(
-        """
-        UPDATE public.user_accounts
-        SET admin_visible_password = %s
-        WHERE sas_id::text = %s
-        """,
-        (pw, sas),
-    )
+    """No-op: never store plaintext passwords. Login uses the hash only."""
+    return
 
 
 @app.post("/auth/login")
@@ -53139,7 +53316,9 @@ async def login(request: Request):
         if not username or not password:
             return {"success": False, "error": "Username and password required"}
         username = str(username).strip()
-        username = {"jsmit6": "4701"}.get(username.lower(), username)
+        login_keys = _auth_rate_keys("login", _get_client_ip(request), username.lower())
+        if _auth_rate_blocked(login_keys, _AUTH_LOGIN_LIMIT, _AUTH_LOGIN_WINDOW_S):
+            return _auth_rate_429()
         
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -53221,14 +53400,10 @@ async def login(request: Request):
         if not account:
             cur.close()
             return_db_connection(conn)
+            _auth_rate_note_keys(login_keys, _AUTH_LOGIN_WINDOW_S)
+            if _auth_rate_blocked(login_keys, _AUTH_LOGIN_LIMIT, _AUTH_LOGIN_WINDOW_S):
+                return _auth_rate_429()
             return {"success": False, "error": "Invalid username or password"}
-        try:
-            _remember_admin_password(cur, account.get("sas_id"), password)
-        except Exception:
-            try:
-                conn.rollback()
-            except Exception:
-                pass
 
         # Fetch user name information from sas_id_personal or sailing_id
         user_name = None
@@ -53310,6 +53485,9 @@ async def login(request: Request):
                 login_method=str(account.get("login_method") or "username"),
                 display_name=str(full_name or first_name or ""),
             )
+        # Do not set an HttpOnly `session` cookie here. Live JS (session.js,
+        # extracted scripts, claim popup) writes and clears it via document.cookie;
+        # HttpOnly would ignore JS logout and account-switch writes.
         resp = JSONResponse({
             "success": True,
             "session": session_token,
@@ -53323,7 +53501,15 @@ async def login(request: Request):
             }
         })
         if remember_raw:
-            resp.set_cookie("ssa_remember", remember_raw, httponly=True, samesite="lax", max_age=30*24*3600, path="/")
+            resp.set_cookie(
+                "ssa_remember",
+                remember_raw,
+                httponly=True,
+                secure=True,
+                samesite="lax",
+                max_age=30 * 24 * 3600,
+                path="/",
+            )
         return resp
         
     except Exception as e:
@@ -53425,6 +53611,10 @@ async def auth_recovery_start(request: Request):
             return_db_connection(conn_bind)
         if not account:
             return JSONResponse({"error": "No matching account for that email or WhatsApp number"}, status_code=400)
+        rec_keys = _auth_rate_keys("send", _get_client_ip(request), dest)
+        if _auth_rate_blocked(rec_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
+            return _auth_rate_429()
+        _auth_rate_note_keys(rec_keys, _AUTH_SEND_WINDOW_S)
         cid, pin = _auth_id.issue_pin_challenge(
             store, purpose="recovery", channel=channel, destination=dest,
             account_hint=str(account["account_id"]),
@@ -53473,11 +53663,11 @@ async def auth_recovery_complete(request: Request):
         cur.execute(
             """
             UPDATE public.user_accounts
-            SET password_hash = %s, admin_visible_password = %s, updated_at = now()
+            SET password_hash = %s, updated_at = now()
             WHERE sas_id = %s
               AND login_method IN ('email', 'whatsapp', 'sas_id')
             """,
-            (password_hash, new_password, account["sas_id"]),
+            (password_hash, account["sas_id"]),
         )
         if cur.rowcount < 1:
             conn.rollback()
@@ -54432,6 +54622,11 @@ async def register_account(request: Request):
             return JSONResponse({"error": "Verification is temporarily unavailable"}, status_code=503)
         email = str(body.get("email") or "").strip().lower()
         password = str(body.get("password") or "")
+        ident = email or str(body.get("whatsapp") or "").strip()
+        reg_keys = _auth_rate_keys("register", _get_client_ip(request), ident)
+        if _auth_rate_blocked(reg_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
+            return _auth_rate_429()
+        _auth_rate_note_keys(reg_keys, _AUTH_SEND_WINDOW_S)
         ok, message = _auth_id.valid_new_password(password)
         if not ok:
             return JSONResponse({"error": message}, status_code=400)
@@ -55150,8 +55345,8 @@ async def api_me_account_save(request: Request):
         if password:
             password_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
             cur.execute(
-                "UPDATE public.user_accounts SET password_hash = %s, admin_visible_password = %s WHERE sas_id = %s",
-                (password_hash, password, str(sas)),
+                "UPDATE public.user_accounts SET password_hash = %s WHERE sas_id = %s",
+                (password_hash, str(sas)),
             )
         if whatsapp:
             cur.execute(
@@ -55434,12 +55629,10 @@ def api_admin_user_get(request: Request, sas_id: str):
             except Exception:
                 pass
         payload = _me_account_payload(cur, sas)
-        stored_password = ""
         try:
             cur.execute(
                 """
-                SELECT COALESCE(admin_visible_password, '') AS admin_visible_password,
-                       password_hash
+                SELECT password_hash
                 FROM public.user_accounts
                 WHERE sas_id = %s
                 ORDER BY account_id
@@ -55447,9 +55640,6 @@ def api_admin_user_get(request: Request, sas_id: str):
                 (sas,),
             )
             for r in cur.fetchall() or []:
-                vis = str((r or {}).get("admin_visible_password") or "").strip()
-                if vis and not stored_password:
-                    stored_password = vis
                 if str((r or {}).get("password_hash") or "").strip():
                     payload["has_password"] = True
         except Exception:
@@ -55457,7 +55647,7 @@ def api_admin_user_get(request: Request, sas_id: str):
                 conn.rollback()
             except Exception:
                 pass
-        payload["stored_password"] = stored_password
+        payload["stored_password"] = ""
         try:
             payload["usage"] = _admin_user_session_history(cur, sas)
         except Exception:
@@ -55495,38 +55685,27 @@ async def api_admin_user_reset_password(request: Request, sas_id: str):
     conn = get_db_connection()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
     try:
-        try:
-            cur.execute(
-                "ALTER TABLE public.user_accounts ADD COLUMN IF NOT EXISTS admin_visible_password text"
-            )
-            conn.commit()
-        except Exception:
-            try:
-                conn.rollback()
-            except Exception:
-                pass
         cur.execute(
             """
             UPDATE public.user_accounts
-            SET password_hash = %s, admin_visible_password = %s, updated_at = now()
+            SET password_hash = %s, updated_at = now()
             WHERE sas_id = %s
               AND login_method IN ('email', 'whatsapp', 'sas_id')
             """,
-            (password_hash, new_password, sas),
+            (password_hash, sas),
         )
         updated = int(cur.rowcount or 0)
         if updated < 1:
             cur.execute(
                 """
                 INSERT INTO public.user_accounts
-                    (sas_id, login_method, provider_id, password_hash, admin_visible_password, is_active, updated_at)
-                VALUES (%s, 'sas_id', %s, %s, %s, TRUE, now())
+                    (sas_id, login_method, provider_id, password_hash, is_active, updated_at)
+                VALUES (%s, 'sas_id', %s, %s, TRUE, now())
                 ON CONFLICT (sas_id, login_method, provider_id) DO UPDATE SET
                     password_hash = EXCLUDED.password_hash,
-                    admin_visible_password = EXCLUDED.admin_visible_password,
                     updated_at = now()
                 """,
-                (sas, sas, password_hash, new_password),
+                (sas, sas, password_hash),
             )
             updated = max(updated, int(cur.rowcount or 0), 1)
         conn.commit()
@@ -55547,7 +55726,7 @@ async def api_admin_user_reset_password(request: Request, sas_id: str):
                 conn.rollback()
             except Exception:
                 pass
-        return {"ok": True, "updated": updated, "stored_password": new_password, "has_password": True}
+        return {"ok": True, "updated": updated, "stored_password": "", "has_password": True}
     except Exception:
         try:
             conn.rollback()
@@ -56130,7 +56309,7 @@ def page_users_admin(request: Request):
         "+field('date_registered','Registered',d.date_registered,true)"
         "+field('last_login','Last login',d.last_login,true)"
         "+'<div class=\"ssa-user-pw\">'"
-        "+'<div class=\"ssa-uf\"><span class=\"k\">Password</span><input data-k=\"stored_password\" readonly value=\"'+esc(d.stored_password||'')+'\"></div>'"
+        "+'<div class=\"ssa-uf\"><span class=\"k\">Password</span><input data-k=\"stored_password\" readonly value=\"—\"></div>'"
         "+'<div class=\"ssa-uf\"><span class=\"k\">New password</span><input data-k=\"new_password\" type=\"text\" autocomplete=\"off\"></div>'"
         "+'<button type=\"button\" class=\"ssa-user-resetpw\">Reset password</button></div>'"
         "+sessHtml(d.usage)"
@@ -56173,7 +56352,7 @@ def page_users_admin(request: Request):
         "var res=await fetch('/api/admin/user/'+encodeURIComponent(row.getAttribute('data-sas'))+'/reset-password',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});"
         "var data=await res.json().catch(function(){return {};});"
         "if(!res.ok||data.error){err.textContent=data.error||'Could not reset password';err.style.display='block';return;}"
-        "var vis=card.querySelector('[data-k=\"stored_password\"]');if(vis){vis.value=pw;}else{var v=card.querySelector('.ssa-user-pw .v');if(v&&v.parentNode){v.parentNode.innerHTML='<span class=\"k\">Password</span><input data-k=\"stored_password\" readonly value=\"'+esc(pw)+'\">';}}"
+        "var vis=card.querySelector('[data-k=\"stored_password\"]');if(vis){vis.value='—';}"
         "if(inp)inp.value='';btn.textContent='Password reset';setTimeout(function(){btn.textContent='Reset password';},1200);"
         "});"
         "})();</script>"
@@ -56184,7 +56363,7 @@ def page_users_admin(request: Request):
         '<p class="ssa-users-n">' + str(len(items)) + " registered</p>"
         '<div id="ssa-users-list">' + "".join(items) + "</div></main>"
         + js
-        + '<script src="/js/users-admin.js?v=20261201sess1"></script>'
+        + '<script src="/js/users-admin.js?v=20261201priv1"></script>'
     )
     return _html_with_gold_header("Users | SailingSA", body, css)
 
@@ -60261,11 +60440,11 @@ async def api_claim_whatsapp_set_password(request: Request):
         cur.execute(
             """
             UPDATE public.user_accounts
-            SET password_hash = %s, admin_visible_password = %s
+            SET password_hash = %s
             WHERE sas_id::text = %s
               AND login_method = 'whatsapp'
             """,
-            (password_hash, pw, sas_id),
+            (password_hash, sas_id),
         )
         if cur.rowcount < 1:
             return JSONResponse({"error": "Claim this profile first"}, status_code=409)
