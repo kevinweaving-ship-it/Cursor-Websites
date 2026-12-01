@@ -1182,6 +1182,8 @@ except Exception:
             return None
         if raw.startswith("/marketplace/"):
             return None
+        if raw == "/guides/" or raw.startswith("/guides/"):
+            return None
         if re.fullmatch(r"/guides/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/", raw):
             return None
         stripped = raw.rstrip("/")
@@ -7783,6 +7785,81 @@ def marketplace_index_seo():
     return HTMLResponse(html)
 
 
+def _guides_index_entries() -> list:
+    """Existing /guides/<slug>/ pages only. Never invent or rewrite guide URLs."""
+    known = {slug: title for slug, title in _GUIDES_INDEX}
+    found = dict(known)
+    slug_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    bases = []
+    try:
+        bases.append(_static_dir())
+    except Exception:
+        pass
+    wr = globals().get("WEB_ROOT")
+    if wr:
+        bases.append(str(wr))
+    bases.extend(["/var/www/sailingsa", str(Path(__file__).resolve().parent.parent)])
+    seen_bases = set()
+    for base in bases:
+        if not base or base in seen_bases:
+            continue
+        seen_bases.add(base)
+        gdir = Path(base) / "guides"
+        try:
+            if not gdir.is_dir():
+                continue
+            for child in gdir.iterdir():
+                if not child.is_dir() or not slug_re.fullmatch(child.name):
+                    continue
+                idx = child / "index.html"
+                if not idx.is_file():
+                    continue
+                title = known.get(child.name) or ""
+                if not title:
+                    try:
+                        raw = idx.read_text(encoding="utf-8", errors="replace")
+                        m = re.search(r"<h1[^>]*>(.*?)</h1>", raw, flags=re.I | re.S)
+                        if m:
+                            title = " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split())
+                    except Exception:
+                        title = ""
+                found[child.name] = title or child.name.replace("-", " ")
+        except Exception:
+            continue
+    return sorted(found.items(), key=lambda kv: kv[1].lower())
+
+
+def _guides_index_page_html() -> str:
+    lis = "".join(
+        f'<li><a href="/guides/{html_module.escape(slug)}/">{html_module.escape(title)}</a></li>'
+        for slug, title in _guides_index_entries()
+    )
+    body = (
+        '<div class="container"><div class="card dir-page">'
+        "<h1>Sailing Guides</h1>"
+        f'<div class="page-about-block">{html_module.escape(_GUIDES_SEO_DESC)}</div>'
+        f"<ul>{lis}</ul>"
+        "</div></div>"
+        + _seo_discovery_block_html()
+    )
+    extra_head = (
+        '<link rel="canonical" href="https://sailingsa.co.za/guides/">'
+        f'<meta name="description" content="{html_module.escape(_GUIDES_SEO_DESC, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(_GUIDES_SEO_TITLE)}">'
+        f'<meta property="og:description" content="{html_module.escape(_GUIDES_SEO_DESC, quote=True)}">'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(_GUIDES_SEO_TITLE, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/guides/", response_class=HTMLResponse)
+@app.head("/guides/", include_in_schema=False)
+def guides_index_page():
+    """Directory index for /guides/ (nginx 403 without an index). Guide slug URLs unchanged."""
+    return HTMLResponse(_guides_index_page_html())
+
+
 @app.get("/events/type/{slug}", response_class=HTMLResponse)
 def events_type_page(request: Request, slug: str):
     """Event type page: /events/type/{slug} e.g. regional-championships, nationals. Same card layout as /events, filtered by category."""
@@ -9727,6 +9804,17 @@ _CLUBS_SEO_DESC = (
 _YEARLY_EVENTS_SEO_DESC = (
     "Annual South African sailing events including Lipton Cup, Mykonos, "
     "Vasco da Gama, Youth Nationals and other yearly fixtures on SailingSA."
+)
+_GUIDES_SEO_TITLE = "Sailing Guides in South Africa | SailingSA"
+_GUIDES_SEO_DESC = (
+    "Guides to sailing in South Africa: where to learn, Overberg venues, "
+    "junior sailing in Hermanus, and how to find SA sailing results."
+)
+_GUIDES_INDEX = (
+    ("learn-to-sail-south-africa", "Where to learn to sail in South Africa"),
+    ("sailing-in-the-overberg", "Where to sail in the Overberg"),
+    ("south-african-sailing-results", "South African sailing results and race archives"),
+    ("junior-sailing-hermanus", "Junior sailing in Hermanus"),
 )
 
 

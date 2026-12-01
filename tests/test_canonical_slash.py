@@ -22,6 +22,7 @@ class CanonicalSlashTests(unittest.TestCase):
         self.assertIsNone(dest("/sailing-roundup/issues/2026-11-30/"))
         self.assertIsNone(dest("/marketplace/"))
         self.assertIsNone(dest("/marketplace/l/abc/"))
+        self.assertIsNone(dest("/guides/"))
         self.assertIsNone(dest("/guides/ilca/"))
         self.assertIsNone(dest("/guides/some-guide/"))
 
