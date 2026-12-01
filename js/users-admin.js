@@ -11,7 +11,11 @@
         st.id = 'ssa-users-admin-css';
         st.textContent =
             '.ssa-user-resetpw{margin:6px 8px 0 0;padding:7px 10px;border:0;border-radius:8px;background:#001f3f;color:#fff;font-size:12px;font-weight:800;cursor:pointer}' +
-            '.ssa-user-line{cursor:pointer}';
+            '.ssa-user-line{cursor:pointer}' +
+            '.ssa-user-sess{margin:6px 0 0;padding-top:4px;border-top:1px solid #e2e8f0}' +
+            '.ssa-sess{margin:4px 0 0;padding:4px 0 0;border-top:1px solid #f1f5f9}' +
+            '.ssa-sess-h{color:#001f3f;font-size:11px;font-weight:700}' +
+            '.ssa-sess-p{color:#475569;font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
         document.documentElement.appendChild(st);
     }
 
