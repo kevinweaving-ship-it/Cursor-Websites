@@ -79565,6 +79565,8 @@ def serve_robots_txt():
         "Allow: /\n"
         "Allow: /api/og/\n"
         "Allow: /api/club-logo/\n"
+        "Allow: /api/member/*/results\n"
+        "Allow: /api/class/\n"
         "Allow: /login.html\n"
         "Disallow: /api/\n"
         "Disallow: /auth/\n"
