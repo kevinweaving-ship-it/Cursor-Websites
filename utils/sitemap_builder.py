@@ -930,7 +930,7 @@ def build_sitemap(
             written_names.add(fn)
             index_rows.append((f"{base}/{fn}", _max_lastmod(chunk)))
 
-    core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/boats"]
+    core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/boats", "/guides/", "/sailing-calendar-2027"]
     core_lm = _max_lastmod(reg_entries + class_entries + club_entries + sailor_entries + boat_entries)
     core_entries = [(path, core_lm) for path in core_paths]
     for guide in sorted(glob.glob(os.path.join(out_dir, "guides", "*", "index.html"))):
@@ -943,6 +943,19 @@ def build_sitemap(
     write_chunked("sitemap-core", core_entries)
     write_chunked("sitemap-regattas", reg_entries)
     write_chunked("sitemap-classes", class_entries)
+    for path in (
+        "/clubs/western-cape",
+        "/clubs/gauteng",
+        "/clubs/kwazulu-natal",
+        "/clubs/eastern-cape",
+        "/clubs/garden-route",
+        "/clubs/west-coast",
+        "/clubs/free-state",
+        "/clubs/north-west",
+        "/clubs/mpumalanga",
+        "/clubs/northern-cape",
+    ):
+        club_entries.append((path, core_lm))
     write_chunked("sitemap-clubs", club_entries)
     write_chunked("sitemap-sailors", sailor_entries)
     write_chunked("sitemap-boats", boat_entries)

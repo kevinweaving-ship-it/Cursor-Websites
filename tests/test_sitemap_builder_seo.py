@@ -40,6 +40,16 @@ class SitemapBuilderSeoTests(unittest.TestCase):
                 self.assertNotIn(banned, core, path)
             self.assertIn("/boats", core, path)
             self.assertIn("/events", core, path)
+            self.assertIn("/guides/", core, path)
+            self.assertIn("/sailing-calendar-2027", core, path)
+
+    def test_clubs_sitemap_lists_region_hubs(self):
+        for path in SITEMAP_COPIES:
+            src = path.read_text(encoding="utf-8")
+            chunk = src.split("write_chunked(\"sitemap-clubs\"", 1)[0]
+            self.assertIn('"/clubs/western-cape"', chunk)
+            self.assertIn('"/clubs/garden-route"', chunk)
+            self.assertIn('"/clubs/west-coast"', chunk)
 
     def test_urlset_denies_login_signup(self):
         for path in SITEMAP_COPIES:

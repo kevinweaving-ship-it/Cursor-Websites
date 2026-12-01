@@ -1170,7 +1170,7 @@ app = FastAPI(title="Regatta API")
 
 # Trailing-slash 307s were FastAPI redirect_slashes. Google needs 301 for
 # no-slash canonicals (/events/, /club/hmyc/). Do not strip directories
-# that canonically end in a slash (/sailing-roundup/, /guides/<slug>/).
+# that canonically end in a slash (/sailing-roundup/, /marketplace/, /guides/<slug>/).
 try:
     from utils.canonical_slash import no_slash_canonical_redirect_path as _no_slash_canonical_redirect_path
 except Exception:
@@ -1179,6 +1179,10 @@ except Exception:
         if len(raw) < 2 or raw == "/" or not raw.endswith("/"):
             return None
         if raw.startswith("/sailing-roundup/"):
+            return None
+        if raw.startswith("/marketplace/"):
+            return None
+        if raw == "/guides/" or raw.startswith("/guides/"):
             return None
         if re.fullmatch(r"/guides/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/", raw):
             return None
@@ -7707,6 +7711,9 @@ def _yearly_events_page_html() -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Yearly Events – SailingSA</title>
+  <meta name="description" content="{html_module.escape(_YEARLY_EVENTS_SEO_DESC, quote=True)}">
+  <meta property="og:title" content="Yearly Events – SailingSA">
+  <meta property="og:description" content="{html_module.escape(_YEARLY_EVENTS_SEO_DESC, quote=True)}">
   <link rel="canonical" href="https://sailingsa.co.za/yearly-events">
   <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/main.css">
@@ -7760,6 +7767,221 @@ def _yearly_events_page_html() -> str:
 @app.get("/yearly-events", response_class=HTMLResponse)
 def yearly_events_page():
     return HTMLResponse(_yearly_events_page_html())
+
+
+@app.get("/marketplace/", response_class=HTMLResponse)
+@app.head("/marketplace/", include_in_schema=False)
+def marketplace_index_seo():
+    """Keep the live marketplace snapshot; rewrite title/meta/og only."""
+    html = _read_web_html("marketplace", "index.html")
+    if not html:
+        raise HTTPException(status_code=404, detail="marketplace index not found")
+    html = _upsert_seo_head(
+        html,
+        title=_MARKETPLACE_SEO_TITLE,
+        description=_MARKETPLACE_SEO_DESC,
+        canonical="https://sailingsa.co.za/marketplace/",
+    )
+    return HTMLResponse(html)
+
+
+def _guides_index_entries() -> list:
+    """Existing /guides/<slug>/ pages only. Never invent or rewrite guide URLs."""
+    known = {slug: title for slug, title in _GUIDES_INDEX}
+    found = dict(known)
+    slug_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    bases = []
+    try:
+        bases.append(_static_dir())
+    except Exception:
+        pass
+    wr = globals().get("WEB_ROOT")
+    if wr:
+        bases.append(str(wr))
+    bases.extend(["/var/www/sailingsa", str(Path(__file__).resolve().parent.parent)])
+    seen_bases = set()
+    for base in bases:
+        if not base or base in seen_bases:
+            continue
+        seen_bases.add(base)
+        gdir = Path(base) / "guides"
+        try:
+            if not gdir.is_dir():
+                continue
+            for child in gdir.iterdir():
+                if not child.is_dir() or not slug_re.fullmatch(child.name):
+                    continue
+                idx = child / "index.html"
+                if not idx.is_file():
+                    continue
+                title = known.get(child.name) or ""
+                if not title:
+                    try:
+                        raw = idx.read_text(encoding="utf-8", errors="replace")
+                        m = re.search(r"<h1[^>]*>(.*?)</h1>", raw, flags=re.I | re.S)
+                        if m:
+                            title = " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split())
+                    except Exception:
+                        title = ""
+                found[child.name] = title or child.name.replace("-", " ")
+        except Exception:
+            continue
+    return sorted(found.items(), key=lambda kv: kv[1].lower())
+
+
+def _guides_index_page_html() -> str:
+    lis = "".join(
+        f'<li><a href="/guides/{html_module.escape(slug)}/">{html_module.escape(title)}</a></li>'
+        for slug, title in _guides_index_entries()
+    )
+    body = (
+        '<div class="container"><div class="card dir-page">'
+        "<h1>Sailing Guides</h1>"
+        f'<div class="page-about-block">{html_module.escape(_GUIDES_SEO_DESC)}</div>'
+        f"<ul>{lis}</ul>"
+        "</div></div>"
+        + _seo_discovery_block_html()
+    )
+    extra_head = (
+        '<link rel="canonical" href="https://sailingsa.co.za/guides/">'
+        f'<meta name="description" content="{html_module.escape(_GUIDES_SEO_DESC, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(_GUIDES_SEO_TITLE)}">'
+        f'<meta property="og:description" content="{html_module.escape(_GUIDES_SEO_DESC, quote=True)}">'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(_GUIDES_SEO_TITLE, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/guides/", response_class=HTMLResponse)
+@app.head("/guides/", include_in_schema=False)
+def guides_index_page():
+    """Directory index for /guides/ (nginx 403 without an index). Guide slug URLs unchanged."""
+    return HTMLResponse(_guides_index_page_html())
+
+
+_CALENDAR_2027_SEO_TITLE = "South African Sailing Calendar 2027 – Regattas & Nationals | SailingSA"
+_CALENDAR_2027_SEO_DESC = (
+    "South African sailing calendar for 2027: regattas, nationals and club events "
+    "by month, with links to results pages on SailingSA."
+)
+_CALENDAR_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+
+
+def _calendar_year_itemlist_jsonld(year: int, cards: list) -> dict:
+    """ItemList of /regatta/<slug> URLs only. No Event / SportsEvent types."""
+    elements = []
+    seen = set()
+    for card in cards or []:
+        rid = str((card or {}).get("regatta_id") or "").strip()
+        if not rid or rid in seen:
+            continue
+        seen.add(rid)
+        elements.append({
+            "@type": "ListItem",
+            "position": len(elements) + 1,
+            "url": "https://sailingsa.co.za/regatta/" + rid,
+        })
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"South African Sailing Calendar {int(year)}",
+        "numberOfItems": len(elements),
+        "itemListElement": elements,
+    }
+
+
+def _calendar_card_class_label(card: dict) -> str:
+    names = []
+    for x in (card or {}).get("likely_classes") or []:
+        if isinstance(x, dict):
+            n = str(x.get("name") or x.get("class_name") or x.get("label") or "").strip()
+        else:
+            n = str(x or "").strip()
+        if n and n not in names:
+            names.append(n)
+        if len(names) >= 4:
+            break
+    return ", ".join(names)
+
+
+def _sailing_calendar_year_page_html(year: int) -> str:
+    """SSR calendar grouped by month. Looks like /events (gold header, card, section-title)."""
+    cards = _get_events_for_year(year)
+    by_month: dict[int, list] = {m: [] for m in range(1, 13)}
+    for card in cards:
+        iso = str((card or {}).get("start_date_iso") or "")[:10]
+        month = 0
+        if len(iso) >= 7 and iso[5:7].isdigit():
+            month = int(iso[5:7])
+        if month < 1 or month > 12:
+            continue
+        by_month[month].append(card)
+    sections = []
+    for m in range(1, 13):
+        rows = by_month[m]
+        if not rows:
+            continue
+        lis = []
+        for card in rows:
+            name = str(card.get("display_title") or card.get("event_name") or "").strip() or "Event"
+            rid = str(card.get("regatta_id") or "").strip()
+            date_txt = str(card.get("date_display") or "").strip()
+            club = str(card.get("host_club_fullname") or card.get("host_club") or "").strip()
+            if club in ("—", "-"):
+                club = ""
+            venue = str(card.get("location") or "").strip()
+            classes = _calendar_card_class_label(card)
+            meta_bits = [b for b in (date_txt, club, venue, classes) if b]
+            meta = " — " + html_module.escape(" · ".join(meta_bits)) if meta_bits else ""
+            label = html_module.escape(name)
+            if rid:
+                href = "/regatta/" + html_module.escape(rid)
+                lis.append(f'<li><a href="{href}">{label}</a>{meta}</li>')
+            else:
+                lis.append(f"<li>{label}{meta}</li>")
+        sections.append(
+            f'<section class="card">'
+            f'<h2 class="section-title">{_CALENDAR_MONTHS[m - 1]}</h2>'
+            f"<ul>{''.join(lis)}</ul></section>"
+        )
+    if not sections:
+        sections.append(
+            '<div class="card"><p>No 2027 sailing events are listed yet. '
+            'When dates are on the SailingSA calendar they will appear here.</p></div>'
+        )
+    json_ld = _calendar_year_itemlist_jsonld(year, cards)
+    body = (
+        '<div class="container" id="events-dashboard">'
+        f'<h1 class="section-title">South African Sailing Calendar {int(year)}</h1>'
+        '<div class="card">'
+        f'<div class="page-about-block">{html_module.escape(_CALENDAR_2027_SEO_DESC)}</div>'
+        "</div>"
+        + "".join(sections)
+        + "</div>"
+        + _seo_discovery_block_html()
+    )
+    extra_head = (
+        '<link rel="canonical" href="https://sailingsa.co.za/sailing-calendar-2027">'
+        f'<meta name="description" content="{html_module.escape(_CALENDAR_2027_SEO_DESC, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(_CALENDAR_2027_SEO_TITLE)}">'
+        f'<meta property="og:description" content="{html_module.escape(_CALENDAR_2027_SEO_DESC, quote=True)}">'
+        f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=True)}</script>'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(_CALENDAR_2027_SEO_TITLE, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/sailing-calendar-2027", response_class=HTMLResponse)
+@app.head("/sailing-calendar-2027", include_in_schema=False)
+def sailing_calendar_2027_page():
+    """NEW URL (no trailing slash). 2027 events from the same DB tables as /events."""
+    return HTMLResponse(_sailing_calendar_year_page_html(2027))
+
 
 
 @app.get("/events/type/{slug}", response_class=HTMLResponse)
@@ -8455,8 +8677,18 @@ def _directory_logo_grid_page_html(page_title: str, canonical_path: str, about: 
 
 
 
-def _directory_page_html(title: str, items: list, href_key: str, page_title: str):
-    """Build full HTML for a directory page. items = [(display_name, slug_or_path), ...]. href_key = 'sailor'|'regatta'|'club'|'class' (for link path)."""
+def _directory_page_html(
+    title: str,
+    items: list,
+    href_key: str,
+    page_title: str,
+    document_title: Optional[str] = None,
+    meta_description: Optional[str] = None,
+):
+    """Build full HTML for a directory page. items = [(display_name, slug_or_path), ...]. href_key = 'sailor'|'regatta'|'club'|'class' (for link path).
+
+    page_title is the visible H1. document_title/meta_description are <title>/og/meta only.
+    """
     about_by_page = {
         "sailor": "Search all South African sailors with complete regatta results, rankings, and performance history. SailingSA is the most comprehensive South African sailing results database for sailors.",
         "regatta": "Explore all South African sailing regattas with full race results, rankings, and performance history. SailingSA is the most complete South African regatta results database.",
@@ -8465,11 +8697,14 @@ def _directory_page_html(title: str, items: list, href_key: str, page_title: str
         "boat-name": "Browse South African sailing boats by name with regatta history and sailors who have raced on each yacht. SailingSA tracks boat names from official regatta results.",
     }
     about_text = about_by_page.get(href_key, "")
+    seo_title = (document_title or page_title).strip() or page_title
+    seo_desc = (meta_description or about_text or (page_title + " on SailingSA")).strip()
     header = """<!DOCTYPE html>
 <html lang="en-US">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>""" + html_module.escape(page_title) + """</title>
-""" + _fb_og_head_for("directory", href_key, html_module.escape(page_title) + " | SailingSA", html_module.escape(about_text or page_title + " on SailingSA."), _canonical_base_url() + html_module.escape(title), source_url="/assets/logos/sailingsa-logo.png") + """
+<title>""" + html_module.escape(seo_title) + """</title>
+<meta name="description" content="""" + html_module.escape(seo_desc, quote=True) + """">
+""" + _fb_og_head_for("directory", href_key, seo_title, seo_desc, _canonical_base_url() + title, source_url="/assets/logos/sailingsa-logo.png") + """
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/main.css">
 <style>.dir-page{max-width:950px;margin:0 auto;padding:40px 20px;}.dir-page h1{font-size:1.5rem;color:#001f3f;margin-bottom:0.75rem;}.dir-page h2{font-size:1.1rem;color:#001f3f;margin:1rem 0 0.4rem;}.dir-page ul{list-style:none;padding:0;margin:0;}.dir-page li{margin:0.25rem 0;}.dir-page a{color:#001f3f;font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;gap:6px;}.dir-page a:hover{color:#e65100;}.dir-page img.row-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;}.page-about-block{margin:0 0 1rem 0;padding:0.85rem 1rem;border:1px solid #dbe5ef;border-radius:8px;background:#f8fbff;color:#1e293b;line-height:1.45;font-size:0.95rem;}</style>
@@ -8524,7 +8759,16 @@ def _directory_page_html(title: str, items: list, href_key: str, page_title: str
 def _directory_sailors_page():
     """Directory: all sailors, alphabetical by first letter. Links to /sailor/{slug}."""
     items = _directory_sailors()
-    return HTMLResponse(_directory_page_html("/sailors", items, "sailor", "South African Sailors"))
+    return HTMLResponse(
+        _directory_page_html(
+            "/sailors",
+            items,
+            "sailor",
+            "South African Sailors",
+            document_title=_SAILORS_SEO_TITLE,
+            meta_description=_SAILORS_SEO_DESC,
+        )
+    )
 
 
 @app.head("/sailors")
@@ -8537,7 +8781,14 @@ def _directory_sailors_page_head():
 def _directory_regattas_page():
     """Directory: all regattas. Links to /regatta/{slug}. Canonical is /events (keep this page reachable)."""
     items = _directory_regattas()
-    html = _directory_page_html("/regattas", items, "regatta", "Regattas")
+    html = _directory_page_html(
+        "/regattas",
+        items,
+        "regatta",
+        "Regattas",
+        document_title=_REGATTAS_SEO_TITLE,
+        meta_description=_REGATTAS_SEO_DESC,
+    )
     html = _upsert_canonical_link(html, "https://sailingsa.co.za/events")
     return HTMLResponse(html)
 
@@ -8552,16 +8803,249 @@ def _directory_clubs_page():
         "Groups and associations without a standalone club facility are listed in a separate section at the bottom."
     )
     inner = _directory_logo_grid_inner_html("Clubs", about, grid)
-    _fb_clubs_head = _fb_og_head_for('directory', 'clubs', 'South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA', about, _canonical_base_url() + '/clubs', source_url='/assets/logos/sailingsa-logo.png')
+    _fb_clubs_head = _fb_og_head_for(
+        "directory",
+        "clubs",
+        _CLUBS_SEO_TITLE,
+        _CLUBS_SEO_DESC,
+        _canonical_base_url() + "/clubs",
+        source_url="/assets/logos/sailingsa-logo.png",
+    )
     extra_head = (
-        '<meta name="description" content="South African sailing clubs with the events, sailors, and regatta results linked to each venue.">'
+        f'<meta name="description" content="{html_module.escape(_CLUBS_SEO_DESC, quote=True)}">'
         "<style>" + _directory_logo_grid_extra_css() + "</style>"
     )
-    resp = _html_with_gold_header("South African Sailing Clubs — Results, Sailors and Fixtures | SailingSA", inner, extra_head)
+    resp = _html_with_gold_header(_CLUBS_SEO_TITLE, inner, extra_head)
     html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
     import facebook_og as _fb
     html = _fb.inject_facebook_head(html, _fb_clubs_head)
     return HTMLResponse(html)
+
+
+def _club_region_lib():
+    try:
+        from utils.club_regions import CLUB_REGION_PAGES, club_matches_region
+        return CLUB_REGION_PAGES, club_matches_region
+    except Exception:
+        from club_regions import CLUB_REGION_PAGES, club_matches_region
+        return CLUB_REGION_PAGES, club_matches_region
+
+
+def _club_region_display_name(slug: str) -> str:
+    pages, _fn = _club_region_lib()
+    key = (slug or "").strip().lower()
+    for s, name in pages:
+        if s == key:
+            return name
+    return ""
+
+
+def _directory_clubs_region_rows() -> list:
+    """Club directory rows plus province/address for /clubs/<region> SSR."""
+    out = []
+    try:
+        if not table_exists("clubs"):
+            return out
+        has_prov = column_exists("clubs", "province")
+        has_addr = column_exists("clubs", "address")
+        has_tier = column_exists("clubs", "club_tier")
+        prov_sql = "COALESCE(province, '')" if has_prov else "''"
+        addr_sql = "COALESCE(address, '')" if has_addr else "''"
+        tier_sql = "COALESCE(club_tier, 1)::int" if has_tier else "1"
+        with db_connection() as conn:
+            cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+            try:
+                cur.execute(
+                    f"""
+                    SELECT club_id, club_fullname, club_abbrev,
+                           {tier_sql} AS club_tier,
+                           {prov_sql} AS province,
+                           {addr_sql} AS address
+                    FROM clubs
+                    WHERE ((club_fullname IS NOT NULL AND TRIM(club_fullname) != '')
+                       OR (club_abbrev IS NOT NULL AND TRIM(club_abbrev) != ''))
+                      AND lower(trim(COALESCE(club_abbrev, ''))) != 'unassigned'
+                      AND lower(trim(COALESCE(club_fullname, ''))) != 'unassigned'
+                    ORDER BY COALESCE(NULLIF(TRIM(club_fullname), ''), club_abbrev) ASC
+                    """
+                )
+                for r in cur.fetchall() or []:
+                    fullname = (r.get("club_fullname") or "").strip()
+                    abbrev = (r.get("club_abbrev") or "").strip()
+                    slug = _club_slug_from_name(abbrev) if abbrev else _club_slug_from_name(fullname)
+                    if not slug:
+                        continue
+                    out.append({
+                        "club_id": r.get("club_id"),
+                        "fullname": fullname,
+                        "abbrev": abbrev,
+                        "slug": slug.lower(),
+                        "province": (r.get("province") or "").strip(),
+                        "address": (r.get("address") or "").strip(),
+                        "display": (abbrev + " – " + fullname) if (abbrev and fullname) else (fullname or abbrev),
+                    })
+            finally:
+                cur.close()
+    except Exception as e:
+        print(f"[directory] clubs region: {e}")
+    return out
+
+
+def _clubs_matching_region(slug: str) -> list:
+    pages, matches = _club_region_lib()
+    key = (slug or "").strip().lower()
+    if not any(s == key for s, _n in pages):
+        return []
+    rows = []
+    for row in _directory_clubs_region_rows():
+        if matches(
+            key,
+            province=row.get("province") or "",
+            fullname=row.get("fullname") or "",
+            abbrev=row.get("abbrev") or "",
+            address=row.get("address") or "",
+            club_slug=row.get("slug") or "",
+        ):
+            rows.append(row)
+    return rows
+
+
+def _club_region_extras(club_ids: list) -> tuple:
+    """Batch classes and recent hosted regattas. Empty on failure — no invented facts."""
+    classes_by = {}
+    events_by = {}
+    ids = []
+    for cid in club_ids or []:
+        try:
+            ids.append(int(cid))
+        except (TypeError, ValueError):
+            continue
+    if not ids:
+        return classes_by, events_by
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        if table_exists("results", conn=conn) and table_exists("classes", conn=conn):
+            cur.execute(
+                """
+                SELECT r.club_id, COALESCE(cl.class_name, '') AS class_name, COUNT(*) AS n
+                FROM results r
+                JOIN classes cl ON cl.class_id = r.class_id
+                WHERE r.club_id = ANY(%s)
+                  AND cl.class_name IS NOT NULL AND TRIM(cl.class_name) <> ''
+                GROUP BY r.club_id, cl.class_name
+                ORDER BY n DESC
+                """,
+                (ids,),
+            )
+            for row in cur.fetchall() or []:
+                cid = int(row.get("club_id") or 0)
+                name = (row.get("class_name") or "").strip()
+                if not cid or not name:
+                    continue
+                bucket = classes_by.setdefault(cid, [])
+                if name not in bucket and len(bucket) < 5:
+                    bucket.append(name)
+        if table_exists("events", conn=conn) and column_exists("events", "host_club_id", conn=conn):
+            has_rid = column_exists("events", "regatta_id", conn=conn)
+            rid_sql = "e.regatta_id" if has_rid else "NULL::text AS regatta_id"
+            cur.execute(
+                f"""
+                SELECT e.host_club_id, {rid_sql}, e.event_name, e.start_date
+                FROM events e
+                WHERE e.host_club_id = ANY(%s)
+                ORDER BY e.start_date DESC NULLS LAST
+                LIMIT 400
+                """,
+                (ids,),
+            )
+            for row in cur.fetchall() or []:
+                cid = int(row.get("host_club_id") or 0)
+                if not cid:
+                    continue
+                bucket = events_by.setdefault(cid, [])
+                if len(bucket) >= 2:
+                    continue
+                rid = str(row.get("regatta_id") or "").strip()
+                name = str(row.get("event_name") or "").strip()
+                if not name:
+                    continue
+                bucket.append({"regatta_id": rid, "name": name})
+    except Exception as e:
+        print(f"[directory] club region extras: {e}")
+    finally:
+        if cur is not None:
+            try:
+                cur.close()
+            except Exception:
+                pass
+        if conn is not None:
+            return_db_connection(conn)
+    return classes_by, events_by
+
+
+def _clubs_region_page_html(slug: str, region_name: str, clubs: list) -> str:
+    ids = [c.get("club_id") for c in clubs if c.get("club_id") is not None]
+    classes_by, events_by = _club_region_extras(ids)
+    intro = (
+        f"Sailing clubs in {region_name} listed on SailingSA, with club pages, "
+        "classes sailed and recent regattas from the results database."
+    )
+    lis = []
+    for club in clubs:
+        slug_c = html_module.escape((club.get("slug") or "").lower())
+        display = html_module.escape(club.get("display") or club.get("fullname") or "Club")
+        cid = club.get("club_id")
+        extras = []
+        labs = classes_by.get(int(cid), []) if cid is not None else []
+        if labs:
+            extras.append("Classes: " + html_module.escape(", ".join(labs)))
+        recents = events_by.get(int(cid), []) if cid is not None else []
+        if recents:
+            links = []
+            for ev in recents:
+                n = html_module.escape(ev.get("name") or "")
+                rid = (ev.get("regatta_id") or "").strip()
+                if rid:
+                    links.append(f'<a href="/regatta/{html_module.escape(rid)}">{n}</a>')
+                elif n:
+                    links.append(n)
+            if links:
+                extras.append("Recent: " + "; ".join(links))
+        extra_html = (" — " + " · ".join(extras)) if extras else ""
+        lis.append(f'<li><a href="/club/{slug_c}">{display}</a>{extra_html}</li>')
+    body = (
+        '<div class="container"><div class="card dir-page">'
+        f"<h1>Sailing Clubs in {html_module.escape(region_name)}</h1>"
+        f'<div class="page-about-block">{html_module.escape(intro)}</div>'
+        + (f"<ul>{''.join(lis)}</ul>" if lis else "<p>No clubs listed for this region yet.</p>")
+        + "</div></div>"
+        + _seo_discovery_block_html()
+    )
+    title = f"Sailing Clubs in {region_name} | SailingSA"
+    extra_head = (
+        f'<link rel="canonical" href="https://sailingsa.co.za/clubs/{html_module.escape(slug)}">'
+        f'<meta name="description" content="{html_module.escape(intro, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(title)}">'
+        f'<meta property="og:description" content="{html_module.escape(intro, quote=True)}">'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(title, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/clubs/{region}", response_class=HTMLResponse)
+@app.head("/clubs/{region}", include_in_schema=False)
+def clubs_region_page(region: str):
+    """NEW /clubs/<region> hubs. /clubs itself is unchanged. Unknown slugs 404."""
+    slug = (region or "").strip().lower()
+    name = _club_region_display_name(slug)
+    if not name:
+        return _html_not_found_page("Clubs")
+    clubs = _clubs_matching_region(slug)
+    return HTMLResponse(_clubs_region_page_html(slug, name, clubs))
 
 
 @app.get("/quals/", include_in_schema=False)
@@ -9599,6 +10083,117 @@ def _upsert_robots_meta(html: str, content: str) -> str:
     if "</head>" in body:
         return body.replace("</head>", meta + "</head>", 1)
     return meta + body
+
+
+def _upsert_seo_head(
+    html: str,
+    *,
+    title: str,
+    description: str,
+    canonical: Optional[str] = None,
+) -> str:
+    """Replace <title>, meta description, og:title and og:description. Body unchanged."""
+    body = html or ""
+    et = html_module.escape(title)
+    ed = html_module.escape(description, quote=True)
+    if re.search(r"<title>[^<]*</title>", body, flags=re.I):
+        body = re.sub(r"<title>[^<]*</title>", f"<title>{et}</title>", body, count=1, flags=re.I)
+    desc_tag = f'<meta name="description" content="{ed}">'
+    desc_pat = re.compile(r'<meta\s+[^>]*name=["\']description["\'][^>]*>', flags=re.I)
+    if desc_pat.search(body):
+        body = desc_pat.sub(desc_tag, body, count=1)
+    elif re.search(r"</head>", body, flags=re.I):
+        body = re.sub(r"</head>", desc_tag + "</head>", body, count=1, flags=re.I)
+    else:
+        body = desc_tag + body
+
+    def _upsert_attr_meta(src: str, attr: str, key: str, tag: str) -> str:
+        pat = re.compile(
+            rf'<meta\s+[^>]*{attr}=["\']{re.escape(key)}["\'][^>]*>',
+            flags=re.I,
+        )
+        if pat.search(src):
+            return pat.sub(tag, src, count=1)
+        if re.search(r"</head>", src, flags=re.I):
+            return re.sub(r"</head>", tag + "</head>", src, count=1, flags=re.I)
+        return tag + src
+
+    body = _upsert_attr_meta(body, "property", "og:title", f'<meta property="og:title" content="{et}">')
+    body = _upsert_attr_meta(body, "property", "og:description", f'<meta property="og:description" content="{ed}">')
+    tw_title_pat = re.compile(r'<meta\s+[^>]*name=["\']twitter:title["\'][^>]*>', flags=re.I)
+    if tw_title_pat.search(body):
+        body = tw_title_pat.sub(f'<meta name="twitter:title" content="{et}">', body, count=1)
+    tw_desc_pat = re.compile(r'<meta\s+[^>]*name=["\']twitter:description["\'][^>]*>', flags=re.I)
+    if tw_desc_pat.search(body):
+        body = tw_desc_pat.sub(f'<meta name="twitter:description" content="{ed}">', body, count=1)
+    if canonical:
+        body = _upsert_canonical_link(body, canonical)
+    return body
+
+
+_MARKETPLACE_SEO_TITLE = "Boats & Sailing Gear for Sale in South Africa | SailingSA"
+_MARKETPLACE_SEO_DESC = (
+    "Dinghies, Hobie, ILCA/Laser, Optimist and keelboats for sale in South Africa, "
+    "plus sailing gear classifieds on SailingSA."
+)
+_SAILORS_SEO_TITLE = "South African Sailors – Results & Rankings | SailingSA"
+_SAILORS_SEO_DESC = (
+    "South African sailors with regatta results, rankings and performance history on SailingSA."
+)
+_REGATTAS_SEO_TITLE = "Sailing Regattas & Results in South Africa | SailingSA"
+_REGATTAS_SEO_DESC = (
+    "Regatta results and the 2026/2027 South African sailing calendar. "
+    "Browse SA sailing events, race results and host clubs on SailingSA."
+)
+_CLUBS_SEO_TITLE = "Sailing & Yacht Clubs in South Africa | SailingSA"
+_CLUBS_SEO_DESC = (
+    "Sailing and yacht clubs across South Africa — Cape Town, Gauteng/Vaal, "
+    "KwaZulu-Natal, Eastern Cape and the Garden Route — with sailors and "
+    "regatta results on SailingSA."
+)
+_YEARLY_EVENTS_SEO_DESC = (
+    "Annual South African sailing events including Lipton Cup, Mykonos, "
+    "Vasco da Gama, Youth Nationals and other yearly fixtures on SailingSA."
+)
+_GUIDES_SEO_TITLE = "Sailing Guides in South Africa | SailingSA"
+_GUIDES_SEO_DESC = (
+    "Guides to sailing in South Africa: where to learn, Overberg venues, "
+    "junior sailing in Hermanus, and how to find SA sailing results."
+)
+_GUIDES_INDEX = (
+    ("learn-to-sail-south-africa", "Where to learn to sail in South Africa"),
+    ("sailing-in-the-overberg", "Where to sail in the Overberg"),
+    ("south-african-sailing-results", "South African sailing results and race archives"),
+    ("junior-sailing-hermanus", "Junior sailing in Hermanus"),
+)
+
+
+def _read_web_html(*parts: str) -> str:
+    """Read a static HTML file from the web root without changing it on disk."""
+    rel = Path(*parts)
+    bases = []
+    try:
+        bases.append(_static_dir())
+    except Exception:
+        pass
+    for extra in ("WEB_ROOT",):
+        try:
+            bases.append(str(globals().get(extra) or ""))
+        except Exception:
+            pass
+    bases.extend(["/var/www/sailingsa", str(Path(__file__).resolve().parent.parent)])
+    seen = set()
+    for base in bases:
+        if not base or base in seen:
+            continue
+        seen.add(base)
+        path = Path(base) / rel
+        try:
+            if path.is_file():
+                return path.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+    return ""
 
 
 def _events_logos_detail_response(html: str) -> HTMLResponse:
@@ -18275,6 +18870,94 @@ def _get_upcoming_events(host_club_id=None):
     except Exception as e:
         print(f"[events] _get_upcoming_events failed: {e}")
         traceback.print_exc()
+        if conn:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+    finally:
+        if cur is not None:
+            try:
+                cur.close()
+            except Exception:
+                pass
+        if conn is not None:
+            return_db_connection(conn)
+    return out
+
+
+def _get_events_for_year(year: int) -> list:
+    """Events/regattas for one calendar year. Same events table + card mapper as /events.
+
+    Does not query a remote production database from this helper's tests; empty list
+    if the events table is missing or the query fails.
+    """
+    try:
+        year = int(year)
+    except (TypeError, ValueError):
+        return []
+    if year < 1990 or year > 2100:
+        return []
+    out = []
+    conn = None
+    cur = None
+    try:
+        if not table_exists("events"):
+            return out
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        has_regatta_id = column_exists("events", "regatta_id", conn=conn)
+        has_host_club_id = column_exists("events", "host_club_id", conn=conn)
+        has_map_url = column_exists("events", "map_url", conn=conn)
+        has_image_url = column_exists("events", "image_url", conn=conn)
+        has_address = column_exists("events", "address", conn=conn)
+        has_start_time = column_exists("events", "start_time", conn=conn)
+        has_end_time = column_exists("events", "end_time", conn=conn)
+        has_source = column_exists("events", "source", conn=conn)
+        has_event_year = column_exists("events", "event_year", conn=conn)
+        source_sel = "e.source" if has_source else "NULL::text AS source"
+        reg_col = "e.regatta_id" if has_regatta_id else "NULL::text AS regatta_id"
+        map_col = "e.map_url" if has_map_url else "NULL::text AS map_url"
+        img_col = "e.image_url" if has_image_url else "NULL::text AS image_url"
+        addr_col = "e.address" if has_address else "NULL::text AS address"
+        time_cols = (
+            "e.start_time, e.end_time" if (has_start_time and has_end_time) else "NULL::time AS start_time, NULL::time AS end_time"
+        )
+        club_join = "LEFT JOIN clubs c ON c.club_id = e.host_club_id" if has_host_club_id else ""
+        club_slug_sql = (
+            "trim(both '-' from regexp_replace(regexp_replace(lower(trim(COALESCE(c.club_abbrev, c.club_fullname, ''))), '[^a-zA-Z0-9_\\s\\-]', '', 'g'), '\\s+', '-', 'g')) AS club_slug"
+            if has_host_club_id
+            else "NULL::text AS club_slug"
+        )
+        club_cols = "e.host_club_id, c.club_abbrev AS club_abbrev, c.club_fullname AS club_fullname, " + club_slug_sql + "," if has_host_club_id else "NULL::int AS host_club_id, NULL::text AS club_abbrev, NULL::text AS club_fullname, NULL::text AS club_slug,"
+        year_where = "EXTRACT(YEAR FROM COALESCE(e.start_date, e.end_date)) = %s"
+        params = [year]
+        if has_event_year:
+            year_where = "(" + year_where + " OR e.event_year = %s)"
+            params.append(year)
+        cur.execute(
+            f"""
+            SELECT e.event_id, e.event_name, e.start_date, e.end_date, {time_cols}, e.source_url, {source_sel},
+                   e.extras->>'external_results_url' AS external_results_url,
+                   e.venue_raw, e.host_club_name_raw, e.location_raw, e.category, {reg_col},
+                   {club_cols} {map_col}, {img_col}, {addr_col}
+            FROM events e {club_join}
+            WHERE {year_where}
+            ORDER BY e.start_date ASC NULLS LAST, e.event_id ASC
+            LIMIT 500
+            """,
+            tuple(params),
+        )
+        rows = list(cur.fetchall() or [])
+        today = date.today()
+        for r in rows:
+            start = r.get("start_date")
+            is_upcoming = True
+            if hasattr(start, "year"):
+                is_upcoming = start >= today
+            out.append(_event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming=is_upcoming, conn=conn))
+    except Exception as e:
+        print(f"[calendar] _get_events_for_year {year}: {e}")
         if conn:
             try:
                 conn.rollback()
@@ -71215,6 +71898,101 @@ def _club_page_profile_dict(club_id: int, cur=None) -> dict:
     return out
 
 
+def _club_seo_place(profile: dict) -> str:
+    """Town or region for club SEO titles. Address first, then province. No invented place names."""
+    prof = profile or {}
+    prov = str(prof.get("province") or "").strip()
+    addr = str(prof.get("address") or "").replace("\r", "\n")
+    skip_pfx = ("p.o", "po box", "p o box", "postal", "private bag")
+    for raw_line in addr.split("\n"):
+        line = raw_line.strip().strip(",")
+        if not line:
+            continue
+        low = line.lower()
+        if any(low.startswith(p) for p in skip_pfx):
+            continue
+        parts = [p.strip() for p in line.split(",") if p.strip()]
+        cleaned = []
+        for part in parts:
+            pl = part.lower()
+            if re.fullmatch(r"\d{4}", part):
+                continue
+            if pl in {"south africa", "sa", "rsa"}:
+                continue
+            if prov and pl == prov.lower():
+                continue
+            if any(pl.startswith(p) for p in skip_pfx):
+                continue
+            cleaned.append(part)
+        if len(cleaned) >= 2:
+            return cleaned[1] if len(cleaned[1]) <= 40 else cleaned[0]
+        if cleaned:
+            return cleaned[0]
+    return prov
+
+
+def _club_page_seo_title_desc(
+    cn: str,
+    ca: str,
+    profile: dict,
+    class_items: Optional[list] = None,
+    past_regattas: Optional[list] = None,
+) -> tuple:
+    """SEO <title>/description for /club/<slug>. Fall back to the current title when place is missing."""
+    if cn and ca and ca.lower() != cn.lower():
+        fallback_title = f"{cn} ({ca}) — results & events | SailingSA"
+    else:
+        fallback_title = f"{(cn or ca or 'Club')} — results & events | SailingSA"
+    place = _club_seo_place(profile or {})
+    name = (cn or ca or "Club").strip()
+    if name and place:
+        title = f"{name} – Sailing Club in {place} | SailingSA"
+        if len(title) > 65 and ca and ca.strip() and ca.strip().lower() != name.lower():
+            shorter = f"{ca.strip()} – Sailing Club in {place} | SailingSA"
+            if len(shorter) <= 65:
+                title = shorter
+        if len(title) > 70:
+            title = fallback_title
+    else:
+        title = fallback_title
+
+    who = cn or ca or "This club"
+    loc_bits = []
+    town = place
+    prov = str((profile or {}).get("province") or "").strip()
+    if town:
+        loc_bits.append(town)
+    if prov and prov.lower() not in (town or "").lower():
+        loc_bits.append(prov)
+    desc = f"{who} sailing club"
+    if loc_bits:
+        desc += " in " + ", ".join(loc_bits)
+    desc += "."
+    labels = []
+    for it in class_items or []:
+        lab = str((it or {}).get("label") or "").strip()
+        if lab and lab not in labels:
+            labels.append(lab)
+        if len(labels) >= 6:
+            break
+    if labels:
+        desc += " Classes: " + ", ".join(labels) + "."
+    recent = []
+    for card in past_regattas or []:
+        n = str((card or {}).get("display_title") or (card or {}).get("event_name") or "").strip()
+        if n and n not in recent:
+            recent.append(n)
+        if len(recent) >= 2:
+            break
+    if recent:
+        desc += " Recent regattas: " + "; ".join(recent) + "."
+    elif not labels:
+        desc += " Sailors and regatta results on SailingSA."
+    if len(desc) > 170:
+        desc = desc[:167].rsplit(" ", 1)[0] + "…"
+    return title, desc
+
+
 def _club_page_class_href(class_id, class_name: str) -> str:
     """Canonical /class/{slug} only (no class_id in URL)."""
     return _class_public_path(class_id, class_name)
@@ -72898,46 +73676,19 @@ def _serve_club_page_impl(slug: str, club: tuple):
         f"{regattas_section_html}"
         "</div>"
     )
-    if cn and ca and ca.lower() != cn.lower():
-        _fb_club_title = f"{cn} ({ca}) — results & events | SailingSA"
-    else:
-        _fb_club_title = f"{(cn or ca or 'Club')} — results & events | SailingSA"
     _club_prof = {}
     try:
         _club_prof = _club_page_profile_dict(int(club_id)) or {}
     except Exception:
         _club_prof = {}
-    _about = str(_club_prof.get("about_text") or "").strip()
-    _venue_bits = []
-    _addr = ""
-    if _club_prof.get("address"):
-        _addr = str(_club_prof.get("address")).split("\n")[0].strip()
-        if _addr:
-            _venue_bits.append(_addr)
-    _prov = str(_club_prof.get("province") or "").strip()
-    if _prov and _prov.lower() not in _addr.lower():
-        _venue_bits.append(_prov)
-    _venue = ", ".join([b for b in _venue_bits if b])
-    if not _venue and _about:
-        _venue = re.split(r"(?<=[.!?])\s+", _about, maxsplit=1)[0].strip()
-        if len(_venue) > 120:
-            _venue = _venue[:117].rsplit(" ", 1)[0] + "…"
-    _recent_ev = ""
-    for _c in (past_regattas or []):
-        _recent_ev = str((_c or {}).get("display_title") or (_c or {}).get("event_name") or "").strip()
-        if _recent_ev:
-            break
-    _who = cn or ca or "This club"
-    _fb_club_desc = f"{_who} sailing club"
-    if _venue:
-        _fb_club_desc += f" at {_venue}"
-    _fb_club_desc += "."
-    if _recent_ev:
-        _fb_club_desc += f" Recent event: {_recent_ev}."
-    else:
-        _fb_club_desc += " Sailors and regatta results on SailingSA."
-    if len(_fb_club_desc) > 170:
-        _fb_club_desc = _fb_club_desc[:167].rsplit(" ", 1)[0] + "…"
+    _club_classes = []
+    try:
+        _club_classes = _club_page_top_class_logos(int(club_id), limit=8) or []
+    except Exception:
+        _club_classes = []
+    _fb_club_title, _fb_club_desc = _club_page_seo_title_desc(
+        cn, ca, _club_prof, _club_classes, past_regattas
+    )
     json_ld["url"] = canonical_url
     json_ld["description"] = _fb_club_desc
     _fb_club_head = _fb_og_head_for("club", slug, _fb_club_title, _fb_club_desc, canonical_url, source_path=_club_logo_disk_path((ca or "").strip()))
