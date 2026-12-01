@@ -2016,7 +2016,7 @@
                                     var claimStatusRes = await fetch(API + '/api/sailor/claim-status?sas_id=' + encodeURIComponent(String(sid))).catch(function() { return null; });
                                     if (claimStatusRes && claimStatusRes.ok) {
                                         var claimStatusData = await claimStatusRes.json();
-                                        claimIsClaimed = !!(claimStatusData && claimStatusData.claimed);
+                                        claimIsClaimed = !!(claimStatusData && (claimStatusData.claimed || claimStatusData.is_mine));
                                     }
                                 } catch (_eClaim) {}
                                 var claimTickHtml = claimIsClaimed ? '<span class="sailor-claimed-tick" aria-label="Claimed">✓</span>' : '';
