@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-02-19",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-02-19",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-02-19",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "17–18 February 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-02-19",
+      "event_id": "sailing-2024-02-19",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jimmy Jacka won the Monohull Keelboats fleet at the Mykonos Offshore at Mykonos, with 83 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Mykonos Offshore."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-17-mykonos-offshore"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Mykonos Offshore"
+      ],
+      "weekend": [
+        "2024-02-17",
+        "2024-02-18"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-02-17-mykonos-offshore",
+          "name": "Mykonos Offshore",
+          "class_name": "",
+          "venue": "Mykonos Yacht Club",
+          "short_venue": "Mykonos",
+          "club": "MYC",
+          "start": "2024-02-16",
+          "end": "2024-02-17",
+          "winner": "Jimmy Jacka",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "4",
+          "second_nett": "4",
+          "winner_boat": "Jackal",
+          "second_boat": "Flica",
+          "races": 2,
+          "sweep": false,
+          "angle": "win",
+          "entries": 83,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Monohull Keelboats",
+              "entries": 83,
+              "winner": "Jimmy Jacka"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Mykonos Offshore",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-19/sources/2024-02-17-mykonos-offshore-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-02-17-mykonos-offshore",
+      "type": "regatta_report",
+      "headline": "Mykonos Offshore 2024: fleet honours at Mykonos - MYC",
+      "deck": "Mykonos Offshore @ Mykonos Yacht Club",
+      "event_title": "Mykonos Offshore",
+      "byline": "SailingSA",
+      "kicker": "FARR 38 / MONO / CAPE 31 / SUNFAST 3300 / J-105 / J-120 / J-133 / MIURA / CORBY 49 / FAST 42 / BAVARIA 38 MATCH / J-111 / JPK 1010 / SIMONIS 35 / FIRST 44.7 / CHARGER 33 / LAVRANOS 52 / JAZ 30 / LAVRANOS 34 / SUN ODYSSEY 39I / SUN FAST 3200 / ROCKET 55 / LIGHTWAVE 395 / FAREAST 28R / OCEANIS 390 / MOUNT GAY 30 / OCEAN 31 / L36 / LAVRANOS 43 / SUN ODYSSEY 34.2 / LAVRANOS 39 / BONGERS 39 / ENDURANCE 37 / FIRST 375 / VAN DE STADT 34 / ONE-OFF / PACER 27  ·  MYC",
+      "published_at": "2024-02-19",
+      "event_id": "2024-02-17-mykonos-offshore",
+      "layout": "photo-led",
+      "entries": 83,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Mykonos Offshore at Mykonos Yacht Club brought together 83 entries across Monohull Keelboats."
+        },
+        {
+          "type": "heading",
+          "text": "Monohull Keelboats · 83 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jimmy Jacka won the Monohull Keelboats fleet on 4 nett points. Rijk Kuttel finished second on 4 nett points. Michael Hayton finished third on 8 nett points. The top two were level on nett points; the published standings rank Jimmy Jacka first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-17-mykonos-offshore",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jimmy Jacka",
+              "",
+              "RCYC",
+              "RSA-630",
+              "4"
+            ],
+            [
+              "2nd",
+              "Rijk Kuttel",
+              "",
+              "RCYC",
+              "RSA-4809",
+              "4"
+            ],
+            [
+              "3rd",
+              "Michael Hayton",
+              "",
+              "RCYC",
+              "RSA-31011",
+              "8"
+            ]
+          ],
+          "as_of": "2024-02-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-17-mykonos-offshore"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-02-17-mykonos-offshore",
+          "title": "Mykonos Offshore",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "MYC",
+      "class_name": "",
+      "start_date": "2024-02-16",
+      "end_date": "2024-02-17",
+      "week_fact": {
+        "id": "2024-02-17-mykonos-offshore",
+        "name": "Mykonos Offshore",
+        "class_name": "",
+        "venue": "Mykonos Yacht Club",
+        "short_venue": "Mykonos",
+        "club": "MYC",
+        "start": "2024-02-16",
+        "end": "2024-02-17",
+        "winner": "Jimmy Jacka",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "4",
+        "second_nett": "4",
+        "winner_boat": "Jackal",
+        "second_boat": "Flica",
+        "races": 2,
+        "sweep": false,
+        "angle": "win",
+        "entries": 83,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Monohull Keelboats",
+            "entries": 83,
+            "winner": "Jimmy Jacka"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-19/sources/2024-02-17-mykonos-offshore-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Mykonos Offshore"
+  ],
+  "needs_external": [
+    "2024-02-17-mykonos-offshore"
+  ],
+  "enrichment": {
+    "2024-02-17-mykonos-offshore": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:27:08.366102+00:00"
+}

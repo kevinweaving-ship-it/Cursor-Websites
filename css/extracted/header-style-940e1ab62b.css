@@ -1,0 +1,488 @@
+
+/* -- surgical header lock absolute top (USER REQ: never move, never covered) -- */
+/* -- USER REQ (12px gap): NEVER let anything touch bottom of navy header band.
+      Root / uses 12px gap (hero margin-top:12px → 92 hero.top − 80 header.bottom = 12px).
+      We GUARANTEE identical 12px gap here, attached to the header itself (not dependant
+      on child hero margin-top) so it works on EVERY page that embeds <header class=site-header>.
+      Mechanism: site-header (position:fixed) has a VISUAL LOWER LIMIT at y = header_height.
+      We enforce push-down via body padding-top = EXACTLY (height of header + 12px gap),
+      AND via body::before spacer element (redundant guard so even if padding-top gets
+      clobbered by 3rd party CSS, the spacer row still forces 12px gap below header).
+      + header itself declares margin-bottom:12px !important so if we ever switch
+        site-header back to position:static/relative (flow), the 12px gap stays.
+*/
+body { margin: 0 !important; padding-top: 0 !important; }
+:root { --sa-header-h: 80px; --sa-header-gap: 12px; --sa-header-push: calc(var(--sa-header-h) + var(--sa-header-gap)); }
+.site-header,
+header.site-header,
+header[class*="site-header"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: var(--sa-header-h) !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  z-index: 2147483647 !important;
+  /* 12px gap RULE: margin-bottom ONLY applies IF/WHEN header returns to static/relative flow (future proof).
+      RIGHT NOW header is position:fixed (OUT of document flow) so margin-bottom has no effect on flow.
+      We DO NOT want 12px gap INSIDE the navy band.  Gap must ONLY be below navy band on white bg,
+      so we KILL any inside padding/margin that would inflate the navy rectangle > 80px. */
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  transform: translate3d(0,0,0) !important;
+  will-change: top, transform !important;
+  backface-visibility: hidden !important;
+  contain: layout paint style !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+/* Inner container LOCKED EXACTLY to 80px, no padding.  Logo + auth row centered vertically.
+    This GUARANTEES no "extra navy space inside the header band" above/below logo/buttons —
+    the entire navy rectangle is EXACTLY 80px tall, visual end y=80. */
+.site-header > .container,
+header.site-header > .container,
+.site-header .container,
+header.site-header .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: var(--sa-header-h) !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+}
+.site-header .logo,
+header.site-header .logo {
+  flex: 0 0 auto;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+.site-header .logo img,
+header.site-header .logo img {
+  display: block !important;
+  max-width: 220px !important;
+  width: auto !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+}
+/* PRIMARY push-down: body::before spacer EXACTLY 92px (80 header + 12 gap).
+      NO body padding-top (padding-top + ::before height double-stack = 184px wrong gap).
+      This ::before sits in body flow as FIRST child, pushes EVERYTHING below it 92px,
+      resulting in: next content top = 92, visual header bottom = 80 → gap = 12px.
+      Un-killable (CSS generated content, !important everywhere).
+*/
+body::before {
+  content: '' !important;
+  display: block !important;
+  width: 100% !important;
+  height: var(--sa-header-push) !important;
+  min-height: var(--sa-header-push) !important;
+  max-height: var(--sa-header-push) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  flex: 0 0 var(--sa-header-push) !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  overflow: hidden !important;
+}
+/* REDUNDANT guard #2: the first sibling after <header.site-header> in DOM flow (e.g. main/hero)
+      MUST sit 12px below the header's bottom edge. (Matches root / hero.margin-top:12px exactly.) */
+body > header.site-header + *,
+body > header.site-header + * + * /* covers cases where inline script/style nodes are first children */ {
+  margin-top: 0 !important; /* its own margin-top would ADD to the 12px → double gap; kill it */
+  padding-top: 0 !important;
+}
+/* REDUNDANT guard #3: direct body children — cancel their own top margin/padding (body pushes down enough) */
+body > main,
+body > div,
+body > section,
+body > article,
+body > header ~ * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+/* Also block modal overlays from covering header: any overlay/popup/backdrop must sit below header z-index max */
+[class*="modal" i],
+[class*="overlay" i],
+[class*="popup" i],
+[role="dialog" i],
+#popup, .popup, .modal, .overlay,
+body > div[style*="position: fixed"] {
+  z-index: 2147483646 !important;
+}
+/* Ensure popup Auto Login Yes/No and similar show BELOW header only; not over it */
+[class*="modal" i] > *, .overlay > *, [role="dialog"] { z-index: auto; }
+html, body { overflow-x: hidden !important; }
+main { display: block; }
+
+/* =================== HEADER GOLD MIRROR — MISSING RULES ADDED =================== */
+
+.search-mode-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; min-width: 104px; padding: 0 16px; background: #0b2e57; color: #fff; border-radius: 12px; font-weight: 900; text-decoration: none; white-space: nowrap; box-shadow: 0 1px 0 rgba(15,23,42,.08); box-sizing: border-box; line-height: 1; }
+
+.search-mode-btn:hover { background: #0a3a6c; }
+
+.search-mode-btn.active { background: #0b2e57; box-shadow: 0 0 0 2px rgba(147,197,253,.7), 0 1px 0 rgba(15,23,42,.08); }
+
+.profile-card-body { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 0.25rem 1.25rem; align-items: baseline; font-size: 0.85rem; }
+
+.site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 2147483647 !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-header .logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    padding: 0 16px 0 0 !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+}
+
+.site-header .logo img {
+    display: block !important;
+    max-width: 220px !important;
+    width: auto !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+
+.header-auth {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    min-width: 0;
+    width: auto !important;
+    max-width: 480px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 0 0 0 16px !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+}
+
+.header-user-center {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: stretch !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    translate: none !important;
+}
+
+.header-user-center .user-center-row-name {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 22px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+}
+
+.header-user-center .user-center-row-sas {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 !important;
+    line-height: 18px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: rgba(255,255,255,0.88) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+}
+
+.header-user-center .user-center-row-sas .sas-id-value {
+    font-weight: 600 !important;
+    color: rgba(255,255,255,0.92) !important;
+}
+
+#loggedInStatus {
+    display: none;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    width: auto !important;
+    max-width: 560px !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex: 0 0 auto;
+}
+
+#loginBox {
+    display: none;
+    align-items: flex-end;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.user-info {
+    width: auto !important;
+    min-width: 0;
+    max-width: 420px !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    text-align: right;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex: 0 1 auto;
+}
+
+#loggedInStatus #authBtn {
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    max-width: 100%;
+}
+
+#loginBox #authBtn,
+#authBtn {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100%;
+}
+
+.temp-landing-search-row .search-mode-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center !important;
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    border: 1px solid #1a365d !important;
+    background: #1a365d !important;
+    color: #fff !important;
+}
+
+.temp-landing-search-row > .search-mode-btn {
+    grid-column: 1;
+}
+
+.temp-landing-search-row.is-active .search-mode-btn,
+.temp-landing-search-row .search-mode-btn.active,
+.temp-landing-search-row .search-mode-btn[aria-pressed="true"] {
+    background: #1a365d !important;
+    color: #fff !important;
+    border-color: #1a365d !important;
+    box-shadow: none !important;
+}
+
+.temp-landing-search-row.is-active .search-mode-btn:hover,
+.temp-landing-search-row .search-mode-btn.active:hover,
+.temp-landing-search-row .search-mode-btn[aria-pressed="true"]:hover {
+    background: #24466b !important;
+    color: #fff !important;
+    border-color: #24466b !important;
+}
+
+.temp-landing-search-row:not(.is-active) .search-mode-btn:hover,
+.temp-landing-link-pill:hover {
+    color: #fff !important;
+}
+
+@media (max-width: 767px) {
+    body, html { overflow-x: hidden !important; max-width: 100vw; }
+    .site-header .logo img {
+        max-width: 130px !important;
+    }
+    .header-auth {
+        flex: 1 1 auto !important;
+        max-width: 58% !important;
+        min-width: 0 !important;
+    }
+    #loggedInStatus,
+    #loginBox {
+        max-width: 100% !important;
+        width: 100% !important;
+        gap: 4px !important;
+    }
+    .user-info {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    .user-name,
+    .user-sas-id {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+        font-size: 12px !important;
+        line-height: 1.25 !important;
+        text-align: right !important;
+    }
+    .user-name { font-size: 13px !important; font-weight: 700 !important; }
+    #loggedInStatus #authBtn,
+    #loginBox #authBtn,
+    #authBtn {
+        max-width: 100% !important;
+        width: auto !important;
+        padding: 7px 11px !important;
+        font-size: 12px !important;
+    }
+    .temp-landing-search-stack {
+        --temp-landing-pill-col: 96px;
+    }
+    .temp-landing-link-pills {
+        gap: 0.4rem;
+        margin-bottom: 0.5rem;
+    }
+    .temp-landing-link-pill {
+        padding: 0.42rem 0.72rem;
+        font-size: 0.8rem;
+    }
+    .temp-landing-search-row {
+        gap: 0.4rem;
+    }
+    .temp-landing-regatta-input {
+        height: 34px !important;
+        font-size: 13px;
+    }
+}
+
+header.site-header,
+.site-header {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  width: 100% !important;
+  height: var(--sa-header-h) !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  z-index: 2147483647 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  transform: translate3d(0,0,0) !important;
+  will-change: top, transform !important;
+  backface-visibility: hidden !important;
+  contain: layout paint style !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+body > header.site-header + *,
+body > header.site-header + * + *,
+body > main, body > div, body > section, body > article, body > header ~ * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+

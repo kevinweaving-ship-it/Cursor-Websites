@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-05-20",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-05-20",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-05-20",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "18–19 May 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-05-20",
+      "event_id": "sailing-2024-05-20",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Anton Ellens and Simon Borchert won all 1 races in the Von Klemperer at Henley Midmar, after 1 races in a 10-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were DSR L2S Level 4 - FBYC and Ullman Sails Women’s Series."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-19-von-klemperer-at-hmyc"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "DSR L2S Level 4 - FBYC",
+        "Ullman Sails Women’s Series"
+      ],
+      "weekend": [
+        "2024-05-18",
+        "2024-05-19"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-05-19-von-klemperer-at-hmyc",
+          "name": "Von Klemperer",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-05-19",
+          "end": "2024-05-19",
+          "winner": "Anton Ellens and Simon Borchert",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 10,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open Fleet",
+              "entries": 10,
+              "winner": "Anton Ellens and Simon Borchert"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Von Klemperer",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-20/sources/2024-05-19-von-klemperer-at-hmyc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-05-19-von-klemperer-at-hmyc",
+      "type": "regatta_report",
+      "headline": "Von Klemperer 2024 won by Anton Ellens and Simon Borchert at Henley Midmar - HMYC",
+      "deck": "Von Klemperer @ Henley Midmar Yacht Club · 10 entries",
+      "event_title": "Von Klemperer",
+      "byline": "SailingSA",
+      "kicker": "FLYING 15 / DART 18 / OPTIMIST A / MIRROR  ·  HMYC",
+      "published_at": "2024-05-20",
+      "event_id": "2024-05-19-von-klemperer-at-hmyc",
+      "layout": "photo-led",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Anton Ellens and Simon Borchert swept the Von Klemperer at Henley Midmar Yacht Club, winning all 1 races over 19 May, scoring 1 nett points in a 10-boat Flying 15 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips finished second on 2 nett points, 1 point behind. Richard Wytrykowski finished third on 3 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 10 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-19-von-klemperer-at-hmyc",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Anton Ellens",
+              "Simon Borchert",
+              "HMYC",
+              "3205",
+              "1"
+            ],
+            [
+              "2nd",
+              "Kim Phillips",
+              "",
+              "HMYC",
+              "4665",
+              "2"
+            ],
+            [
+              "3rd",
+              "Richard Wytrykowski",
+              "",
+              "HMYC",
+              "4966",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-20"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-19-von-klemperer-at-hmyc"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-19-von-klemperer-at-hmyc",
+          "title": "Von Klemperer",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-05-19",
+      "end_date": "2024-05-19",
+      "week_fact": {
+        "id": "2024-05-19-von-klemperer-at-hmyc",
+        "name": "Von Klemperer",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-05-19",
+        "end": "2024-05-19",
+        "winner": "Anton Ellens and Simon Borchert",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 10,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open Fleet",
+            "entries": 10,
+            "winner": "Anton Ellens and Simon Borchert"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-20/sources/2024-05-19-von-klemperer-at-hmyc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "DSR L2S Level 4 - FBYC",
+    "Ullman Sails Women’s Series"
+  ],
+  "needs_external": [
+    "2024-05-19-von-klemperer-at-hmyc"
+  ],
+  "enrichment": {
+    "2024-05-19-von-klemperer-at-hmyc": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:04:20.154037+00:00"
+}

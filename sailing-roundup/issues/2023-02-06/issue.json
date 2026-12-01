@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-02-06",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-02-06",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-02-06",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "30–5 February 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-02-06",
+      "event_id": "sailing-2023-02-06",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A points tie settled the 2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays at Hout Bay, where Marc Silberbauer also won the 2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Gimco Regatta RCYC."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+        "https://sailingsa.co.za/regatta/2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Gimco Regatta RCYC"
+      ],
+      "weekend": [
+        "2023-02-04",
+        "2023-02-05"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+          "name": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2023-02-02",
+          "end": "2023-02-02",
+          "winner": "Marc Silberbauer",
+          "status": "final",
+          "tied_first": true,
+          "winner_wins": 4,
+          "winner_nett": "28",
+          "second_nett": "28",
+          "winner_boat": "Stoli",
+          "second_boat": "Hyland Storm",
+          "races": 10,
+          "sweep": false,
+          "angle": "tie",
+          "entries": 37,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 37,
+              "winner": "Marc Silberbauer"
+            }
+          ]
+        },
+        {
+          "id": "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays",
+          "name": "2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2023-02-02",
+          "end": "2023-02-02",
+          "winner": "Marc Silberbauer",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "16",
+          "second_nett": "27",
+          "winner_boat": "Stoli",
+          "second_boat": "Showtime",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 20,
+              "winner": "Marc Silberbauer"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays and 2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-02-06/sources/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+      "type": "regatta_report",
+      "headline": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays taken by Marc Silberbauer after a points tie at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2023-02-06",
+      "event_id": "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+      "layout": "photo-led",
+      "entries": 37,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: Marc Silberbauer; 2nd: David Mills; 3rd: Barrett Jerling.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+          "title": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2023-02-02",
+      "end_date": "2023-02-02",
+      "week_fact": {
+        "id": "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+        "name": "2023 HBYC - Open Hunter 19 - ☀ 22/23 Tuesdays",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2023-02-02",
+        "end": "2023-02-02",
+        "winner": "Marc Silberbauer",
+        "status": "final",
+        "tied_first": true,
+        "winner_wins": 4,
+        "winner_nett": "28",
+        "second_nett": "28",
+        "winner_boat": "Stoli",
+        "second_boat": "Hyland Storm",
+        "races": 10,
+        "sweep": false,
+        "angle": "tie",
+        "entries": 37,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 37,
+            "winner": "Marc Silberbauer"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-02-06/sources/2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      },
+      "report_scope": "brief"
+    },
+    {
+      "id": "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays",
+      "type": "regatta_report",
+      "headline": "2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays dominated by Marc Silberbauer at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2023-02-06",
+      "event_id": "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays",
+      "layout": "split",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: Marc Silberbauer; 2nd: Shaun Sale; 3rd: Michael Clark.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays",
+          "title": "2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2023-02-02",
+      "end_date": "2023-02-02",
+      "week_fact": {
+        "id": "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays",
+        "name": "2023 HBYC - Non Spinnaker Hunter 19 - ☀ 22/23 Tuesdays",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2023-02-02",
+        "end": "2023-02-02",
+        "winner": "Marc Silberbauer",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "16",
+        "second_nett": "27",
+        "winner_boat": "Stoli",
+        "second_boat": "Showtime",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 20,
+            "winner": "Marc Silberbauer"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-02-06/sources/2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "Gimco Regatta RCYC"
+  ],
+  "needs_external": [
+    "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays",
+    "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays"
+  ],
+  "enrichment": {
+    "2023-02-02-hbyc-open-hunter-19-summer-2223-tuesdays": "degraded",
+    "2023-02-02-hbyc-non-spinnaker-hunter-19-summer-2223-tuesdays": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-24T13:00:24.488774+00:00"
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2018-10-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2018-10-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2018-10-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "24–30 September 2018",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2018-10-01",
+      "event_id": "sailing-2018-10-01",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ross Mackinnon and Alex Falcon won the 2018 South African 420 National Champ at Zeekoe Vlei. Philip Baum won the 2018 Cape 31 Season at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-09-24-420-nationals",
+        "https://sailingsa.co.za/regatta/2018-09-30-cape-31-season"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2018-09-29",
+        "2018-09-30"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2018-09-24-420-nationals",
+          "name": "2018 South African 420 National Champ",
+          "class_name": "420",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2018-09-21",
+          "end": "2018-09-24",
+          "winner": "Ross Mackinnon and Alex Falcon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "19",
+          "second_nett": "20",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "win",
+          "entries": 21,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 21,
+              "winner": "Ross Mackinnon and Alex Falcon"
+            }
+          ]
+        },
+        {
+          "id": "2018-09-30-cape-31-season",
+          "name": "2018 Cape 31 Season",
+          "class_name": "Cape 31",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2018-03-01",
+          "end": "2018-09-30",
+          "winner": "Philip Baum",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "29",
+          "second_nett": "33",
+          "winner_boat": "Nemesis",
+          "second_boat": "Scud",
+          "races": 18,
+          "sweep": false,
+          "angle": "win",
+          "entries": 10,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Cape 31",
+              "entries": 10,
+              "winner": "Philip Baum"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2018 South African 420 National Champ and 2018 Cape 31 Season · 2018 505 SAS Class Champ",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2018-10-01/sources/2018-09-24-420-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2018-09-24-420-nationals",
+      "type": "regatta_report",
+      "headline": "2018 South African 420 National Champ won by Ross Mackinnon and Alex Falcon at Zeekoe Vlei - ZVYC",
+      "deck": "2018 South African 420 National Champ @ Zeekoe Vlei Yacht Club · 21 entries",
+      "event_title": "2018 South African 420 National Champ",
+      "byline": "SailingSA",
+      "kicker": "420  ·  ZVYC",
+      "published_at": "2018-10-01",
+      "event_id": "2018-09-24-420-nationals",
+      "layout": "photo-led",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ross Mackinnon and Alex Falcon won the 2018 South African 420 National Champ at Zeekoe Vlei Yacht Club over 21–24 September, scoring 19 nett points across 10 races in a 21-boat 420 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Duane Petersen and Fayaad Shaik finished second on 20 nett points, 1 point behind. Howard Leoto and Lance Curtis finished third on 26 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2018-09-24-420-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ross Mackinnon",
+              "Alex Falcon",
+              "ZVYC",
+              "",
+              "19"
+            ],
+            [
+              "2nd",
+              "Duane Petersen",
+              "Fayaad Shaik",
+              "",
+              "",
+              "20"
+            ],
+            [
+              "3rd",
+              "Howard Leoto",
+              "Lance Curtis",
+              "RNYC",
+              "",
+              "26"
+            ]
+          ],
+          "as_of": "2018-10-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-09-24-420-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2018-09-24-420-nationals",
+          "title": "2018 South African 420 National Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ZVYC",
+      "class_name": "420",
+      "start_date": "2018-09-21",
+      "end_date": "2018-09-24",
+      "week_fact": {
+        "id": "2018-09-24-420-nationals",
+        "name": "2018 South African 420 National Champ",
+        "class_name": "420",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2018-09-21",
+        "end": "2018-09-24",
+        "winner": "Ross Mackinnon and Alex Falcon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "19",
+        "second_nett": "20",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "win",
+        "entries": 21,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 21,
+            "winner": "Ross Mackinnon and Alex Falcon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2018-10-01/sources/2018-09-24-420-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2018-09-30-cape-31-season",
+      "type": "regatta_report",
+      "headline": "2018 Cape 31 Season won by Philip Baum at Royal Cape - RCYC",
+      "deck": "2018 Cape 31 Season @ Royal Cape Yacht Club · 10 entries",
+      "event_title": "2018 Cape 31 Season",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31  ·  RCYC",
+      "published_at": "2018-10-01",
+      "event_id": "2018-09-30-cape-31-season",
+      "layout": "split",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Philip Baum won the 2018 Cape 31 Season at Royal Cape Yacht Club over 1 March–30 September, scoring 29 nett points across 18 races in a 10-boat Cape 31 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Luke Scott and Greg Davis finished second on 33 nett points, 4 points behind. Gerry Hegie finished third on 38 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2018-09-30-cape-31-season",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Philip Baum",
+              "RCYC",
+              "006",
+              "29"
+            ],
+            [
+              "2nd",
+              "Luke Scott",
+              "UNK",
+              "007",
+              "33"
+            ],
+            [
+              "3rd",
+              "Gerry Hegie",
+              "",
+              "009",
+              "38"
+            ]
+          ],
+          "as_of": "2018-10-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-09-30-cape-31-season"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2018-09-30-cape-31-season",
+          "title": "2018 Cape 31 Season",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RCYC",
+      "class_name": "Cape 31",
+      "start_date": "2018-03-01",
+      "end_date": "2018-09-30",
+      "week_fact": {
+        "id": "2018-09-30-cape-31-season",
+        "name": "2018 Cape 31 Season",
+        "class_name": "Cape 31",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2018-03-01",
+        "end": "2018-09-30",
+        "winner": "Philip Baum",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "29",
+        "second_nett": "33",
+        "winner_boat": "Nemesis",
+        "second_boat": "Scud",
+        "races": 18,
+        "sweep": false,
+        "angle": "win",
+        "entries": 10,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Cape 31",
+            "entries": 10,
+            "winner": "Philip Baum"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2018-10-01/sources/2018-09-30-cape-31-season-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2018-09-24-420-nationals",
+    "2018-09-30-cape-31-season"
+  ],
+  "enrichment": {
+    "2018-09-24-420-nationals": "ok",
+    "2018-09-30-cape-31-season": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2018-09-24-505-sas-class-championship",
+      "title": "2018 505 SAS Class Champ",
+      "club": "Victoria Lake Club",
+      "text": "1st: Peter Funke and Thomas Funke; 2nd: Alexander Ham and Jonathan Ham; 3rd: Kyle Klaas and Robert Von Gruenewaldt.",
+      "url": "https://sailingsa.co.za/regatta/2018-09-24-505-sas-class-championship",
+      "as_of": "2018-09-24",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-09-24-505-sas-class-championship"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T13:18:59.952127+00:00"
+}

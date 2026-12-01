@@ -1,0 +1,1018 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-05-27",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-05-27",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-05-27",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "20–26 May 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-05-27",
+      "event_id": "sailing-2024-05-27",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2024-05-25-ullman-sails-womens-series-1-hero.jpg",
+        "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+        "caption": "Ullman Sails Women's Series 2024, Day 1.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2024-05-25-ullman-sails-womens-series-1"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nigel Milln won the Line Honours fleet at the Vasco da Gama Ocean Race at Royal Natal. Kai Leslie and Thomas Geh won all 1 races in the Azalea Trophy at Henley Midmar. Alex Schon, Marc Hiles, Allyssa Van Rensburg and Jarred Du Plessis won the Stadt Gauteng Champs at Aeolians, while Hors d Oeuvre and Linda Raubenheimer led the Spin fleet in the provisional Ullman Sails Women's Series — Day 1 standings at Royal Cape."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2024 Ullman Sails Women's Series — Day 1."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1",
+        "https://sailingsa.co.za/regatta/2024-05-24-vasco",
+        "https://sailingsa.co.za/regatta/2024-05-26-stadt-23-gauteng-regionals",
+        "https://sailingsa.co.za/regatta/2024-05-26-azalea-at-hmyc"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2024 Ullman Sails Women's Series — Day 1"
+      ],
+      "weekend": [
+        "2024-05-25",
+        "2024-05-26"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-05-25-ullman-sails-womens-series-1",
+          "name": "Ullman Sails Women's Series — Day 1",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-05-25",
+          "end": "2024-05-25",
+          "winner": "Hors d Oeuvre",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "Hors d Oeuvre",
+          "second_boat": "B&G",
+          "races": 1,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 50,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Spin",
+              "entries": 32,
+              "winner": "Hors d Oeuvre and Linda Raubenheimer"
+            },
+            {
+              "fleet": "Non Spin",
+              "entries": 16,
+              "winner": "Cape Dancer and Barbara Heye"
+            },
+            {
+              "fleet": "Non ORC",
+              "entries": 2,
+              "winner": "Celine and Fran Teagle"
+            }
+          ]
+        },
+        {
+          "id": "2024-05-24-vasco",
+          "name": "Vasco da Gama Ocean Race",
+          "class_name": "",
+          "venue": "Royal Natal Yacht Club",
+          "short_venue": "Royal Natal",
+          "club": "RNYC",
+          "start": "2024-05-19",
+          "end": "2024-05-24",
+          "winner": "Nigel Milln",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "CFM II",
+          "second_boat": "Astral",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 22,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Line Honours",
+              "entries": 11,
+              "winner": "Nigel Milln"
+            },
+            {
+              "fleet": "ORC DH",
+              "entries": 3,
+              "winner": "Astral and Elmans Van Wyk"
+            },
+            {
+              "fleet": "ORC Division",
+              "entries": 8,
+              "winner": "Bellatrix and Gregg Hurter"
+            }
+          ]
+        },
+        {
+          "id": "2024-05-26-stadt-23-gauteng-regionals",
+          "name": "Stadt Gauteng Champs",
+          "class_name": "Stadt 23",
+          "venue": "Aeolians Yacht Club",
+          "short_venue": "Aeolians",
+          "club": "AYC",
+          "start": "2024-05-25",
+          "end": "2024-05-26",
+          "winner": "Alex Schon, Marc Hiles, Allyssa Van Rensburg and Jarred Du Plessis",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "6",
+          "second_nett": "9",
+          "winner_boat": "Mean Machine",
+          "second_boat": "Rainbow Rider",
+          "races": 6,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Stadt 23",
+              "entries": 12,
+              "winner": "Alex Schon and Marc Hiles, Allyssa Van Rensburg, Jarred Du Plessis"
+            }
+          ]
+        },
+        {
+          "id": "2024-05-26-azalea-at-hmyc",
+          "name": "Azalea Trophy",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-05-26",
+          "end": "2024-05-26",
+          "winner": "Kai Leslie and Thomas Geh",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 7,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open Fleet",
+              "entries": 7,
+              "winner": "Kai Leslie and Thomas Geh"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Ullman Sails Women's Series — Day 1, Vasco da Gama Ocean Race, Stadt Gauteng Champs and Azalea Trophy"
+    },
+    {
+      "id": "2024-05-25-ullman-sails-womens-series-1",
+      "type": "regatta_report",
+      "headline": "Ullman Sails Women's Series — Day 1 2024: provisional fleet leaders at Royal Cape - RCYC",
+      "deck": "Ullman Sails Women's Series — Day 1 @ Royal Cape Yacht Club",
+      "event_title": "Ullman Sails Women's Series — Day 1",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31 / MONO CLASS B / MIURA / RCOD (MOD) / L26 / FIRST 44.7 / PACER 27 / SIMONIS 35 / HOLIDAY 23 / JPK 1010 / FAST 42 / FARR 38 / MUMM 36 / J-120  ·  RCYC",
+      "published_at": "2024-05-27",
+      "event_id": "2024-05-25-ullman-sails-womens-series-1",
+      "layout": "photo-led",
+      "entries": 50,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-05-25-ullman-sails-womens-series-1-hero.jpg",
+        "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+        "caption": "Ullman Sails Women's Series 2024, Day 1.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-05-25-ullman-sails-womens-series-1-hero.jpg",
+          "alt": "Ullman Sails Women's Series 2024, Day 1",
+          "caption": "Ullman Sails Women's Series 2024, Day 1.",
+          "credit": "rcyc.co.za",
+          "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+          "rights_status": "source_attributed",
+          "content_hash": "a826388887dc9fdf387bf52ce1518fa4cb1ec48513f286ab7453d581714c8fb1",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9604809343120051,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9604809343120051,
+            "visible_text": "STRE WALLBANGER TheULLMANSAILS WOMENS SERIES"
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-05-25-ullman-sails-womens-series-1",
+          "source_identity_label": "Ullman Sails Women's Series 2024, Day 1",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Ullman Sails Women's Series — Day 1 at Royal Cape Yacht Club brought together 50 entries across Spin, Non Spin and Non ORC. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Spin · 32 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hors d Oeuvre led the provisional standings on 1 nett points. B&G was first on 1 nett points. Nitro Pink was second on 2 nett points. Hors d Oeuvre was second on 2 nett points. Nemesis was third on 3 nett points. Escape was third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hors d Oeuvre",
+              "Linda Raubenheimer",
+              "",
+              "VYC",
+              "044",
+              "1"
+            ],
+            [
+              "1st",
+              "B&G",
+              "Anika Mtyelwa",
+              "",
+              "RCYC",
+              "007",
+              "1"
+            ],
+            [
+              "2nd",
+              "Nitro Pink",
+              "Dale Rae",
+              "",
+              "HYC",
+              "011",
+              "2"
+            ],
+            [
+              "2nd",
+              "Hors d Oeuvre",
+              "Linda Raubenheimer",
+              "",
+              "VYC",
+              "044",
+              "2"
+            ],
+            [
+              "3rd",
+              "Nemesis",
+              "Jemima Baum",
+              "",
+              "RCYC",
+              "31006",
+              "3"
+            ],
+            [
+              "3rd",
+              "Escape",
+              "Nesia Khonza",
+              "",
+              "MAC",
+              "043",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        },
+        {
+          "type": "heading",
+          "text": "Non Spin · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cape Dancer led the provisional standings on 1 nett points. Iechyd Da was first on 1 nett points. JML was second on 2 nett points. JML was second on 2 nett points. Ray of Light was third on 3 nett points. Unique was third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Cape Dancer",
+              "Barbara Heye",
+              "",
+              "RCYC",
+              "4482",
+              "1"
+            ],
+            [
+              "1st",
+              "Iechyd Da",
+              "Betty Brown",
+              "",
+              "",
+              "797",
+              "1"
+            ],
+            [
+              "2nd",
+              "JML",
+              "Yolanda Mayekiso",
+              "",
+              "IZI",
+              "048",
+              "2"
+            ],
+            [
+              "2nd",
+              "JML",
+              "Yolanda Mayekiso",
+              "",
+              "IZI",
+              "048",
+              "2"
+            ],
+            [
+              "3rd",
+              "Ray of Light",
+              "Heidrun Kavanagh",
+              "",
+              "",
+              "84",
+              "3"
+            ],
+            [
+              "3rd",
+              "Unique",
+              "Kayla Butler",
+              "",
+              "",
+              "4406",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        },
+        {
+          "type": "heading",
+          "text": "Non ORC · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Celine led the provisional standings on 1 nett points. Celine was first on 1 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Celine",
+              "Fran Teagle",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "1st",
+              "Celine",
+              "Fran Teagle",
+              "",
+              "",
+              "1"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-25-ullman-sails-womens-series-1",
+          "title": "Ullman Sails Women's Series — Day 1",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-05-25",
+      "end_date": "2024-05-25",
+      "week_fact": {
+        "id": "2024-05-25-ullman-sails-womens-series-1",
+        "name": "Ullman Sails Women's Series — Day 1",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-05-25",
+        "end": "2024-05-25",
+        "winner": "Hors d Oeuvre",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "Hors d Oeuvre",
+        "second_boat": "B&G",
+        "races": 1,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 50,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Spin",
+            "entries": 32,
+            "winner": "Hors d Oeuvre and Linda Raubenheimer"
+          },
+          {
+            "fleet": "Non Spin",
+            "entries": 16,
+            "winner": "Cape Dancer and Barbara Heye"
+          },
+          {
+            "fleet": "Non ORC",
+            "entries": 2,
+            "winner": "Celine and Fran Teagle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2024-05-24-vasco",
+      "type": "regatta_report",
+      "headline": "Vasco da Gama Ocean Race 2024: fleet honours at Royal Natal - RNYC",
+      "deck": "Vasco da Gama Ocean Race @ Royal Natal Yacht Club",
+      "event_title": "Vasco da Gama Ocean Race",
+      "byline": "SailingSA",
+      "kicker": "MAT 1180 / OPEN / FARR 40 / ELAN 434 IMPRESSION / LAVRANOS 34 / SIMONIS 35  ·  RNYC",
+      "published_at": "2024-05-27",
+      "event_id": "2024-05-24-vasco",
+      "layout": "split",
+      "entries": 22,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Vasco da Gama Ocean Race at Royal Natal Yacht Club brought together 22 entries across Line Honours, ORC DH and ORC Division."
+        },
+        {
+          "type": "heading",
+          "text": "Line Honours · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nigel Milln won the Line Honours fleet on 1 nett points. Gregg Hurter finished second on 2 nett points. John Tudehope finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-24-vasco",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nigel Milln",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "2nd",
+              "Gregg Hurter",
+              "",
+              "",
+              "",
+              "2"
+            ],
+            [
+              "3rd",
+              "John Tudehope",
+              "",
+              "",
+              "",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        },
+        {
+          "type": "heading",
+          "text": "ORC DH · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Astral won the ORC DH fleet on 1 nett points. Regardless 2 finished second on 2 nett points. Magic I finished third on 4 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-24-vasco",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Astral",
+              "Elmans Van Wyk",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "2nd",
+              "Regardless 2",
+              "Neville Bransby",
+              "RNYC",
+              "",
+              "2"
+            ],
+            [
+              "3rd",
+              "Magic I",
+              "Peter Channing",
+              "",
+              "",
+              "4"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        },
+        {
+          "type": "heading",
+          "text": "ORC Division · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bellatrix won the ORC Division fleet on 1 nett points. Adios finished second on 2 nett points. Aquavit finished third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-24-vasco",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Bellatrix",
+              "Gregg Hurter",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "2nd",
+              "Adios",
+              "John Tudehope",
+              "",
+              "",
+              "",
+              "2"
+            ],
+            [
+              "3rd",
+              "Aquavit",
+              "Brendon Walsh",
+              "",
+              "",
+              "",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-24-vasco"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-24-vasco",
+          "title": "Vasco da Gama Ocean Race",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RNYC",
+      "class_name": "",
+      "start_date": "2024-05-19",
+      "end_date": "2024-05-24",
+      "week_fact": {
+        "id": "2024-05-24-vasco",
+        "name": "Vasco da Gama Ocean Race",
+        "class_name": "",
+        "venue": "Royal Natal Yacht Club",
+        "short_venue": "Royal Natal",
+        "club": "RNYC",
+        "start": "2024-05-19",
+        "end": "2024-05-24",
+        "winner": "Nigel Milln",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "CFM II",
+        "second_boat": "Astral",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 22,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Line Honours",
+            "entries": 11,
+            "winner": "Nigel Milln"
+          },
+          {
+            "fleet": "ORC DH",
+            "entries": 3,
+            "winner": "Astral and Elmans Van Wyk"
+          },
+          {
+            "fleet": "ORC Division",
+            "entries": 8,
+            "winner": "Bellatrix and Gregg Hurter"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-27/sources/2024-05-24-vasco-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-05-26-stadt-23-gauteng-regionals",
+      "type": "regatta_report",
+      "headline": "Stadt Gauteng Champs 2024 dominated by Alex Schon, Marc Hiles, Allyssa Van Rensburg and Jarred Du Plessis at Aeolians - AYC",
+      "deck": "Stadt Gauteng Champs @ Aeolians Yacht Club · 12 entries",
+      "event_title": "Stadt Gauteng Champs",
+      "byline": "SailingSA",
+      "kicker": "STADT 23  ·  AYC",
+      "published_at": "2024-05-27",
+      "event_id": "2024-05-26-stadt-23-gauteng-regionals",
+      "layout": "classic",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Alex Schon, Marc Hiles, Allyssa Van Rensburg and Jarred Du Plessis dominated the Stadt Gauteng Champs at Aeolians Yacht Club over 25–26 May, scoring 6 nett points across 6 races in a 12-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Robin Paterson, Barry Gurnell and Charles Wallendorf finished second on 9 nett points, 3 points behind. Michael Robinson, Hans Mantz, CarreyAnn Boshoff and Shanette Tiquin finished third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-26-stadt-23-gauteng-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alex Schon",
+              "Marc Hiles, Allyssa Van Rensburg, Jarred Du Plessis",
+              "LDYC",
+              "70",
+              "6"
+            ],
+            [
+              "2nd",
+              "Robin Paterson",
+              "Barry Gurnell, Charles Wallendorf",
+              "TYC",
+              "9",
+              "9"
+            ],
+            [
+              "3rd",
+              "Michael Robinson",
+              "Hans Mantz, CarreyAnn Boshoff, Shanette Tiquin",
+              "BYC",
+              "53",
+              "14"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-26-stadt-23-gauteng-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-26-stadt-23-gauteng-regionals",
+          "title": "Stadt Gauteng Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "AYC",
+      "class_name": "Stadt 23",
+      "start_date": "2024-05-25",
+      "end_date": "2024-05-26",
+      "week_fact": {
+        "id": "2024-05-26-stadt-23-gauteng-regionals",
+        "name": "Stadt Gauteng Champs",
+        "class_name": "Stadt 23",
+        "venue": "Aeolians Yacht Club",
+        "short_venue": "Aeolians",
+        "club": "AYC",
+        "start": "2024-05-25",
+        "end": "2024-05-26",
+        "winner": "Alex Schon, Marc Hiles, Allyssa Van Rensburg and Jarred Du Plessis",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "6",
+        "second_nett": "9",
+        "winner_boat": "Mean Machine",
+        "second_boat": "Rainbow Rider",
+        "races": 6,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Stadt 23",
+            "entries": 12,
+            "winner": "Alex Schon and Marc Hiles, Allyssa Van Rensburg, Jarred Du Plessis"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-27/sources/2024-05-26-stadt-23-gauteng-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-05-26-azalea-at-hmyc",
+      "type": "regatta_report",
+      "headline": "Azalea Trophy 2024 won by Kai Leslie and Thomas Geh at Henley Midmar - HMYC",
+      "deck": "Azalea Trophy @ Henley Midmar Yacht Club · 7 entries",
+      "event_title": "Azalea Trophy",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19 / DART 18 / HOBIE TIGER / JAZ 30  ·  HMYC",
+      "published_at": "2024-05-27",
+      "event_id": "2024-05-26-azalea-at-hmyc",
+      "layout": "compact",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kai Leslie and Thomas Geh swept the Azalea Trophy at Henley Midmar Yacht Club, winning all 1 races over 26 May, scoring 1 nett points in a 7-boat Hunter 19 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tony Cockerill and Kevin Kirkman finished second on 2 nett points, 1 point behind. Lorrian Wells and James Voortman finished third on 3 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 7 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-26-azalea-at-hmyc",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kai Leslie",
+              "Thomas Geh",
+              "HMYC",
+              "2018",
+              "1"
+            ],
+            [
+              "2nd",
+              "Tony Cockerill",
+              "Kevin Kirkman",
+              "HMYC",
+              "2019",
+              "2"
+            ],
+            [
+              "3rd",
+              "Lorrian Wells",
+              "James Voortman",
+              "HMYC",
+              "520",
+              "3"
+            ]
+          ],
+          "as_of": "2024-05-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-26-azalea-at-hmyc"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-26-azalea-at-hmyc",
+          "title": "Azalea Trophy",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-05-26",
+      "end_date": "2024-05-26",
+      "week_fact": {
+        "id": "2024-05-26-azalea-at-hmyc",
+        "name": "Azalea Trophy",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-05-26",
+        "end": "2024-05-26",
+        "winner": "Kai Leslie and Thomas Geh",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 7,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open Fleet",
+            "entries": 7,
+            "winner": "Kai Leslie and Thomas Geh"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-27/sources/2024-05-26-azalea-at-hmyc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2024 Ullman Sails Women's Series — Day 1"
+  ],
+  "needs_external": [
+    "2024-05-25-ullman-sails-womens-series-1",
+    "2024-05-24-vasco",
+    "2024-05-26-stadt-23-gauteng-regionals",
+    "2024-05-26-azalea-at-hmyc"
+  ],
+  "enrichment": {
+    "2024-05-25-ullman-sails-womens-series-1": "degraded",
+    "2024-05-24-vasco": "degraded",
+    "2024-05-26-stadt-23-gauteng-regionals": "degraded",
+    "2024-05-26-azalea-at-hmyc": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:04:51.858234+00:00"
+}

@@ -1,0 +1,1019 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-10-30",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-10-30",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-10-30",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "28–29 October 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-10-30",
+      "event_id": "sailing-2023-10-30",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay won the Ilca 7 fleet at the 2023 Boskop Open Regatta at Boskop. Liam Gunning and Jennifer Goodyer won the 2023 Hobie 16 Gauteng Provincials at Stillbaai. Thomas Slater led the Dabchick fleet in the provisional 2023 Southern Charters Cape Classic standings at Zeekoe Vlei, while Josh Pretorius led the provisional 2023 Optimist KZN Regional Champ standings at Henley Midmar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Boskop Yacht Club - Boskop Open Regatta 2023, Henley Midmar Yacht Club - 2023 OPTIMIST KZN REGIONAL CHAMPIONSHIPS, ZVYC Southern Charter Cape Classic Regatta 2023 and Zeekoe Vlei Yacht Club - ZVYC Southern Charter Cape Classic Regatta 2023."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+        "https://sailingsa.co.za/regatta/2023-10-29-optimist-kzn-regional-championship",
+        "https://sailingsa.co.za/regatta/2023-10-29-boskop-open-regatta",
+        "https://sailingsa.co.za/regatta/2023-10-29-hobie-16-gauteng-provincials"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Boskop Yacht Club - Boskop Open Regatta 2023",
+        "Henley Midmar Yacht Club - 2023 OPTIMIST KZN REGIONAL CHAMPIONSHIPS",
+        "ZVYC Southern Charter Cape Classic Regatta 2023",
+        "Zeekoe Vlei Yacht Club - ZVYC Southern Charter Cape Classic Regatta 2023"
+      ],
+      "weekend": [
+        "2023-10-28",
+        "2023-10-29"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-10-29-zvyc-southern-charter-cape-classic",
+          "name": "2023 Southern Charters Cape Classic",
+          "class_name": "",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2023-10-28",
+          "end": "2023-10-29",
+          "winner": "Thomas Slater",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 34,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 7,
+              "winner": "Thomas Slater"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 6,
+              "winner": "Isabella Keytel"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 5,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Open",
+              "entries": 7,
+              "winner": "Jemayne Wolmarans and Luciano Almano"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 5,
+              "winner": "Joshua Keytel"
+            }
+          ]
+        },
+        {
+          "id": "2023-10-29-optimist-kzn-regional-championship",
+          "name": "2023 Optimist KZN Regional Champ",
+          "class_name": "Optimist A",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2023-10-28",
+          "end": "2023-10-29",
+          "winner": "Josh Pretorius",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "9",
+          "second_nett": "14",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 13,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Optimist A",
+              "entries": 13,
+              "winner": "Josh Pretorius"
+            }
+          ]
+        },
+        {
+          "id": "2023-10-29-boskop-open-regatta",
+          "name": "2023 Boskop Open Regatta",
+          "class_name": "",
+          "venue": "Boskop Yacht Club",
+          "short_venue": "Boskop",
+          "club": "BYC",
+          "start": "2023-10-28",
+          "end": "2023-10-29",
+          "winner": "Gerhard Van Niekerk and Adriaan Rontgen",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "7",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 9,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 10,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Cat",
+              "entries": 3,
+              "winner": "Gerhard Van Niekerk and Adriaan Rontgen"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 7,
+              "winner": "Leon de Raay"
+            }
+          ]
+        },
+        {
+          "id": "2023-10-29-hobie-16-gauteng-provincials",
+          "name": "2023 Hobie 16 Gauteng Provincials",
+          "class_name": "Hobie 16",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2023-10-28",
+          "end": "2023-10-29",
+          "winner": "Liam Gunning and Jennifer Goodyer",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "3",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 2,
+          "sweep": false,
+          "angle": "win",
+          "entries": 7,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 7,
+              "winner": "Liam Gunning and Jennifer Goodyer"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Southern Charters Cape Classic, 2023 Optimist KZN Regional Champ, 2023 Boskop Open Regatta and 2023 Hobie 16 Gauteng Provincials",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-30/sources/2023-10-29-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-29-zvyc-southern-charter-cape-classic",
+      "type": "regatta_report",
+      "headline": "2023 Southern Charters Cape Classic: provisional fleet leaders at Zeekoe Vlei - ZVYC",
+      "deck": "2023 Southern Charters Cape Classic @ Zeekoe Vlei Yacht Club",
+      "event_title": "2023 Southern Charters Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / ILCA 4 / ILCA 7 / 420 / OPTIMIST A / OPTIMIST B / EXTRA / MIRROR / SONNET  ·  ZVYC",
+      "published_at": "2023-10-30",
+      "event_id": "2023-10-29-zvyc-southern-charter-cape-classic",
+      "layout": "photo-led",
+      "entries": 34,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Southern Charters Cape Classic at Zeekoe Vlei Yacht Club brought together 34 entries across Dabchick, ILCA 4, Ilca 7, Open, Optimist A and Optimist B. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thomas Slater led the provisional standings on 1 nett points. Patrick Kessel was second on 2 nett points. Jack Cumming was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Thomas Slater",
+              "ZVYC",
+              "3439",
+              "1"
+            ],
+            [
+              "2nd",
+              "Patrick Kessel",
+              "MAC",
+              "3436",
+              "2"
+            ],
+            [
+              "3rd",
+              "Jack Cumming",
+              "ZVYC",
+              "3454",
+              "3"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Isabella Keytel led the provisional standings on 1 nett points. Blake Madel was second on 2 nett points. Olivia Purchase was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Isabella Keytel",
+              "ZVYC",
+              "158285",
+              "1"
+            ],
+            [
+              "2nd",
+              "Blake Madel",
+              "ZVYC",
+              "106",
+              "2"
+            ],
+            [
+              "3rd",
+              "Olivia Purchase",
+              "MAC",
+              "165594",
+              "3"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel led the provisional standings on 1 nett points. Peter Wilson was second on 2 nett points. Ralph Thomas was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "208177",
+              "1"
+            ],
+            [
+              "2nd",
+              "Peter Wilson",
+              "ZVYC",
+              "214130",
+              "2"
+            ],
+            [
+              "3rd",
+              "Ralph Thomas",
+              "ZVYC",
+              "158278",
+              "3"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jemayne Wolmarans and Luciano Almano led the provisional standings on 1 nett points. Luke De Villiers was second on 2 nett points. Lance Curtis and Irfaan Boys was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jemayne Wolmarans",
+              "Luciano Almano",
+              "ZVYC",
+              "3",
+              "1"
+            ],
+            [
+              "2nd",
+              "Luke De Villiers",
+              "",
+              "GLYC",
+              "862",
+              "2"
+            ],
+            [
+              "3rd",
+              "Lance Curtis",
+              "Irfaan Boys",
+              "ZVYC",
+              "54808",
+              "3"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the provisional standings on 1 nett points. Scarlet Celliers was second on 2 nett points. Oliver Steenkamp was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "1"
+            ],
+            [
+              "2nd",
+              "Scarlet Celliers",
+              "ZVYC",
+              "1384",
+              "2"
+            ],
+            [
+              "3rd",
+              "Oliver Steenkamp",
+              "ZVYC",
+              "1433",
+              "3"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Optimist B fleet listed 4 entries. All published race scores were DNC, DNS; no finishes were recorded."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean van Aswegen",
+              "ZVYC",
+              "1379",
+              "5"
+            ],
+            [
+              "1st",
+              "Finn Steenkamp",
+              "ZVYC",
+              "1488",
+              "5"
+            ],
+            [
+              "1st",
+              "Thomas Jarmolowicz",
+              "ZVYC",
+              "1432",
+              "5"
+            ],
+            [
+              "1st",
+              "Blake Lucas",
+              "ZVYC",
+              "1370",
+              "5"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-29-zvyc-southern-charter-cape-classic",
+          "title": "2023 Southern Charters Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2023-10-28",
+      "end_date": "2023-10-29",
+      "week_fact": {
+        "id": "2023-10-29-zvyc-southern-charter-cape-classic",
+        "name": "2023 Southern Charters Cape Classic",
+        "class_name": "",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2023-10-28",
+        "end": "2023-10-29",
+        "winner": "Thomas Slater",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 34,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 7,
+            "winner": "Thomas Slater"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 6,
+            "winner": "Isabella Keytel"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 5,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Open",
+            "entries": 7,
+            "winner": "Jemayne Wolmarans and Luciano Almano"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 5,
+            "winner": "Joshua Keytel"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-30/sources/2023-10-29-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-29-optimist-kzn-regional-championship",
+      "type": "regatta_report",
+      "headline": "2023 Optimist KZN Regional Champ: Josh Pretorius first in the provisional standings at Henley Midmar - HMYC",
+      "deck": "2023 Optimist KZN Regional Champ @ Henley Midmar Yacht Club · 13 entries",
+      "event_title": "2023 Optimist KZN Regional Champ",
+      "byline": "SailingSA",
+      "kicker": "OPTIMIST A  ·  HMYC",
+      "published_at": "2023-10-30",
+      "event_id": "2023-10-29-optimist-kzn-regional-championship",
+      "layout": "split",
+      "entries": 13,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Josh Pretorius finished first in the published 2023 Optimist KZN Regional Champ standings at Henley Midmar Yacht Club over 28–29 October, scoring 9 nett points across 8 races in a 13-boat Optimist A fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cailee Pretorius finished second on 14 nett points, 5 points behind. Taylor Pretorius finished third on 22 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-optimist-kzn-regional-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Josh Pretorius",
+              "HMYC",
+              "1381",
+              "9"
+            ],
+            [
+              "2nd",
+              "Cailee Pretorius",
+              "HMYC",
+              "1410",
+              "14"
+            ],
+            [
+              "3rd",
+              "Taylor Pretorius",
+              "HMYC",
+              "1166",
+              "22"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-29-optimist-kzn-regional-championship"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-29-optimist-kzn-regional-championship",
+          "title": "2023 Optimist KZN Regional Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "Optimist A",
+      "start_date": "2023-10-28",
+      "end_date": "2023-10-29",
+      "week_fact": {
+        "id": "2023-10-29-optimist-kzn-regional-championship",
+        "name": "2023 Optimist KZN Regional Champ",
+        "class_name": "Optimist A",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2023-10-28",
+        "end": "2023-10-29",
+        "winner": "Josh Pretorius",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "9",
+        "second_nett": "14",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 13,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Optimist A",
+            "entries": 13,
+            "winner": "Josh Pretorius"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-30/sources/2023-10-29-optimist-kzn-regional-championship-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-29-boskop-open-regatta",
+      "type": "regatta_report",
+      "headline": "2023 Boskop Open Regatta: fleet honours at Boskop - BYC",
+      "deck": "2023 Boskop Open Regatta @ Boskop Yacht Club",
+      "event_title": "2023 Boskop Open Regatta",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / ILCA 7 / DART 18 / SPRINT  ·  BYC",
+      "published_at": "2023-10-30",
+      "event_id": "2023-10-29-boskop-open-regatta",
+      "layout": "classic",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Boskop Open Regatta at Boskop Yacht Club brought together 10 entries across Cat and Ilca 7."
+        },
+        {
+          "type": "heading",
+          "text": "Cat · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gerhard Van Niekerk and Adriaan Rontgen won the Cat fleet on 7 nett points. Dries Pretorius and Christiaan Lazare finished second on 16 nett points. Rory Hay finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-boskop-open-regatta",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Gerhard Van Niekerk",
+              "Adriaan Rontgen",
+              "BYC",
+              "190300",
+              "7"
+            ],
+            [
+              "2nd",
+              "Dries Pretorius",
+              "Christiaan Lazare",
+              "",
+              "5399",
+              "16"
+            ],
+            [
+              "3rd",
+              "Rory Hay",
+              "",
+              "",
+              "2011",
+              "19"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay won the Ilca 7 fleet on 7 nett points. Hans Mantz finished second on 14 nett points. Roger Rivas finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-boskop-open-regatta",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Leon de Raay",
+              "PSC",
+              "214131",
+              "7"
+            ],
+            [
+              "2nd",
+              "Hans Mantz",
+              "BYC",
+              "162531",
+              "14"
+            ],
+            [
+              "3rd",
+              "Roger Rivas",
+              "PSC",
+              "160096",
+              "17"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-29-boskop-open-regatta"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-29-boskop-open-regatta",
+          "title": "2023 Boskop Open Regatta",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "BYC",
+      "class_name": "",
+      "start_date": "2023-10-28",
+      "end_date": "2023-10-29",
+      "week_fact": {
+        "id": "2023-10-29-boskop-open-regatta",
+        "name": "2023 Boskop Open Regatta",
+        "class_name": "",
+        "venue": "Boskop Yacht Club",
+        "short_venue": "Boskop",
+        "club": "BYC",
+        "start": "2023-10-28",
+        "end": "2023-10-29",
+        "winner": "Gerhard Van Niekerk and Adriaan Rontgen",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "7",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 9,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 10,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Cat",
+            "entries": 3,
+            "winner": "Gerhard Van Niekerk and Adriaan Rontgen"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 7,
+            "winner": "Leon de Raay"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-30/sources/2023-10-29-boskop-open-regatta-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-29-hobie-16-gauteng-provincials",
+      "type": "regatta_report",
+      "headline": "2023 Hobie 16 Gauteng Provincials won by Liam Gunning and Jennifer Goodyer at Stillbaai - SYC",
+      "deck": "2023 Hobie 16 Gauteng Provincials @ Stillbaai Yacht Club · 7 entries",
+      "event_title": "2023 Hobie 16 Gauteng Provincials",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  SYC",
+      "published_at": "2023-10-30",
+      "event_id": "2023-10-29-hobie-16-gauteng-provincials",
+      "layout": "compact",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Liam Gunning and Jennifer Goodyer won the 2023 Hobie 16 Gauteng Provincials at Stillbaai Yacht Club over 28–29 October, scoring 3 nett points across 2 races in a 7-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stephanie Goodyer and Ciara Neumann finished second on 4 nett points, 1 point behind. Mark Wijtenburg and Michaela Robinson finished third on 5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-29-hobie-16-gauteng-provincials",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Liam Gunning",
+              "Jennifer Goodyer",
+              "LDYC",
+              "117253",
+              "3"
+            ],
+            [
+              "2nd",
+              "Stephanie Goodyer",
+              "Ciara Neumann",
+              "SYC",
+              "91106",
+              "4"
+            ],
+            [
+              "3rd",
+              "Mark Wijtenburg",
+              "Michaela Robinson",
+              "SBYC",
+              "109127",
+              "5"
+            ]
+          ],
+          "as_of": "2023-10-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-29-hobie-16-gauteng-provincials"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-29-hobie-16-gauteng-provincials",
+          "title": "2023 Hobie 16 Gauteng Provincials",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SYC",
+      "class_name": "Hobie 16",
+      "start_date": "2023-10-28",
+      "end_date": "2023-10-29",
+      "week_fact": {
+        "id": "2023-10-29-hobie-16-gauteng-provincials",
+        "name": "2023 Hobie 16 Gauteng Provincials",
+        "class_name": "Hobie 16",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2023-10-28",
+        "end": "2023-10-29",
+        "winner": "Liam Gunning and Jennifer Goodyer",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "3",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 2,
+        "sweep": false,
+        "angle": "win",
+        "entries": 7,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 7,
+            "winner": "Liam Gunning and Jennifer Goodyer"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-30/sources/2023-10-29-hobie-16-gauteng-provincials-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Boskop Yacht Club - Boskop Open Regatta 2023",
+    "Henley Midmar Yacht Club - 2023 OPTIMIST KZN REGIONAL CHAMPIONSHIPS",
+    "ZVYC Southern Charter Cape Classic Regatta 2023",
+    "Zeekoe Vlei Yacht Club - ZVYC Southern Charter Cape Classic Regatta 2023"
+  ],
+  "needs_external": [
+    "2023-10-29-zvyc-southern-charter-cape-classic",
+    "2023-10-29-optimist-kzn-regional-championship",
+    "2023-10-29-boskop-open-regatta",
+    "2023-10-29-hobie-16-gauteng-provincials"
+  ],
+  "enrichment": {
+    "2023-10-29-zvyc-southern-charter-cape-classic": "ok",
+    "2023-10-29-optimist-kzn-regional-championship": "ok",
+    "2023-10-29-boskop-open-regatta": "ok",
+    "2023-10-29-hobie-16-gauteng-provincials": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T08:25:33.113571+00:00"
+}

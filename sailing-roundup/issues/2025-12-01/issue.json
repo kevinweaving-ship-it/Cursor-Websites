@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-12-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-12-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-12-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "29–30 November 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-12-01",
+      "event_id": "sailing-2025-12-01",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blake Madel led the Open fleet in the provisional ZVYC Interschools standings at ZVYC, with 9 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Seaport Supply West Coast Offshore."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Seaport Supply West Coast Offshore"
+      ],
+      "weekend": [
+        "2025-11-29",
+        "2025-11-30"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-11-30-zvyc-interschools",
+          "name": "ZVYC Interschools",
+          "class_name": "",
+          "venue": "ZVYC",
+          "short_venue": "ZVYC",
+          "club": "ZVYC",
+          "start": "2025-11-30",
+          "end": "2025-11-30",
+          "winner": "Blake Madel",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "12",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 26,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 9,
+              "winner": "Blake Madel"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 8,
+              "winner": "Ben Henshilwood"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 2,
+              "winner": "Cameron Starke"
+            },
+            {
+              "fleet": "Optimist C",
+              "entries": 7,
+              "winner": "Bao-Sheng Chiu"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "ZVYC Interschools",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-12-01/sources/2025-11-30-zvyc-interschools-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-11-30-zvyc-interschools",
+      "type": "regatta_report",
+      "headline": "ZVYC Interschools 2025: provisional fleet leaders at ZVYC",
+      "deck": "ZVYC Interschools @ ZVYC",
+      "event_title": "ZVYC Interschools",
+      "byline": "SailingSA",
+      "kicker": "ILCA 6 / OPTIMIST A / OPTIMIST B / OPTIMIST C / DABCHICK / ILCA 4  ·  ZVYC",
+      "published_at": "2025-12-01",
+      "event_id": "2025-11-30-zvyc-interschools",
+      "layout": "photo-led",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-11-30-zvyc-interschools-hero.jpg",
+          "alt": "SACS sailors with their awards after the 2025 Western Cape Inter-Schools Regatta at Zeekoevlei",
+          "caption": "SACS sailors with their awards after the 2025 Western Cape Inter-Schools Regatta at Zeekoevlei.",
+          "credit": "SACS",
+          "source_url": "https://www.facebook.com/sacollege/posts/our-sacs-sailors-shone-at-the-western-cape-inter-schools-sailing-regatta-at-zeek/1443910004404067/",
+          "rights_status": "source_attributed",
+          "content_hash": "d6d4e2918ea0c11781f25f66ca347e402c7487f56fef4a7112d3c784211161fb",
+          "event_verified": true,
+          "verified_event_id": "2025-11-30-zvyc-interschools",
+          "role": "support",
+          "category": "prizegiving",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "The ZVYC Interschools at ZVYC brought together 26 entries across Open, Optimist A, Optimist B and Optimist C. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Blake Madel led the provisional standings on 12 nett points. Thomas Henshilwood was second on 14 nett points. Joshua Nankin was third on 22 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Blake Madel",
+              "ZVYC",
+              "188566",
+              "12"
+            ],
+            [
+              "2nd",
+              "Thomas Henshilwood",
+              "SACS",
+              "3457",
+              "14"
+            ],
+            [
+              "3rd",
+              "Joshua Nankin",
+              "SACS",
+              "3450",
+              "22"
+            ]
+          ],
+          "as_of": "2025-12-01"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ben Henshilwood led the provisional standings on 7 nett points. Ben Madel was second on 18 nett points. Harold Schultz was third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ben Henshilwood",
+              "HYC",
+              "1444",
+              "7"
+            ],
+            [
+              "2nd",
+              "Ben Madel",
+              "ZVYC",
+              "1375",
+              "18"
+            ],
+            [
+              "3rd",
+              "Harold Schultz",
+              "HYC",
+              "348",
+              "24"
+            ]
+          ],
+          "as_of": "2025-12-01"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cameron Starke led the provisional standings on 8 nett points. Sebastian Fourie was second on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Cameron Starke",
+              "ZVYC",
+              "1267",
+              "8"
+            ],
+            [
+              "2nd",
+              "Sebastian Fourie",
+              "ZYC",
+              "1390",
+              "12"
+            ]
+          ],
+          "as_of": "2025-12-01"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist C · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bao-Sheng Chiu led the provisional standings on 18 nett points. Brenna Kieser was second on 18 nett points. Oliver Rawden was third on 25 nett points. The top two were level on nett points; the published standings rank Bao-Sheng Chiu first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Bao-Sheng Chiu",
+              "MAC",
+              "1069",
+              "18"
+            ],
+            [
+              "2nd",
+              "Brenna Kieser",
+              "TSC",
+              "1360",
+              "18"
+            ],
+            [
+              "3rd",
+              "Oliver Rawden",
+              "KHP",
+              "21",
+              "25"
+            ]
+          ],
+          "as_of": "2025-12-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-11-30-zvyc-interschools",
+          "title": "ZVYC Interschools",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2025-11-30",
+      "end_date": "2025-11-30",
+      "week_fact": {
+        "id": "2025-11-30-zvyc-interschools",
+        "name": "ZVYC Interschools",
+        "class_name": "",
+        "venue": "ZVYC",
+        "short_venue": "ZVYC",
+        "club": "ZVYC",
+        "start": "2025-11-30",
+        "end": "2025-11-30",
+        "winner": "Blake Madel",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "12",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 26,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 9,
+            "winner": "Blake Madel"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 8,
+            "winner": "Ben Henshilwood"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 2,
+            "winner": "Cameron Starke"
+          },
+          {
+            "fleet": "Optimist C",
+            "entries": 7,
+            "winner": "Bao-Sheng Chiu"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-12-01/sources/2025-11-30-zvyc-interschools-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Seaport Supply West Coast Offshore"
+  ],
+  "needs_external": [
+    "2025-11-30-zvyc-interschools"
+  ],
+  "enrichment": {
+    "2025-11-30-zvyc-interschools": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [
+    {
+      "event_id": "2025-11-26-hbyc-hunter-19-summer-26-weekdays",
+      "title": "2025 HBYC - Hunter 19 - ☀ 26 Weekdays",
+      "club": "HBYC",
+      "text": "1st: Andrew Walker; 2nd: Giselle Deuchar; 3rd: Adam Paisley.",
+      "url": "https://sailingsa.co.za/regatta/2025-11-26-hbyc-hunter-19-summer-26-weekdays",
+      "as_of": "2025-11-26",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-11-26-hbyc-hunter-19-summer-26-weekdays"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-24T06:54:48.630119+00:00"
+}

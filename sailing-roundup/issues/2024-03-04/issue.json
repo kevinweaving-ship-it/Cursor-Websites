@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-03-04",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-03-04",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-03-04",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "2–3 March 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-03-04",
+      "event_id": "sailing-2024-03-04",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lance Burger led the provisional Admirals Regatta ORC standings at Hout Bay, after 2 races in a 10-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Admirals Regatta, MBSC Inter-Club and TSC 9hr."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-03-03-admirals-regatta-orc"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Admirals Regatta",
+        "MBSC Inter-Club",
+        "TSC 9hr"
+      ],
+      "weekend": [
+        "2024-03-02",
+        "2024-03-03"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-03-03-admirals-regatta-orc",
+          "name": "Admirals Regatta ORC",
+          "class_name": "",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2024-03-03",
+          "end": "2024-03-03",
+          "winner": "Lance Burger",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "3",
+          "second_nett": "4",
+          "winner_boat": "CuAl6(PO4)4(OH)8.4H2O",
+          "second_boat": "B&G",
+          "races": 2,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 10,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 10,
+              "winner": "Lance Burger"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Admirals Regatta ORC",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-03-04/sources/2024-03-03-admirals-regatta-orc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-03-03-admirals-regatta-orc",
+      "type": "regatta_report",
+      "headline": "Admirals Regatta ORC 2024: Lance Burger first in the provisional standings at Hout Bay - HBYC",
+      "deck": "Admirals Regatta ORC @ Hout Bay Yacht Club · 10 entries",
+      "event_title": "Admirals Regatta ORC",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31 / L26 / J-133 / DEHLER 38 / MELGES 24 OD / SUN ODYSSEY 34.2 / MUMM 36  ·  HBYC",
+      "published_at": "2024-03-04",
+      "event_id": "2024-03-03-admirals-regatta-orc",
+      "layout": "photo-led",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lance Burger finished first in the published Admirals Regatta ORC standings at Hout Bay Yacht Club over 3 March, scoring 3 nett points across 2 races in a 10-boat Cape 31 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "B&G finished second on 4 nett points, 1 point behind. Patrick Holloway finished third on 5 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 10 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-03-03-admirals-regatta-orc",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lance Burger",
+              "",
+              "ZVYC",
+              "RSA-31003",
+              "3"
+            ],
+            [
+              "2nd",
+              "B&G",
+              "Yobanathi Klaas",
+              "RCYC",
+              "RSA-3272",
+              "4"
+            ],
+            [
+              "3rd",
+              "Patrick Holloway",
+              "",
+              "RCYC",
+              "GBR-5733R",
+              "5"
+            ]
+          ],
+          "as_of": "2024-03-04"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-03-03-admirals-regatta-orc"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-03-03-admirals-regatta-orc",
+          "title": "Admirals Regatta ORC",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "",
+      "start_date": "2024-03-03",
+      "end_date": "2024-03-03",
+      "week_fact": {
+        "id": "2024-03-03-admirals-regatta-orc",
+        "name": "Admirals Regatta ORC",
+        "class_name": "",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2024-03-03",
+        "end": "2024-03-03",
+        "winner": "Lance Burger",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "3",
+        "second_nett": "4",
+        "winner_boat": "CuAl6(PO4)4(OH)8.4H2O",
+        "second_boat": "B&G",
+        "races": 2,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 10,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 10,
+            "winner": "Lance Burger"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-03-04/sources/2024-03-03-admirals-regatta-orc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Admirals Regatta",
+    "MBSC Inter-Club",
+    "TSC 9hr"
+  ],
+  "needs_external": [
+    "2024-03-03-admirals-regatta-orc"
+  ],
+  "enrichment": {
+    "2024-03-03-admirals-regatta-orc": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:25:24.847181+00:00"
+}

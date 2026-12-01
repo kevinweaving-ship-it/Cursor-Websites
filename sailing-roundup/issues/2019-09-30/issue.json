@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2019-09-30",
+  "title": "Weekly Roundup",
+  "edition_date": "2019-09-30",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2019-09-30",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "23–29 September 2019",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2019-09-30",
+      "event_id": "sailing-2019-09-30",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Rae and James Rae won the 2019 Sonnet National Champs at Vogelvlei, scoring 21 nett points across 12 races in a 26-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Eastern Cape Championships, SASNR Hobie Tiger Provincials, Mossel Bay Race and 2019 International One Meter NR Provincials."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-09-24-sonnet-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Eastern Cape Championships",
+        "SASNR Hobie Tiger Provincials",
+        "Mossel Bay Race",
+        "2019 International One Meter NR Provincials"
+      ],
+      "weekend": [
+        "2019-09-28",
+        "2019-09-29"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2019-09-24-sonnet-national-championships",
+          "name": "2019 Sonnet National Champs",
+          "class_name": "Sonnet",
+          "venue": "Vogelvlei Yacht Club",
+          "short_venue": "Vogelvlei",
+          "club": "VYC",
+          "start": "2019-09-21",
+          "end": "2019-09-24",
+          "winner": "David Rae and James Rae",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "21",
+          "second_nett": "22",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 26,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Sonnet",
+              "entries": 26,
+              "winner": "David Rae and James Rae"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2019 Sonnet National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-09-30/sources/2019-09-24-sonnet-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2019-09-24-sonnet-national-championships",
+      "type": "regatta_report",
+      "headline": "2019 Sonnet National Champs dominated by David Rae and James Rae at Vogelvlei - VYC",
+      "deck": "2019 Sonnet National Champs @ Vogelvlei Yacht Club · 26 entries",
+      "event_title": "2019 Sonnet National Champs",
+      "byline": "SailingSA",
+      "kicker": "SONNET  ·  VYC",
+      "published_at": "2019-09-30",
+      "event_id": "2019-09-24-sonnet-national-championships",
+      "layout": "photo-led",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Rae and James Rae dominated the 2019 Sonnet National Champs at Vogelvlei Yacht Club over 21–24 September, scoring 21 nett points across 12 races in a 26-boat Sonnet fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kai Leslie and Jessica Matchette finished second on 22 nett points, 1 point behind. Malcolm Hall and Oliver Collingridge finished third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2019-09-24-sonnet-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Rae",
+              "James Rae",
+              "HYC",
+              "553",
+              "21"
+            ],
+            [
+              "2nd",
+              "Kai Leslie",
+              "Jessica Matchette",
+              "ZVYC",
+              "563",
+              "22"
+            ],
+            [
+              "3rd",
+              "Malcolm Hall",
+              "Oliver Collingridge",
+              "HYC",
+              "552",
+              "29"
+            ]
+          ],
+          "as_of": "2019-09-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-09-24-sonnet-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2019-09-24-sonnet-national-championships",
+          "title": "2019 Sonnet National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "VYC",
+      "class_name": "Sonnet",
+      "start_date": "2019-09-21",
+      "end_date": "2019-09-24",
+      "week_fact": {
+        "id": "2019-09-24-sonnet-national-championships",
+        "name": "2019 Sonnet National Champs",
+        "class_name": "Sonnet",
+        "venue": "Vogelvlei Yacht Club",
+        "short_venue": "Vogelvlei",
+        "club": "VYC",
+        "start": "2019-09-21",
+        "end": "2019-09-24",
+        "winner": "David Rae and James Rae",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "21",
+        "second_nett": "22",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 26,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Sonnet",
+            "entries": 26,
+            "winner": "David Rae and James Rae"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-09-30/sources/2019-09-24-sonnet-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Eastern Cape Championships",
+    "SASNR Hobie Tiger Provincials",
+    "Mossel Bay Race",
+    "2019 International One Meter NR Provincials"
+  ],
+  "needs_external": [
+    "2019-09-24-sonnet-national-championships"
+  ],
+  "enrichment": {
+    "2019-09-24-sonnet-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:58:49.700472+00:00"
+}

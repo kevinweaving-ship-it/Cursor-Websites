@@ -1,0 +1,524 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-07-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-07-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-07-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "29–30 June 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-07-01",
+      "event_id": "sailing-2024-07-01",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "B2G2 and Nqoba Mswazi won the L26 Class fleet at the MSC Commodore's Cup at Point, where Peter Funke and Thomas Funke also won all 6 races in the 505 KZN Regionals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+        "https://sailingsa.co.za/regatta/2024-06-30-505-kzn-regionals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-06-29",
+        "2024-06-30"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-06-30-commodores-cup",
+          "name": "MSC Commodore's Cup",
+          "class_name": "",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2024-06-30",
+          "end": "2024-06-30",
+          "winner": "John Reardon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "C'est La Vie",
+          "second_boat": "B2G2",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 21,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Keelboats Open Class",
+              "entries": 2,
+              "winner": "John Reardon"
+            },
+            {
+              "fleet": "L26 Class",
+              "entries": 11,
+              "winner": "B2G2 and Nqoba Mswazi"
+            },
+            {
+              "fleet": "Multihulls Open Class",
+              "entries": 2,
+              "winner": "Andrew Dolloway"
+            },
+            {
+              "fleet": "ORC Class",
+              "entries": 6,
+              "winner": "Nigel Milln"
+            }
+          ]
+        },
+        {
+          "id": "2024-06-30-505-kzn-regionals",
+          "name": "505 KZN Regionals",
+          "class_name": "505",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2024-06-28",
+          "end": "2024-06-30",
+          "winner": "Peter Funke and Thomas Funke",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "5",
+          "second_nett": "12",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 5,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "505",
+              "entries": 5,
+              "winner": "Peter Funke and Thomas Funke"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "MSC Commodore's Cup and 505 KZN Regionals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-07-01/sources/2024-06-30-commodores-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-30-commodores-cup",
+      "type": "regatta_report",
+      "headline": "MSC Commodore's Cup 2024: fleet honours at Point - PYC",
+      "deck": "MSC Commodore's Cup @ Point Yacht Club",
+      "event_title": "MSC Commodore's Cup",
+      "byline": "SailingSA",
+      "kicker": "HOLIDAY 23 / L26 / MULTIHULL / ORC / KEELBOAT  ·  PYC",
+      "published_at": "2024-07-01",
+      "event_id": "2024-06-30-commodores-cup",
+      "layout": "photo-led",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The MSC Commodore's Cup at Point Yacht Club brought together 21 entries across Keelboats Open Class, L26 Class, Multihulls Open Class and ORC Class."
+        },
+        {
+          "type": "heading",
+          "text": "Keelboats Open Class · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "John Reardon won the Keelboats Open Class fleet on 1 nett points. Hobbit and Sean Keogh finished second on 3 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "John Reardon",
+              "",
+              "",
+              "23105",
+              "1"
+            ],
+            [
+              "2nd",
+              "Hobbit",
+              "Sean Keogh",
+              "",
+              "SA735",
+              "3"
+            ]
+          ],
+          "as_of": "2024-07-01"
+        },
+        {
+          "type": "heading",
+          "text": "L26 Class · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "B2G2 won the L26 Class fleet on 1 nett points. Waldicia finished second on 2 nett points. SLFC Spindrift finished third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "B2G2",
+              "Nqoba Mswazi",
+              "",
+              "079",
+              "1"
+            ],
+            [
+              "2nd",
+              "Waldicia",
+              "Estian Du Plooy",
+              "ZYC",
+              "006",
+              "2"
+            ],
+            [
+              "3rd",
+              "SLFC Spindrift",
+              "Keyuren Maharaj",
+              "PYC",
+              "082",
+              "3"
+            ]
+          ],
+          "as_of": "2024-07-01"
+        },
+        {
+          "type": "heading",
+          "text": "Multihulls Open Class · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Dolloway won the Multihulls Open Class fleet on 1 nett points. Peter Hall finished second on 2 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Dolloway",
+              "PYC",
+              "SA3908",
+              "1"
+            ],
+            [
+              "2nd",
+              "Peter Hall",
+              "ZVYC",
+              "SA3370",
+              "2"
+            ]
+          ],
+          "as_of": "2024-07-01"
+        },
+        {
+          "type": "heading",
+          "text": "ORC Class · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nigel Milln won the ORC Class fleet on 1 nett points. Clinton Gauld finished second on 2 nett points. Ashley Rainier finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nigel Milln",
+              "PYC",
+              "SA4531",
+              "1"
+            ],
+            [
+              "2nd",
+              "Clinton Gauld",
+              "KSYC",
+              "SA4546",
+              "2"
+            ],
+            [
+              "3rd",
+              "Ashley Rainier",
+              "RNYC",
+              "SA1306",
+              "3"
+            ]
+          ],
+          "as_of": "2024-07-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-30-commodores-cup",
+          "title": "MSC Commodore's Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "PYC",
+      "class_name": "",
+      "start_date": "2024-06-30",
+      "end_date": "2024-06-30",
+      "week_fact": {
+        "id": "2024-06-30-commodores-cup",
+        "name": "MSC Commodore's Cup",
+        "class_name": "",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2024-06-30",
+        "end": "2024-06-30",
+        "winner": "John Reardon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "C'est La Vie",
+        "second_boat": "B2G2",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 21,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Keelboats Open Class",
+            "entries": 2,
+            "winner": "John Reardon"
+          },
+          {
+            "fleet": "L26 Class",
+            "entries": 11,
+            "winner": "B2G2 and Nqoba Mswazi"
+          },
+          {
+            "fleet": "Multihulls Open Class",
+            "entries": 2,
+            "winner": "Andrew Dolloway"
+          },
+          {
+            "fleet": "ORC Class",
+            "entries": 6,
+            "winner": "Nigel Milln"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-07-01/sources/2024-06-30-commodores-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-30-505-kzn-regionals",
+      "type": "regatta_report",
+      "headline": "505 KZN Regionals 2024 swept by Peter Funke and Thomas Funke at Point - PYC",
+      "deck": "505 KZN Regionals @ Point Yacht Club · 5 entries",
+      "event_title": "505 KZN Regionals",
+      "byline": "SailingSA",
+      "kicker": "505  ·  PYC",
+      "published_at": "2024-07-01",
+      "event_id": "2024-06-30-505-kzn-regionals",
+      "layout": "split",
+      "entries": 5,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Peter Funke and Thomas Funke swept the 505 KZN Regionals at Point Yacht Club, winning all 6 races over 28–30 June, scoring 5 nett points in a 5-boat 505 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kyle Klaas and C-J Milln finished second on 12 nett points, 7 points behind. Aaron Biagio and Mark Biagio finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-30-505-kzn-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Peter Funke",
+              "Thomas Funke",
+              "AYC",
+              "9094",
+              "5"
+            ],
+            [
+              "2nd",
+              "Kyle Klaas",
+              "C-J Milln",
+              "PSC",
+              "8471",
+              "12"
+            ],
+            [
+              "3rd",
+              "Aaron Biagio",
+              "Mark Biagio",
+              "PSC",
+              "8520",
+              "13"
+            ]
+          ],
+          "as_of": "2024-07-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-30-505-kzn-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-30-505-kzn-regionals",
+          "title": "505 KZN Regionals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "505",
+      "start_date": "2024-06-28",
+      "end_date": "2024-06-30",
+      "week_fact": {
+        "id": "2024-06-30-505-kzn-regionals",
+        "name": "505 KZN Regionals",
+        "class_name": "505",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2024-06-28",
+        "end": "2024-06-30",
+        "winner": "Peter Funke and Thomas Funke",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "5",
+        "second_nett": "12",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 5,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "505",
+            "entries": 5,
+            "winner": "Peter Funke and Thomas Funke"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-07-01/sources/2024-06-30-505-kzn-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-06-30-commodores-cup",
+    "2024-06-30-505-kzn-regionals"
+  ],
+  "enrichment": {
+    "2024-06-30-commodores-cup": "degraded",
+    "2024-06-30-505-kzn-regionals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:58:38.336315+00:00"
+}

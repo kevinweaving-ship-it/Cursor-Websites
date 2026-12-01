@@ -1,0 +1,1029 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-06-24",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-06-24",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-06-24",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "17–23 June 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-06-24",
+      "event_id": "sailing-2024-06-24",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Michael Robinson won the Division B fleet at the Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF at Point. Michael Robinson won all 1 races in the Tuzi Tekweni Ocean Race at Royal Cape. Noah Clulow won the Open Fleet at the Brass Monkey at Lake Deneys. Shaun Gradwell won the Dart 18 SH Nationals at East London. Da J won the NR J22 InterClub at Deneysville Aquatic."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2024 J22 Youth Interclub Championships, Dart 18 Single Handed National Championships, Compass Rose and Race Officer (Club/District and Regional) 22-23 June PSC."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+        "https://sailingsa.co.za/regatta/2024-06-20-dart-18-sh-nationals-pdf-300x232",
+        "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-orc",
+        "https://sailingsa.co.za/regatta/2024-06-17-nr-j22-interclub",
+        "https://sailingsa.co.za/regatta/2024-06-22-brass-monkey"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2024 J22 Youth Interclub Championships",
+        "Dart 18 Single Handed National Championships",
+        "Compass Rose",
+        "Race Officer (Club/District and Regional) 22-23 June PSC"
+      ],
+      "weekend": [
+        "2024-06-22",
+        "2024-06-23"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "name": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF",
+          "class_name": "",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2024-06-17",
+          "end": "2024-06-17",
+          "winner": "Clinton Gauld",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "ARGO FY",
+          "second_boat": "SKWERT III",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 15,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Division A",
+              "entries": 3,
+              "winner": "Clinton Gauld"
+            },
+            {
+              "fleet": "Division B",
+              "entries": 8,
+              "winner": "Michael Robinson"
+            },
+            {
+              "fleet": "Multihull",
+              "entries": 3,
+              "winner": "Andrew Dolloway"
+            },
+            {
+              "fleet": "PHRF",
+              "entries": 1,
+              "winner": "Wikus Van Der Merwe and Wesley Botha"
+            }
+          ]
+        },
+        {
+          "id": "2024-06-20-dart-18-sh-nationals-pdf-300x232",
+          "name": "Dart 18 SH Nationals",
+          "class_name": "Dart 18",
+          "venue": "East London Yacht Club",
+          "short_venue": "East London",
+          "club": "ELYC",
+          "start": "2024-06-20",
+          "end": "2024-06-20",
+          "winner": "Shaun Gradwell",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "18",
+          "second_nett": "19",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 15,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18",
+              "entries": 15,
+              "winner": "Shaun Gradwell"
+            }
+          ]
+        },
+        {
+          "id": "2024-06-17-tuzitekwini-ocean-race-2024-orc",
+          "name": "Tuzi Tekweni Ocean Race",
+          "class_name": "ORC MONOHULL",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-06-17",
+          "end": "2024-06-17",
+          "winner": "Michael Robinson",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "SKWERT III",
+          "second_boat": "ARGO FY",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 11,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ORC MONOHULL",
+              "entries": 11,
+              "winner": "Michael Robinson"
+            }
+          ]
+        },
+        {
+          "id": "2024-06-17-nr-j22-interclub",
+          "name": "NR J22 InterClub",
+          "class_name": "J22",
+          "venue": "Deneysville Aquatic Club",
+          "short_venue": "Deneysville Aquatic",
+          "club": "DAC",
+          "start": "2024-06-17",
+          "end": "2024-06-17",
+          "winner": "Da J",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "10",
+          "second_nett": "14",
+          "winner_boat": "Da J",
+          "second_boat": "Flying Colours",
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 8,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "J22 Fleet",
+              "entries": 8,
+              "winner": "Da J and Dawson Ellis"
+            }
+          ]
+        },
+        {
+          "id": "2024-06-22-brass-monkey",
+          "name": "Brass Monkey",
+          "class_name": "",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2024-06-22",
+          "end": "2024-06-22",
+          "winner": "Noah Clulow",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 6,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open Fleet",
+              "entries": 6,
+              "winner": "Noah Clulow"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF, Dart 18 SH Nationals, Tuzi Tekweni Ocean Race, NR J22 InterClub and Brass Monkey",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+      "type": "regatta_report",
+      "headline": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF 2024: fleet honours at Point - PYC",
+      "deck": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF @ Point Yacht Club",
+      "event_title": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF",
+      "byline": "SailingSA",
+      "kicker": "ORC MONOHULL / MULTIHULL / PHRF / FARR 40 / SIMONIS 35 / LAVRANOS 34 / LAVRANOS 36  ·  PYC",
+      "published_at": "2024-06-24",
+      "event_id": "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+      "layout": "photo-led",
+      "entries": 15,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF at Point Yacht Club brought together 15 entries across Division A, Division B, Multihull and PHRF."
+        },
+        {
+          "type": "heading",
+          "text": "Division A · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Clinton Gauld won the Division A fleet on 1 nett points. Neville Bransby and Sean Jones finished second on 2 nett points. Craig Butcher and Michael Milne finished third on 4 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Clinton Gauld",
+              "",
+              "KSYC",
+              "SA4546",
+              "1"
+            ],
+            [
+              "2nd",
+              "Neville Bransby",
+              "Sean Jones",
+              "",
+              "SA4585",
+              "2"
+            ],
+            [
+              "3rd",
+              "Craig Butcher",
+              "Michael Milne",
+              "ZYC",
+              "SA4267",
+              "4"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        },
+        {
+          "type": "heading",
+          "text": "Division B · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Michael Robinson won the Division B fleet on 1 nett points. Ashley Rainier finished second on 2 nett points. Ben Makhanya finished third on 9 nett points. Ian Gordge finished third on 9 nett points. Eugene Klinkert finished third on 9 nett points. Angela Harding finished third on 9 nett points. Andrew Pavid finished third on 9 nett points. Robin Hulley finished third on 9 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Michael Robinson",
+              "BYC",
+              "SA3929",
+              "1"
+            ],
+            [
+              "2nd",
+              "Ashley Rainier",
+              "PYC",
+              "SA1306",
+              "2"
+            ],
+            [
+              "3rd",
+              "Ben Makhanya",
+              "PYC",
+              "SA4597",
+              "9"
+            ],
+            [
+              "3rd",
+              "Ian Gordge",
+              "PYC",
+              "SA1305",
+              "9"
+            ],
+            [
+              "3rd",
+              "Eugene Klinkert",
+              "PYC",
+              "SA1094",
+              "9"
+            ],
+            [
+              "3rd",
+              "Angela Harding",
+              "KSYC",
+              "SA2244",
+              "9"
+            ],
+            [
+              "3rd",
+              "Andrew Pavid",
+              "RNYC",
+              "SA820",
+              "9"
+            ],
+            [
+              "3rd",
+              "Robin Hulley",
+              "PYC",
+              "SA3455",
+              "9"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        },
+        {
+          "type": "heading",
+          "text": "Multihull · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Dolloway won the Multihull fleet on 1 nett points. Micus Greeff finished second on 2 nett points. Brad Rayson finished third on 4 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Dolloway",
+              "PYC",
+              "SA3908",
+              "1"
+            ],
+            [
+              "2nd",
+              "Micus Greeff",
+              "ZYC",
+              "SA4715",
+              "2"
+            ],
+            [
+              "3rd",
+              "Brad Rayson",
+              "RNYC",
+              "ON21904",
+              "4"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        },
+        {
+          "type": "heading",
+          "text": "PHRF · 1 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wikus Van Der Merwe and Wesley Botha won the PHRF fleet on 2 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Wikus Van Der Merwe",
+              "Wesley Botha",
+              "ZYC",
+              "SA4743",
+              "2"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+          "title": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "PYC",
+      "class_name": "",
+      "start_date": "2024-06-17",
+      "end_date": "2024-06-17",
+      "week_fact": {
+        "id": "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+        "name": "Tuzi Tekweni Ocean Race DIV A DIV B Multihulls PHRF",
+        "class_name": "",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2024-06-17",
+        "end": "2024-06-17",
+        "winner": "Clinton Gauld",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "ARGO FY",
+        "second_boat": "SKWERT III",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 15,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Division A",
+            "entries": 3,
+            "winner": "Clinton Gauld"
+          },
+          {
+            "fleet": "Division B",
+            "entries": 8,
+            "winner": "Michael Robinson"
+          },
+          {
+            "fleet": "Multihull",
+            "entries": 3,
+            "winner": "Andrew Dolloway"
+          },
+          {
+            "fleet": "PHRF",
+            "entries": 1,
+            "winner": "Wikus Van Der Merwe and Wesley Botha"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-20-dart-18-sh-nationals-pdf-300x232",
+      "type": "regatta_report",
+      "headline": "Dart 18 SH Nationals 2024 dominated by Shaun Gradwell at East London - ELYC",
+      "deck": "Dart 18 SH Nationals @ East London Yacht Club · 15 entries",
+      "event_title": "Dart 18 SH Nationals",
+      "byline": "SailingSA",
+      "kicker": "DART 18  ·  ELYC",
+      "published_at": "2024-06-24",
+      "event_id": "2024-06-20-dart-18-sh-nationals-pdf-300x232",
+      "layout": "split",
+      "entries": 15,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shaun Gradwell dominated the Dart 18 SH Nationals at East London Yacht Club over 20 June, scoring 18 nett points across 8 races in a 15-boat Dart 18 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips finished second on 19 nett points, 1 point behind. Clinton Wissekerke finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-20-dart-18-sh-nationals-pdf-300x232",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Shaun Gradwell",
+              "ELYC",
+              "7903",
+              "18"
+            ],
+            [
+              "2nd",
+              "Kim Phillips",
+              "HMYC",
+              "4665",
+              "19"
+            ],
+            [
+              "3rd",
+              "Clinton Wissekerke",
+              "ZYC",
+              "7909",
+              "22"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-20-dart-18-sh-nationals-pdf-300x232"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-20-dart-18-sh-nationals-pdf-300x232",
+          "title": "Dart 18 SH Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ELYC",
+      "class_name": "Dart 18",
+      "start_date": "2024-06-20",
+      "end_date": "2024-06-20",
+      "week_fact": {
+        "id": "2024-06-20-dart-18-sh-nationals-pdf-300x232",
+        "name": "Dart 18 SH Nationals",
+        "class_name": "Dart 18",
+        "venue": "East London Yacht Club",
+        "short_venue": "East London",
+        "club": "ELYC",
+        "start": "2024-06-20",
+        "end": "2024-06-20",
+        "winner": "Shaun Gradwell",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "18",
+        "second_nett": "19",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 15,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18",
+            "entries": 15,
+            "winner": "Shaun Gradwell"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-20-dart-18-sh-nationals-pdf-300x232-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-17-tuzitekwini-ocean-race-2024-orc",
+      "type": "regatta_report",
+      "headline": "Tuzi Tekweni Ocean Race 2024 won by Michael Robinson at Royal Cape - RCYC",
+      "deck": "Tuzi Tekweni Ocean Race @ Royal Cape Yacht Club · 11 entries",
+      "event_title": "Tuzi Tekweni Ocean Race",
+      "byline": "SailingSA",
+      "kicker": "ORC MONOHULL  ·  RCYC",
+      "published_at": "2024-06-24",
+      "event_id": "2024-06-17-tuzitekwini-ocean-race-2024-orc",
+      "layout": "classic",
+      "entries": 11,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Michael Robinson swept the Tuzi Tekweni Ocean Race at Royal Cape Yacht Club, winning all 1 races over 17 June, scoring 1 nett points in an 11-boat ORC MONOHULL fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clinton Gauld finished second on 2 nett points, 1 point behind. Neville Bransby and Sean Jones finished third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-orc",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Michael Robinson",
+              "BYC",
+              "SA3929",
+              "1"
+            ],
+            [
+              "2nd",
+              "Clinton Gauld",
+              "KSYC",
+              "SA4546",
+              "2"
+            ],
+            [
+              "3rd",
+              "Neville Bransby",
+              "",
+              "SA4585",
+              "3"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-orc"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-17-tuzitekwini-ocean-race-2024-orc",
+          "title": "Tuzi Tekweni Ocean Race",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RCYC",
+      "class_name": "ORC MONOHULL",
+      "start_date": "2024-06-17",
+      "end_date": "2024-06-17",
+      "week_fact": {
+        "id": "2024-06-17-tuzitekwini-ocean-race-2024-orc",
+        "name": "Tuzi Tekweni Ocean Race",
+        "class_name": "ORC MONOHULL",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-06-17",
+        "end": "2024-06-17",
+        "winner": "Michael Robinson",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "SKWERT III",
+        "second_boat": "ARGO FY",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 11,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ORC MONOHULL",
+            "entries": 11,
+            "winner": "Michael Robinson"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-17-tuzitekwini-ocean-race-2024-orc-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-17-nr-j22-interclub",
+      "type": "regatta_report",
+      "headline": "NR J22 InterClub 2024 dominated by Da J at Deneysville Aquatic - DAC",
+      "deck": "NR J22 InterClub @ Deneysville Aquatic Club · 8 entries",
+      "event_title": "NR J22 InterClub",
+      "byline": "SailingSA",
+      "kicker": "J22  ·  DAC",
+      "published_at": "2024-06-24",
+      "event_id": "2024-06-17-nr-j22-interclub",
+      "layout": "compact",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Da J dominated the NR J22 InterClub at Deneysville Aquatic Club over 17 June, scoring 10 nett points across 8 races in an 8-boat J22 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Flying Colours finished second on 14 nett points, 4 points behind. J Sea finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-17-nr-j22-interclub",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Da J",
+              "Dawson Ellis",
+              "SPYC",
+              "10"
+            ],
+            [
+              "2nd",
+              "Flying Colours",
+              "Aaron Biagio",
+              "VLC",
+              "14"
+            ],
+            [
+              "3rd",
+              "J Sea",
+              "Shalin Naidoo",
+              "PYC",
+              "21"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-17-nr-j22-interclub"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-17-nr-j22-interclub",
+          "title": "NR J22 InterClub",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "DAC",
+      "class_name": "J22",
+      "start_date": "2024-06-17",
+      "end_date": "2024-06-17",
+      "week_fact": {
+        "id": "2024-06-17-nr-j22-interclub",
+        "name": "NR J22 InterClub",
+        "class_name": "J22",
+        "venue": "Deneysville Aquatic Club",
+        "short_venue": "Deneysville Aquatic",
+        "club": "DAC",
+        "start": "2024-06-17",
+        "end": "2024-06-17",
+        "winner": "Da J",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "10",
+        "second_nett": "14",
+        "winner_boat": "Da J",
+        "second_boat": "Flying Colours",
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 8,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "J22 Fleet",
+            "entries": 8,
+            "winner": "Da J and Dawson Ellis"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-17-nr-j22-interclub-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-06-22-brass-monkey",
+      "type": "regatta_report",
+      "headline": "Brass Monkey 2024: fleet honours at Lake Deneys - LDYC",
+      "deck": "Brass Monkey @ Lake Deneys Yacht Club",
+      "event_title": "Brass Monkey",
+      "byline": "SailingSA",
+      "kicker": "ILCA 6 / DART 18 / SOLING / HOBIE TIGER  ·  LDYC",
+      "published_at": "2024-06-24",
+      "event_id": "2024-06-22-brass-monkey",
+      "layout": "photo-led",
+      "entries": 6,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Brass Monkey at Lake Deneys Yacht Club brought together 6 entries across Open Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Open Fleet fleet on 1 nett points. Lorrian Wells and James Voortman finished second on 2 nett points. Alistair Clulow finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-06-22-brass-monkey",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Noah Clulow",
+              "",
+              "HMYC",
+              "1147",
+              "1"
+            ],
+            [
+              "2nd",
+              "Lorrian Wells",
+              "James Voortman",
+              "HMYC",
+              "520",
+              "2"
+            ],
+            [
+              "3rd",
+              "Alistair Clulow",
+              "",
+              "HMYC",
+              "4664",
+              "3"
+            ]
+          ],
+          "as_of": "2024-06-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-06-22-brass-monkey"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-06-22-brass-monkey",
+          "title": "Brass Monkey",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "LDYC",
+      "class_name": "",
+      "start_date": "2024-06-22",
+      "end_date": "2024-06-22",
+      "week_fact": {
+        "id": "2024-06-22-brass-monkey",
+        "name": "Brass Monkey",
+        "class_name": "",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2024-06-22",
+        "end": "2024-06-22",
+        "winner": "Noah Clulow",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 6,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open Fleet",
+            "entries": 6,
+            "winner": "Noah Clulow"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-06-24/sources/2024-06-22-brass-monkey-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2024 J22 Youth Interclub Championships",
+    "Dart 18 Single Handed National Championships",
+    "Compass Rose",
+    "Race Officer (Club/District and Regional) 22-23 June PSC"
+  ],
+  "needs_external": [
+    "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b",
+    "2024-06-20-dart-18-sh-nationals-pdf-300x232",
+    "2024-06-17-tuzitekwini-ocean-race-2024-orc",
+    "2024-06-17-nr-j22-interclub",
+    "2024-06-22-brass-monkey"
+  ],
+  "enrichment": {
+    "2024-06-17-tuzitekwini-ocean-race-2024-div-a-div-b": "degraded",
+    "2024-06-20-dart-18-sh-nationals-pdf-300x232": "degraded",
+    "2024-06-17-tuzitekwini-ocean-race-2024-orc": "degraded",
+    "2024-06-17-nr-j22-interclub": "degraded",
+    "2024-06-22-brass-monkey": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:01:33.445206+00:00"
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-07-15",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-07-15",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-07-15",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "13–14 July 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-07-15",
+      "event_id": "sailing-2024-07-15",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won the Optimist A fleet at the NW Open Dinghy Champs at Transvaal, with 13 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2024 Open Dinghy North West Championship."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-07-14-nw-open-dinghy-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2024 Open Dinghy North West Championship"
+      ],
+      "weekend": [
+        "2024-07-13",
+        "2024-07-14"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-07-14-nw-open-dinghy-championships",
+          "name": "NW Open Dinghy Champs",
+          "class_name": "",
+          "venue": "Transvaal Yacht Club",
+          "short_venue": "Transvaal",
+          "club": "TYC",
+          "start": "2024-07-12",
+          "end": "2024-07-14",
+          "winner": "Aaron Biagio",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "5",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 17,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick Fleet",
+              "entries": 4,
+              "winner": "Aaron Biagio"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 13,
+              "winner": "Maximilian Malan"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "NW Open Dinghy Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-07-15/sources/2024-07-14-nw-open-dinghy-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-07-14-nw-open-dinghy-championships",
+      "type": "regatta_report",
+      "headline": "NW Open Dinghy Champs 2024: fleet honours at Transvaal - TYC",
+      "deck": "NW Open Dinghy Champs @ Transvaal Yacht Club",
+      "event_title": "NW Open Dinghy Champs",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / OPTIMIST A  ·  TYC",
+      "published_at": "2024-07-15",
+      "event_id": "2024-07-14-nw-open-dinghy-championships",
+      "layout": "photo-led",
+      "entries": 17,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The NW Open Dinghy Champs at Transvaal Yacht Club brought together 17 entries across Dabchick Fleet and Optimist A."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick Fleet · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio won the Dabchick Fleet fleet on 5 nett points. Christopher Petzer finished second on 9 nett points. Adrian Rautenbach finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-07-14-nw-open-dinghy-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aaron Biagio",
+              "TYC",
+              "3452",
+              "5"
+            ],
+            [
+              "2nd",
+              "Christopher Petzer",
+              "TYC",
+              "3453",
+              "9"
+            ],
+            [
+              "3rd",
+              "Adrian Rautenbach",
+              "TYC",
+              "3460",
+              "15"
+            ]
+          ],
+          "as_of": "2024-07-15"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won the Optimist A fleet on 4 nett points. Kgotso Koetle finished second on 8 nett points. Mika Malan finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-07-14-nw-open-dinghy-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Maximilian Malan",
+              "TYC",
+              "1389",
+              "4"
+            ],
+            [
+              "2nd",
+              "Kgotso Koetle",
+              "TYC",
+              "1426",
+              "8"
+            ],
+            [
+              "3rd",
+              "Mika Malan",
+              "TYC",
+              "1367",
+              "11"
+            ]
+          ],
+          "as_of": "2024-07-15"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-07-14-nw-open-dinghy-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-07-14-nw-open-dinghy-championships",
+          "title": "NW Open Dinghy Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TYC",
+      "class_name": "",
+      "start_date": "2024-07-12",
+      "end_date": "2024-07-14",
+      "week_fact": {
+        "id": "2024-07-14-nw-open-dinghy-championships",
+        "name": "NW Open Dinghy Champs",
+        "class_name": "",
+        "venue": "Transvaal Yacht Club",
+        "short_venue": "Transvaal",
+        "club": "TYC",
+        "start": "2024-07-12",
+        "end": "2024-07-14",
+        "winner": "Aaron Biagio",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "5",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 17,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick Fleet",
+            "entries": 4,
+            "winner": "Aaron Biagio"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 13,
+            "winner": "Maximilian Malan"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-07-15/sources/2024-07-14-nw-open-dinghy-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2024 Open Dinghy North West Championship"
+  ],
+  "needs_external": [
+    "2024-07-14-nw-open-dinghy-championships"
+  ],
+  "enrichment": {
+    "2024-07-14-nw-open-dinghy-championships": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:57:12.455196+00:00"
+}

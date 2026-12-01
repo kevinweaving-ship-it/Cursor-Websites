@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-11-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-11-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-11-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "30–31 October 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-11-01",
+      "event_id": "sailing-2021-11-01",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rote Hexe won all 9 races in the 2021 L26 National Champs at Lake Deneys. Adrian Kuttel and Joep Schoof won the Offshore fleet at the 2021 SAS Western Cape Double Cape Race at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-10-31-sas-western-cape-double-cape-race",
+        "https://sailingsa.co.za/regatta/2021-10-31-l26-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2021-10-30",
+        "2021-10-31"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-10-31-sas-western-cape-double-cape-race",
+          "name": "2021 SAS Western Cape Double Cape Race",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2021-10-30",
+          "end": "2021-10-31",
+          "winner": "Adrian Kuttel and Joep Schoof",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "Atalanta",
+          "second_boat": "Makers Mark",
+          "races": 1,
+          "sweep": false,
+          "angle": "win",
+          "entries": 11,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Offshore",
+              "entries": 11,
+              "winner": "Adrian Kuttel and Joep Schoof"
+            }
+          ]
+        },
+        {
+          "id": "2021-10-31-l26-national-championships",
+          "name": "2021 L26 National Champs",
+          "class_name": "L26",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2021-10-29",
+          "end": "2021-10-31",
+          "winner": "Rote Hexe",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "8",
+          "second_nett": "18",
+          "winner_boat": "Rote Hexe",
+          "second_boat": "Bladerunner",
+          "races": 9,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 9,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "L26",
+              "entries": 9,
+              "winner": "Rote Hexe and Luke Quinn"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 SAS Western Cape Double Cape Race and 2021 L26 National Champs · 2021 ☀ 2021-22 Weekdays",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-11-01/sources/2021-10-31-sas-western-cape-double-cape-race-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-10-31-sas-western-cape-double-cape-race",
+      "type": "regatta_report",
+      "headline": "2021 SAS Western Cape Double Cape Race: fleet honours at Royal Cape - RCYC",
+      "deck": "2021 SAS Western Cape Double Cape Race @ Royal Cape Yacht Club",
+      "event_title": "2021 SAS Western Cape Double Cape Race",
+      "byline": "SailingSA",
+      "kicker": "CLASS B / CLASS A  ·  RCYC",
+      "published_at": "2021-11-01",
+      "event_id": "2021-10-31-sas-western-cape-double-cape-race",
+      "layout": "photo-led",
+      "entries": 11,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 SAS Western Cape Double Cape Race at Royal Cape Yacht Club brought together 11 entries across Offshore."
+        },
+        {
+          "type": "heading",
+          "text": "Offshore · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adrian Kuttel and Joep Schoof won the Offshore fleet on 1 nett points. Anthony Montagu-Fryer and Donna Montagu-Fryer, Matthew Breedt, Edward Van Der Merwe finished second on 2 nett points. Felix Scheder-Bieschin and Sara Falcon, Christiaan Scheder-Bieschin, Stefan Falcon finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-10-31-sas-western-cape-double-cape-race",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Adrian Kuttel",
+              "Joep Schoof",
+              "RCYC",
+              "GBR 5289 L",
+              "1"
+            ],
+            [
+              "2nd",
+              "Anthony Montagu-Fryer",
+              "Donna Montagu-Fryer, Matthew Breedt, Edward Van Der Merwe",
+              "RCYC",
+              "SA 4478",
+              "2"
+            ],
+            [
+              "3rd",
+              "Felix Scheder-Bieschin",
+              "Sara Falcon, Christiaan Scheder-Bieschin, Stefan Falcon",
+              "RCYC",
+              "SA 2773",
+              "3"
+            ]
+          ],
+          "as_of": "2021-11-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-10-31-sas-western-cape-double-cape-race"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-10-31-sas-western-cape-double-cape-race",
+          "title": "2021 SAS Western Cape Double Cape Race",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2021-10-30",
+      "end_date": "2021-10-31",
+      "week_fact": {
+        "id": "2021-10-31-sas-western-cape-double-cape-race",
+        "name": "2021 SAS Western Cape Double Cape Race",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2021-10-30",
+        "end": "2021-10-31",
+        "winner": "Adrian Kuttel and Joep Schoof",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "Atalanta",
+        "second_boat": "Makers Mark",
+        "races": 1,
+        "sweep": false,
+        "angle": "win",
+        "entries": 11,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Offshore",
+            "entries": 11,
+            "winner": "Adrian Kuttel and Joep Schoof"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-11-01/sources/2021-10-31-sas-western-cape-double-cape-race-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-10-31-l26-national-championships",
+      "type": "regatta_report",
+      "headline": "2021 L26 National Champs swept by Rote Hexe at Lake Deneys - LDYC",
+      "deck": "2021 L26 National Champs @ Lake Deneys Yacht Club · 9 entries",
+      "event_title": "2021 L26 National Champs",
+      "byline": "SailingSA",
+      "kicker": "L26  ·  LDYC",
+      "published_at": "2021-11-01",
+      "event_id": "2021-10-31-l26-national-championships",
+      "layout": "split",
+      "entries": 9,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rote Hexe swept the 2021 L26 National Champs at Lake Deneys Yacht Club, winning all 9 races over 29–31 October, scoring 8 nett points in a 9-boat L26 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bladerunner finished second on 18 nett points, 10 points behind. Mischief finished third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-10-31-l26-national-championships",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rote Hexe",
+              "Luke Quinn",
+              "LDYC",
+              "8"
+            ],
+            [
+              "2nd",
+              "Bladerunner",
+              "Warren Nel",
+              "LDYC",
+              "18"
+            ],
+            [
+              "3rd",
+              "Mischief",
+              "Gregg Hiscock",
+              "LDYC",
+              "29"
+            ]
+          ],
+          "as_of": "2021-11-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-10-31-l26-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-10-31-l26-national-championships",
+          "title": "2021 L26 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LDYC",
+      "class_name": "L26",
+      "start_date": "2021-10-29",
+      "end_date": "2021-10-31",
+      "week_fact": {
+        "id": "2021-10-31-l26-national-championships",
+        "name": "2021 L26 National Champs",
+        "class_name": "L26",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2021-10-29",
+        "end": "2021-10-31",
+        "winner": "Rote Hexe",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "8",
+        "second_nett": "18",
+        "winner_boat": "Rote Hexe",
+        "second_boat": "Bladerunner",
+        "races": 9,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 9,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "L26",
+            "entries": 9,
+            "winner": "Rote Hexe and Luke Quinn"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-11-01/sources/2021-10-31-l26-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2021-10-31-sas-western-cape-double-cape-race",
+    "2021-10-31-l26-national-championships"
+  ],
+  "enrichment": {
+    "2021-10-31-sas-western-cape-double-cape-race": "ok",
+    "2021-10-31-l26-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2021-10-31-summer-2021-22-weekdays",
+      "title": "2021 ☀ 2021-22 Weekdays",
+      "club": "Hout Bay Yacht Club",
+      "text": "1st: Barrett Jerling and Matt Jerling; 2nd: Bradley Brown; 3rd: Michael Clark.",
+      "url": "https://sailingsa.co.za/regatta/2021-10-31-summer-2021-22-weekdays",
+      "as_of": "2021-10-31",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-10-31-summer-2021-22-weekdays"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T09:57:44.404231+00:00"
+}

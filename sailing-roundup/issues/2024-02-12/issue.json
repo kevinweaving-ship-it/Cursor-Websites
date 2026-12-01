@@ -1,0 +1,1004 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-02-12",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-02-12",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-02-12",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "10–11 February 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-02-12",
+      "event_id": "sailing-2024-02-12",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson and Benjamin Hudson won the Sonnet fleet at the HYC Cape Classic at Hermanus, while Patrick Holloway and David Munro led the Class A fleet in the provisional Zhik Double Handed Series standings at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+        "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-02-10",
+        "2024-02-11"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-02-11-hyc-cape-classic",
+          "name": "HYC Cape Classic",
+          "class_name": "",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2024-02-11",
+          "end": "2024-02-11",
+          "winner": "Dale Rae and Malcolm Hall",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "12",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 69,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 5,
+              "winner": "Dale Rae and Malcolm Hall"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 8,
+              "winner": "Alan Keen"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 2,
+              "winner": "Jessica Matchette"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 10,
+              "winner": "Rhys Whitfield"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 9,
+              "winner": "Luke Liebrecht and TBC"
+            },
+            {
+              "fleet": "Open",
+              "entries": 6,
+              "winner": "Gordon Guthrie and Rob Skinner"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 8,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 4,
+              "winner": "Harold Schultz"
+            },
+            {
+              "fleet": "Rs Tera",
+              "entries": 3,
+              "winner": "Nathan McCombe"
+            },
+            {
+              "fleet": "Sonnet",
+              "entries": 14,
+              "winner": "Roger Hudson and Benjamin Hudson"
+            }
+          ]
+        },
+        {
+          "id": "2024-02-10-zhik-double-handed",
+          "name": "Zhik Double Handed Series",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-02-10",
+          "end": "2024-02-10",
+          "winner": "Patrick Holloway and David Munro",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "Hollard Jacana",
+          "second_boat": "Humdinger",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 15,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Class A",
+              "entries": 6,
+              "winner": "Patrick Holloway and David Munro"
+            },
+            {
+              "fleet": "Class B",
+              "entries": 5,
+              "winner": "John Waller"
+            },
+            {
+              "fleet": "Cruising",
+              "entries": 4,
+              "winner": "Matthew Rigby and William Rigby"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "HYC Cape Classic and Zhik Double Handed Series",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-12/sources/2024-02-11-hyc-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-02-11-hyc-cape-classic",
+      "type": "regatta_report",
+      "headline": "HYC Cape Classic 2024: fleet honours at Hermanus - HYC",
+      "deck": "HYC Cape Classic @ Hermanus Yacht Club",
+      "event_title": "HYC Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "29ER / ILCA 7 / ILCA 4 / ILCA 6 / MIRROR / HOBIE 16 / OPTIMIST A / OPTIMIST B / RS TERA PRO / SONNET / FIREBALL / RS TERA SPORT / 420 / MELGES 14  ·  HYC",
+      "published_at": "2024-02-12",
+      "event_id": "2024-02-11-hyc-cape-classic",
+      "layout": "photo-led",
+      "entries": 69,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The HYC Cape Classic at Hermanus Yacht Club brought together 69 entries across 29er, Ilca 7, ILCA 4, Ilca 6, Mirror, Open, Optimist A, Optimist B, Rs Tera and Sonnet."
+        },
+        {
+          "type": "heading",
+          "text": "29er · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dale Rae and Malcolm Hall won the 29er fleet on 12 nett points. Taariq Jacobs and Joshua Nankin finished second on 12 nett points. Jack Cumming and Thomas Henshilwood finished third on 22 nett points. The top two were level on nett points; the published standings rank Dale Rae and Malcolm Hall first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dale Rae",
+              "Malcolm Hall",
+              "HYC",
+              "1754",
+              "12"
+            ],
+            [
+              "2nd",
+              "Taariq Jacobs",
+              "Joshua Nankin",
+              "ZVYC",
+              "13",
+              "12"
+            ],
+            [
+              "3rd",
+              "Jack Cumming",
+              "Thomas Henshilwood",
+              "ZVYC",
+              "264",
+              "22"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alan Keen won the Ilca 7 fleet on 13 nett points. Alistair Keytel finished second on 16 nett points. Robert Collingridge finished third on 21 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "13"
+            ],
+            [
+              "2nd",
+              "Alistair Keytel",
+              "ZVYC",
+              "191090",
+              "16"
+            ],
+            [
+              "3rd",
+              "Robert Collingridge",
+              "HYC",
+              "160009",
+              "21"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jessica Matchette won the ILCA 4 fleet on 14 nett points. Patrick Jackson finished second on 15 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jessica Matchette",
+              "MAC",
+              "117507",
+              "14"
+            ],
+            [
+              "2nd",
+              "Patrick Jackson",
+              "ZVYC",
+              "37113",
+              "15"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rhys Whitfield won the Ilca 6 fleet on 10 nett points. Aaron Ward finished second on 15 nett points. Blake Madel finished third on 25 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rhys Whitfield",
+              "IYC",
+              "180130",
+              "10"
+            ],
+            [
+              "2nd",
+              "Aaron Ward",
+              "HMYC",
+              "144153",
+              "15"
+            ],
+            [
+              "3rd",
+              "Blake Madel",
+              "HYC",
+              "160056",
+              "25"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Luke Liebrecht and TBC won the Mirror fleet on 6 nett points. Athenkosi Mahluma and Sima Mthofini finished second on 12 nett points. Jordan Daniels and Leithanial Kota finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Luke Liebrecht",
+              "TBC",
+              "TSC",
+              "70846",
+              "6"
+            ],
+            [
+              "2nd",
+              "Athenkosi Mahluma",
+              "Sima Mthofini",
+              "IZI",
+              "70842",
+              "12"
+            ],
+            [
+              "3rd",
+              "Jordan Daniels",
+              "Leithanial Kota",
+              "IZI",
+              "70843",
+              "21"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gordon Guthrie and Rob Skinner won the Open fleet on 8 nett points. Alexander Van Aswegen and Jana Muller finished second on 12 nett points. Thomas Ochabski and Kerry Obchabski finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Gordon Guthrie",
+              "Rob Skinner",
+              "HYC",
+              "108724",
+              "8"
+            ],
+            [
+              "2nd",
+              "Alexander Van Aswegen",
+              "Jana Muller",
+              "TSC",
+              "109120",
+              "12"
+            ],
+            [
+              "3rd",
+              "Thomas Ochabski",
+              "Kerry Obchabski",
+              "USYC",
+              "12794",
+              "23"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A fleet on 6 nett points. Ben Henshilwood finished second on 17 nett points. Sean van Aswegen finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "6"
+            ],
+            [
+              "2nd",
+              "Ben Henshilwood",
+              "ZVYC",
+              "1444",
+              "17"
+            ],
+            [
+              "3rd",
+              "Sean van Aswegen",
+              "ZVYC",
+              "1379",
+              "17"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Harold Schultz won the Optimist B fleet on 15 nett points. Ben Madel finished second on 17 nett points. Ruurd van Zyl finished third on 23 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Harold Schultz",
+              "HYC",
+              "1308",
+              "15"
+            ],
+            [
+              "2nd",
+              "Ben Madel",
+              "HYC",
+              "1368",
+              "17"
+            ],
+            [
+              "3rd",
+              "Ruurd van Zyl",
+              "HYC",
+              "1311",
+              "23"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Rs Tera · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nathan McCombe won the Rs Tera fleet on 6 nett points. Irfaan Boyce finished second on 16 nett points. Zakaria Jacobs finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nathan McCombe",
+              "TSC",
+              "174",
+              "6"
+            ],
+            [
+              "2nd",
+              "Irfaan Boyce",
+              "ZVYC",
+              "189",
+              "16"
+            ],
+            [
+              "3rd",
+              "Zakaria Jacobs",
+              "ZVYC",
+              "1894",
+              "23"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Sonnet · 14 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson and Benjamin Hudson won the Sonnet fleet on 8 nett points. David Rae and Hayley Rae finished second on 17 nett points. Sieraj Jacobs and Qudsiyah finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roger Hudson",
+              "Benjamin Hudson",
+              "HYC",
+              "535",
+              "8"
+            ],
+            [
+              "2nd",
+              "David Rae",
+              "Hayley Rae",
+              "HYC",
+              "553",
+              "17"
+            ],
+            [
+              "3rd",
+              "Sieraj Jacobs",
+              "Qudsiyah",
+              "ZVYC",
+              "578",
+              "21"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-02-11-hyc-cape-classic",
+          "title": "HYC Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HYC",
+      "class_name": "",
+      "start_date": "2024-02-11",
+      "end_date": "2024-02-11",
+      "week_fact": {
+        "id": "2024-02-11-hyc-cape-classic",
+        "name": "HYC Cape Classic",
+        "class_name": "",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2024-02-11",
+        "end": "2024-02-11",
+        "winner": "Dale Rae and Malcolm Hall",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "12",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 69,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 5,
+            "winner": "Dale Rae and Malcolm Hall"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 8,
+            "winner": "Alan Keen"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 2,
+            "winner": "Jessica Matchette"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 10,
+            "winner": "Rhys Whitfield"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 9,
+            "winner": "Luke Liebrecht and TBC"
+          },
+          {
+            "fleet": "Open",
+            "entries": 6,
+            "winner": "Gordon Guthrie and Rob Skinner"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 8,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 4,
+            "winner": "Harold Schultz"
+          },
+          {
+            "fleet": "Rs Tera",
+            "entries": 3,
+            "winner": "Nathan McCombe"
+          },
+          {
+            "fleet": "Sonnet",
+            "entries": 14,
+            "winner": "Roger Hudson and Benjamin Hudson"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-12/sources/2024-02-11-hyc-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-02-10-zhik-double-handed",
+      "type": "regatta_report",
+      "headline": "Zhik Double Handed Series 2024: provisional fleet leaders at Royal Cape - RCYC",
+      "deck": "Zhik Double Handed Series @ Royal Cape Yacht Club",
+      "event_title": "Zhik Double Handed Series",
+      "byline": "SailingSA",
+      "kicker": "J-133 / CLASS B / MIURA / J/99 / VAN DE STADT 34 / HOLIDAY 23 / SUN FAST 3300 / OCEAN 31 / LAVRANOS 43 / CAPE 31 / FIRST 375 / CHARGER 33 / SUN ODYSSEY 34.2 / SIMONIS 35  ·  RCYC",
+      "published_at": "2024-02-12",
+      "event_id": "2024-02-10-zhik-double-handed",
+      "layout": "split",
+      "entries": 15,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-02-10-zhik-double-handed-hero.jpg",
+        "source_url": "https://rcyc.co.za/09-march-2024-zhik-double-handed-series/",
+        "caption": "09 March 2024 | Zhik Double Handed Series.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-02-10-zhik-double-handed-hero.jpg",
+          "alt": "09 March 2024 | Zhik Double Handed Series",
+          "caption": "09 March 2024 | Zhik Double Handed Series.",
+          "credit": "rcyc.co.za",
+          "source_url": "https://rcyc.co.za/09-march-2024-zhik-double-handed-series/",
+          "rights_status": "source_attributed",
+          "content_hash": "7368d847310916a1ab42f3c36c7fe14c35abe5f22c5b023667d0467554b7a805",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9516702719080476,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9516702719080476,
+            "visible_text": "zhik. 2024DoubleHandedSeries"
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-02-10-zhik-double-handed",
+          "source_identity_label": "09 March 2024 | Zhik Double Handed Series",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Zhik Double Handed Series at Royal Cape Yacht Club brought together 15 entries across Class A, Class B and Cruising. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Class A · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Patrick Holloway and David Munro led the provisional standings on 1 nett points. Rijk Kuttel was second on 2 nett points. Dale Kushner and Antonio Matthews was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Patrick Holloway",
+              "David Munro",
+              "RCYC",
+              "GBR 5733R",
+              "1"
+            ],
+            [
+              "2nd",
+              "Rijk Kuttel",
+              "",
+              "",
+              "SA4809",
+              "2"
+            ],
+            [
+              "3rd",
+              "Dale Kushner",
+              "Antonio Matthews",
+              "RCYC",
+              "SA4750",
+              "3"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Class B · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "John Waller led the provisional standings on 1 nett points. John Levin was second on 2 nett points. Michael Peper and Kevin Reeves was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "John Waller",
+              "",
+              "",
+              "SA2134",
+              "1"
+            ],
+            [
+              "2nd",
+              "John Levin",
+              "",
+              "",
+              "SA66",
+              "2"
+            ],
+            [
+              "3rd",
+              "Michael Peper",
+              "Kevin Reeves",
+              "",
+              "SA1967",
+              "3"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        },
+        {
+          "type": "heading",
+          "text": "Cruising · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Matthew Rigby and William Rigby led the provisional standings on 1 nett points. Dennis Bouwers was second on 2 nett points. Mark Edwards was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Matthew Rigby",
+              "William Rigby",
+              "",
+              "SA768",
+              "1"
+            ],
+            [
+              "2nd",
+              "Dennis Bouwers",
+              "",
+              "",
+              "SA2599",
+              "2"
+            ],
+            [
+              "3rd",
+              "Mark Edwards",
+              "",
+              "",
+              "SA2518",
+              "3"
+            ]
+          ],
+          "as_of": "2024-02-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-02-10-zhik-double-handed",
+          "title": "Zhik Double Handed Series",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-02-10",
+      "end_date": "2024-02-10",
+      "week_fact": {
+        "id": "2024-02-10-zhik-double-handed",
+        "name": "Zhik Double Handed Series",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-02-10",
+        "end": "2024-02-10",
+        "winner": "Patrick Holloway and David Munro",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "Hollard Jacana",
+        "second_boat": "Humdinger",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 15,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Class A",
+            "entries": 6,
+            "winner": "Patrick Holloway and David Munro"
+          },
+          {
+            "fleet": "Class B",
+            "entries": 5,
+            "winner": "John Waller"
+          },
+          {
+            "fleet": "Cruising",
+            "entries": 4,
+            "winner": "Matthew Rigby and William Rigby"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-02-11-hyc-cape-classic",
+    "2024-02-10-zhik-double-handed"
+  ],
+  "enrichment": {
+    "2024-02-11-hyc-cape-classic": "degraded",
+    "2024-02-10-zhik-double-handed": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:32:11.155502+00:00"
+}

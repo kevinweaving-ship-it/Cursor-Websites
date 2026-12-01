@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-05-13",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-05-13",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-05-13",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "11–12 May 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-05-13",
+      "event_id": "sailing-2024-05-13",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Des Fairbank won the Df95 fleet at the DF95 & IOM Mpumalanga Champ at Witbank Yacht and Aquatic, while Stephen Du Toit led the provisional Extra Western Cape Champs standings at Zeekoe Vlei."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were WC Sonnet Regionals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-12-df95-iom",
+        "https://sailingsa.co.za/regatta/2024-05-12-extra-western-cape-champs"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "WC Sonnet Regionals"
+      ],
+      "weekend": [
+        "2024-05-11",
+        "2024-05-12"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-05-12-df95-iom",
+          "name": "DF95 & IOM Mpumalanga Champ",
+          "class_name": "",
+          "venue": "Witbank Yacht and Aquatic Club",
+          "short_venue": "Witbank Yacht and Aquatic",
+          "club": "WYAC",
+          "start": "2024-05-11",
+          "end": "2024-05-12",
+          "winner": "Des Fairbank",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "23",
+          "second_nett": "17",
+          "winner_boat": "in Full Flite",
+          "second_boat": "",
+          "races": 11,
+          "sweep": false,
+          "angle": "win",
+          "entries": 27,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Df95",
+              "entries": 17,
+              "winner": "Des Fairbank"
+            },
+            {
+              "fleet": "IOM",
+              "entries": 10,
+              "winner": "John McKerchar"
+            }
+          ]
+        },
+        {
+          "id": "2024-05-12-extra-western-cape-champs",
+          "name": "Extra Western Cape Champs",
+          "class_name": "Extra",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2024-05-12",
+          "end": "2024-05-12",
+          "winner": "Stephen Du Toit",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "16",
+          "second_nett": "20",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 23,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Extra Fleet",
+              "entries": 23,
+              "winner": "Stephen Du Toit"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "DF95 & IOM Mpumalanga Champ and Extra Western Cape Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-13/sources/2024-05-12-df95-iom-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-05-12-df95-iom",
+      "type": "regatta_report",
+      "headline": "DF95 & IOM Mpumalanga Champ 2024: fleet honours at Witbank Yacht and Aquatic - WYAC",
+      "deck": "DF95 & IOM Mpumalanga Champ @ Witbank Yacht and Aquatic Club",
+      "event_title": "DF95 & IOM Mpumalanga Champ",
+      "byline": "SailingSA",
+      "kicker": "DF95 / IOM  ·  WYAC",
+      "published_at": "2024-05-13",
+      "event_id": "2024-05-12-df95-iom",
+      "layout": "photo-led",
+      "entries": 27,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The DF95 & IOM Mpumalanga Champ at Witbank Yacht and Aquatic Club brought together 27 entries across Df95 and IOM."
+        },
+        {
+          "type": "heading",
+          "text": "Df95 · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Des Fairbank won the Df95 fleet on 23 nett points. John McKerchar finished second on 40 nett points. John Jorgensen finished third on 41 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-12-df95-iom",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Des Fairbank",
+              "MRYC",
+              "1",
+              "23"
+            ],
+            [
+              "2nd",
+              "John McKerchar",
+              "VLC",
+              "176",
+              "40"
+            ],
+            [
+              "3rd",
+              "John Jorgensen",
+              "HMYC",
+              "2",
+              "41"
+            ]
+          ],
+          "as_of": "2024-05-13"
+        },
+        {
+          "type": "heading",
+          "text": "IOM · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "John McKerchar won the IOM fleet on 17 nett points. John Jorgensen finished second on 18 nett points. Bruce Hepburn finished third on 33 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-12-df95-iom",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "John McKerchar",
+              "VLC",
+              "73",
+              "17"
+            ],
+            [
+              "2nd",
+              "John Jorgensen",
+              "HMYC",
+              "46",
+              "18"
+            ],
+            [
+              "3rd",
+              "Bruce Hepburn",
+              "NRSC",
+              "88",
+              "33"
+            ]
+          ],
+          "as_of": "2024-05-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-12-df95-iom"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-12-df95-iom",
+          "title": "DF95 & IOM Mpumalanga Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "WYAC",
+      "class_name": "",
+      "start_date": "2024-05-11",
+      "end_date": "2024-05-12",
+      "week_fact": {
+        "id": "2024-05-12-df95-iom",
+        "name": "DF95 & IOM Mpumalanga Champ",
+        "class_name": "",
+        "venue": "Witbank Yacht and Aquatic Club",
+        "short_venue": "Witbank Yacht and Aquatic",
+        "club": "WYAC",
+        "start": "2024-05-11",
+        "end": "2024-05-12",
+        "winner": "Des Fairbank",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "23",
+        "second_nett": "17",
+        "winner_boat": "in Full Flite",
+        "second_boat": "",
+        "races": 11,
+        "sweep": false,
+        "angle": "win",
+        "entries": 27,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Df95",
+            "entries": 17,
+            "winner": "Des Fairbank"
+          },
+          {
+            "fleet": "IOM",
+            "entries": 10,
+            "winner": "John McKerchar"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-13/sources/2024-05-12-df95-iom-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-05-12-extra-western-cape-champs",
+      "type": "regatta_report",
+      "headline": "Extra Western Cape Champs 2024: Stephen Du Toit first in the provisional standings at Zeekoe Vlei - ZVYC",
+      "deck": "Extra Western Cape Champs @ Zeekoe Vlei Yacht Club · 23 entries",
+      "event_title": "Extra Western Cape Champs",
+      "byline": "SailingSA",
+      "kicker": "EXTRA  ·  ZVYC",
+      "published_at": "2024-05-13",
+      "event_id": "2024-05-12-extra-western-cape-champs",
+      "layout": "split",
+      "entries": 23,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stephen Du Toit finished first in the published Extra Western Cape Champs standings at Zeekoe Vlei Yacht Club over 12 May, scoring 16 nett points across 10 races in a 23-boat Extra fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh finished second on 20 nett points, 4 points behind. Kevin Foreman finished third on 22 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-05-12-extra-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Stephen Du Toit",
+              "VYC",
+              "833",
+              "16"
+            ],
+            [
+              "2nd",
+              "Sean Kavanagh",
+              "MAC",
+              "870",
+              "20"
+            ],
+            [
+              "3rd",
+              "Kevin Foreman",
+              "MAC",
+              "883",
+              "22"
+            ]
+          ],
+          "as_of": "2024-05-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-05-12-extra-western-cape-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-05-12-extra-western-cape-champs",
+          "title": "Extra Western Cape Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ZVYC",
+      "class_name": "Extra",
+      "start_date": "2024-05-12",
+      "end_date": "2024-05-12",
+      "week_fact": {
+        "id": "2024-05-12-extra-western-cape-champs",
+        "name": "Extra Western Cape Champs",
+        "class_name": "Extra",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2024-05-12",
+        "end": "2024-05-12",
+        "winner": "Stephen Du Toit",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "16",
+        "second_nett": "20",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 23,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Extra Fleet",
+            "entries": 23,
+            "winner": "Stephen Du Toit"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-05-13/sources/2024-05-12-extra-western-cape-champs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "WC Sonnet Regionals"
+  ],
+  "needs_external": [
+    "2024-05-12-df95-iom",
+    "2024-05-12-extra-western-cape-champs"
+  ],
+  "enrichment": {
+    "2024-05-12-df95-iom": "degraded",
+    "2024-05-12-extra-western-cape-champs": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:08:38.639989+00:00"
+}

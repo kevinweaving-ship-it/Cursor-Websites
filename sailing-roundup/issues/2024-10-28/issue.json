@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-10-28",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-10-28",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-10-28",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "26–27 October 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-10-28",
+      "event_id": "sailing-2024-10-28",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Simon Russell led the Triple Crown #3 fleet in the provisional Triple Crown standings at Henley Midmar, with 10 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Boskop Open Regatta 2024."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-26-triple-crown-24-25-triple-crown-3-24-25"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Boskop Open Regatta 2024"
+      ],
+      "weekend": [
+        "2024-10-26",
+        "2024-10-27"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+          "name": "Triple Crown",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-10-26",
+          "end": "2024-10-26",
+          "winner": "Simon Russell",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 10,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Triple Crown #3",
+              "entries": 10,
+              "winner": "Simon Russell"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Triple Crown",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-28/sources/2024-10-26-triple-crown-24-25-triple-crown-3-24-25-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+      "type": "regatta_report",
+      "headline": "Triple Crown 2024: provisional fleet leaders at Henley Midmar - HMYC",
+      "deck": "Triple Crown @ Henley Midmar Yacht Club",
+      "event_title": "Triple Crown",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / HOBIE 14 / HOBIE TIGER  ·  HMYC",
+      "published_at": "2024-10-28",
+      "event_id": "2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+      "layout": "photo-led",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Triple Crown at Henley Midmar Yacht Club brought together 10 entries across Triple Crown #3. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Triple Crown #3 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Simon Russell led the provisional standings on 1 nett points. Paul Lagesse and Kalea Lagesse was second on 2 nett points. Wayne Smith was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Simon Russell",
+              "",
+              "UNK",
+              "63295",
+              "1"
+            ],
+            [
+              "2nd",
+              "Paul Lagesse",
+              "Kalea Lagesse",
+              "LYC",
+              "91095",
+              "2"
+            ],
+            [
+              "3rd",
+              "Wayne Smith",
+              "",
+              "None",
+              "60531",
+              "3"
+            ]
+          ],
+          "as_of": "2024-10-28"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-26-triple-crown-24-25-triple-crown-3-24-25"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+          "title": "Triple Crown",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-10-26",
+      "end_date": "2024-10-26",
+      "week_fact": {
+        "id": "2024-10-26-triple-crown-24-25-triple-crown-3-24-25",
+        "name": "Triple Crown",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-10-26",
+        "end": "2024-10-26",
+        "winner": "Simon Russell",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 10,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Triple Crown #3",
+            "entries": 10,
+            "winner": "Simon Russell"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-28/sources/2024-10-26-triple-crown-24-25-triple-crown-3-24-25-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Boskop Open Regatta 2024"
+  ],
+  "needs_external": [
+    "2024-10-26-triple-crown-24-25-triple-crown-3-24-25"
+  ],
+  "enrichment": {
+    "2024-10-26-triple-crown-24-25-triple-crown-3-24-25": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:33:48.602936+00:00"
+}

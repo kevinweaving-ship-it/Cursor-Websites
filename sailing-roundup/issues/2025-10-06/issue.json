@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-10-06",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-10-06",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-10-06",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "4–5 October 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-10-06",
+      "event_id": "sailing-2025-10-06",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-10-04-420-national-championship-hero.jpg",
+        "source_url": "https://www.facebook.com/Int420Class/posts/420-south-african-national-championship-2025-saldanha-bay-yacht-club24-sailors/1424846142975112/",
+        "caption": "🇿🇦 420 South African... - International 420 Class Association | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-10-04-420-national-championship"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dominique Provoyeur and Alex Falcon led the provisional 420 National Champ standings at Saldanha Bay, scoring 20 nett points across 8 races in a 12-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 420 Nationals and KZNDSAC L2S Learn to Sail Level 2 KSYC."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "420 Nationals",
+        "KZNDSAC L2S Learn to Sail Level 2 KSYC"
+      ],
+      "weekend": [
+        "2025-10-04",
+        "2025-10-05"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-10-04-420-national-championship",
+          "name": "420 National Champ",
+          "class_name": "420",
+          "venue": "Saldanha Bay Yacht Club",
+          "short_venue": "Saldanha Bay",
+          "club": "SBYC",
+          "start": "2025-10-04",
+          "end": "2025-10-04",
+          "winner": "Dominique Provoyeur and Alex Falcon",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "20",
+          "second_nett": "21",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "420 Fleet",
+              "entries": 12,
+              "winner": "Dominique Provoyeur and Alex Falcon"
+            },
+            {
+              "fleet": "420 Fleet U17",
+              "entries": 3,
+              "winner": "Timothy Weaving and Nathan McCombe"
+            },
+            {
+              "fleet": "420 Fleet U19",
+              "entries": 3,
+              "winner": "Timothy Weaving and Nathan McCombe"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "420 National Champ"
+    },
+    {
+      "id": "2025-10-04-420-national-championship",
+      "type": "regatta_report",
+      "headline": "420 National Champ 2025: Dominique Provoyeur and Alex Falcon first in the provisional standings at Saldanha Bay - SBYC",
+      "deck": "420 National Champ @ Saldanha Bay Yacht Club · 12 entries",
+      "event_title": "420 National Champ",
+      "byline": "SailingSA",
+      "kicker": "420  ·  SBYC",
+      "published_at": "2025-10-06",
+      "event_id": "2025-10-04-420-national-championship",
+      "layout": "photo-led",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-10-04-420-national-championship-hero.jpg",
+        "source_url": "https://www.facebook.com/Int420Class/posts/420-south-african-national-championship-2025-saldanha-bay-yacht-club24-sailors/1424846142975112/",
+        "caption": "🇿🇦 420 South African... - International 420 Class Association | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-10-04-420-national-championship-hero.jpg",
+          "alt": "🇿🇦 420 South African... - International 420 Class Association | Facebook",
+          "caption": "🇿🇦 420 South African... - International 420 Class Association | Facebook.",
+          "credit": "www.facebook.com",
+          "source_url": "https://www.facebook.com/Int420Class/posts/420-south-african-national-championship-2025-saldanha-bay-yacht-club24-sailors/1424846142975112/",
+          "rights_status": "source_attributed",
+          "content_hash": "0ccd6a9444929db3f49457bd270861c0143dca5e204badf5bcc9193635892fe7",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.954351704268829,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.954351704268829,
+            "visible_text": ""
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-10-04-420-national-championship",
+          "source_identity_label": "🇿🇦 420 South African... - International 420 Class Association | Facebook",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dominique Provoyeur and Alex Falcon finished first in the published 420 National Champ standings at Saldanha Bay Yacht Club over 4 October, scoring 20 nett points across 8 races in a 12-boat 420 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Howard Leoto and Hayden Miller finished second on 21 nett points, 1 point behind. Jemayne Wolmarans and Dillan Swarts finished third on 29 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "420 Fleet · 12 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dominique Provoyeur",
+              "Alex Falcon",
+              "ZVYC",
+              "3",
+              "20"
+            ],
+            [
+              "2nd",
+              "Howard Leoto",
+              "Hayden Miller",
+              "RNYC",
+              "16",
+              "21"
+            ],
+            [
+              "3rd",
+              "Jemayne Wolmarans",
+              "Dillan Swarts",
+              "ZVYC",
+              "4",
+              "29"
+            ]
+          ],
+          "as_of": "2025-10-06"
+        },
+        {
+          "type": "heading",
+          "text": "420 Fleet U17 · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving and Nathan McCombe led the provisional standings on 34 nett points. Tristan Gress and Aisha Knobloch was second on 45 nett points. Abdull Alexander and Tyresse Abrahams was third on 68 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "Nathan McCombe",
+              "HYC",
+              "6",
+              "34"
+            ],
+            [
+              "2nd",
+              "Tristan Gress",
+              "Aisha Knobloch",
+              "MAC",
+              "10",
+              "45"
+            ],
+            [
+              "3rd",
+              "Abdull Alexander",
+              "Tyresse Abrahams",
+              "ZVSC",
+              "20",
+              "68"
+            ]
+          ],
+          "as_of": "2025-10-06"
+        },
+        {
+          "type": "heading",
+          "text": "420 Fleet U19 · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving and Nathan McCombe led the provisional standings on 34 nett points. Tristan Gress and Aisha Knobloch was second on 45 nett points. Abdull Alexander and Tyresse Abrahams was third on 68 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "Nathan McCombe",
+              "HYC",
+              "6",
+              "34"
+            ],
+            [
+              "2nd",
+              "Tristan Gress",
+              "Aisha Knobloch",
+              "MAC",
+              "10",
+              "45"
+            ],
+            [
+              "3rd",
+              "Abdull Alexander",
+              "Tyresse Abrahams",
+              "ZVSC",
+              "20",
+              "68"
+            ]
+          ],
+          "as_of": "2025-10-06"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-10-04-420-national-championship",
+          "title": "420 National Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SBYC",
+      "class_name": "420",
+      "start_date": "2025-10-04",
+      "end_date": "2025-10-04",
+      "week_fact": {
+        "id": "2025-10-04-420-national-championship",
+        "name": "420 National Champ",
+        "class_name": "420",
+        "venue": "Saldanha Bay Yacht Club",
+        "short_venue": "Saldanha Bay",
+        "club": "SBYC",
+        "start": "2025-10-04",
+        "end": "2025-10-04",
+        "winner": "Dominique Provoyeur and Alex Falcon",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "20",
+        "second_nett": "21",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "420 Fleet",
+            "entries": 12,
+            "winner": "Dominique Provoyeur and Alex Falcon"
+          },
+          {
+            "fleet": "420 Fleet U17",
+            "entries": 3,
+            "winner": "Timothy Weaving and Nathan McCombe"
+          },
+          {
+            "fleet": "420 Fleet U19",
+            "entries": 3,
+            "winner": "Timothy Weaving and Nathan McCombe"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "420 Nationals",
+    "KZNDSAC L2S Learn to Sail Level 2 KSYC"
+  ],
+  "needs_external": [
+    "2025-10-04-420-national-championship"
+  ],
+  "enrichment": {
+    "2025-10-04-420-national-championship": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:16:07.848441+00:00"
+}

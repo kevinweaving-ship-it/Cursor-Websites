@@ -1,19 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
+    <loc>https://sailingsa.co.za/sitemap-boats.xml</loc>
+    <lastmod>2026-11-22</lastmod>
+  </sitemap>
+  <sitemap>
     <loc>https://sailingsa.co.za/sitemap-classes.xml</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://sailingsa.co.za/sitemap-clubs.xml</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sailingsa.co.za/sitemap-core.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sailingsa.co.za/sitemap-marketplace.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sailingsa.co.za/sitemap-news.xml</loc>
+    <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://sailingsa.co.za/sitemap-regattas.xml</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sailingsa.co.za/sitemap-roundups.xml</loc>
+    <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://sailingsa.co.za/sitemap-sailors.xml</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </sitemap>
 </sitemapindex>

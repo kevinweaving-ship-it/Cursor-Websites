@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-08-25",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-08-25",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-08-25",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "23–24 August 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-08-25",
+      "event_id": "sailing-2025-08-25",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-08-24-dabchick-gauteng-hero.jpg",
+        "source_url": "https://www.facebook.com/dabchicksailingrsa/posts/2024-gauteng-regional-champs23-boats-on-the-water-in-gauteng-well-done-to-all-th/558021123428311/",
+        "caption": "Archive (2024): 2024 Gauteng Regional Champs.\n23 boats... - Dabchick Sailing | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-08-24-dabchick-gauteng"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won the Dabchick Gauteng at Pretoria Sailing, scoring 4 nett points across 5 races in a 21-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were ORC Double Handed Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-08-24-dabchick-gauteng"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "ORC Double Handed Nationals"
+      ],
+      "weekend": [
+        "2025-08-23",
+        "2025-08-24"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-08-24-dabchick-gauteng",
+          "name": "Dabchick Gauteng",
+          "class_name": "Dabchick",
+          "venue": "Pretoria Sailing Club",
+          "short_venue": "Pretoria Sailing",
+          "club": "PSC",
+          "start": "2025-08-23",
+          "end": "2025-08-24",
+          "winner": "Maximilian Malan",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "4",
+          "second_nett": "12",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 21,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 21,
+              "winner": "Maximilian Malan"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Dabchick Gauteng"
+    },
+    {
+      "id": "2025-08-24-dabchick-gauteng",
+      "type": "regatta_report",
+      "headline": "Dabchick Gauteng 2025 dominated by Maximilian Malan at Pretoria Sailing - PSC",
+      "deck": "Dabchick Gauteng @ Pretoria Sailing Club · 21 entries",
+      "event_title": "Dabchick Gauteng",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK  ·  PSC",
+      "published_at": "2025-08-25",
+      "event_id": "2025-08-24-dabchick-gauteng",
+      "layout": "photo-led",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-08-24-dabchick-gauteng-hero.jpg",
+        "source_url": "https://www.facebook.com/dabchicksailingrsa/posts/2024-gauteng-regional-champs23-boats-on-the-water-in-gauteng-well-done-to-all-th/558021123428311/",
+        "caption": "Archive (2024): 2024 Gauteng Regional Champs.\n23 boats... - Dabchick Sailing | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-08-24-dabchick-gauteng-hero.jpg",
+          "alt": "Archive (2024): 2024 Gauteng Regional Champs.\n23 boats... - Dabchick Sailing | Facebook",
+          "caption": "Archive (2024): 2024 Gauteng Regional Champs.\n23 boats... - Dabchick Sailing | Facebook.",
+          "credit": "www.facebook.com",
+          "source_url": "https://www.facebook.com/dabchicksailingrsa/posts/2024-gauteng-regional-champs23-boats-on-the-water-in-gauteng-well-done-to-all-th/558021123428311/",
+          "rights_status": "source_attributed",
+          "content_hash": "fc704e87b74ab1b78d168e0f3ffe2f9803b3a5136e022341d23a6241feb7766d",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9145282766215703,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9145282766215703,
+            "visible_text": ""
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-08-24-dabchick-gauteng",
+          "source_identity_label": "2024 Gauteng Regional Champs.\n23 boats... - Dabchick Sailing | Facebook",
+          "source_class_namespace": "",
+          "archive_year": 2024,
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan dominated the Dabchick Gauteng at Pretoria Sailing Club over 23–24 August, scoring 4 nett points across 5 races in a 21-boat Dabchick fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ethan Biagio finished second on 12 nett points, 8 points behind. Megan Stegen finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-08-24-dabchick-gauteng",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Maximilian Malan",
+              "VLC",
+              "3434",
+              "4"
+            ],
+            [
+              "2nd",
+              "Ethan Biagio",
+              "VLC",
+              "3452",
+              "12"
+            ],
+            [
+              "3rd",
+              "Megan Stegen",
+              "PSC",
+              "3316",
+              "20"
+            ]
+          ],
+          "as_of": "2025-08-25"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-08-24-dabchick-gauteng"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-08-24-dabchick-gauteng",
+          "title": "Dabchick Gauteng",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PSC",
+      "class_name": "Dabchick",
+      "start_date": "2025-08-23",
+      "end_date": "2025-08-24",
+      "week_fact": {
+        "id": "2025-08-24-dabchick-gauteng",
+        "name": "Dabchick Gauteng",
+        "class_name": "Dabchick",
+        "venue": "Pretoria Sailing Club",
+        "short_venue": "Pretoria Sailing",
+        "club": "PSC",
+        "start": "2025-08-23",
+        "end": "2025-08-24",
+        "winner": "Maximilian Malan",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "4",
+        "second_nett": "12",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 21,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 21,
+            "winner": "Maximilian Malan"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "ORC Double Handed Nationals"
+  ],
+  "needs_external": [
+    "2025-08-24-dabchick-gauteng"
+  ],
+  "enrichment": {
+    "2025-08-24-dabchick-gauteng": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T04:50:23.030832+00:00"
+}

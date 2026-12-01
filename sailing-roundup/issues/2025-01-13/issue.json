@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-01-13",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-01-13",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-01-13",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "6–12 January 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-01-13",
+      "event_id": "sailing-2025-01-13",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Arin Long, Calvin Gibbs, Lee Gibbs and Dylan Long won all 5 races in the Stadt 23 WC Provincials at Theewater. Roger Hudson, Benjamin Hudson and Harrison Hudson won the Sonnet Nationals at Hermanus."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-01-12-sa-sonnet-nationals",
+        "https://sailingsa.co.za/regatta/2025-01-06-stadt-23-wc-provincials"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2025-01-11",
+        "2025-01-12"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-01-12-sa-sonnet-nationals",
+          "name": "Sonnet Nationals",
+          "class_name": "Sonnet",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2025-01-12",
+          "end": "2025-01-12",
+          "winner": "Roger Hudson, Benjamin Hudson and Harrison Hudson",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "13",
+          "second_nett": "15",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Sonnet",
+              "entries": 20,
+              "winner": "Roger Hudson and Benjamin Hudson, Harrison Hudson"
+            }
+          ]
+        },
+        {
+          "id": "2025-01-06-stadt-23-wc-provincials",
+          "name": "Stadt 23 WC Provincials",
+          "class_name": "Stadt 23",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2025-01-06",
+          "end": "2025-01-06",
+          "winner": "Arin Long, Calvin Gibbs, Lee Gibbs and Dylan Long",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "4",
+          "second_nett": "9",
+          "winner_boat": "Long-Time",
+          "second_boat": "Stig",
+          "races": 5,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 8,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Stadt 23 Fleet",
+              "entries": 8,
+              "winner": "Arin Long and Calvin Gibbs, Lee Gibbs, Dylan Long"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Sonnet Nationals and Stadt 23 WC Provincials",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-01-13/sources/2025-01-12-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-01-12-sa-sonnet-nationals",
+      "type": "regatta_report",
+      "headline": "Sonnet Nationals 2025 dominated by Roger Hudson, Benjamin Hudson and Harrison Hudson at Hermanus - HYC",
+      "deck": "Sonnet Nationals @ Hermanus Yacht Club · 20 entries",
+      "event_title": "Sonnet Nationals",
+      "byline": "SailingSA",
+      "kicker": "SONNET  ·  HYC",
+      "published_at": "2025-01-13",
+      "event_id": "2025-01-12-sa-sonnet-nationals",
+      "layout": "photo-led",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson, Benjamin Hudson and Harrison Hudson dominated the Sonnet Nationals at Hermanus Yacht Club over 12 January, scoring 13 nett points across 10 races in a 20-boat Sonnet fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "David Rae and Ben Henshilwood finished second on 15 nett points, 2 points behind. James Rae and Scarlet Celliers finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-01-12-sa-sonnet-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roger Hudson",
+              "Benjamin Hudson, Harrison Hudson",
+              "HYC",
+              "535",
+              "13"
+            ],
+            [
+              "2nd",
+              "David Rae",
+              "Ben Henshilwood",
+              "HYC",
+              "35",
+              "15"
+            ],
+            [
+              "3rd",
+              "James Rae",
+              "Scarlet Celliers",
+              "HYC",
+              "553",
+              "21"
+            ]
+          ],
+          "as_of": "2025-01-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-01-12-sa-sonnet-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-01-12-sa-sonnet-nationals",
+          "title": "Sonnet Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HYC",
+      "class_name": "Sonnet",
+      "start_date": "2025-01-12",
+      "end_date": "2025-01-12",
+      "week_fact": {
+        "id": "2025-01-12-sa-sonnet-nationals",
+        "name": "Sonnet Nationals",
+        "class_name": "Sonnet",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2025-01-12",
+        "end": "2025-01-12",
+        "winner": "Roger Hudson, Benjamin Hudson and Harrison Hudson",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "13",
+        "second_nett": "15",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Sonnet",
+            "entries": 20,
+            "winner": "Roger Hudson and Benjamin Hudson, Harrison Hudson"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-01-13/sources/2025-01-12-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-01-06-stadt-23-wc-provincials",
+      "type": "regatta_report",
+      "headline": "Stadt 23 WC Provincials 2025 dominated by Arin Long, Calvin Gibbs, Lee Gibbs and Dylan Long at Theewater - TSC",
+      "deck": "Stadt 23 WC Provincials @ Theewater Sports Club · 8 entries",
+      "event_title": "Stadt 23 WC Provincials",
+      "byline": "SailingSA",
+      "kicker": "STADT 23  ·  TSC",
+      "published_at": "2025-01-13",
+      "event_id": "2025-01-06-stadt-23-wc-provincials",
+      "layout": "split",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Arin Long, Calvin Gibbs, Lee Gibbs and Dylan Long swept the Stadt 23 WC Provincials at Theewater Sports Club, winning all 5 races over 6 January, scoring 4 nett points in an 8-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Henning Kock, Joshua Young, David Paterson and Jd Venter finished second on 9 nett points, 5 points behind. Linda Raubenheimer, Steve Raubenheimer and Anthony Strutt finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-01-06-stadt-23-wc-provincials",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Arin Long",
+              "Calvin Gibbs, Lee Gibbs, Dylan Long",
+              "RNYC",
+              "23",
+              "4"
+            ],
+            [
+              "2nd",
+              "Henning Kock",
+              "Joshua Young, David Paterson, Jd Venter",
+              "RNYC",
+              "44",
+              "9"
+            ],
+            [
+              "3rd",
+              "Linda Raubenheimer",
+              "Steve Raubenheimer, Anthony Strutt",
+              "RNYC",
+              "31",
+              "13"
+            ]
+          ],
+          "as_of": "2025-01-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-01-06-stadt-23-wc-provincials"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-01-06-stadt-23-wc-provincials",
+          "title": "Stadt 23 WC Provincials",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "TSC",
+      "class_name": "Stadt 23",
+      "start_date": "2025-01-06",
+      "end_date": "2025-01-06",
+      "week_fact": {
+        "id": "2025-01-06-stadt-23-wc-provincials",
+        "name": "Stadt 23 WC Provincials",
+        "class_name": "Stadt 23",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2025-01-06",
+        "end": "2025-01-06",
+        "winner": "Arin Long, Calvin Gibbs, Lee Gibbs and Dylan Long",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "4",
+        "second_nett": "9",
+        "winner_boat": "Long-Time",
+        "second_boat": "Stig",
+        "races": 5,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 8,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Stadt 23 Fleet",
+            "entries": 8,
+            "winner": "Arin Long and Calvin Gibbs, Lee Gibbs, Dylan Long"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-01-13/sources/2025-01-06-stadt-23-wc-provincials-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2025-01-12-sa-sonnet-nationals",
+    "2025-01-06-stadt-23-wc-provincials"
+  ],
+  "enrichment": {
+    "2025-01-12-sa-sonnet-nationals": "degraded",
+    "2025-01-06-stadt-23-wc-provincials": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:29:00.351986+00:00"
+}

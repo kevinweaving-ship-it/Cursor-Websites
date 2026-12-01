@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-01-16",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-01-16",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-01-16",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "14–15 January 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-01-16",
+      "event_id": "sailing-2023-01-16",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson and Asenathi Jim led the provisional 2023 Sonnet Nationals standings at Zeekoe Vlei, scoring 9 nett points across 9 races in a 31-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2023 Hobie 16 and 2023 Sonnet Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-01-15-sa-sonnet-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2023 Hobie 16",
+        "2023 Sonnet Nationals"
+      ],
+      "weekend": [
+        "2023-01-14",
+        "2023-01-15"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-01-15-sa-sonnet-nationals",
+          "name": "2023 Sonnet Nationals",
+          "class_name": "Sonnet",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2023-01-13",
+          "end": "2023-01-15",
+          "winner": "Roger Hudson and Asenathi Jim",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "9",
+          "second_nett": "12",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 9,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 31,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Sonnet",
+              "entries": 31,
+              "winner": "Roger Hudson and Asenathi Jim"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Sonnet Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-01-16/sources/2023-01-15-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-01-15-sa-sonnet-nationals",
+      "type": "regatta_report",
+      "headline": "2023 Sonnet Nationals: Roger Hudson and Asenathi Jim first in the provisional standings at Zeekoe Vlei - ZVYC",
+      "deck": "2023 Sonnet Nationals @ Zeekoe Vlei Yacht Club · 31 entries",
+      "event_title": "2023 Sonnet Nationals",
+      "byline": "SailingSA",
+      "kicker": "SONNET  ·  ZVYC",
+      "published_at": "2023-01-16",
+      "event_id": "2023-01-15-sa-sonnet-nationals",
+      "layout": "photo-led",
+      "entries": 31,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson and Asenathi Jim finished first in the published 2023 Sonnet Nationals standings at Zeekoe Vlei Yacht Club over 13–15 January, scoring 9 nett points across 9 races in a 31-boat Sonnet fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stephen Du Toit and Luciano Almano finished second on 12 nett points, 3 points behind. Kevin Foreman and Ashleigh Cunningham finished third on 28 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-01-15-sa-sonnet-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roger Hudson",
+              "Asenathi Jim",
+              "RCYC",
+              "535",
+              "9"
+            ],
+            [
+              "2nd",
+              "Stephen Du Toit",
+              "Luciano Almano",
+              "VYC",
+              "591",
+              "12"
+            ],
+            [
+              "3rd",
+              "Kevin Foreman",
+              "Ashleigh Cunningham",
+              "IYC",
+              "577",
+              "28"
+            ]
+          ],
+          "as_of": "2023-01-16"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-01-15-sa-sonnet-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-01-15-sa-sonnet-nationals",
+          "title": "2023 Sonnet Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ZVYC",
+      "class_name": "Sonnet",
+      "start_date": "2023-01-13",
+      "end_date": "2023-01-15",
+      "week_fact": {
+        "id": "2023-01-15-sa-sonnet-nationals",
+        "name": "2023 Sonnet Nationals",
+        "class_name": "Sonnet",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2023-01-13",
+        "end": "2023-01-15",
+        "winner": "Roger Hudson and Asenathi Jim",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "9",
+        "second_nett": "12",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 9,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 31,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Sonnet",
+            "entries": 31,
+            "winner": "Roger Hudson and Asenathi Jim"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-01-16/sources/2023-01-15-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2023 Hobie 16",
+    "2023 Sonnet Nationals"
+  ],
+  "needs_external": [
+    "2023-01-15-sa-sonnet-nationals"
+  ],
+  "enrichment": {
+    "2023-01-15-sa-sonnet-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T07:53:13.508100+00:00"
+}

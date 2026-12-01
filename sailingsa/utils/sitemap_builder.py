@@ -1,17 +1,18 @@
 """
 Full DB-driven sitemap builder. No request context. No FastAPI dependency.
-Writes sitemap.xml (index) + child urlsets: core, regattas, sailors, classes, clubs.
+Writes sitemap.xml (index) + child urlsets: core, regattas, sailors, classes, clubs, boats.
 Lastmod: regatta = COALESCE(end_date, start_date); sailor/class/club = MAX(regatta date).
 No current_date. No parse timestamps.
 """
 from __future__ import annotations
 
 import glob
+import json
 import os
 import re
 import logging
-from datetime import datetime, timezone
-from urllib.parse import urlsplit, urlunsplit
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote, urlsplit, urlunsplit
 from typing import Any
 
 import psycopg2.extras  # RealDictCursor for dict-like rows
@@ -21,10 +22,26 @@ LOG = logging.getLogger(__name__)
 DEFAULT_STATIC_DIR = "/var/www/sailingsa/static"
 SITEMAP_INDEX_FILENAME = "sitemap.xml"
 BASE_URL_DEFAULT = "https://sailingsa.co.za"
+# One-time truthful recrawl signal for the 2026-11 canonical/content template repair.
+SEO_TEMPLATE_LASTMOD = "2026-11-22"
+
+
+def _seo_lastmod(value: object) -> str:
+    return max(str(value or "2000-01-01")[:10], SEO_TEMPLATE_LASTMOD)
 # Protocol max URLs per urlset; larger sets are split into -partNNNNN.xml files.
 SITEMAP_MAX_URLS_PER_FILE = int(os.environ.get("SITEMAP_MAX_URLS_PER_FILE", "50000"))
 
-CHILD_STEMS = ("sitemap-core", "sitemap-regattas", "sitemap-sailors", "sitemap-classes", "sitemap-clubs")
+CHILD_STEMS = (
+    "sitemap-core",
+    "sitemap-regattas",
+    "sitemap-sailors",
+    "sitemap-classes",
+    "sitemap-clubs",
+    "sitemap-marketplace",
+    "sitemap-roundups",
+    "sitemap-news",
+    "sitemap-boats",
+)
 
 
 def _slug_from_name(full_name: str) -> str:
@@ -50,8 +67,59 @@ def _class_canonical_slug(class_name: str) -> str:
     if not class_name or not isinstance(class_name, str):
         return ""
     s = class_name.strip().lower().replace(" ", "-")
-    s = re.sub(r"[^a-z0-9-]", "", s)
+    s = re.sub(r"[^a-z0-9.-]", "", s)
     return s.strip("-") or ""
+
+
+def _class_public_path(class_name: str) -> str:
+    """Public class URL is /class/{slug}. Never /class/{id}-{slug}."""
+    s = _class_canonical_slug(class_name)
+    if s and re.match(r"^\d+-", s):
+        s = s.split("-", 1)[1]
+    if not s:
+        return ""
+    return f"/class/{s}"
+
+
+# Placeholder / junk slugs. A 200 here is a GSC Soft 404; a sitemap loc is a 404.
+RESERVED_PUBLIC_SLUGS = frozenset(
+    {
+        "unknown",
+        "unk",  # unresolved club placeholder, not an actual club
+        "test-yogi",  # synthetic sailor profile, not a real sailor
+        "none",
+        "na",
+        "n-a",
+        "tbc",
+        "tba",
+        "tbd",
+        "unnamed",
+        "anonymous",
+        "null",
+        "undefined",
+    }
+)
+
+
+def _is_reserved_public_slug(slug: str) -> bool:
+    return (slug or "").strip().lower() in RESERVED_PUBLIC_SLUGS
+
+
+# Old regatta_id rows that 301 to a different public /regatta/{id}.
+# Sitemap must list the destination only; the alias is a GSC "Page with redirect".
+REGATTA_ALIAS_IDS = frozenset(
+    {
+        "2026-02-15-hyc-cape-classic",
+        "2025-09-28-sa-sailing-national-championships-finn-class",
+        "2025-12-31-dabchick-wc-regionals",
+        "2025-03-16-nr-interschools",
+        "2025-12-31-wc-extra-regionals",
+    }
+)
+
+
+def _is_regatta_alias_id(regatta_id: str) -> bool:
+    return (regatta_id or "").strip().lower() in REGATTA_ALIAS_IDS
 
 
 def _club_canonical_slug(name: str) -> str:
@@ -74,40 +142,55 @@ def _escape_loc(url: str) -> str:
 
 
 def _date_iso(d: Any) -> str:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if d is None:
         return "2000-01-01"
     if hasattr(d, "strftime"):
-        return d.strftime("%Y-%m-%d")
-    s = str(d)
-    return s[:10] if s else "2000-01-01"
+        out = d.strftime("%Y-%m-%d")
+    else:
+        s = str(d)
+        out = s[:10] if s else "2000-01-01"
+    if out > today:
+        return today
+    return out
 
 
 def _max_lastmod(entries: list[tuple[str, str]]) -> str:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     m = "2000-01-01"
     for _p, lm in entries:
         if lm and lm > m:
             m = lm
-    return m
+    return today if m > today else m
 
 
 def _fetch_regattas(cur) -> list[tuple[str, str]]:
     cur.execute("""
         SELECT
             regatta_id,
-            COALESCE(end_date, start_date) AS lastmod
+            GREATEST(updated_at::date, created_at::date,
+                     (SELECT MAX(GREATEST(r.created_at::date::text, substring(r.race_updated_at from '^[0-9]{4}-[0-9]{2}-[0-9]{2}')))::date
+                      FROM results r WHERE r.regatta_id = regattas.regatta_id)) AS lastmod
         FROM regattas
         WHERE regatta_id IS NOT NULL
           AND BTRIM(regatta_id::text) <> ''
-          AND EXISTS (
+          AND ((superseded_by_regatta_id IS NULL AND (
+                COALESCE(end_date, start_date) >= CURRENT_DATE OR (
+                  COALESCE(end_date, start_date) >= CURRENT_DATE - 30 AND EXISTS (
+                    SELECT 1 FROM events e WHERE e.regatta_id = regattas.regatta_id
+                      AND COALESCE(e.event_status, '') !~* 'cancel|postpon'
+                  )
+                )
+              )) OR EXISTS (
               SELECT 1
               FROM results r
               WHERE r.regatta_id = regattas.regatta_id
-          )
+          ))
     """)
     out = []
     for r in cur.fetchall() or []:
         regatta_id = (str(r.get("regatta_id") or "")).strip()
-        if not regatta_id:
+        if not regatta_id or _is_reserved_public_slug(regatta_id) or _is_regatta_alias_id(regatta_id):
             continue
         lastmod = r.get("lastmod")
         out.append((regatta_id, _date_iso(lastmod)))
@@ -115,6 +198,7 @@ def _fetch_regattas(cur) -> list[tuple[str, str]]:
 
 
 def _fetch_sailors(cur) -> list[tuple[str, str]]:
+    """Sailors with at least one event result only. NEVER all SAS ids."""
     cur.execute("""
         SELECT
             s.id,
@@ -151,8 +235,16 @@ def _fetch_sailors(cur) -> list[tuple[str, str]]:
     out = []
     for _key, group in by_name.items():
         has_dup = len(group) > 1
+        if has_dup:
+            # Live /sailor/{name}-{sasid} 301s to /sailor/{name}. Publish the 200 URL once.
+            full_name = group[0][1]
+            slug = _sailor_canonical_slug(full_name, "", False)
+            lastmod = max((lm for _sid, _n, lm in group if lm), default="2000-01-01")
+            if slug:
+                out.append((slug, lastmod))
+            continue
         for sas_id, full_name, lastmod in group:
-            slug = _sailor_canonical_slug(full_name, sas_id, has_dup)
+            slug = _sailor_canonical_slug(full_name, sas_id, False)
             if slug:
                 out.append((slug, lastmod))
     return out
@@ -193,7 +285,7 @@ def _fetch_clubs(cur) -> list[tuple[int, str, str]]:
     cur.execute("""
         SELECT
             c.club_id,
-            COALESCE(NULLIF(TRIM(c.club_fullname), ''), NULLIF(TRIM(c.club_abbrev), ''), '') AS name,
+            COALESCE(NULLIF(TRIM(c.club_abbrev), ''), NULLIF(TRIM(c.club_fullname), ''), '') AS name,
             GREATEST(
                 COALESCE(MAX(COALESCE(hosted.end_date, hosted.start_date)), DATE '2000-01-01'),
                 COALESCE(MAX(COALESCE(rg.end_date, rg.start_date)), DATE '2000-01-01')
@@ -229,6 +321,17 @@ def _build_urlset_xml(base_url: str, entries: list[tuple[str, str]]) -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for path_suffix, lastmod in entries:
+        denied = (
+            "/search.html",
+            "/boat_pedigree.html",
+            "/dev1",
+            "/dev-1",
+            "/temp-landing",
+            "/event-ocr-scraper",
+        )
+        suffix = path_suffix if str(path_suffix).startswith("/") else "/" + str(path_suffix)
+        if suffix in denied or suffix.startswith("/dev1/") or suffix.startswith("/dev-1/") or suffix.startswith("/blank"):
+            continue
         if path_suffix == "/":
             loc = base
         elif path_suffix.startswith("/"):
@@ -276,6 +379,147 @@ def _chunk_filenames(stem: str, n: int, max_per: int) -> list[str]:
     return [f"{stem}-part{i + 1:05d}.xml" for i in range(n_parts)]
 
 
+def _roundup_issue_roots(out_dir: str) -> list[str]:
+    return [
+        os.path.join(os.path.abspath(out_dir or "."), "sailing-roundup", "issues"),
+        os.path.join(os.path.dirname(os.path.abspath(out_dir or ".")), "sailing-roundup", "issues"),
+        "/var/www/sailingsa/sailing-roundup/issues",
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..",
+            "..",
+            "gowifi",
+            "rea",
+            "sailing-roundup",
+            "public",
+            "issues",
+        ),
+    ]
+
+
+def _fetch_roundup_issue_items(out_dir: str) -> list[dict]:
+    """Published Monday issues: {monday, path, lastmod, title}."""
+    items: list[dict] = []
+    seen: set[str] = set()
+    for root in _roundup_issue_roots(out_dir):
+        root = os.path.abspath(root)
+        if not os.path.isdir(root):
+            continue
+        try:
+            names = sorted(os.listdir(root), reverse=True)
+        except OSError:
+            continue
+        for name in names:
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", name):
+                continue
+            json_path = os.path.join(root, name, "issue.json")
+            html_path = os.path.join(root, name, "index.html")
+            if not os.path.isfile(html_path):
+                continue
+            if name in seen:
+                continue
+            seen.add(name)
+            title = "South African Sailing — The Weekend Roundup"
+            lastmod = name
+            if os.path.isfile(json_path):
+                try:
+                    with open(json_path, encoding="utf-8") as fh:
+                        data = json.load(fh)
+                    title = (data.get("title") or title).strip()
+                    lastmod = (str(data.get("updated_at") or data.get("edition_date") or name))[:10]
+                except Exception:
+                    pass
+            items.append(
+                {
+                    "monday": name,
+                    "path": f"/sailing-roundup/issues/{name}/",
+                    "lastmod": lastmod,
+                    "title": f"{title} — {name}",
+                }
+            )
+        for item in items:
+            if item["monday"] >= (datetime.now(timezone.utc) - timedelta(days=7)).date().isoformat():
+                _news_article_metadata(root, item)
+        if items:
+            break
+    return items
+
+
+def _fetch_roundup_entries(out_dir: str, base_url: str) -> list[tuple[str, str]]:
+    """Canonical hub and published issue URLs (exclude /latest/ alias)."""
+    del base_url
+    items = _fetch_roundup_issue_items(out_dir)
+    last = _max_lastmod([(i["path"], i["lastmod"]) for i in items]) if items else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entries = [("/sailing-roundup/", last)]
+    entries.extend((i["path"], i["lastmod"]) for i in items)
+    return entries
+
+
+def _news_article_metadata(root, item):
+    path = os.path.join(root, item["monday"], "index.html")
+    try:
+        with open(path, encoding="utf-8") as source:
+            html = source.read()
+    except OSError:
+        return
+    for script in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.I | re.S):
+        try:
+            obj = json.loads(script)
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and obj.get("@type") == "NewsArticle":
+            item["published"] = obj.get("datePublished")
+            item["news_title"] = obj.get("headline")
+            return
+
+
+def _build_news_urlset_xml(base_url: str, items: list[dict], now: datetime | None = None) -> tuple[str, int]:
+    """Google News sitemap: issue URLs from the last 48 hours only."""
+    base = (base_url or BASE_URL_DEFAULT).rstrip("/")
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=48)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',
+    ]
+    count = 0
+    for item in items:
+        try:
+            pub_dt = datetime.fromisoformat(item["published"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if pub_dt.tzinfo is None or not cutoff <= pub_dt <= now:
+            continue
+        loc = f"{base}{item['path']}"
+        pub = pub_dt.isoformat()
+        lines.append("  <url>")
+        lines.append(f"    <loc>{_escape_loc(loc)}</loc>")
+        lines.append("    <news:news>")
+        lines.append("      <news:publication>")
+        lines.append("        <news:name>SailingSA</news:name>")
+        lines.append("        <news:language>en</news:language>")
+        lines.append("      </news:publication>")
+        lines.append(f"      <news:publication_date>{pub}</news:publication_date>")
+        lines.append(f"      <news:title>{_escape_loc(item.get('news_title') or item.get('title') or 'Weekend Sailing Roundup')}</news:title>")
+        lines.append("    </news:news>")
+        lines.append("  </url>")
+        count += 1
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n", count
+
+
+def _ping_google(sitemap_url: str) -> None:
+    try:
+        from urllib.request import Request, urlopen
+
+        url = "https://www.google.com/ping?sitemap=" + quote(sitemap_url, safe="")
+        req = Request(url, headers={"User-Agent": "SailingSA-Sitemap/1.0"})
+        urlopen(req, timeout=10).read(64)
+    except Exception as exc:
+        LOG.info("sitemap_builder: google ping skipped: %s", exc)
+
+
 def _remove_stale_sitemaps(out_dir: str, keep_basenames: set[str]) -> None:
     pattern = os.path.join(out_dir, "sitemap*.xml")
     for path in glob.glob(pattern):
@@ -286,6 +530,104 @@ def _remove_stale_sitemaps(out_dir: str, keep_basenames: set[str]) -> None:
                 LOG.info("sitemap_builder: removed stale %s", path)
             except OSError as e:
                 LOG.warning("sitemap_builder: could not remove stale %s: %s", path, e)
+
+
+
+def _boat_public_path(class_name: str = "", sail: str = "") -> str:
+    """Public boat URL: /boat/{class}-{sail}. Never append fleet labels (NOVICE/GOLD/…)."""
+    _fleet = frozenset({
+        "novice", "gold", "silver", "bronze", "open", "fleet", "junior", "youth",
+        "master", "masters", "ladies", "women", "men", "classic", "sport", "racing",
+    })
+
+    def _sail_is_fleet_label(sail_val: str) -> bool:
+        s = re.sub(r"[^a-z0-9]+", "", (sail_val or "").strip().lower())
+        return s in _fleet
+
+    def _class_slug_without_fleet(name: str) -> str:
+        s = _class_canonical_slug(name)
+        parts = [p for p in s.split("-") if p]
+        while parts and parts[-1] in _fleet:
+            parts.pop()
+        return "-".join(parts)
+
+    if str(class_name or "").strip().casefold() in ("rs tera sport", "rs tera pro"):
+        cslug = _class_canonical_slug(class_name)
+    else:
+        cslug = _class_slug_without_fleet(class_name)
+    sail_s = (sail or "").strip()
+    if _sail_is_fleet_label(sail_s):
+        sail_s = ""
+    if cslug and sail_s:
+        return f"/boat/{quote(cslug, safe='')}-{quote(sail_s, safe='')}"
+    if cslug:
+        return f"/boat/{quote(cslug, safe='')}"
+    return ""
+
+
+def _fetch_boats_with_results(cur) -> list[tuple[str, str]]:
+    """Canonical /boat/{class}-{sail} paths for boats that have at least one result."""
+    cur.execute("""
+        SELECT DISTINCT ON (b.boat_id)
+            b.boat_id,
+            c.class_name,
+            bi.identifier_value AS sail_number,
+            (
+                SELECT MAX(COALESCE(rg.end_date, rg.start_date))
+                FROM results r
+                JOIN regattas rg ON r.regatta_id = rg.regatta_id
+                WHERE r.boat_id = b.boat_id
+            ) AS lastmod
+        FROM boats b
+        LEFT JOIN boat_identifiers bi ON bi.boat_id = b.boat_id AND bi.is_current = TRUE
+        LEFT JOIN classes c ON c.class_id = bi.class_id
+        WHERE EXISTS (
+            SELECT 1 FROM results r WHERE r.boat_id = b.boat_id
+        )
+        ORDER BY b.boat_id, bi.is_current DESC NULLS LAST
+    """)
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for r in cur.fetchall() or []:
+        path = _boat_public_path(r.get("class_name") or "", r.get("sail_number") or "")
+        if not path or path in seen or _is_reserved_public_slug(path.rsplit("/", 1)[-1]):
+            continue
+        seen.add(path)
+        out.append((path, _date_iso(r.get("lastmod"))))
+    return out
+
+
+def _fetch_marketplace_entries(out_dir: str) -> list[tuple[str, str]]:
+    """Index + shown (non-hidden) advert detail URLs from the live marketplace snapshot."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entries: list[tuple[str, str]] = [("/marketplace/", today)]
+    root = os.path.abspath(out_dir or ".")
+    path = os.path.join(root, "marketplace", "listings.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            import json as _json
+            rows = _json.load(fh)
+    except (OSError, ValueError) as err:
+        LOG.warning("sitemap_builder: marketplace listings unavailable: %s", err)
+        return entries
+    if isinstance(rows, dict):
+        rows = rows.get("listings") or rows.get("items") or []
+    seen: set[str] = set()
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        hidden = row.get("hidden_default")
+        if hidden is True or str(hidden).lower() == "true":
+            continue
+        lid = str(row.get("id") or "").strip()
+        if not lid or lid in seen:
+            continue
+        seen.add(lid)
+        last = str(row.get("sort_date") or row.get("posted_on") or today)[:10]
+        if len(last) < 10 or last[0] not in "12":
+            last = today
+        entries.append((f"/marketplace/l/{lid}/", last))
+    return entries
 
 
 def build_sitemap(
@@ -335,6 +677,7 @@ def build_sitemap(
         sailors = _fetch_sailors(cur)
         classes = _fetch_classes(cur)
         clubs = _fetch_clubs(cur)
+        boats = _fetch_boats_with_results(cur)
     except Exception as e:
         LOG.warning("sitemap_builder: fetch failed: %s", e)
         return None
@@ -348,7 +691,7 @@ def build_sitemap(
     seen_reg: set[str] = set()
     for regatta_id, lastmod in sorted(regattas, key=lambda x: x[1], reverse=True):
         path = f"/regatta/{regatta_id}"
-        if path in seen_reg:
+        if path in seen_reg or _is_reserved_public_slug(regatta_id) or _is_regatta_alias_id(regatta_id):
             continue
         seen_reg.add(path)
         reg_entries.append((path, lastmod))
@@ -356,31 +699,83 @@ def build_sitemap(
     class_entries: list[tuple[str, str]] = []
     seen_c: set[str] = set()
     for cid, class_name, lastmod in sorted(classes, key=lambda x: x[2], reverse=True):
-        slug = _class_canonical_slug(class_name)
-        path = f"/class/{cid}-{slug}" if slug else f"/class/{cid}"
-        if path in seen_c:
+        path = _class_public_path(class_name)
+        if not path or path in seen_c:
             continue
         seen_c.add(path)
-        class_entries.append((path, lastmod))
+        class_entries.append((path, _seo_lastmod(lastmod)))
 
     club_entries: list[tuple[str, str]] = []
     seen_cl: set[str] = set()
     for cid, name, lastmod in sorted(clubs, key=lambda x: x[2], reverse=True):
         slug = _club_canonical_slug(name)
+        if slug and _is_reserved_public_slug(slug):
+            continue
         path = f"/club/{slug}" if slug else f"/club/club-{cid}"
-        if path in seen_cl:
+        if path in seen_cl or _is_reserved_public_slug(path.rsplit("/", 1)[-1]):
             continue
         seen_cl.add(path)
-        club_entries.append((path, lastmod))
+        club_entries.append((path, _seo_lastmod(lastmod)))
 
     sailor_entries: list[tuple[str, str]] = []
     seen_s: set[str] = set()
+    sailor_noncanonical_exclusions: set[str] = set()
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "sitemap_sailor_noncanonical_exclusions.json"), encoding="utf-8") as _fh:
+            sailor_noncanonical_exclusions = set(json.load(_fh).get("paths", []))
+    except (OSError, ValueError) as _err:
+        LOG.warning("sitemap_builder: sailor exclusions unavailable: %s", _err)
     for slug, lastmod in sorted(sailors, key=lambda x: x[1], reverse=True):
         path = f"/sailor/{slug}"
-        if path in seen_s:
+        if path in seen_s or path in sailor_noncanonical_exclusions or _is_reserved_public_slug(slug):
             continue
         seen_s.add(path)
-        sailor_entries.append((path, lastmod))
+        sailor_entries.append((path, _seo_lastmod(lastmod)))
+
+    # Re-include sailors dropped in the Sep 2026 sitemap shrink that are still
+    # live (HTTP 200) and indexable. Allow-list only; do not add 301/404/noindex URLs.
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "sitemap_sailor_sep_reinclude.json"), encoding="utf-8") as _fh:
+            _reinc = json.load(_fh)
+        _reinc_lastmod = _reinc.get("lastmod") or {}
+        for _path in _reinc.get("paths") or []:
+            _path = str(_path or "").strip()
+            if not _path.startswith("/sailor/"):
+                continue
+            _slug = _path.rsplit("/", 1)[-1]
+            if _path in seen_s or _path in sailor_noncanonical_exclusions or _is_reserved_public_slug(_slug):
+                continue
+            seen_s.add(_path)
+            sailor_entries.append((_path, _seo_lastmod(_reinc_lastmod.get(_path))))
+    except (OSError, ValueError) as _err:
+        LOG.warning("sitemap_builder: sailor sep reinclude unavailable: %s", _err)
+
+    # The boat registry can still expose historic sail numbers and aliases.
+    # Publish verified redirect destinations only, never aliases or dead paths.
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "sitemap_boat_overrides.json"),
+                  encoding="utf-8") as fh:
+            boat_overrides = json.load(fh)
+        if not isinstance(boat_overrides, dict):
+            raise ValueError("expected an object")
+        for original, target in boat_overrides.items():
+            for path in (original,) if target is None else (original, target):
+                if (not isinstance(path, str)
+                        or not re.fullmatch(r"/boat/[^/?#%]+(?:%[0-9A-Fa-f]{2}[^/?#%]*)*", path)
+                        or not path.isascii() or any(ch.isspace() for ch in path)):
+                    raise ValueError(f"invalid boat path: {path!r}")
+            if target is not None and target in boat_overrides:
+                raise ValueError(f"non-final boat destination: {target}")
+    except (OSError, ValueError) as exc:
+        LOG.error("sitemap_builder: invalid boat overrides; not publishing: %s", exc)
+        return None
+
+    boat_dates: dict[str, str] = {}
+    for path, lastmod in boats:
+        path = boat_overrides.get(path, path)
+        if path:
+            boat_dates[path] = max(boat_dates.get(path, ""), _seo_lastmod(lastmod))
+    boat_entries = sorted(boat_dates.items(), key=lambda x: x[1], reverse=True)
 
     if out_dir and not os.path.isdir(out_dir):
         try:
@@ -418,10 +813,38 @@ def build_sitemap(
             written_names.add(fn)
             index_rows.append((f"{base}/{fn}", _max_lastmod(chunk)))
 
+    core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/login.html", "/boats"]
+    core_lm = _max_lastmod(reg_entries + class_entries + club_entries + sailor_entries + boat_entries)
+    core_entries = [(path, core_lm) for path in core_paths]
+    for guide in sorted(glob.glob(os.path.join(out_dir, "guides", "*", "index.html"))):
+        slug = os.path.basename(os.path.dirname(guide))
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            continue
+        if os.path.isfile(guide):
+            modified = datetime.fromtimestamp(os.path.getmtime(guide), timezone.utc).date().isoformat()
+            core_entries.append((f"/guides/{slug}/", modified))
+    write_chunked("sitemap-core", core_entries)
     write_chunked("sitemap-regattas", reg_entries)
     write_chunked("sitemap-classes", class_entries)
     write_chunked("sitemap-clubs", club_entries)
     write_chunked("sitemap-sailors", sailor_entries)
+    write_chunked("sitemap-boats", boat_entries)
+    write_chunked("sitemap-marketplace", _fetch_marketplace_entries(out_dir))
+    write_chunked("sitemap-roundups", _fetch_roundup_entries(out_dir, base_url))
+    roundup_items = _fetch_roundup_issue_items(out_dir)
+    from utils.syndication_feeds import publish_feeds
+    try:
+        publish_feeds(db, out_dir, base, reg_entries, roundup_items, _atomic_write)
+    except Exception:
+        LOG.exception("sitemap_builder: RSS publish failed")
+    news_xml, news_count = _build_news_urlset_xml(base_url, roundup_items)
+    _atomic_write(os.path.join(out_dir, "sitemap-news.xml"), news_xml)
+    written_names.add("sitemap-news.xml")
+    if news_count:
+        by_file["sitemap-news.xml"] = news_count
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        index_rows.append((f"{base}/sitemap-news.xml", today))
+    written_names.add("sitemap-core.xml")
 
     index_rows.sort(key=lambda x: x[0])
 
@@ -443,6 +866,9 @@ def build_sitemap(
         len(by_file),
         total_urls,
     )
+    if os.environ.get("SITEMAP_PING_GOOGLE", "1") not in ("0", "false", "no"):
+        # Index only. Pinging children made GSC list extra feeds.
+        _ping_google(f"{base}/sitemap.xml")
 
     return {
         "ok": True,
