@@ -41137,6 +41137,55 @@ def api_regatta_results_by_slug(slug: str, request: Request):
     return api_member_results(sas_id, request)
 
 
+@app.get("/api/sailor/claim-status")
+def api_sailor_claim_status(
+    request: Request,
+    sas_id: Optional[str] = Query(None),
+    sailor_id: Optional[str] = Query(None),
+):
+    """Public claimed tick for sailor pages. No PII. Keep above /api/sailor/{sailor_id}."""
+    sid = str(sas_id or sailor_id or "").strip()
+    out = {"claimed": False}
+    if not sid:
+        return out
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        out["claimed"] = bool(_sas_profile_claimed(cur, sid))
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+    except Exception:
+        logging.exception("claim-status")
+        out["claimed"] = False
+        if conn is not None:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+    finally:
+        if cur is not None:
+            try:
+                cur.close()
+            except Exception:
+                pass
+        if conn is not None:
+            try:
+                return_db_connection(conn)
+            except Exception:
+                pass
+    try:
+        session_sas = _get_session_sas_id(request)
+        if session_sas:
+            out["is_mine"] = str(session_sas) == sid
+    except Exception:
+        pass
+    return out
+
+
 @app.get("/api/sailor/{sailor_id}")
 def api_sailor_details(sailor_id: str):
     """Get full sailor details by SA ID, Temp ID, or slug (e.g. tristan-gress) for tooltip/profile."""
@@ -43026,6 +43075,56 @@ def _safe_auth_return_to(value: Any) -> str:
     return _auth_id.safe_return_url(value) if _auth_id else "/"
 
 
+def _safe_relative_return_to(value: Any, default: str = "/") -> str:
+    """Same-origin relative path only: one leading '/', not '//', no scheme."""
+    fallback = default if str(default or "").startswith("/") and not str(default).startswith("//") else "/"
+    raw = str(value or "").strip()
+    if not raw:
+        return fallback
+    if any(ord(ch) < 32 for ch in raw):
+        return fallback
+    if "\\" in raw or "://" in raw:
+        return fallback
+    if not raw.startswith("/") or raw.startswith("//"):
+        return fallback
+    return raw
+
+
+_VERIFY_LINK_GENERIC_ERROR = "Could not confirm this link. Try again or request a new email."
+_VERIFY_LINK_EXPIRED_ERROR = "This confirmation link has expired. Sign up again to get a new email."
+_VERIFY_LINK_USED_ERROR = "Your account is already confirmed, please log in"
+
+
+def _auth_link_error_kind(exc: BaseException) -> str:
+    msg = str(exc or "").strip().lower()
+    if "expir" in msg:
+        return "expired"
+    if "already used" in msg or "already consumed" in msg or "already confirmed" in msg:
+        return "used"
+    if "consumed" in msg or "token has been used" in msg or "link has been used" in msg:
+        return "used"
+    return "generic"
+
+
+def _auth_link_client_error(exc: BaseException) -> tuple:
+    """JSON body + HTTP status. Never include exception text."""
+    kind = _auth_link_error_kind(exc)
+    if kind == "expired":
+        return {
+            "error": _VERIFY_LINK_EXPIRED_ERROR,
+            "expired": True,
+            "resend": True,
+            "resend_url": "/signup.html",
+        }, 400
+    if kind == "used":
+        return {
+            "error": _VERIFY_LINK_USED_ERROR,
+            "already_confirmed": True,
+            "login_url": "/login.html",
+        }, 409
+    return {"error": _VERIFY_LINK_GENERIC_ERROR}, 400
+
+
 def _oauth_landing_page(flow: Optional[str]) -> str:
     return "/signup.html" if str(flow or "").lower() == "signup" else "/login.html"
 
@@ -43483,10 +43582,11 @@ def _complete_register_from_email_link(request, ch):
             token = _create_login_session_record(cur, request, account_id, account_sas, "email")
             conn.commit()
             return {
-                "success": True, "session_token": token, "session": token,
+                "ok": True, "success": True, "session_token": token, "session": token,
                 "account_id": account_id, "login_method": "email",
                 "_remember_sas_id": account_sas, "sas_id": account_sas or None,
-                "already_registered": True, "sailor_choice_required": False, "claimed": False,
+                "already_registered": True, "already_confirmed": True,
+                "sailor_choice_required": False, "claimed": False,
             }, token
         if writes_sas:
             _require_sailor_contact(cur, sailor, "email", email)
@@ -43502,12 +43602,10 @@ def _complete_register_from_email_link(request, ch):
             VALUES (%s, 'email', %s, %s, TRUE, %s) RETURNING account_id""",
             (account_sas, email, email, password_hash))
         account_id = cur.fetchone()["account_id"]
-        _remember_admin_password(cur, account_sas, password)
         if writes_sas:
             cur.execute("""INSERT INTO public.user_accounts
                 (sas_id, login_method, provider_id, password_hash)
                 VALUES (%s, 'sas_id', %s, %s)""", (sailor, sailor, password_hash))
-            _remember_admin_password(cur, sailor, password)
         cur.execute("""INSERT INTO public.auth_verified_contacts
             (account_key, email, phone, provenance, ownership, sas_id, verified_at)
             VALUES (%s, %s, '', 'signup_email', %s, %s, NOW())
@@ -43524,7 +43622,7 @@ def _complete_register_from_email_link(request, ch):
         cur.close()
         return_db_connection(conn)
     return {
-        "success": True, "session_token": token, "session": token,
+        "ok": True, "success": True, "session_token": token, "session": token,
         "account_id": account_id, "login_method": "email", "_remember_sas_id": account_sas,
         "sas_id": account_sas if writes_sas else None, "ownership": ownership,
         "sailor_choice_required": not writes_sas, "claimed": bool(writes_sas),
@@ -52712,6 +52810,98 @@ async def api_super_admin_regatta_column_prefs_patch(request: Request, regatta_i
 
 
 
+_VERIFY_LINK_PAGE_JS = r"""
+    function ssaSafeReturnTo(value, fallback) {
+      var raw = String(value || "").trim();
+      var dest = fallback || "/";
+      if (!raw) return dest;
+      if (raw.charAt(0) !== "/" || raw.charAt(1) === "/") return dest;
+      if (raw.indexOf("://") !== -1 || raw.indexOf("\\") !== -1) return dest;
+      return raw;
+    }
+    function ssaFriendlyVerifyError(data) {
+      var generic = "Could not confirm this link. Try again or request a new email.";
+      if (!data || typeof data !== "object") return generic;
+      var msg = String(data.error || "");
+      if (/name '|Traceback|Exception|Error:/i.test(msg)) return generic;
+      if (data.expired) return msg || "This confirmation link has expired. Sign up again to get a new email.";
+      if (data.already_confirmed) return msg || "Your account is already confirmed, please log in";
+      return msg || generic;
+    }
+    var params = new URLSearchParams(location.search);
+    var token = params.get("token") || "";
+    var returnTo = ssaSafeReturnTo(params.get("returnTo") || "", "/");
+    document.getElementById("confirmBtn").onclick = async function () {
+      var status = document.getElementById("status");
+      status.textContent = "Confirming…";
+      try {
+        var res = await fetch("/auth/verify-link/confirm", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, returnTo: returnTo })
+        });
+        var data = {};
+        try { data = await res.json(); } catch (e1) { data = {}; }
+        if ((data && (data.success || data.ok)) && res.ok) {
+          status.textContent = "Verified. Taking you back…";
+          window.location.replace(ssaSafeReturnTo(data.return_to || returnTo, "/"));
+        } else {
+          status.textContent = ssaFriendlyVerifyError(data);
+          if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
+            status.appendChild(document.createTextNode(" "));
+            var a = document.createElement("a");
+            a.href = data.resend_url;
+            a.textContent = "Request a new email";
+            status.appendChild(a);
+          } else if (data && data.login_url && String(data.login_url).charAt(0) === "/" && String(data.login_url).charAt(1) !== "/") {
+            status.appendChild(document.createTextNode(" "));
+            var b = document.createElement("a");
+            b.href = data.login_url;
+            b.textContent = "Log in";
+            status.appendChild(b);
+          }
+        }
+      } catch (e) {
+        status.textContent = "Could not confirm this link. Try again or request a new email.";
+      }
+    };
+"""
+
+
+def _verify_link_page_html(token: str = "") -> str:
+    token_attr = html_module.escape(str(token or ""), quote=True)
+    return (
+        "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        "<title>Confirm verification — SailingSA</title>"
+        "<link rel=\"stylesheet\" href=\"/css/main.css\"></head><body>"
+        "<div class=\"container\"><div class=\"card\">"
+        "<h1 class=\"section-title\">Confirm verification</h1>"
+        "<p>This link is not used until you confirm. Email and chat scanners cannot verify it by opening the page.</p>"
+        "<p id=\"status\"></p>"
+        "<button type=\"button\" class=\"btn-login btn-primary\" id=\"confirmBtn\">Confirm</button>"
+        "<noscript><form method=\"post\" action=\"/auth/verify-link/confirm\">"
+        f"<input type=\"hidden\" name=\"token\" value=\"{token_attr}\">"
+        "<button type=\"submit\" class=\"btn-login btn-primary\">Confirm</button></form></noscript>"
+        "</div></div><script>" + _VERIFY_LINK_PAGE_JS + "</script></body></html>"
+    )
+
+
+def _confirm_register_link_after_peek(request: Request, store, token: str, ch, return_to: str):
+    """Create or sign in from a peeked register-link, then consume the token."""
+    payload, session_token = _complete_register_from_email_link(request, ch)
+    try:
+        _auth_id.confirm_link_challenge(store, token)
+    except Exception:
+        logging.exception("verify-link: consume after successful email signup")
+    payload = dict(payload or {})
+    payload["ok"] = True
+    payload["success"] = True
+    payload["return_to"] = _safe_relative_return_to(return_to, "/")
+    return payload, session_token
+
+
 @app.get("/auth/verify-link")
 async def auth_verify_link_preview(request: Request, token: str = ""):
     token = (token or request.query_params.get("token") or "").strip()
@@ -52721,14 +52911,19 @@ async def auth_verify_link_preview(request: Request, token: str = ""):
     try:
         _auth_id.preview_link_challenge(store, token)
     except Exception as e:
-        return HTMLResponse(f"<html><body class=\"card container\"><p>{e}</p></body></html>", status_code=400)
-    return FileResponse("/var/www/sailingsa/verify-link.html") if Path("/var/www/sailingsa/verify-link.html").exists() else HTMLResponse(
-        """<html><body class="container card"><h1 class="section-title">Confirm verification</h1>
-        <p>Email scanners cannot complete this. Click confirm if you requested it.</p>
-        <form method="post" action="/auth/verify-link/confirm">
-        <input type="hidden" name="token" value="""" + token + """">
-        <button type="submit" class="btn-login btn-primary">Confirm</button></form></body></html>"""
-    )
+        logging.exception("verify-link preview")
+        kind = _auth_link_error_kind(e)
+        if kind == "expired":
+            msg = "This confirmation link has expired. <a href=\"/signup.html\">Sign up again</a> to get a new email."
+        elif kind == "used":
+            msg = "Your account is already confirmed, please <a href=\"/login.html\">log in</a>."
+        else:
+            msg = "This confirmation link is not valid."
+        return HTMLResponse(
+            f"<html><body class=\"card container\"><p>{msg}</p></body></html>",
+            status_code=400,
+        )
+    return HTMLResponse(_verify_link_page_html(token))
 
 @app.post("/auth/verify-link/confirm")
 async def auth_verify_link_confirm(request: Request):
@@ -52739,40 +52934,57 @@ async def auth_verify_link_confirm(request: Request):
     except Exception:
         pass
     token = str((form.get("token") if form else None) or body.get("token") or request.query_params.get("token") or "").strip()
+    return_to = _safe_relative_return_to(
+        (form.get("returnTo") if form else None)
+        or body.get("returnTo")
+        or body.get("return_to")
+        or request.query_params.get("returnTo")
+        or "",
+        "/",
+    )
     store = _auth_store()
     if not _auth_id or not store:
-        return JSONResponse({"error": "auth module missing"}, status_code=500)
+        return JSONResponse({"error": "Verification is temporarily unavailable"}, status_code=500)
     try:
-        ch = _auth_id.confirm_link_challenge(store, token)
-        if str(ch.account_hint or "").startswith("register-link:"):
-            payload, session_token = _complete_register_from_email_link(request, ch)
+        try:
+            ch = _auth_id.preview_link_challenge(store, token)
+        except Exception as preview_exc:
+            logging.exception("verify-link confirm preview")
+            payload, status = _auth_link_client_error(preview_exc)
+            return JSONResponse(payload, status_code=status)
+        if str(getattr(ch, "account_hint", "") or "").startswith("register-link:"):
+            payload, session_token = _confirm_register_link_after_peek(
+                request, store, token, ch, return_to
+            )
             resp = _auth_session_response(payload, session_token)
             if form:
-                redir = RedirectResponse(url="https://sailingsa.co.za/?signup=verified", status_code=303)
+                dest = payload.get("return_to") or "/?signup=verified"
+                redir = RedirectResponse(url=dest, status_code=303)
                 for key, val in resp.headers.items():
                     if str(key).lower() == "set-cookie":
                         redir.headers.append("set-cookie", val)
                 return redir
             return resp
-        return_to = (
-            (form.get("returnTo") if form else None)
-            or body.get("returnTo")
-            or body.get("return_to")
-            or request.query_params.get("returnTo")
-            or ""
-        )
+        ch = _auth_id.confirm_link_challenge(store, token)
         payload, session_token = _fulfill_verified_challenge(
             request,
             ch,
             relationship=body.get("relationship") or "",
-            sas_id=body.get("sas_id") or ch.account_hint,
+            sas_id=body.get("sas_id") or getattr(ch, "account_hint", ""),
             return_to=return_to,
         )
+        payload = dict(payload or {})
+        payload["ok"] = True
+        payload["success"] = True
+        payload["return_to"] = _safe_relative_return_to(payload.get("return_to") or return_to, "/")
         return _auth_session_response(payload, session_token)
-    except PermissionError as e:
-        return JSONResponse({"error": str(e)}, status_code=409)
+    except PermissionError:
+        logging.exception("verify-link confirm permission")
+        return JSONResponse({"error": _CLAIMED_PROFILE_ERROR}, status_code=409)
     except Exception as e:
-        return JSONResponse({"error": str(e)}, status_code=400)
+        logging.exception("verify-link confirm failed")
+        payload, status = _auth_link_client_error(e)
+        return JSONResponse(payload, status_code=status)
 
 @app.post("/auth/challenge/send")
 async def auth_challenge_send(request: Request):
