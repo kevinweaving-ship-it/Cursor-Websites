@@ -1168,6 +1168,32 @@ def bulk_auto_match_regatta(regatta_id: str) -> dict:
 
 app = FastAPI(title="Regatta API")
 
+# Trailing-slash 307s were FastAPI redirect_slashes. Google needs 301 for
+# no-slash canonicals (/events/, /club/hmyc/). Do not strip directories
+# that canonically end in a slash (/sailing-roundup/, /guides/<slug>/).
+try:
+    from utils.canonical_slash import no_slash_canonical_redirect_path as _no_slash_canonical_redirect_path
+except Exception:
+    def _no_slash_canonical_redirect_path(path: str):
+        raw = (path or "").split("?", 1)[0]
+        if len(raw) < 2 or raw == "/" or not raw.endswith("/"):
+            return None
+        if raw.startswith("/sailing-roundup/"):
+            return None
+        if re.fullmatch(r"/guides/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/", raw):
+            return None
+        stripped = raw.rstrip("/")
+        return stripped or None
+
+
+@app.middleware("http")
+async def permanent_trailing_slash_redirect(request: Request, call_next):
+    if request.method in ("GET", "HEAD"):
+        dest = _no_slash_canonical_redirect_path(request.scope.get("path") or request.url.path)
+        if dest:
+            return RedirectResponse(url=str(request.url.replace(path=dest)), status_code=301)
+    return await call_next(request)
+
 # Canonical base for sitemap and canonical tags: always https://sailingsa.co.za (no www, no http)
 CANONICAL_BASE = "https://sailingsa.co.za"
 
