@@ -7,6 +7,7 @@ No current_date. No parse timestamps.
 from __future__ import annotations
 
 import glob
+import html
 import json
 import os
 import re
@@ -455,21 +456,108 @@ def _fetch_roundup_entries(out_dir: str, base_url: str) -> list[tuple[str, str]]
     return entries
 
 
+_EDITION_HEADLINE_RE = re.compile(
+    r"<h2\b[^>]*\bclass=['\"][^'\"]*\bedition-headline\b[^'\"]*['\"][^>]*>(.*?)</h2>",
+    re.I | re.S,
+)
+_GENERIC_ROUNDUP_TITLES = frozenset({"weekly roundup", "weekend sailing roundup", "weekend roundup"})
+
+
+def _visible_text(fragment: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", fragment or "")
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _join_event_names(names: list[str]) -> str:
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in names:
+        name = (raw or "").strip()
+        key = name.lower()
+        if not name or key in seen or key in _GENERIC_ROUNDUP_TITLES:
+            continue
+        seen.add(key)
+        out.append(name)
+    if not out:
+        return ""
+    if len(out) == 1:
+        return out[0]
+    if len(out) == 2:
+        return f"{out[0]} and {out[1]}"
+    return f"{', '.join(out[:-1])} and {out[-1]}"
+
+
+def _news_roundup_date_label(monday: str) -> str:
+    try:
+        dt = datetime.strptime(str(monday or "")[:10], "%Y-%m-%d")
+    except ValueError:
+        return ""
+    return f"{dt.day} {dt.strftime('%b')} {dt.year}"
+
+
+def _event_names_from_issue_data(data: dict | None) -> str:
+    if not isinstance(data, dict):
+        return ""
+    records = [data]
+    records.extend(art for art in (data.get("articles") or []) if isinstance(art, dict))
+    names: list[str] = []
+    for rec in records:
+        for card in rec.get("week_cards") or []:
+            if isinstance(card, dict):
+                names.append(str(card.get("name") or ""))
+    for rec in records:
+        for extra in rec.get("unlisted_events") or []:
+            names.append(str(extra or ""))
+    return _join_event_names(names)
+
+
+def _format_news_roundup_title(events: str, monday: str) -> str:
+    events = (events or "").strip()
+    date_label = _news_roundup_date_label(monday)
+    if events and date_label:
+        return f"{events} — Weekly Roundup, {date_label}"
+    if events:
+        return f"{events} — Weekly Roundup"
+    return ""
+
+
+def _derive_news_roundup_title(source_html: str, item: dict, issue_root: str | None = None) -> str:
+    monday = str(item.get("monday") or "")
+    match = _EDITION_HEADLINE_RE.search(source_html or "")
+    events = _visible_text(match.group(1)) if match else ""
+    if not events and issue_root and monday:
+        json_path = os.path.join(issue_root, monday, "issue.json")
+        try:
+            with open(json_path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            events = _event_names_from_issue_data(data)
+        except (OSError, ValueError, TypeError):
+            events = ""
+    return _format_news_roundup_title(events, monday)
+
+
 def _news_article_metadata(root, item):
     path = os.path.join(root, item["monday"], "index.html")
     try:
         with open(path, encoding="utf-8") as source:
-            html = source.read()
+            source_html = source.read()
     except OSError:
+        source_html = ""
+    derived = _derive_news_roundup_title(source_html, item, root)
+    if derived:
+        item["news_title"] = derived
+    if not source_html:
         return
-    for script in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.I | re.S):
+    for script in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', source_html, re.I | re.S):
         try:
             obj = json.loads(script)
         except ValueError:
             continue
         if isinstance(obj, dict) and obj.get("@type") == "NewsArticle":
             item["published"] = obj.get("datePublished")
-            item["news_title"] = obj.get("headline")
+            if not item.get("news_title"):
+                item["news_title"] = obj.get("headline")
             return
 
 
@@ -501,7 +589,10 @@ def _build_news_urlset_xml(base_url: str, items: list[dict], now: datetime | Non
         lines.append("        <news:language>en</news:language>")
         lines.append("      </news:publication>")
         lines.append(f"      <news:publication_date>{pub}</news:publication_date>")
-        lines.append(f"      <news:title>{_escape_loc(item.get('news_title') or item.get('title') or 'Weekend Sailing Roundup')}</news:title>")
+        news_title = (item.get("news_title") or "").strip()
+        if not news_title or news_title.lower() in _GENERIC_ROUNDUP_TITLES:
+            news_title = _derive_news_roundup_title("", item) or item.get("title") or "Weekend Sailing Roundup"
+        lines.append(f"      <news:title>{_escape_loc(news_title)}</news:title>")
         lines.append("    </news:news>")
         lines.append("  </url>")
         count += 1
