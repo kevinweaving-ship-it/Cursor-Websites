@@ -8439,6 +8439,31 @@ _CLASSES_PAGE_HTML_TTL_SEC = 180.0
 _CLASSES_PAGE_HTML_LOCK = threading.Lock()
 
 
+@app.get("/quals/", include_in_schema=False)
+@app.get("/sailingsa/quals", include_in_schema=False)
+@app.get("/sailingsa/quals/", include_in_schema=False)
+def quals_canonical_redirect():
+    """One public path: /quals. No trailing slash, no /sailingsa prefix."""
+    return RedirectResponse(url="/quals", status_code=301)
+
+
+@app.get("/quals", response_class=HTMLResponse)
+def quals_page():
+    """Accreditation tables at /quals."""
+    from sailingsa.backend.quals_page import render_quals_page
+    conn = None
+    try:
+        conn = get_db_connection()
+        html = render_quals_page(conn)
+    except Exception:
+        logging.getLogger("sailingsa").exception("quals page")
+        html = render_quals_page(None, error="unavailable")
+    finally:
+        if conn is not None:
+            return_db_connection(conn)
+    return HTMLResponse(html)
+
+
 @app.get("/classes", response_class=HTMLResponse)
 def _directory_classes_page(request: Request):
     """Directory: class logos with hover events; logo + ≥2 events only."""
