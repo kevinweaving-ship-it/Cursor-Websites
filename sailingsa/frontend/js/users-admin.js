@@ -25,10 +25,7 @@
 
     function passwordBlock(data) {
         var stored = String((data && data.stored_password) || '').trim();
-        var has = !!(data && (data.has_password || stored));
-        var shown = stored
-            ? '<input data-k="stored_password" readonly value="' + esc(stored) + '">'
-            : '<span class="v">' + (has ? 'Hashed on file — original not stored' : 'Not set') + '</span>';
+        var shown = '<input data-k="stored_password" readonly value="' + esc(stored) + '">';
         return (
             '<div class="ssa-user-pw">' +
             '<div class="ssa-uf"><span class="k">Password</span>' + shown + '</div>' +
