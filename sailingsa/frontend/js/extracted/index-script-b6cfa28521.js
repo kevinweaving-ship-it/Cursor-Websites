@@ -1066,7 +1066,7 @@
                             results.classList.remove('guest-locked');
                             var p = fetch('/dev-1?embed=1&sas_id=' + encodeURIComponent(sidKey), { credentials: 'same-origin', cache: 'no-store' })
                                 .then(function (r) {
-                                    if (!r.ok) throw new Error('dev1 ' + r.status);
+                                    if (!r.ok || r.redirected || /login\.html/.test(r.url || '')) throw new Error('dev1 ' + r.status);
                                     return r.text();
                                 })
                                 .then(function (html) {
@@ -3627,7 +3627,7 @@
                             }
                             return fetch('/dev-1?embed=1&sas_id=' + encodeURIComponent(item.sid), { credentials: 'same-origin' })
                                 .then(function(r) {
-                                    if (!r.ok) throw new Error('dev1 ' + r.status);
+                                    if (!r.ok || r.redirected || /login\.html/.test(r.url || '')) throw new Error('dev1 ' + r.status);
                                     return r.text();
                                 })
                                 .then(function(html) {

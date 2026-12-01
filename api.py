@@ -57148,6 +57148,27 @@ def serve_gold_header_only(request: Request):
     return HTMLResponse("gold header missing", status_code=404)
 
 
+def _strip_guest_dev1_embed_pii(html: str) -> str:
+    """Drop email/phone/DOB leaks from guest or non-owner /dev-1 embed HTML."""
+    if not html:
+        return html
+    out = html
+    out = re.sub(r'(?i)href\s*=\s*(["\'])mailto:[^"\']*\1', r"href=\1#\1", out)
+    out = re.sub(r'(?i)href\s*=\s*(["\'])tel:[^"\']*\1', r"href=\1#\1", out)
+    out = re.sub(
+        r'(?i)\sdata-(?:email|phone|whatsapp|dob|date-of-birth)\s*=\s*(["\'])[^"\']*\1',
+        "",
+        out,
+    )
+    out = re.sub(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", "", out)
+    out = re.sub(
+        r"(?i)(date of birth|date_of_birth|year_of_birth)\s*[:=]\s*[^<\s]+",
+        "",
+        out,
+    )
+    return out
+
+
 # SSA rank/points UI: logged-in visitors only (+ ?preview=ssa-v2). SSL always public.
 @app.get("/dev-1")
 @app.get("/dev-1/")
@@ -58889,7 +58910,11 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
     _dev1_noindex_headers = {"X-Robots-Tag": "noindex, nofollow"}
     _dev1_robots_meta = '<meta name="robots" content="noindex, nofollow">'
     if _dev1_embed:
-        return HTMLResponse(DEV1_MOBILE_LOCK_CSS + body, media_type="text/html", headers=_dev1_noindex_headers)
+        _embed_html = DEV1_MOBILE_LOCK_CSS + body
+        _embed_owner = bool(final_sas) and str(session_sas_id or "").strip() == str(final_sas).strip()
+        if not _embed_owner:
+            _embed_html = _strip_guest_dev1_embed_pii(_embed_html)
+        return HTMLResponse(_embed_html, media_type="text/html", headers=_dev1_noindex_headers)
     if not header_html:
         full = (
             '<!doctype html><html lang=en><head><meta charset=utf-8>'
@@ -59401,14 +59426,47 @@ def _admin_tool_path(path: str) -> bool:
     return p in _ADMIN_TOOL_EXACT or p.startswith(_ADMIN_TOOL_PREFIXES)
 
 
+_DEV1_PUBLIC_EMBED_PATHS = ("/dev-1", "/dev-1/")
+_DEV1_EMBED_TRUTHY = ("1", "true", "yes")
+
+
+def _is_dev1_embed_http(request: Request) -> bool:
+    """GET/HEAD /dev-1 or /dev-1/ with embed=1/true/yes. Full /dev-1 stays gated."""
+    if request.method not in ("GET", "HEAD"):
+        return False
+    if (request.url.path or "/") not in _DEV1_PUBLIC_EMBED_PATHS:
+        return False
+    embed = str(request.query_params.get("embed") or "").strip().lower()
+    return embed in _DEV1_EMBED_TRUTHY
+
+
+def _dev1_embed_sas_id_ok(sas_id) -> bool:
+    s = str(sas_id or "").strip()
+    return bool(s) and s.isdigit()
+
+
 @app.middleware("http")
 async def _admin_tool_gate(request: Request, call_next):
-    """Utility pages are admin-only. Logged-out GET and HEAD both go to login."""
+    """Utility pages are admin-only. Logged-out GET and HEAD both go to login.
+
+    Exception: GET/HEAD /dev-1?embed=1&sas_id=<digits> is public (noindex) so
+    logged-out sailor search cards can load. /dev1/*, /temp-landing, /search.html
+    stay admin-only.
+    """
     path = request.url.path or "/"
     if not _admin_tool_path(path):
         return await call_next(request)
-    role = str(_get_session_role(request) or "").strip()
     robots = {"X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store"}
+    if _is_dev1_embed_http(request):
+        sas = str(request.query_params.get("sas_id") or "").strip()
+        if _dev1_embed_sas_id_ok(sas):
+            response = await call_next(request)
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
+            response.headers.setdefault("Cache-Control", "no-store")
+            return response
+        if sas:
+            return PlainTextResponse("Invalid sas_id", status_code=400, headers=robots)
+    role = str(_get_session_role(request) or "").strip()
     if role not in ("super_admin", "admin"):
         if not str(_get_session_sas_id(request) or "").strip():
             return RedirectResponse(
