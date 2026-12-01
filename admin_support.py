@@ -3,6 +3,7 @@ Helpers for admin_api only (port 8002). Duplicated from main API patterns — do
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import socket
@@ -14,6 +15,7 @@ import httpx
 import psycopg2.extras
 import psycopg2.pool
 from fastapi import Request
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from zoneinfo import ZoneInfo
 
 DB_URL = os.getenv("DB_URL", "postgresql://sailors_user:change_me_strong@localhost:5432/sailors_master")
@@ -27,6 +29,89 @@ DASHBOARD_DATA_HEADERS = {
     "Cache-Control": "no-store, no-cache, must-revalidate",
     "Pragma": "no-cache",
 }
+
+# --- admin auth helpers begin ---
+_ADMIN_LOGIN_URL = "/login.html"
+_ADMIN_NOINDEX_HEADERS = {"X-Robots-Tag": "noindex, nofollow"}
+_ADMIN_HTML_PATHS = frozenset({
+    "/admin",
+    "/admin/dashboard",
+    "/admin/dashboard-v2",
+    "/admin/dashboard-v3",
+    "/admin/dashboard-v10",
+    "/admin/dashboard-restore",
+    "/admin/events-audit",
+    "/admin/log-view",
+    "/admin/scrape-audit",
+    "/admin/review",
+    "/admin/review/sailors",
+    "/admin/review/classes",
+    "/admin/review/clubs",
+    "/admin/review/events-host",
+})
+_ADMIN_SUPER_ADMIN_PATHS = frozenset({
+    "/admin/dashboard-data",
+    "/admin/api/restart",
+    "/admin/api/run-scrape",
+})
+
+
+def _normalize_account_role(role: Optional[str]) -> str:
+    if not role:
+        return ""
+    return str(role).strip().lower().replace(" ", "_").replace("-", "_")
+
+
+def _role_is_admin(role: Optional[str]) -> bool:
+    return _normalize_account_role(role) in ("admin", "super_admin", "superadmin")
+
+
+def _role_is_super_admin_value(role: Optional[str]) -> bool:
+    return _normalize_account_role(role) in ("super_admin", "superadmin")
+
+
+def _public_session_ref(session_id: Optional[str]) -> str:
+    """Non-secret row id for admin UI. Never the live session cookie value."""
+    raw = str(session_id or "").strip()
+    if not raw:
+        return ""
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _admin_path_key(path: str) -> str:
+    p = (path or "").split("?")[0] or "/"
+    if p != "/" and p.endswith("/"):
+        p = p.rstrip("/")
+    return p
+
+
+def _is_admin_request_path(path: str) -> bool:
+    p = _admin_path_key(path)
+    return p == "/admin" or p.startswith("/admin/")
+
+
+def _is_admin_html_path(path: str) -> bool:
+    p = _admin_path_key(path)
+    if p.endswith(".html") and (p == "/admin" or p.startswith("/admin/")):
+        return True
+    return p in _ADMIN_HTML_PATHS
+
+
+def _admin_deny_response(request: Request, *, super_admin: bool = False, logged_in: bool = False) -> Response:
+    detail = "Super admin required" if super_admin else "Admin access required."
+    if (
+        request.method in ("GET", "HEAD")
+        and _is_admin_html_path(request.url.path or "")
+        and not logged_in
+        and not super_admin
+    ):
+        resp = RedirectResponse(url=_ADMIN_LOGIN_URL, status_code=302)
+    else:
+        resp = JSONResponse({"detail": detail}, status_code=403)
+    resp.headers.update(_ADMIN_NOINDEX_HEADERS)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+# --- admin auth helpers end ---
 
 DB_POOL: psycopg2.pool.ThreadedConnectionPool | None = None
 
@@ -274,7 +359,7 @@ def _admin_online_users_full(cur) -> list:
             if not device and r.get("user_agent"):
                 device = _derive_device_type(r.get("user_agent") or "")
             out.append({
-                "session_id": str(r.get("session_id") or ""),
+                "session_id": _public_session_ref(r.get("session_id") or ""),
                 "sas_id": str(r.get("sas_id") or ""),
                 "name": (r.get("name") or "—") if r else "—",
                 "login_time_iso": login_at.isoformat() if login_at and getattr(login_at, "isoformat", None) else "",
@@ -339,7 +424,7 @@ def _admin_offline_sessions(cur, limit: int = 50) -> list:
             if not device and r.get("user_agent"):
                 device = _derive_device_type(r.get("user_agent") or "")
             out.append({
-                "session_id": str(r.get("session_id") or ""),
+                "session_id": _public_session_ref(r.get("session_id") or ""),
                 "sas_id": str(r.get("sas_id") or ""),
                 "name": (r.get("name") or "—") if r else "—",
                 "login_time_iso": login_at.isoformat() if login_at and getattr(login_at, "isoformat", None) else "",
@@ -448,7 +533,7 @@ def _admin_user_session_history(cur, sas_id: str) -> dict:
             except Exception:
                 pass
         sess_obj = {
-            "session_id": sid,
+            "session_id": _public_session_ref(sid),
             "login_time_iso": login_iso,
             "logout_time_iso": logout_iso,
             "duration_seconds": duration_sec,
@@ -778,6 +863,10 @@ def _get_session_role(request: Request) -> Optional[str]:
             return_db_connection(conn)
     except Exception:
         return None
+
+
+def _session_role_is_super_admin(request: Request) -> bool:
+    return _role_is_super_admin_value(_get_session_role(request))
 
 # --- Admin dashboard Jinja (scrape health): aligned with main api.py ---
 def _admin_scrape_status_list(cur) -> list:

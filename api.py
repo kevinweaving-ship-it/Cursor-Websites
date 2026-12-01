@@ -1492,6 +1492,120 @@ async def _canonical_redirect_middleware(request: Request, call_next):
     return await call_next(request)
 
 
+# --- admin auth helpers begin ---
+# Shared /admin gate. Duplicate/older route registrations previously served
+# dashboard-data and list endpoints with no role check; this middleware covers
+# every /admin path including HEAD. Do not send raw session cookies in JSON.
+_ADMIN_LOGIN_URL = "/login.html"
+_ADMIN_NOINDEX_HEADERS = {"X-Robots-Tag": "noindex, nofollow"}
+_ADMIN_HTML_PATHS = frozenset({
+    "/admin",
+    "/admin/dashboard",
+    "/admin/dashboard-v2",
+    "/admin/dashboard-v3",
+    "/admin/dashboard-v10",
+    "/admin/dashboard-restore",
+    "/admin/events-audit",
+    "/admin/log-view",
+    "/admin/scrape-audit",
+    "/admin/review",
+    "/admin/review/sailors",
+    "/admin/review/classes",
+    "/admin/review/clubs",
+    "/admin/review/events-host",
+})
+_ADMIN_SUPER_ADMIN_PATHS = frozenset({
+    "/admin/dashboard-data",
+    "/admin/api/restart",
+    "/admin/api/run-scrape",
+})
+
+
+def _normalize_account_role(role: Optional[str]) -> str:
+    if not role:
+        return ""
+    return str(role).strip().lower().replace(" ", "_").replace("-", "_")
+
+
+def _role_is_admin(role: Optional[str]) -> bool:
+    return _normalize_account_role(role) in ("admin", "super_admin", "superadmin")
+
+
+def _role_is_super_admin_value(role: Optional[str]) -> bool:
+    return _normalize_account_role(role) in ("super_admin", "superadmin")
+
+
+def _public_session_ref(session_id: Optional[str]) -> str:
+    """Non-secret row id for admin UI. Never the live session cookie value."""
+    raw = str(session_id or "").strip()
+    if not raw:
+        return ""
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _admin_path_key(path: str) -> str:
+    p = (path or "").split("?")[0] or "/"
+    if p != "/" and p.endswith("/"):
+        p = p.rstrip("/")
+    return p
+
+
+def _is_admin_request_path(path: str) -> bool:
+    p = _admin_path_key(path)
+    return p == "/admin" or p.startswith("/admin/")
+
+
+def _is_admin_html_path(path: str) -> bool:
+    p = _admin_path_key(path)
+    if p.endswith(".html") and (p == "/admin" or p.startswith("/admin/")):
+        return True
+    return p in _ADMIN_HTML_PATHS
+
+
+def _admin_deny_response(request: Request, *, super_admin: bool = False, logged_in: bool = False) -> Response:
+    detail = "Super admin required" if super_admin else "Admin access required."
+    # Logged-out HTML → login (same destination as other protected pages).
+    # Logged-in non-admin HTML stays 403, matching existing /admin/dashboard.
+    if (
+        request.method in ("GET", "HEAD")
+        and _is_admin_html_path(request.url.path or "")
+        and not logged_in
+        and not super_admin
+    ):
+        resp = RedirectResponse(url=_ADMIN_LOGIN_URL, status_code=302)
+    else:
+        resp = JSONResponse({"detail": detail}, status_code=403)
+    resp.headers.update(_ADMIN_NOINDEX_HEADERS)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
+
+
+def _require_admin(request: Request) -> str:
+    """Raise 403 unless the session is admin or super_admin."""
+    role = _get_session_role(request)
+    if not _role_is_admin(role):
+        raise HTTPException(status_code=403, detail="Admin access required.")
+    return role
+
+
+@app.middleware("http")
+async def _admin_auth_middleware(request: Request, call_next):
+    """Require an admin session for every /admin path; super_admin for data/restart."""
+    path = request.url.path or ""
+    if not _is_admin_request_path(path):
+        return await call_next(request)
+    role = _get_session_role(request)
+    if not _role_is_admin(role):
+        return _admin_deny_response(request, logged_in=bool(role))
+    if _admin_path_key(path) in _ADMIN_SUPER_ADMIN_PATHS and not _role_is_super_admin_value(role):
+        return _admin_deny_response(request, super_admin=True, logged_in=True)
+    response = await call_next(request)
+    for k, v in _ADMIN_NOINDEX_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
+# --- admin auth helpers end ---
+
+
 
 @app.middleware("http")
 async def _inject_site_traffic_script(request: Request, call_next):
@@ -21027,7 +21141,7 @@ def _admin_online_users_full(cur) -> list:
                     last_activity_unix_out = int(db_la_only.timestamp())
             out.append(
                 {
-                    "session_id": sid,
+                    "session_id": _public_session_ref(sid),
                     "sas_id": str(r.get("sas_id") or ""),
                     "name": nm,
                     "login_time_iso": login_iso,
@@ -21108,7 +21222,7 @@ def _admin_offline_sessions(cur, limit: int = 50) -> list:
             if not device and r.get("user_agent"):
                 device = _derive_device_type(r.get("user_agent") or "")
             out.append({
-                "session_id": str(r.get("session_id") or ""),
+                "session_id": _public_session_ref(r.get("session_id") or ""),
                 "sas_id": str(r.get("sas_id") or ""),
                 "name": (r.get("name") or "—") if r else "—",
                 "login_time_iso": login_at.isoformat() if login_at and getattr(login_at, "isoformat", None) else "",
@@ -21886,7 +22000,7 @@ def _admin_user_session_history(cur, sas_id: str) -> dict:
         key = str(sid or "") or "_"
         if key not in sessions_map:
             sessions_map[key] = {
-                "session_id": "" if key == "_" else key,
+                "session_id": "" if key == "_" else _public_session_ref(key),
                 "login_time_iso": "",
                 "logout_time_iso": None,
                 "duration_seconds": 0,
@@ -22092,8 +22206,9 @@ def _get_dashboard_v2_data(conn) -> dict:
 
 
 @app.get("/admin/dashboard.js")
-def admin_dashboard_script():
+def admin_dashboard_script(request: Request):
     """Serve shared dashboard script for V2 (same logic as V1 inline script)."""
+    _require_admin(request)
     base = Path(__file__).resolve().parent
     path = base / "sailingsa" / "scripts" / "admin-dashboard.js"
     if not path.exists():
@@ -22304,7 +22419,7 @@ def admin_dashboard(request: Request):
                     row = {
                         "name": (r.get("name") or "—") if r else "—",
                         "sas_id": r.get("sas_id") or "—",
-                        "session_id": str(r.get("session_id") or ""),
+                        "session_id": _public_session_ref(r.get("session_id") or ""),
                         "ip_address": r.get("ip_address") or "—",
                         "device": device or "—",
                         "login_time": (_format_dt_sast(login_at) if login_at else "—"),
@@ -23778,12 +23893,15 @@ tr.public-anon[hidden]{{display:none}}
 
 
 @app.get("/admin/dashboard-v3")
-def admin_dashboard_v3():
+def admin_dashboard_v3(request: Request):
     """Same as homepage; inject status box (host/pid/uptime/restart) above gauges + Active Sailors click/list."""
+    _require_admin(request)
     if not os.path.isfile(_INDEX_HTML_PATH):
         raise HTTPException(status_code=404, detail="index.html not found")
     with open(_INDEX_HTML_PATH, "r", encoding="utf-8", errors="replace") as f:
         html = f.read()
+    if "name=\"robots\"" not in html.lower() and "name='robots'" not in html.lower():
+        html = html.replace("<head>", "<head>\n<meta name=\"robots\" content=\"noindex, nofollow\">", 1)
     # One box below header, above 4 gauges: time, HOST|PID|server_start_timestamp, separator, uptime, last restarted, Restart API button (duplicate from dashboard-restore).
     hostname = html_module.escape(socket.gethostname())
     pid = os.getpid()
@@ -24760,7 +24878,7 @@ _DASHBOARD_DATA_HEADERS = {"Cache-Control": "no-store, no-cache, must-revalidate
 
 
 # Bump this after each deploy to confirm the running process loaded new code (visible in /admin/api/version).
-DEPLOY_MARKER = "2026-10-23-recovery-atomic"
+DEPLOY_MARKER = "2026-12-01-ADMIN-AUTH"
 
 
 @app.get("/admin/api/version")
@@ -24788,8 +24906,9 @@ def admin_api_version(request: Request):
 
 
 @app.get("/admin/dashboard-data")
-def admin_dashboard_data():
+def admin_dashboard_data(request: Request):
     """JSON for live Online Users table and restart poll: online_users, offline_sessions, server_start_timestamp, uptime_seconds, now_timestamp; plus same 4 stats as homepage (active_sailors, classes_sailed, regattas_sailed, races_raced) from _get_site_stats()."""
+    _require_super_admin(request)
     base = _admin_dashboard_data_base()
     site_stats = _get_site_stats()
     if not table_exists("user_sessions"):
@@ -24997,8 +25116,9 @@ def admin_user_session_history(request: Request, sas_id: str):
 
 
 @app.get("/admin/list/sailors")
-def admin_list_sailors():
+def admin_list_sailors(request: Request):
     """Live DB list for admin dashboard. No cache."""
+    _require_admin(request)
     conn = None
     try:
         conn = get_db_connection()
@@ -25013,8 +25133,9 @@ def admin_list_sailors():
 
 
 @app.get("/admin/list/clubs")
-def admin_list_clubs():
+def admin_list_clubs(request: Request):
     """Live DB list: clubs table. Same dataset as Total Clubs tile. No cache."""
+    _require_admin(request)
     conn = None
     try:
         conn = get_db_connection()
@@ -25776,9 +25897,7 @@ def admin_api_run_scrape(request: Request, body: dict = Body(default=None)):
     """Start a scrape in the background. Admin + live only. Prevents concurrent runs via lock file."""
     if socket.gethostname() != ADMIN_LIVE_HOSTNAME:
         raise HTTPException(status_code=403, detail="Admin disabled on local.")
-    role = _get_session_role(request)
-    if not role or role not in ("super_admin", "admin"):
-        raise HTTPException(status_code=403, detail="Admin access required.")
+    _require_super_admin(request)
     scrape = (body or {}).get("scrape") if isinstance(body, dict) else None
     if not scrape or not isinstance(scrape, str):
         return JSONResponse(content={"ok": False, "error": "Missing or invalid scrape"}, status_code=400)
@@ -25838,8 +25957,9 @@ def admin_api_scrape_status(request: Request):
 
 
 @app.get("/admin/list/classes")
-def admin_list_classes():
+def admin_list_classes(request: Request):
     """Live DB list: class_id, class_name, sailor_count. No cache. Returns count for sanity check."""
+    _require_admin(request)
     conn = None
     try:
         conn = get_db_connection()
@@ -25856,8 +25976,9 @@ def admin_list_classes():
 
 
 @app.get("/admin/list/regattas")
-def admin_list_regattas():
+def admin_list_regattas(request: Request):
     """Canonical regattas list (one row per regatta_id). Returns count for parity with stat. No cache."""
+    _require_admin(request)
     conn = None
     try:
         conn = get_db_connection()
@@ -25874,8 +25995,9 @@ def admin_list_regattas():
 
 
 @app.get("/admin/list/races")
-def admin_list_races():
+def admin_list_races(request: Request):
     """One row per regatta: regatta_id, regatta_name, regatta_no, date, class_count, race_count. No cache."""
+    _require_admin(request)
     conn = None
     try:
         conn = get_db_connection()
@@ -26826,8 +26948,9 @@ def _get_table_columns_schema(cur, table: str) -> str:
 
 
 @app.get("/admin/list/top-search-sailor")
-def admin_list_top_search_sailor():
+def admin_list_top_search_sailor(request: Request):
     """Top 10 sailor searches (last 30 days). Group by lower(trim(query)), order by count DESC. From analytics_events."""
+    _require_admin(request)
     if not table_exists("analytics_events"):
         return {"ok": False, "error": "analytics_events table not found", "rows": []}
     conn = None
@@ -26854,8 +26977,9 @@ def admin_list_top_search_sailor():
 
 
 @app.get("/admin/list/top-search-regatta")
-def admin_list_top_search_regatta():
+def admin_list_top_search_regatta(request: Request):
     """Top 10 regatta searches (last 30 days). Group by lower(trim(query)), order by count DESC. From analytics_events."""
+    _require_admin(request)
     if not table_exists("analytics_events"):
         return {"ok": False, "error": "analytics_events table not found", "rows": []}
     conn = None
@@ -27229,6 +27353,7 @@ async def admin_traffic_release_human(request: Request):
 @app.get("/admin/list/registered-users")
 def admin_list_registered_users(request: Request):
     """Registered sailors list. Browser → HTML table. Dashboard/API → ?format=json."""
+    _require_admin(request)
     role = _get_session_role(request)
     want_json = (request.query_params.get("format") or "").lower() == "json"
     accept = (request.headers.get("accept") or "").lower()
@@ -27402,9 +27527,7 @@ def restart_api(request: Request):
     """LIVE only: trigger systemctl restart via sudo. Hostname must be vm103zuex.yourlocaldomain.com."""
     if socket.gethostname() != ADMIN_LIVE_HOSTNAME:
         raise HTTPException(status_code=403, detail="Admin dashboard disabled on local environment.")
-    role = _get_session_role(request)
-    if not role or role not in ("super_admin", "admin"):
-        raise HTTPException(status_code=403, detail="Admin access required.")
+    _require_super_admin(request)
     subprocess.Popen(
         ["/usr/bin/sudo", "systemctl", "restart", "sailingsa-api"],
         stdout=subprocess.DEVNULL,
@@ -43110,12 +43233,11 @@ async def check_session(request: Request):
                             if first_name or last_name:
                                 full_name = f"{first_name or ''} {last_name or ''}".strip()
             
-            # Session is valid
+            # Session is valid. Do not echo the cookie/token back in JSON.
             role = _get_session_role(request)
             club_fields = _session_club_fields(request)
             return {
                 "valid": True,
-                "session_id": session['session_id'],
                 "sas_id": session['sas_id'],
                 "login_method": session['login_method'],
                 "role": role,
@@ -58260,7 +58382,8 @@ async def api_dev1_layout_reset_all(request: Request):
 
 
 @app.get(f"{ADMIN_BASE}/regatta_viewer.html")
-def serve_admin_regatta_viewer():
+def serve_admin_regatta_viewer(request: Request):
+    _require_admin(request)
     return FileResponse(os.path.join(str(WEB_ROOT), "regatta_viewer.html"))
 
 
@@ -58348,6 +58471,7 @@ def serve_dev1_files(request: Request, rest: str = ""):
 @app.api_route("/search.html", methods=["GET", "HEAD"])
 def serve_admin_search(request: Request):
     """TimAdvisor search is an admin tool. Anonymous users go to login."""
+    _require_admin(request)
     resp = FileResponse(os.path.join(str(WEB_ROOT), "search.html"))
     resp.headers["X-Robots-Tag"] = "noindex, nofollow"
     resp.headers["Cache-Control"] = "no-store"
@@ -58356,6 +58480,7 @@ def serve_admin_search(request: Request):
 @app.api_route(f"{ADMIN_BASE}/boat_pedigree.html", methods=["GET", "HEAD"])
 @app.api_route("/boat_pedigree.html", methods=["GET", "HEAD"])
 def serve_admin_boat_pedigree(request: Request):
+    _require_admin(request)
     resp = FileResponse(os.path.join(str(WEB_ROOT), "boat_pedigree.html"))
     resp.headers["X-Robots-Tag"] = "noindex, nofollow"
     resp.headers["Cache-Control"] = "no-store"
@@ -84159,7 +84284,7 @@ def lean_traffic_api_live(request: Request):
                     "sas_id": d.get("sas_id") or "",
                     "ip": ip,
                     "visitor_id": sess_vid,
-                    "session_id": sid,
+                    "session_id": _public_session_ref(sid),
                     "path": path,
                     "last_activity": la.isoformat() if hasattr(la, "isoformat") else str(la or ""),
                     "device": (d.get("device") or "")[:80],
