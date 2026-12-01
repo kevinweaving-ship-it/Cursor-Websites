@@ -1732,15 +1732,11 @@ def _auth_rate_note_keys(keys, window_s):
 
 def _auth_rate_429(message=None):
     payload = {"success": False, "ok": False, "error": message or _AUTH_RATE_FRIENDLY}
-    jr = globals().get("JSONResponse")
-    if callable(jr):
-        return jr(payload, status_code=429)
+    if callable(JSONResponse):
+        return JSONResponse(payload, status_code=429)
     import json as _json
-    class _RateLimitResponse:
-        def __init__(self, content, status_code=429):
-            self.status_code = status_code
-            self.body = _json.dumps(content).encode("utf-8")
-    return _RateLimitResponse(payload)
+    body = _json.dumps(payload).encode("utf-8")
+    return type("RateLimitResponse", (), {"status_code": 429, "body": body})()
 
 
 def _derive_device_type(user_agent: str) -> str:

@@ -95,6 +95,17 @@ def _load_privacy_helpers():
     ns.setdefault("_get_session_sas_id", lambda request: None)
     ns.setdefault("_session_admin_club_id", lambda request: None)
     ns.setdefault("_club_codes_for_id", lambda cid: set())
+    if not callable(ns.get("_auth_rate_429")):
+        friendly = ns.get("_AUTH_RATE_FRIENDLY") or "Too many attempts. Please try again in 15 minutes."
+
+        def _auth_rate_429(message=None):
+            payload = {"success": False, "ok": False, "error": message or friendly}
+            jr = ns.get("JSONResponse")
+            if callable(jr):
+                return jr(payload, status_code=429)
+            return _StubJSONResponse(payload, status_code=429)
+
+        ns["_auth_rate_429"] = _auth_rate_429
     ns["_AUTH_RATE_HITS"].clear()
     return ns
 
