@@ -7860,6 +7860,130 @@ def guides_index_page():
     return HTMLResponse(_guides_index_page_html())
 
 
+_CALENDAR_2027_SEO_TITLE = "South African Sailing Calendar 2027 – Regattas & Nationals | SailingSA"
+_CALENDAR_2027_SEO_DESC = (
+    "South African sailing calendar for 2027: regattas, nationals and club events "
+    "by month, with links to results pages on SailingSA."
+)
+_CALENDAR_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+
+
+def _calendar_year_itemlist_jsonld(year: int, cards: list) -> dict:
+    """ItemList of /regatta/<slug> URLs only. No Event / SportsEvent types."""
+    elements = []
+    seen = set()
+    for card in cards or []:
+        rid = str((card or {}).get("regatta_id") or "").strip()
+        if not rid or rid in seen:
+            continue
+        seen.add(rid)
+        elements.append({
+            "@type": "ListItem",
+            "position": len(elements) + 1,
+            "url": "https://sailingsa.co.za/regatta/" + rid,
+        })
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"South African Sailing Calendar {int(year)}",
+        "numberOfItems": len(elements),
+        "itemListElement": elements,
+    }
+
+
+def _calendar_card_class_label(card: dict) -> str:
+    names = []
+    for x in (card or {}).get("likely_classes") or []:
+        if isinstance(x, dict):
+            n = str(x.get("name") or x.get("class_name") or x.get("label") or "").strip()
+        else:
+            n = str(x or "").strip()
+        if n and n not in names:
+            names.append(n)
+        if len(names) >= 4:
+            break
+    return ", ".join(names)
+
+
+def _sailing_calendar_year_page_html(year: int) -> str:
+    """SSR calendar grouped by month. Looks like /events (gold header, card, section-title)."""
+    cards = _get_events_for_year(year)
+    by_month: dict[int, list] = {m: [] for m in range(1, 13)}
+    for card in cards:
+        iso = str((card or {}).get("start_date_iso") or "")[:10]
+        month = 0
+        if len(iso) >= 7 and iso[5:7].isdigit():
+            month = int(iso[5:7])
+        if month < 1 or month > 12:
+            continue
+        by_month[month].append(card)
+    sections = []
+    for m in range(1, 13):
+        rows = by_month[m]
+        if not rows:
+            continue
+        lis = []
+        for card in rows:
+            name = str(card.get("display_title") or card.get("event_name") or "").strip() or "Event"
+            rid = str(card.get("regatta_id") or "").strip()
+            date_txt = str(card.get("date_display") or "").strip()
+            club = str(card.get("host_club_fullname") or card.get("host_club") or "").strip()
+            if club in ("—", "-"):
+                club = ""
+            venue = str(card.get("location") or "").strip()
+            classes = _calendar_card_class_label(card)
+            meta_bits = [b for b in (date_txt, club, venue, classes) if b]
+            meta = " — " + html_module.escape(" · ".join(meta_bits)) if meta_bits else ""
+            label = html_module.escape(name)
+            if rid:
+                href = "/regatta/" + html_module.escape(rid)
+                lis.append(f'<li><a href="{href}">{label}</a>{meta}</li>')
+            else:
+                lis.append(f"<li>{label}{meta}</li>")
+        sections.append(
+            f'<section class="card">'
+            f'<h2 class="section-title">{_CALENDAR_MONTHS[m - 1]}</h2>'
+            f"<ul>{''.join(lis)}</ul></section>"
+        )
+    if not sections:
+        sections.append(
+            '<div class="card"><p>No 2027 sailing events are listed yet. '
+            'When dates are on the SailingSA calendar they will appear here.</p></div>'
+        )
+    json_ld = _calendar_year_itemlist_jsonld(year, cards)
+    body = (
+        '<div class="container" id="events-dashboard">'
+        f'<h1 class="section-title">South African Sailing Calendar {int(year)}</h1>'
+        '<div class="card">'
+        f'<div class="page-about-block">{html_module.escape(_CALENDAR_2027_SEO_DESC)}</div>'
+        "</div>"
+        + "".join(sections)
+        + "</div>"
+        + _seo_discovery_block_html()
+    )
+    extra_head = (
+        '<link rel="canonical" href="https://sailingsa.co.za/sailing-calendar-2027">'
+        f'<meta name="description" content="{html_module.escape(_CALENDAR_2027_SEO_DESC, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(_CALENDAR_2027_SEO_TITLE)}">'
+        f'<meta property="og:description" content="{html_module.escape(_CALENDAR_2027_SEO_DESC, quote=True)}">'
+        f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=True)}</script>'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(_CALENDAR_2027_SEO_TITLE, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/sailing-calendar-2027", response_class=HTMLResponse)
+@app.head("/sailing-calendar-2027", include_in_schema=False)
+def sailing_calendar_2027_page():
+    """NEW URL (no trailing slash). 2027 events from the same DB tables as /events."""
+    return HTMLResponse(_sailing_calendar_year_page_html(2027))
+
+
+
 @app.get("/events/type/{slug}", response_class=HTMLResponse)
 def events_type_page(request: Request, slug: str):
     """Event type page: /events/type/{slug} e.g. regional-championships, nationals. Same card layout as /events, filtered by category."""
@@ -18520,6 +18644,94 @@ def _get_upcoming_events(host_club_id=None):
     except Exception as e:
         print(f"[events] _get_upcoming_events failed: {e}")
         traceback.print_exc()
+        if conn:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+    finally:
+        if cur is not None:
+            try:
+                cur.close()
+            except Exception:
+                pass
+        if conn is not None:
+            return_db_connection(conn)
+    return out
+
+
+def _get_events_for_year(year: int) -> list:
+    """Events/regattas for one calendar year. Same events table + card mapper as /events.
+
+    Does not query a remote production database from this helper's tests; empty list
+    if the events table is missing or the query fails.
+    """
+    try:
+        year = int(year)
+    except (TypeError, ValueError):
+        return []
+    if year < 1990 or year > 2100:
+        return []
+    out = []
+    conn = None
+    cur = None
+    try:
+        if not table_exists("events"):
+            return out
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        has_regatta_id = column_exists("events", "regatta_id", conn=conn)
+        has_host_club_id = column_exists("events", "host_club_id", conn=conn)
+        has_map_url = column_exists("events", "map_url", conn=conn)
+        has_image_url = column_exists("events", "image_url", conn=conn)
+        has_address = column_exists("events", "address", conn=conn)
+        has_start_time = column_exists("events", "start_time", conn=conn)
+        has_end_time = column_exists("events", "end_time", conn=conn)
+        has_source = column_exists("events", "source", conn=conn)
+        has_event_year = column_exists("events", "event_year", conn=conn)
+        source_sel = "e.source" if has_source else "NULL::text AS source"
+        reg_col = "e.regatta_id" if has_regatta_id else "NULL::text AS regatta_id"
+        map_col = "e.map_url" if has_map_url else "NULL::text AS map_url"
+        img_col = "e.image_url" if has_image_url else "NULL::text AS image_url"
+        addr_col = "e.address" if has_address else "NULL::text AS address"
+        time_cols = (
+            "e.start_time, e.end_time" if (has_start_time and has_end_time) else "NULL::time AS start_time, NULL::time AS end_time"
+        )
+        club_join = "LEFT JOIN clubs c ON c.club_id = e.host_club_id" if has_host_club_id else ""
+        club_slug_sql = (
+            "trim(both '-' from regexp_replace(regexp_replace(lower(trim(COALESCE(c.club_abbrev, c.club_fullname, ''))), '[^a-zA-Z0-9_\\s\\-]', '', 'g'), '\\s+', '-', 'g')) AS club_slug"
+            if has_host_club_id
+            else "NULL::text AS club_slug"
+        )
+        club_cols = "e.host_club_id, c.club_abbrev AS club_abbrev, c.club_fullname AS club_fullname, " + club_slug_sql + "," if has_host_club_id else "NULL::int AS host_club_id, NULL::text AS club_abbrev, NULL::text AS club_fullname, NULL::text AS club_slug,"
+        year_where = "EXTRACT(YEAR FROM COALESCE(e.start_date, e.end_date)) = %s"
+        params = [year]
+        if has_event_year:
+            year_where = "(" + year_where + " OR e.event_year = %s)"
+            params.append(year)
+        cur.execute(
+            f"""
+            SELECT e.event_id, e.event_name, e.start_date, e.end_date, {time_cols}, e.source_url, {source_sel},
+                   e.extras->>'external_results_url' AS external_results_url,
+                   e.venue_raw, e.host_club_name_raw, e.location_raw, e.category, {reg_col},
+                   {club_cols} {map_col}, {img_col}, {addr_col}
+            FROM events e {club_join}
+            WHERE {year_where}
+            ORDER BY e.start_date ASC NULLS LAST, e.event_id ASC
+            LIMIT 500
+            """,
+            tuple(params),
+        )
+        rows = list(cur.fetchall() or [])
+        today = date.today()
+        for r in rows:
+            start = r.get("start_date")
+            is_upcoming = True
+            if hasattr(start, "year"):
+                is_upcoming = start >= today
+            out.append(_event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming=is_upcoming, conn=conn))
+    except Exception as e:
+        print(f"[calendar] _get_events_for_year {year}: {e}")
         if conn:
             try:
                 conn.rollback()

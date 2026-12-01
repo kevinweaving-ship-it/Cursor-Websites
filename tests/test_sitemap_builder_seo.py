@@ -41,6 +41,7 @@ class SitemapBuilderSeoTests(unittest.TestCase):
             self.assertIn("/boats", core, path)
             self.assertIn("/events", core, path)
             self.assertIn("/guides/", core, path)
+            self.assertIn("/sailing-calendar-2027", core, path)
 
     def test_urlset_denies_login_signup(self):
         for path in SITEMAP_COPIES:
