@@ -943,6 +943,19 @@ def build_sitemap(
     write_chunked("sitemap-core", core_entries)
     write_chunked("sitemap-regattas", reg_entries)
     write_chunked("sitemap-classes", class_entries)
+    for path in (
+        "/clubs/western-cape",
+        "/clubs/gauteng",
+        "/clubs/kwazulu-natal",
+        "/clubs/eastern-cape",
+        "/clubs/garden-route",
+        "/clubs/west-coast",
+        "/clubs/free-state",
+        "/clubs/north-west",
+        "/clubs/mpumalanga",
+        "/clubs/northern-cape",
+    ):
+        club_entries.append((path, core_lm))
     write_chunked("sitemap-clubs", club_entries)
     write_chunked("sitemap-sailors", sailor_entries)
     write_chunked("sitemap-boats", boat_entries)

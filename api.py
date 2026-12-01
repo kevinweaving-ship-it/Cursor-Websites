@@ -8822,6 +8822,232 @@ def _directory_clubs_page():
     return HTMLResponse(html)
 
 
+def _club_region_lib():
+    try:
+        from utils.club_regions import CLUB_REGION_PAGES, club_matches_region
+        return CLUB_REGION_PAGES, club_matches_region
+    except Exception:
+        from club_regions import CLUB_REGION_PAGES, club_matches_region
+        return CLUB_REGION_PAGES, club_matches_region
+
+
+def _club_region_display_name(slug: str) -> str:
+    pages, _fn = _club_region_lib()
+    key = (slug or "").strip().lower()
+    for s, name in pages:
+        if s == key:
+            return name
+    return ""
+
+
+def _directory_clubs_region_rows() -> list:
+    """Club directory rows plus province/address for /clubs/<region> SSR."""
+    out = []
+    try:
+        if not table_exists("clubs"):
+            return out
+        has_prov = column_exists("clubs", "province")
+        has_addr = column_exists("clubs", "address")
+        has_tier = column_exists("clubs", "club_tier")
+        prov_sql = "COALESCE(province, '')" if has_prov else "''"
+        addr_sql = "COALESCE(address, '')" if has_addr else "''"
+        tier_sql = "COALESCE(club_tier, 1)::int" if has_tier else "1"
+        with db_connection() as conn:
+            cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+            try:
+                cur.execute(
+                    f"""
+                    SELECT club_id, club_fullname, club_abbrev,
+                           {tier_sql} AS club_tier,
+                           {prov_sql} AS province,
+                           {addr_sql} AS address
+                    FROM clubs
+                    WHERE ((club_fullname IS NOT NULL AND TRIM(club_fullname) != '')
+                       OR (club_abbrev IS NOT NULL AND TRIM(club_abbrev) != ''))
+                      AND lower(trim(COALESCE(club_abbrev, ''))) != 'unassigned'
+                      AND lower(trim(COALESCE(club_fullname, ''))) != 'unassigned'
+                    ORDER BY COALESCE(NULLIF(TRIM(club_fullname), ''), club_abbrev) ASC
+                    """
+                )
+                for r in cur.fetchall() or []:
+                    fullname = (r.get("club_fullname") or "").strip()
+                    abbrev = (r.get("club_abbrev") or "").strip()
+                    slug = _club_slug_from_name(abbrev) if abbrev else _club_slug_from_name(fullname)
+                    if not slug:
+                        continue
+                    out.append({
+                        "club_id": r.get("club_id"),
+                        "fullname": fullname,
+                        "abbrev": abbrev,
+                        "slug": slug.lower(),
+                        "province": (r.get("province") or "").strip(),
+                        "address": (r.get("address") or "").strip(),
+                        "display": (abbrev + " – " + fullname) if (abbrev and fullname) else (fullname or abbrev),
+                    })
+            finally:
+                cur.close()
+    except Exception as e:
+        print(f"[directory] clubs region: {e}")
+    return out
+
+
+def _clubs_matching_region(slug: str) -> list:
+    pages, matches = _club_region_lib()
+    key = (slug or "").strip().lower()
+    if not any(s == key for s, _n in pages):
+        return []
+    rows = []
+    for row in _directory_clubs_region_rows():
+        if matches(
+            key,
+            province=row.get("province") or "",
+            fullname=row.get("fullname") or "",
+            abbrev=row.get("abbrev") or "",
+            address=row.get("address") or "",
+            club_slug=row.get("slug") or "",
+        ):
+            rows.append(row)
+    return rows
+
+
+def _club_region_extras(club_ids: list) -> tuple:
+    """Batch classes and recent hosted regattas. Empty on failure — no invented facts."""
+    classes_by = {}
+    events_by = {}
+    ids = []
+    for cid in club_ids or []:
+        try:
+            ids.append(int(cid))
+        except (TypeError, ValueError):
+            continue
+    if not ids:
+        return classes_by, events_by
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        if table_exists("results", conn=conn) and table_exists("classes", conn=conn):
+            cur.execute(
+                """
+                SELECT r.club_id, COALESCE(cl.class_name, '') AS class_name, COUNT(*) AS n
+                FROM results r
+                JOIN classes cl ON cl.class_id = r.class_id
+                WHERE r.club_id = ANY(%s)
+                  AND cl.class_name IS NOT NULL AND TRIM(cl.class_name) <> ''
+                GROUP BY r.club_id, cl.class_name
+                ORDER BY n DESC
+                """,
+                (ids,),
+            )
+            for row in cur.fetchall() or []:
+                cid = int(row.get("club_id") or 0)
+                name = (row.get("class_name") or "").strip()
+                if not cid or not name:
+                    continue
+                bucket = classes_by.setdefault(cid, [])
+                if name not in bucket and len(bucket) < 5:
+                    bucket.append(name)
+        if table_exists("events", conn=conn) and column_exists("events", "host_club_id", conn=conn):
+            has_rid = column_exists("events", "regatta_id", conn=conn)
+            rid_sql = "e.regatta_id" if has_rid else "NULL::text AS regatta_id"
+            cur.execute(
+                f"""
+                SELECT e.host_club_id, {rid_sql}, e.event_name, e.start_date
+                FROM events e
+                WHERE e.host_club_id = ANY(%s)
+                ORDER BY e.start_date DESC NULLS LAST
+                LIMIT 400
+                """,
+                (ids,),
+            )
+            for row in cur.fetchall() or []:
+                cid = int(row.get("host_club_id") or 0)
+                if not cid:
+                    continue
+                bucket = events_by.setdefault(cid, [])
+                if len(bucket) >= 2:
+                    continue
+                rid = str(row.get("regatta_id") or "").strip()
+                name = str(row.get("event_name") or "").strip()
+                if not name:
+                    continue
+                bucket.append({"regatta_id": rid, "name": name})
+    except Exception as e:
+        print(f"[directory] club region extras: {e}")
+    finally:
+        if cur is not None:
+            try:
+                cur.close()
+            except Exception:
+                pass
+        if conn is not None:
+            return_db_connection(conn)
+    return classes_by, events_by
+
+
+def _clubs_region_page_html(slug: str, region_name: str, clubs: list) -> str:
+    ids = [c.get("club_id") for c in clubs if c.get("club_id") is not None]
+    classes_by, events_by = _club_region_extras(ids)
+    intro = (
+        f"Sailing clubs in {region_name} listed on SailingSA, with club pages, "
+        "classes sailed and recent regattas from the results database."
+    )
+    lis = []
+    for club in clubs:
+        slug_c = html_module.escape((club.get("slug") or "").lower())
+        display = html_module.escape(club.get("display") or club.get("fullname") or "Club")
+        cid = club.get("club_id")
+        extras = []
+        labs = classes_by.get(int(cid), []) if cid is not None else []
+        if labs:
+            extras.append("Classes: " + html_module.escape(", ".join(labs)))
+        recents = events_by.get(int(cid), []) if cid is not None else []
+        if recents:
+            links = []
+            for ev in recents:
+                n = html_module.escape(ev.get("name") or "")
+                rid = (ev.get("regatta_id") or "").strip()
+                if rid:
+                    links.append(f'<a href="/regatta/{html_module.escape(rid)}">{n}</a>')
+                elif n:
+                    links.append(n)
+            if links:
+                extras.append("Recent: " + "; ".join(links))
+        extra_html = (" — " + " · ".join(extras)) if extras else ""
+        lis.append(f'<li><a href="/club/{slug_c}">{display}</a>{extra_html}</li>')
+    body = (
+        '<div class="container"><div class="card dir-page">'
+        f"<h1>Sailing Clubs in {html_module.escape(region_name)}</h1>"
+        f'<div class="page-about-block">{html_module.escape(intro)}</div>'
+        + (f"<ul>{''.join(lis)}</ul>" if lis else "<p>No clubs listed for this region yet.</p>")
+        + "</div></div>"
+        + _seo_discovery_block_html()
+    )
+    title = f"Sailing Clubs in {region_name} | SailingSA"
+    extra_head = (
+        f'<link rel="canonical" href="https://sailingsa.co.za/clubs/{html_module.escape(slug)}">'
+        f'<meta name="description" content="{html_module.escape(intro, quote=True)}">'
+        f'<meta property="og:title" content="{html_module.escape(title)}">'
+        f'<meta property="og:description" content="{html_module.escape(intro, quote=True)}">'
+        "<style>" + _directory_logo_grid_extra_css() + "</style>"
+    )
+    resp = _html_with_gold_header(title, body, extra_head)
+    return resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
+
+
+@app.get("/clubs/{region}", response_class=HTMLResponse)
+@app.head("/clubs/{region}", include_in_schema=False)
+def clubs_region_page(region: str):
+    """NEW /clubs/<region> hubs. /clubs itself is unchanged. Unknown slugs 404."""
+    slug = (region or "").strip().lower()
+    name = _club_region_display_name(slug)
+    if not name:
+        return _html_not_found_page("Clubs")
+    clubs = _clubs_matching_region(slug)
+    return HTMLResponse(_clubs_region_page_html(slug, name, clubs))
+
+
 @app.get("/quals/", include_in_schema=False)
 @app.get("/sailingsa/quals", include_in_schema=False)
 @app.get("/sailingsa/quals/", include_in_schema=False)
