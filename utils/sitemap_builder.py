@@ -329,6 +329,10 @@ def _build_urlset_xml(base_url: str, entries: list[tuple[str, str]]) -> str:
             "/dev-1",
             "/temp-landing",
             "/event-ocr-scraper",
+            "/login.html",
+            "/login",
+            "/signup.html",
+            "/signup",
         )
         suffix = path_suffix if str(path_suffix).startswith("/") else "/" + str(path_suffix)
         if suffix in denied or suffix.startswith("/dev1/") or suffix.startswith("/dev-1/") or suffix.startswith("/blank"):
@@ -657,7 +661,12 @@ def _boat_public_path(class_name: str = "", sail: str = "") -> str:
 
 
 def _fetch_boats_with_results(cur) -> list[tuple[str, str]]:
-    """Canonical /boat/{class}-{sail} paths for boats that have at least one result."""
+    """Canonical /boat/{class}-{sail} paths worth indexing.
+
+    Keep boats with two or more results, or with a recorded boat name
+    (boat_names row or results.boat_name). One-result unnamed boats are
+    thin/soft-404s; named one-result boats stay in the sitemap.
+    """
     cur.execute("""
         SELECT DISTINCT ON (b.boat_id)
             b.boat_id,
@@ -674,6 +683,23 @@ def _fetch_boats_with_results(cur) -> list[tuple[str, str]]:
         LEFT JOIN classes c ON c.class_id = bi.class_id
         WHERE EXISTS (
             SELECT 1 FROM results r WHERE r.boat_id = b.boat_id
+        )
+        AND (
+            (
+                SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id
+            ) >= 2
+            OR EXISTS (
+                SELECT 1
+                FROM boat_names bn
+                WHERE bn.boat_id = b.boat_id
+                  AND NULLIF(BTRIM(bn.boat_name::text), '') IS NOT NULL
+            )
+            OR EXISTS (
+                SELECT 1
+                FROM results r
+                WHERE r.boat_id = b.boat_id
+                  AND NULLIF(BTRIM(r.boat_name::text), '') IS NOT NULL
+            )
         )
         ORDER BY b.boat_id, bi.is_current DESC NULLS LAST
     """)
@@ -904,7 +930,7 @@ def build_sitemap(
             written_names.add(fn)
             index_rows.append((f"{base}/{fn}", _max_lastmod(chunk)))
 
-    core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/login.html", "/boats"]
+    core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/boats"]
     core_lm = _max_lastmod(reg_entries + class_entries + club_entries + sailor_entries + boat_entries)
     core_entries = [(path, core_lm) for path in core_paths]
     for guide in sorted(glob.glob(os.path.join(out_dir, "guides", "*", "index.html"))):
