@@ -19701,7 +19701,7 @@ def _events_page_html() -> str:
     )
     extra_head = (
         '<link rel="canonical" href="https://sailingsa.co.za/events">'
-        '<meta name="description" content="South African sailing events and regatta calendar. Upcoming races and past results.">'
+        '<meta name="description" content="Upcoming and past South African sailing events, with full regatta results, dates, and host clubs on SailingSA.">'
         '<link rel="stylesheet" href="/css/gold-list-tables.css?v=20260723m5">'
         "<style>"
         + _EVENTS_TAB_COUNT_CSS
@@ -19710,7 +19710,7 @@ def _events_page_html() -> str:
         + _EVENTS_PAGE_REGATTA_LIST_CSS
         + "</style>"
     )
-    resp = _html_with_gold_header("South African Sailing Events | SailingSA", body, extra_head)
+    resp = _html_with_gold_header("South African Sailing Events and Results | SailingSA", body, extra_head)
     html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
     return html
 
