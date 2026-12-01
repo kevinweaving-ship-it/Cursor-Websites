@@ -9,19 +9,89 @@
     var FRAME_ID = 'ssa-auth-overlay-frame';
     var TEASER_ID = 'ssa-sailor-teaser';
 
-    function hasSession() {
+    var sessionState = 'unknown';
+
+    function headerShowsLoggedIn() {
         try {
-            if (localStorage.getItem('session')) return true;
+            if (document.body && document.body.classList.contains('super-admin')) return true;
+            var btn = document.getElementById('authBtn') || document.getElementById('logoutBtn');
+            if (btn && /logout/i.test(String(btn.textContent || '').trim())) return true;
+            if (document.querySelector('.btn-logout')) return true;
+            var v10 = document.getElementById('adminV10SecondHeaderUser');
+            if (v10 && /logout/i.test(String(v10.textContent || ''))) return true;
+            var logged = document.getElementById('loggedInStatus');
+            if (logged) {
+                var vis = window.getComputedStyle(logged).display;
+                if (vis && vis !== 'none') return true;
+            }
+            var nameEl = document.getElementById('userNameDisplay') || document.getElementById('adminV10SecondHeaderName');
+            if (nameEl && String(nameEl.textContent || '').trim() && document.querySelector('#authBtn.btn-logout, .btn-logout')) return true;
+        } catch (e) {}
+        return false;
+    }
+
+    function sessionPayloadIsIn(d) {
+        if (!d || typeof d !== 'object') return false;
+        if (d.valid === false) return false;
+        return !!(d.valid || d.ok || d.sas_id || d.account_id || d.user || d.role);
+    }
+
+    function hasSession() {
+        if (sessionState === 'in') return true;
+        if (headerShowsLoggedIn()) {
+            sessionState = 'in';
+            return true;
+        }
+        try {
+            if (localStorage.getItem('session') || localStorage.getItem('sailing_session')) {
+                sessionState = 'in';
+                return true;
+            }
         } catch (e1) {}
+        try {
+            if (window.currentSession || window.__ssaSession) {
+                sessionState = 'in';
+                return true;
+            }
+        } catch (e3) {}
         try {
             if (document.cookie.split(';').some(function (c) {
                 return c.trim().indexOf('session=') === 0 && c.trim().length > 8;
-            })) return true;
+            })) {
+                sessionState = 'in';
+                return true;
+            }
         } catch (e2) {}
-        try {
-            if (window.currentSession || window.__ssaSession) return true;
-        } catch (e3) {}
         return false;
+    }
+
+    var sessionProbeStarted = false;
+    function probeSession() {
+        if (hasSession()) {
+            applyTeaser();
+            return;
+        }
+        if (sessionProbeStarted && sessionState === 'unknown') return;
+        sessionProbeStarted = true;
+        function done(ok) {
+            sessionState = ok ? 'in' : 'out';
+            applyTeaser();
+        }
+        try {
+            if (typeof checkSession === 'function') {
+                Promise.resolve(checkSession()).then(function (d) {
+                    done(sessionPayloadIsIn(d));
+                }).catch(function () {
+                    done(headerShowsLoggedIn());
+                });
+                return;
+            }
+        } catch (eCs) {}
+        var base = (window.API_BASE || window.location.origin || '').replace(/\/$/, '');
+        fetch(base + '/auth/session', { credentials: 'include', cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { done(sessionPayloadIsIn(d) || headerShowsLoggedIn()); })
+            .catch(function () { done(headerShowsLoggedIn()); });
     }
 
     function claimFromPage() {
@@ -194,12 +264,13 @@
 
     function applyTeaser() {
         ensureStyle();
-        if (hasSession()) {
+        if (hasSession() || sessionState === 'in' || headerShowsLoggedIn()) {
             document.body.classList.remove('ssa-guest-teaser');
             var old = document.getElementById(TEASER_ID);
             if (old && old.parentNode) old.parentNode.removeChild(old);
             return;
         }
+        if (sessionState !== 'out') return;
         try {
             var path = (window.location.pathname || '').replace(/\/+$/, '') || '/';
             if (!/^\/sailor\//i.test(path)) return;
@@ -230,12 +301,18 @@
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             ensureStyle();
+            probeSession();
             scheduleTeaser();
         });
     } else {
         ensureStyle();
+        probeSession();
         scheduleTeaser();
     }
-    var obs = new MutationObserver(scheduleTeaser);
+    var obs = new MutationObserver(function () {
+        if (headerShowsLoggedIn()) sessionState = 'in';
+        scheduleTeaser();
+        if (sessionState === 'unknown') probeSession();
+    });
     obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
