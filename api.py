@@ -72586,10 +72586,14 @@ def _serve_club_page_impl(slug: str, club: tuple):
         _club_prof = {}
     _about = str(_club_prof.get("about_text") or "").strip()
     _venue_bits = []
+    _addr = ""
     if _club_prof.get("address"):
-        _venue_bits.append(str(_club_prof.get("address")).split("\n")[0].strip())
-    if _club_prof.get("province"):
-        _venue_bits.append(str(_club_prof.get("province")).strip())
+        _addr = str(_club_prof.get("address")).split("\n")[0].strip()
+        if _addr:
+            _venue_bits.append(_addr)
+    _prov = str(_club_prof.get("province") or "").strip()
+    if _prov and _prov.lower() not in _addr.lower():
+        _venue_bits.append(_prov)
     _venue = ", ".join([b for b in _venue_bits if b])
     if not _venue and _about:
         _venue = re.split(r"(?<=[.!?])\s+", _about, maxsplit=1)[0].strip()
