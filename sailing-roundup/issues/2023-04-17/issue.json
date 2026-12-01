@@ -1,0 +1,870 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-04-17",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-04-17",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-04-17",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "10–16 April 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-04-17",
+      "event_id": "sailing-2023-04-17",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Kalea Lagesse won the Hobie 16 fleet at the 2023 MSC Dinghy Western Cape Champs at False Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were KZN Region - TSL Open."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "KZN Region - TSL Open"
+      ],
+      "weekend": [
+        "2023-04-15",
+        "2023-04-16"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-04-10-msc-dinghy-western-cape-champs",
+          "name": "2023 MSC Dinghy Western Cape Champs",
+          "class_name": "",
+          "venue": "False Bay Yacht Club",
+          "short_venue": "False Bay",
+          "club": "FBYC",
+          "start": "2023-04-08",
+          "end": "2023-04-10",
+          "winner": "Sean Kavanagh and Dean Carstens",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "9",
+          "second_nett": "9",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 11,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 109,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 5,
+              "winner": "Sean Kavanagh and Dean Carstens"
+            },
+            {
+              "fleet": "420",
+              "entries": 7,
+              "winner": "Howard Leoto and Lebogang January"
+            },
+            {
+              "fleet": "Extra",
+              "entries": 12,
+              "winner": "Owen Middleton"
+            },
+            {
+              "fleet": "Finn",
+              "entries": 4,
+              "winner": "Philip Baum"
+            },
+            {
+              "fleet": "Hobie 16",
+              "entries": 22,
+              "winner": "Paul Lagesse and Kalea Lagesse"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 14,
+              "winner": "Chiara Fruet"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 7,
+              "winner": "Rhys Whitfield"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 5,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 9,
+              "winner": "Grant Ekermans and Kelly Moore"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 15,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 2,
+              "winner": "Márton Göltl-Lechner"
+            },
+            {
+              "fleet": "RS Tera Pro",
+              "entries": 5,
+              "winner": "Caydon Davids"
+            },
+            {
+              "fleet": "Topaz Duo",
+              "entries": 2,
+              "winner": "Richard Carter and Jesse Anderson"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 MSC Dinghy Western Cape Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-04-17/sources/2023-04-10-msc-dinghy-western-cape-champs-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-04-10-msc-dinghy-western-cape-champs",
+      "type": "regatta_report",
+      "headline": "2023 MSC Dinghy Western Cape Champs: fleet honours at False Bay - FBYC",
+      "deck": "2023 MSC Dinghy Western Cape Champs @ False Bay Yacht Club",
+      "event_title": "2023 MSC Dinghy Western Cape Champs",
+      "byline": "SailingSA",
+      "kicker": "29ER / 420 / EXTRA / FINN / HOBIE 16 / ILCA 4 / ILCA 6 / ILCA 7 / MIRROR / OPTIMIST A / OPTIMIST B / RS TERA PRO / TOPAZ DUO  ·  FBYC",
+      "published_at": "2023-04-17",
+      "event_id": "2023-04-10-msc-dinghy-western-cape-champs",
+      "layout": "photo-led",
+      "entries": 109,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 MSC Dinghy Western Cape Champs at False Bay Yacht Club brought together 109 entries across 29er, 420, Extra, Finn, Hobie 16, ILCA 4, Ilca 6, Ilca 7, Mirror, Optimist A, Optimist B, RS Tera Pro and Topaz Duo."
+        },
+        {
+          "type": "heading",
+          "text": "29er · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh and Dean Carstens won the 29er fleet on 9 nett points. Ingrid Holm and Lena Holm finished second on 20 nett points. Patrick Kessel and Thomas Slater finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "Dean Carstens",
+              "MAC",
+              "533",
+              "9"
+            ],
+            [
+              "2nd",
+              "Ingrid Holm",
+              "Lena Holm",
+              "SYC",
+              "1402",
+              "20"
+            ],
+            [
+              "3rd",
+              "Patrick Kessel",
+              "Thomas Slater",
+              "MAC",
+              "1499",
+              "23"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "420 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Howard Leoto and Lebogang January won the 420 fleet on 9 nett points. Edmund Tough and Henning Kock finished second on 21 nett points. Amir Yaghya and Renton Gedult finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Howard Leoto",
+              "Lebogang January",
+              "HBYC",
+              "53095",
+              "9"
+            ],
+            [
+              "2nd",
+              "Edmund Tough",
+              "Henning Kock",
+              "TSC",
+              "54808",
+              "21"
+            ],
+            [
+              "3rd",
+              "Amir Yaghya",
+              "Renton Gedult",
+              "ZVSC",
+              "52997",
+              "20"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Extra · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Owen Middleton won the Extra fleet on 13 nett points. Theo Yon finished second on 19 nett points. Matthew de Villiers finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Owen Middleton",
+              "FBYC",
+              "885",
+              "13"
+            ],
+            [
+              "2nd",
+              "Theo Yon",
+              "MAC",
+              "898",
+              "19"
+            ],
+            [
+              "3rd",
+              "Matthew de Villiers",
+              "GLYC",
+              "862",
+              "23"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Finn · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Philip Baum won the Finn fleet on 11 nett points. Marco Tobin finished second on 13 nett points. Alan Serritslev finished third on 19 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Philip Baum",
+              "ZVYC",
+              "51",
+              "11"
+            ],
+            [
+              "2nd",
+              "Marco Tobin",
+              "ZVSC",
+              "593",
+              "13"
+            ],
+            [
+              "3rd",
+              "Alan Serritslev",
+              "ZVYC",
+              "2",
+              "19"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Hobie 16 · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Kalea Lagesse won the Hobie 16 fleet on 10 nett points. Sean Ferry and Alison Ball finished second on 15 nett points. Duncan Ross and Gabriela Ross finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Paul Lagesse",
+              "Kalea Lagesse",
+              "RCYC",
+              "91095",
+              "10"
+            ],
+            [
+              "2nd",
+              "Sean Ferry",
+              "Alison Ball",
+              "RCYC",
+              "91108",
+              "15"
+            ],
+            [
+              "3rd",
+              "Duncan Ross",
+              "Gabriela Ross",
+              "MAC",
+              "28",
+              "21"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 14 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chiara Fruet won the ILCA 4 fleet on 19 nett points. Isabella Keytel finished second on 29 nett points. Robert Clark finished third on 32 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Chiara Fruet",
+              "USYC",
+              "11",
+              "19"
+            ],
+            [
+              "2nd",
+              "Isabella Keytel",
+              "ZVYC",
+              "158285",
+              "29"
+            ],
+            [
+              "3rd",
+              "Robert Clark",
+              "VLC",
+              "191076",
+              "32"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rhys Whitfield won the Ilca 6 fleet on 8 nett points. James Matchette finished second on 16 nett points. Natasha Brown finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rhys Whitfield",
+              "IYC",
+              "191101",
+              "8"
+            ],
+            [
+              "2nd",
+              "James Matchette",
+              "MAC",
+              "518",
+              "16"
+            ],
+            [
+              "3rd",
+              "Natasha Brown",
+              "SYC",
+              "184817",
+              "22"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel won the Ilca 7 fleet on 11 nett points. Peter Wilson finished second on 13 nett points. Alan Keen finished third on 22 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "191090",
+              "11"
+            ],
+            [
+              "2nd",
+              "Peter Wilson",
+              "ZVYC",
+              "214130",
+              "13"
+            ],
+            [
+              "3rd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "22"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Grant Ekermans and Kelly Moore won the Mirror fleet on 10 nett points. Craig Latigan and Sean van Aswegen finished second on 15 nett points. Jordan Daniels and Kayo Roberts finished third on 33 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Grant Ekermans",
+              "Kelly Moore",
+              "TSC",
+              "70846",
+              "10"
+            ],
+            [
+              "2nd",
+              "Craig Latigan",
+              "Sean van Aswegen",
+              "TSC",
+              "70845",
+              "15"
+            ],
+            [
+              "3rd",
+              "Jordan Daniels",
+              "Kayo Roberts",
+              "IZI",
+              "62993",
+              "33"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 15 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A fleet on 9 nett points. Dylan Hall finished second on 24 nett points. Blake Madel finished third on 31 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "9"
+            ],
+            [
+              "2nd",
+              "Dylan Hall",
+              "ZVYC",
+              "1",
+              "24"
+            ],
+            [
+              "3rd",
+              "Blake Madel",
+              "ZVYC",
+              "1425",
+              "31"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Márton Göltl-Lechner won the Optimist B fleet on 11 nett points. Timothy Weaving finished second on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Márton Göltl-Lechner",
+              "MAC",
+              "6040",
+              "11"
+            ],
+            [
+              "2nd",
+              "Timothy Weaving",
+              "HYC",
+              "922",
+              "15"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "RS Tera Pro · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Caydon Davids won the RS Tera Pro fleet on 9 nett points. Achmat February finished second on 22 nett points. Dyllan Stevens finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Caydon Davids",
+              "",
+              "ZVSC",
+              "16231",
+              "9"
+            ],
+            [
+              "2nd",
+              "Achmat February",
+              "",
+              "ZVSC",
+              "1894",
+              "22"
+            ],
+            [
+              "3rd",
+              "Dyllan Stevens",
+              "",
+              "IYC",
+              "4",
+              "24"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        },
+        {
+          "type": "heading",
+          "text": "Topaz Duo · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Richard Carter and Jesse Anderson won the Topaz Duo fleet on 9 nett points. Matthew Carter and Jay Carter finished second on 16 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Richard Carter",
+              "Jesse Anderson",
+              "TSC",
+              "9630",
+              "9"
+            ],
+            [
+              "2nd",
+              "Matthew Carter",
+              "Jay Carter",
+              "TSC",
+              "9796",
+              "16"
+            ]
+          ],
+          "as_of": "2023-04-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-04-10-msc-dinghy-western-cape-champs",
+          "title": "2023 MSC Dinghy Western Cape Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "FBYC",
+      "class_name": "",
+      "start_date": "2023-04-08",
+      "end_date": "2023-04-10",
+      "week_fact": {
+        "id": "2023-04-10-msc-dinghy-western-cape-champs",
+        "name": "2023 MSC Dinghy Western Cape Champs",
+        "class_name": "",
+        "venue": "False Bay Yacht Club",
+        "short_venue": "False Bay",
+        "club": "FBYC",
+        "start": "2023-04-08",
+        "end": "2023-04-10",
+        "winner": "Sean Kavanagh and Dean Carstens",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "9",
+        "second_nett": "9",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 11,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 109,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 5,
+            "winner": "Sean Kavanagh and Dean Carstens"
+          },
+          {
+            "fleet": "420",
+            "entries": 7,
+            "winner": "Howard Leoto and Lebogang January"
+          },
+          {
+            "fleet": "Extra",
+            "entries": 12,
+            "winner": "Owen Middleton"
+          },
+          {
+            "fleet": "Finn",
+            "entries": 4,
+            "winner": "Philip Baum"
+          },
+          {
+            "fleet": "Hobie 16",
+            "entries": 22,
+            "winner": "Paul Lagesse and Kalea Lagesse"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 14,
+            "winner": "Chiara Fruet"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 7,
+            "winner": "Rhys Whitfield"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 5,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 9,
+            "winner": "Grant Ekermans and Kelly Moore"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 15,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 2,
+            "winner": "Márton Göltl-Lechner"
+          },
+          {
+            "fleet": "RS Tera Pro",
+            "entries": 5,
+            "winner": "Caydon Davids"
+          },
+          {
+            "fleet": "Topaz Duo",
+            "entries": 2,
+            "winner": "Richard Carter and Jesse Anderson"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-04-17/sources/2023-04-10-msc-dinghy-western-cape-champs-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "KZN Region - TSL Open"
+  ],
+  "needs_external": [
+    "2023-04-10-msc-dinghy-western-cape-champs"
+  ],
+  "enrichment": {
+    "2023-04-10-msc-dinghy-western-cape-champs": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T08:27:33.025853+00:00"
+}

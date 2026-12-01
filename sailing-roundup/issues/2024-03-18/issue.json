@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-03-18",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-03-18",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-03-18",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "11–17 March 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-03-18",
+      "event_id": "sailing-2024-03-18",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A points tie settled the 2024 HBYC - Hunter 19 - ☀ 24 Saturdays at Hout Bay, where David Mills also won the 2024 HBYC - Hunter 19 - ☀ 24 Weekdays."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were DSR L2S Level 2 - WYC, DSR L2S Level 3 - MAC, 2024 HUNTER KZN REGIONAL CHAMPIONSHIPS and Eden Inter-schools."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+        "https://sailingsa.co.za/regatta/2024-03-14-hbyc-hunter-19-summer-24-weekdays"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "DSR L2S Level 2 - WYC",
+        "DSR L2S Level 3 - MAC",
+        "2024 HUNTER KZN REGIONAL CHAMPIONSHIPS",
+        "Eden Inter-schools"
+      ],
+      "weekend": [
+        "2024-03-16",
+        "2024-03-17"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+          "name": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2024-03-11",
+          "end": "2024-03-11",
+          "winner": "Barrett Jerling",
+          "status": "final",
+          "tied_first": true,
+          "winner_wins": 1,
+          "winner_nett": "29",
+          "second_nett": "29",
+          "winner_boat": "Fundi",
+          "second_boat": "Luca",
+          "races": 12,
+          "sweep": false,
+          "angle": "tie",
+          "entries": 37,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 37,
+              "winner": "Barrett Jerling"
+            }
+          ]
+        },
+        {
+          "id": "2024-03-14-hbyc-hunter-19-summer-24-weekdays",
+          "name": "2024 HBYC - Hunter 19 - ☀ 24 Weekdays",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2024-03-14",
+          "end": "2024-03-14",
+          "winner": "David Mills",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "22",
+          "second_nett": "23",
+          "winner_boat": "Hyland Storm",
+          "second_boat": "Country Morning",
+          "races": 13,
+          "sweep": false,
+          "angle": "win",
+          "entries": 37,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 37,
+              "winner": "David Mills"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays and 2024 HBYC - Hunter 19 - ☀ 24 Weekdays",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-03-18/sources/2024-03-11-hbyc-hunter-19-summer-24-saturdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+      "type": "regatta_report",
+      "headline": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays taken by Barrett Jerling after a points tie at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2024-03-18",
+      "event_id": "2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+      "layout": "photo-led",
+      "entries": 37,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: Barrett Jerling; 2nd: Kris Jarzebowski and James Jarzebowski; 3rd: Giselle Deuchar.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2024-03-11-hbyc-hunter-19-summer-24-saturdays"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-03-11-hbyc-hunter-19-summer-24-saturdays"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+          "title": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2024-03-11",
+      "end_date": "2024-03-11",
+      "week_fact": {
+        "id": "2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+        "name": "2024 HBYC - Hunter 19 - ☀ 24 Saturdays",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2024-03-11",
+        "end": "2024-03-11",
+        "winner": "Barrett Jerling",
+        "status": "final",
+        "tied_first": true,
+        "winner_wins": 1,
+        "winner_nett": "29",
+        "second_nett": "29",
+        "winner_boat": "Fundi",
+        "second_boat": "Luca",
+        "races": 12,
+        "sweep": false,
+        "angle": "tie",
+        "entries": 37,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 37,
+            "winner": "Barrett Jerling"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-03-18/sources/2024-03-11-hbyc-hunter-19-summer-24-saturdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      },
+      "report_scope": "brief"
+    },
+    {
+      "id": "2024-03-14-hbyc-hunter-19-summer-24-weekdays",
+      "type": "regatta_report",
+      "headline": "2024 HBYC - Hunter 19 - ☀ 24 Weekdays won by David Mills at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2024 HBYC - Hunter 19 - ☀ 24 Weekdays",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2024-03-18",
+      "event_id": "2024-03-14-hbyc-hunter-19-summer-24-weekdays",
+      "layout": "split",
+      "entries": 37,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: David Mills; 2nd: Mark Preen; 3rd: Paul Leslie and Jendo Ocenasek.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2024-03-14-hbyc-hunter-19-summer-24-weekdays"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-03-14-hbyc-hunter-19-summer-24-weekdays"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-03-14-hbyc-hunter-19-summer-24-weekdays",
+          "title": "2024 HBYC - Hunter 19 - ☀ 24 Weekdays",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2024-03-14",
+      "end_date": "2024-03-14",
+      "week_fact": {
+        "id": "2024-03-14-hbyc-hunter-19-summer-24-weekdays",
+        "name": "2024 HBYC - Hunter 19 - ☀ 24 Weekdays",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2024-03-14",
+        "end": "2024-03-14",
+        "winner": "David Mills",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "22",
+        "second_nett": "23",
+        "winner_boat": "Hyland Storm",
+        "second_boat": "Country Morning",
+        "races": 13,
+        "sweep": false,
+        "angle": "win",
+        "entries": 37,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 37,
+            "winner": "David Mills"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-03-18/sources/2024-03-14-hbyc-hunter-19-summer-24-weekdays-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "DSR L2S Level 2 - WYC",
+    "DSR L2S Level 3 - MAC",
+    "2024 HUNTER KZN REGIONAL CHAMPIONSHIPS",
+    "Eden Inter-schools"
+  ],
+  "needs_external": [
+    "2024-03-11-hbyc-hunter-19-summer-24-saturdays",
+    "2024-03-14-hbyc-hunter-19-summer-24-weekdays"
+  ],
+  "enrichment": {
+    "2024-03-11-hbyc-hunter-19-summer-24-saturdays": "degraded",
+    "2024-03-14-hbyc-hunter-19-summer-24-weekdays": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-24T17:25:24.131698+00:00"
+}

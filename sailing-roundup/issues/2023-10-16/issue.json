@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-10-16",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-10-16",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-10-16",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "14–15 October 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-10-16",
+      "event_id": "sailing-2023-10-16",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the 2023 DF95 Western Cape Regional Champs at Theewater. Jessica Rossouw, Neil Armstrong and Leon Rossouw won the 2023 Formula 1 Nationals at Vaal Cruising Association."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Formula 1 Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-15-df95-wc-regional-championships",
+        "https://sailingsa.co.za/regatta/2023-10-15-formula-1-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Formula 1 Nationals"
+      ],
+      "weekend": [
+        "2023-10-14",
+        "2023-10-15"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-10-15-df95-wc-regional-championships",
+          "name": "2023 DF95 Western Cape Regional Champs",
+          "class_name": "DF95",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2023-10-13",
+          "end": "2023-10-15",
+          "winner": "Roy Gardener",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 17,
+          "winner_nett": "29",
+          "second_nett": "78",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 24,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "DF95",
+              "entries": 20,
+              "winner": "Roy Gardener"
+            }
+          ]
+        },
+        {
+          "id": "2023-10-15-formula-1-nationals",
+          "name": "2023 Formula 1 Nationals",
+          "class_name": "Formula 1",
+          "venue": "Vaal Cruising Association",
+          "short_venue": "Vaal Cruising Association",
+          "club": "VCA",
+          "start": "2023-10-13",
+          "end": "2023-10-15",
+          "winner": "Jessica Rossouw, Neil Armstrong and Leon Rossouw",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "5",
+          "second_nett": "7",
+          "winner_boat": "Finesse",
+          "second_boat": "Dinghus",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 10,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Formula 1",
+              "entries": 10,
+              "winner": "Jessica Rossouw and Neil Armstrong, Leon Rossouw"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 DF95 Western Cape Regional Champs and 2023 Formula 1 Nationals",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-16/sources/2023-10-15-df95-wc-regional-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-15-df95-wc-regional-championships",
+      "type": "regatta_report",
+      "headline": "2023 DF95 Western Cape Regional Champs dominated by Roy Gardener at Theewater - TSC",
+      "deck": "2023 DF95 Western Cape Regional Champs @ Theewater Sports Club · 20 entries",
+      "event_title": "2023 DF95 Western Cape Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  TSC",
+      "published_at": "2023-10-16",
+      "event_id": "2023-10-15-df95-wc-regional-championships",
+      "layout": "photo-led",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener dominated the 2023 DF95 Western Cape Regional Champs at Theewater Sports Club over 13–15 October, scoring 29 nett points across 24 races in a 20-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "David Booth finished second on 78 nett points, 49 points behind. Andrew Bosworth finished third on 90 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-15-df95-wc-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roy Gardener",
+              "",
+              "85",
+              "29"
+            ],
+            [
+              "2nd",
+              "David Booth",
+              "",
+              "95",
+              "78"
+            ],
+            [
+              "3rd",
+              "Andrew Bosworth",
+              "",
+              "96",
+              "90"
+            ]
+          ],
+          "as_of": "2023-10-16"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-15-df95-wc-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-15-df95-wc-regional-championships",
+          "title": "2023 DF95 Western Cape Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "TSC",
+      "class_name": "DF95",
+      "start_date": "2023-10-13",
+      "end_date": "2023-10-15",
+      "week_fact": {
+        "id": "2023-10-15-df95-wc-regional-championships",
+        "name": "2023 DF95 Western Cape Regional Champs",
+        "class_name": "DF95",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2023-10-13",
+        "end": "2023-10-15",
+        "winner": "Roy Gardener",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 17,
+        "winner_nett": "29",
+        "second_nett": "78",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 24,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "DF95",
+            "entries": 20,
+            "winner": "Roy Gardener"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-16/sources/2023-10-15-df95-wc-regional-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-15-formula-1-nationals",
+      "type": "regatta_report",
+      "headline": "2023 Formula 1 Nationals dominated by Jessica Rossouw, Neil Armstrong and Leon Rossouw at Vaal Cruising Association - VCA",
+      "deck": "2023 Formula 1 Nationals @ Vaal Cruising Association · 10 entries",
+      "event_title": "2023 Formula 1 Nationals",
+      "byline": "SailingSA",
+      "kicker": "FORMULA 1  ·  VCA",
+      "published_at": "2023-10-16",
+      "event_id": "2023-10-15-formula-1-nationals",
+      "layout": "split",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jessica Rossouw, Neil Armstrong and Leon Rossouw dominated the 2023 Formula 1 Nationals at Vaal Cruising Association over 13–15 October, scoring 5 nett points across 5 races in a 10-boat Formula 1 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Trevor Hulleman, CJ Milne and Allyssa Van Rensburg finished second on 7 nett points, 2 points behind. Michael Robinson, Gillian Robinson and Shanette Tiquin finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-15-formula-1-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jessica Rossouw",
+              "Neil Armstrong, Leon Rossouw",
+              "VCA",
+              "930",
+              "5"
+            ],
+            [
+              "2nd",
+              "Trevor Hulleman",
+              "CJ Milne, Allyssa Van Rensburg",
+              "DAC",
+              "915",
+              "7"
+            ],
+            [
+              "3rd",
+              "Michael Robinson",
+              "Gillian Robinson, Shanette Tiquin",
+              "BYC",
+              "918",
+              "11"
+            ]
+          ],
+          "as_of": "2023-10-16"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-15-formula-1-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-15-formula-1-nationals",
+          "title": "2023 Formula 1 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "VCA",
+      "class_name": "Formula 1",
+      "start_date": "2023-10-13",
+      "end_date": "2023-10-15",
+      "week_fact": {
+        "id": "2023-10-15-formula-1-nationals",
+        "name": "2023 Formula 1 Nationals",
+        "class_name": "Formula 1",
+        "venue": "Vaal Cruising Association",
+        "short_venue": "Vaal Cruising Association",
+        "club": "VCA",
+        "start": "2023-10-13",
+        "end": "2023-10-15",
+        "winner": "Jessica Rossouw, Neil Armstrong and Leon Rossouw",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "5",
+        "second_nett": "7",
+        "winner_boat": "Finesse",
+        "second_boat": "Dinghus",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 10,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Formula 1",
+            "entries": 10,
+            "winner": "Jessica Rossouw and Neil Armstrong, Leon Rossouw"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-16/sources/2023-10-15-formula-1-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Formula 1 Nationals"
+  ],
+  "needs_external": [
+    "2023-10-15-df95-wc-regional-championships",
+    "2023-10-15-formula-1-nationals"
+  ],
+  "enrichment": {
+    "2023-10-15-df95-wc-regional-championships": "ok",
+    "2023-10-15-formula-1-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T07:29:13.182885+00:00"
+}

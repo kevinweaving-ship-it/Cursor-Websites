@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2022-02-07",
+  "title": "Weekly Roundup",
+  "edition_date": "2022-02-07",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2022-02-07",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "5–6 February 2022",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2022-02-07",
+      "event_id": "sailing-2022-02-07",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the Gold Fleet at the Western Cape DF95 Regional Championship at Theewater, with 12 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Expression of interest 2022 Youth Worlds Selection, Sailing Youth World Championships 2021 and Cape 31 Race Day Invitational."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-02-06-df95-wc-regional-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Expression of interest 2022 Youth Worlds Selection",
+        "Sailing Youth World Championships 2021",
+        "Cape 31 Race Day Invitational"
+      ],
+      "weekend": [
+        "2022-02-05",
+        "2022-02-06"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2022-02-06-df95-wc-regional-championships",
+          "name": "Western Cape DF95 Regional Championship",
+          "class_name": "DF95",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2022-02-05",
+          "end": "2022-02-06",
+          "winner": "Roy Gardener",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "16",
+          "second_nett": "36",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "win",
+          "entries": 23,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Gold Fleet",
+              "entries": 12,
+              "winner": "Roy Gardener"
+            },
+            {
+              "fleet": "Silver Fleet",
+              "entries": 11,
+              "winner": "Clive Watson"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Western Cape DF95 Regional Championship",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-02-07/sources/2022-02-06-df95-wc-regional-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2022-02-06-df95-wc-regional-championships",
+      "type": "regatta_report",
+      "headline": "Western Cape DF95 Regional Championship 2022: fleet honours at Theewater - TSC",
+      "deck": "Theewater Sports Club",
+      "event_title": "Western Cape DF95 Regional Championship",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  TSC",
+      "published_at": "2022-02-07",
+      "event_id": "2022-02-06-df95-wc-regional-championships",
+      "layout": "photo-led",
+      "entries": 23,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fleet winners: Gold Fleet: Roy Gardener; Silver Fleet: Clive Watson.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2022-02-06-df95-wc-regional-championships"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-02-06-df95-wc-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2022-02-06-df95-wc-regional-championships",
+          "title": "Western Cape DF95 Regional Championship",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TSC",
+      "class_name": "DF95",
+      "start_date": "2022-02-05",
+      "end_date": "2022-02-06",
+      "week_fact": {
+        "id": "2022-02-06-df95-wc-regional-championships",
+        "name": "Western Cape DF95 Regional Championship",
+        "class_name": "DF95",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2022-02-05",
+        "end": "2022-02-06",
+        "winner": "Roy Gardener",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "16",
+        "second_nett": "36",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "win",
+        "entries": 23,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Gold Fleet",
+            "entries": 12,
+            "winner": "Roy Gardener"
+          },
+          {
+            "fleet": "Silver Fleet",
+            "entries": 11,
+            "winner": "Clive Watson"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-02-07/sources/2022-02-06-df95-wc-regional-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "Expression of interest 2022 Youth Worlds Selection",
+    "Sailing Youth World Championships 2021",
+    "Cape 31 Race Day Invitational"
+  ],
+  "needs_external": [
+    "2022-02-06-df95-wc-regional-championships"
+  ],
+  "enrichment": {
+    "2022-02-06-df95-wc-regional-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-25T13:26:59.384891+00:00"
+}

@@ -1,0 +1,1035 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-04-12",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-04-12",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-04-12",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "5–11 April 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-04-12",
+      "event_id": "sailing-2021-04-12",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Optimist A fleet at the 2021 Western Cape Champs at Hermanus. Hamilton Slater won the 2021 Western Cape Champs Dabchick at Zeekoe Vlei. Roux le Roux won the RS Tera Pro fleet at the 2021 RS Tera Western Cape Champs at Saldanha Bay. John Watt and Robin McIntosh won the 2021 Soling KZN Regional Champs at Henley Midmar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2021 ILCA Western Cape Championships, 2021 Optimist Selection Event and LASA (Laser Association of South Africa) - 2021 ILCA Western Cape Championships."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+        "https://sailingsa.co.za/regatta/2021-04-11-rs-tera-western-cape-championships",
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-dabchick",
+        "https://sailingsa.co.za/regatta/2021-04-05-soling-kzn-regional-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2021 ILCA Western Cape Championships",
+        "2021 Optimist Selection Event",
+        "LASA (Laser Association of South Africa) - 2021 ILCA Western Cape Championships"
+      ],
+      "weekend": [
+        "2021-04-10",
+        "2021-04-11"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-04-05-western-cape-championships",
+          "name": "2021 Western Cape Champs",
+          "class_name": "",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2021-04-02",
+          "end": "2021-04-05",
+          "winner": "Hamilton Slater",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "20",
+          "second_nett": "11",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 13,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 78,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 11,
+              "winner": "Hamilton Slater"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 9,
+              "winner": "James Matchette"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 17,
+              "winner": "Keagan Nel"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 10,
+              "winner": "Alan Keen"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 20,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 11,
+              "winner": "Jack Cumming"
+            }
+          ]
+        },
+        {
+          "id": "2021-04-11-rs-tera-western-cape-championships",
+          "name": "2021 RS Tera Western Cape Champs",
+          "class_name": "",
+          "venue": "Saldanha Bay Yacht Club",
+          "short_venue": "Saldanha Bay",
+          "club": "SBYC",
+          "start": "2021-04-10",
+          "end": "2021-04-11",
+          "winner": "Roux le Roux",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "11",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": false,
+          "angle": "win",
+          "entries": 16,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "RS Tera Pro",
+              "entries": 10,
+              "winner": "Roux le Roux"
+            },
+            {
+              "fleet": "RS Tera Sport",
+              "entries": 6,
+              "winner": "Kaylynn Smith"
+            }
+          ]
+        },
+        {
+          "id": "2021-04-05-western-cape-championships-dabchick",
+          "name": "2021 Western Cape Champs Dabchick",
+          "class_name": "Dabchick",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2021-04-02",
+          "end": "2021-04-05",
+          "winner": "Hamilton Slater",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "20",
+          "second_nett": "28",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 13,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 11,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 11,
+              "winner": "Hamilton Slater"
+            }
+          ]
+        },
+        {
+          "id": "2021-04-05-soling-kzn-regional-championships",
+          "name": "2021 Soling KZN Regional Champs",
+          "class_name": "Soling",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2021-04-03",
+          "end": "2021-04-05",
+          "winner": "John Watt and Robin McIntosh",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "10",
+          "second_nett": "11",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "win",
+          "entries": 7,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Soling",
+              "entries": 7,
+              "winner": "John Watt and Robin McIntosh"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 Western Cape Champs, 2021 RS Tera Western Cape Champs, 2021 Western Cape Champs Dabchick and 2021 Soling KZN Regional Champs · 2021 Western Cape Champs Optimist A · 2021 Western Cape Champs Optimist B",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-04-12/sources/2021-04-05-western-cape-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-04-05-western-cape-championships",
+      "type": "regatta_report",
+      "headline": "2021 Western Cape Champs: fleet honours at Hermanus - HYC",
+      "deck": "2021 Western Cape Champs @ Hermanus Yacht Club",
+      "event_title": "2021 Western Cape Champs",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / ILCA 4 / ILCA 6 / ILCA 7 / OPTIMIST A / OPTIMIST B  ·  HYC",
+      "published_at": "2021-04-12",
+      "event_id": "2021-04-05-western-cape-championships",
+      "layout": "photo-led",
+      "entries": 78,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 Western Cape Champs at Hermanus Yacht Club brought together 78 entries across Dabchick, ILCA 4, Ilca 6, Ilca 7, Optimist A and Optimist B."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hamilton Slater won the Dabchick fleet on 20 nett points. Bryan Carstens finished second on 28 nett points. Johan Hofmeyr finished third on 40 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hamilton Slater",
+              "ZVYC",
+              "3448",
+              "20"
+            ],
+            [
+              "2nd",
+              "Bryan Carstens",
+              "ZVYC",
+              "3450",
+              "28"
+            ],
+            [
+              "3rd",
+              "Johan Hofmeyr",
+              "MAC",
+              "3442",
+              "40"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "James Matchette won the ILCA 4 fleet on 11 nett points. Hannah Sasman finished second on 21 nett points. Kyle Koeries finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "James Matchette",
+              "MAC",
+              "8",
+              "11"
+            ],
+            [
+              "2nd",
+              "Hannah Sasman",
+              "IYC",
+              "158277",
+              "21"
+            ],
+            [
+              "3rd",
+              "Kyle Koeries",
+              "GLYC",
+              "160061",
+              "23"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel won the Ilca 6 fleet on 22 nett points. Alex Falcon finished second on 24 nett points. Tristan Tomlinson finished third on 24 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Keagan Nel",
+              "VLC",
+              "188566",
+              "22"
+            ],
+            [
+              "2nd",
+              "Alex Falcon",
+              "ZVYC",
+              "199426",
+              "24"
+            ],
+            [
+              "3rd",
+              "Tristan Tomlinson",
+              "HYC",
+              "165594",
+              "24"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alan Keen won the Ilca 7 fleet on 13 nett points. Peter Hall finished second on 21 nett points. Peter Du Preez finished third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "13"
+            ],
+            [
+              "2nd",
+              "Peter Hall",
+              "ZVYC",
+              "214129",
+              "21"
+            ],
+            [
+              "3rd",
+              "Peter Du Preez",
+              "HYC",
+              "160140",
+              "30"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 20 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Optimist A fleet on 11 nett points. Elisa Falcon finished second on 32 nett points. Max Celliers finished third on 44 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "MAC",
+              "1439",
+              "11"
+            ],
+            [
+              "2nd",
+              "Elisa Falcon",
+              "ZVYC",
+              "1431",
+              "32"
+            ],
+            [
+              "3rd",
+              "Max Celliers",
+              "ZVYC",
+              "1400",
+              "44"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jack Cumming won the Optimist B fleet on 26 nett points. George Muller finished second on 30 nett points. Friso Hoogduyn finished third on 40 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jack Cumming",
+              "ZVYC",
+              "1423",
+              "26"
+            ],
+            [
+              "2nd",
+              "George Muller",
+              "MAC",
+              "1391",
+              "30"
+            ],
+            [
+              "3rd",
+              "Friso Hoogduyn",
+              "ZVYC",
+              "360",
+              "40"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships",
+          "title": "2021 Western Cape Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HYC",
+      "class_name": "",
+      "start_date": "2021-04-02",
+      "end_date": "2021-04-05",
+      "week_fact": {
+        "id": "2021-04-05-western-cape-championships",
+        "name": "2021 Western Cape Champs",
+        "class_name": "",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2021-04-02",
+        "end": "2021-04-05",
+        "winner": "Hamilton Slater",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "20",
+        "second_nett": "11",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 13,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 78,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 11,
+            "winner": "Hamilton Slater"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 9,
+            "winner": "James Matchette"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 17,
+            "winner": "Keagan Nel"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 10,
+            "winner": "Alan Keen"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 20,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 11,
+            "winner": "Jack Cumming"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-04-12/sources/2021-04-05-western-cape-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-04-11-rs-tera-western-cape-championships",
+      "type": "regatta_report",
+      "headline": "2021 RS Tera Western Cape Champs: fleet honours at Saldanha Bay - SBYC",
+      "deck": "2021 RS Tera Western Cape Champs @ Saldanha Bay Yacht Club",
+      "event_title": "2021 RS Tera Western Cape Champs",
+      "byline": "SailingSA",
+      "kicker": "RS TERA PRO / RS TERA SPORT  ·  SBYC",
+      "published_at": "2021-04-12",
+      "event_id": "2021-04-11-rs-tera-western-cape-championships",
+      "layout": "split",
+      "entries": 16,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 RS Tera Western Cape Champs at Saldanha Bay Yacht Club brought together 16 entries across RS Tera Pro and RS Tera Sport."
+        },
+        {
+          "type": "heading",
+          "text": "RS Tera Pro · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roux le Roux won the RS Tera Pro fleet on 11 nett points. Patrick Kessel finished second on 11 nett points. Jessica Matchette finished third on 12 nett points. The top two were level on nett points; the published standings rank Roux le Roux first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-11-rs-tera-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roux le Roux",
+              "ZYC",
+              "588",
+              "11"
+            ],
+            [
+              "2nd",
+              "Patrick Kessel",
+              "MAC",
+              "1416",
+              "11"
+            ],
+            [
+              "3rd",
+              "Jessica Matchette",
+              "MAC",
+              "174",
+              "12"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        },
+        {
+          "type": "heading",
+          "text": "RS Tera Sport · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kaylynn Smith won the RS Tera Sport fleet on 7 nett points. Oliver Holden finished second on 8 nett points. Eryn Honicke finished third on 13 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-11-rs-tera-western-cape-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kaylynn Smith",
+              "ZYC",
+              "2582",
+              "7"
+            ],
+            [
+              "2nd",
+              "Oliver Holden",
+              "MBSC",
+              "88",
+              "8"
+            ],
+            [
+              "3rd",
+              "Eryn Honicke",
+              "ZYC",
+              "7",
+              "13"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-11-rs-tera-western-cape-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-04-11-rs-tera-western-cape-championships",
+          "title": "2021 RS Tera Western Cape Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "SBYC",
+      "class_name": "",
+      "start_date": "2021-04-10",
+      "end_date": "2021-04-11",
+      "week_fact": {
+        "id": "2021-04-11-rs-tera-western-cape-championships",
+        "name": "2021 RS Tera Western Cape Champs",
+        "class_name": "",
+        "venue": "Saldanha Bay Yacht Club",
+        "short_venue": "Saldanha Bay",
+        "club": "SBYC",
+        "start": "2021-04-10",
+        "end": "2021-04-11",
+        "winner": "Roux le Roux",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "11",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": false,
+        "angle": "win",
+        "entries": 16,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "RS Tera Pro",
+            "entries": 10,
+            "winner": "Roux le Roux"
+          },
+          {
+            "fleet": "RS Tera Sport",
+            "entries": 6,
+            "winner": "Kaylynn Smith"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-04-12/sources/2021-04-11-rs-tera-western-cape-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-04-05-western-cape-championships-dabchick",
+      "type": "regatta_report",
+      "headline": "2021 Western Cape Champs Dabchick dominated by Hamilton Slater at Zeekoe Vlei - ZVYC",
+      "deck": "2021 Western Cape Champs Dabchick @ Zeekoe Vlei Yacht Club · 11 entries",
+      "event_title": "2021 Western Cape Champs Dabchick",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK  ·  ZVYC",
+      "published_at": "2021-04-12",
+      "event_id": "2021-04-05-western-cape-championships-dabchick",
+      "layout": "classic",
+      "entries": 11,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hamilton Slater dominated the 2021 Western Cape Champs Dabchick at Zeekoe Vlei Yacht Club over 2–5 April, scoring 20 nett points across 13 races in an 11-boat Dabchick fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bryan Carstens finished second on 28 nett points, 8 points behind. Johan Hofmeyr finished third on 40 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-dabchick",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hamilton Slater",
+              "ZVYC",
+              "3448",
+              "20"
+            ],
+            [
+              "2nd",
+              "Bryan Carstens",
+              "ZVYC",
+              "3450",
+              "28"
+            ],
+            [
+              "3rd",
+              "Johan Hofmeyr",
+              "MAC",
+              "3442",
+              "40"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-dabchick"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-dabchick",
+          "title": "2021 Western Cape Champs Dabchick",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ZVYC",
+      "class_name": "Dabchick",
+      "start_date": "2021-04-02",
+      "end_date": "2021-04-05",
+      "week_fact": {
+        "id": "2021-04-05-western-cape-championships-dabchick",
+        "name": "2021 Western Cape Champs Dabchick",
+        "class_name": "Dabchick",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2021-04-02",
+        "end": "2021-04-05",
+        "winner": "Hamilton Slater",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "20",
+        "second_nett": "28",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 13,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 11,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 11,
+            "winner": "Hamilton Slater"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-04-12/sources/2021-04-05-western-cape-championships-dabchick-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-04-05-soling-kzn-regional-championships",
+      "type": "regatta_report",
+      "headline": "2021 Soling KZN Regional Champs won by John Watt and Robin McIntosh at Henley Midmar - HMYC",
+      "deck": "2021 Soling KZN Regional Champs @ Henley Midmar Yacht Club · 7 entries",
+      "event_title": "2021 Soling KZN Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "SOLING  ·  HMYC",
+      "published_at": "2021-04-12",
+      "event_id": "2021-04-05-soling-kzn-regional-championships",
+      "layout": "compact",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "John Watt and Robin McIntosh won the 2021 Soling KZN Regional Champs at Henley Midmar Yacht Club over 3–5 April, scoring 10 nett points across 8 races in a 7-boat Soling fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Derek Wilkes, Mark Flack and Meko Lombard finished second on 11 nett points, 1 point behind. Tony Cockerill and Kevin Kirkman finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-04-05-soling-kzn-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "John Watt",
+              "Robin McIntosh",
+              "HMYC",
+              "48",
+              "10"
+            ],
+            [
+              "2nd",
+              "Derek Wilkes",
+              "Mark Flack, Meko Lombard",
+              "HMYC",
+              "6",
+              "11"
+            ],
+            [
+              "3rd",
+              "Tony Cockerill",
+              "Kevin Kirkman",
+              "HMYC",
+              "01",
+              "13"
+            ]
+          ],
+          "as_of": "2021-04-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-soling-kzn-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-04-05-soling-kzn-regional-championships",
+          "title": "2021 Soling KZN Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "Soling",
+      "start_date": "2021-04-03",
+      "end_date": "2021-04-05",
+      "week_fact": {
+        "id": "2021-04-05-soling-kzn-regional-championships",
+        "name": "2021 Soling KZN Regional Champs",
+        "class_name": "Soling",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2021-04-03",
+        "end": "2021-04-05",
+        "winner": "John Watt and Robin McIntosh",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "10",
+        "second_nett": "11",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "win",
+        "entries": 7,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Soling",
+            "entries": 7,
+            "winner": "John Watt and Robin McIntosh"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-04-12/sources/2021-04-05-soling-kzn-regional-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2021 ILCA Western Cape Championships",
+    "2021 Optimist Selection Event",
+    "LASA (Laser Association of South Africa) - 2021 ILCA Western Cape Championships"
+  ],
+  "needs_external": [
+    "2021-04-05-western-cape-championships",
+    "2021-04-11-rs-tera-western-cape-championships",
+    "2021-04-05-western-cape-championships-dabchick",
+    "2021-04-05-soling-kzn-regional-championships"
+  ],
+  "enrichment": {
+    "2021-04-05-western-cape-championships": "ok",
+    "2021-04-11-rs-tera-western-cape-championships": "ok",
+    "2021-04-05-western-cape-championships-dabchick": "ok",
+    "2021-04-05-soling-kzn-regional-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2021-04-05-western-cape-championships-optimist-a",
+      "title": "2021 Western Cape Champs Optimist A",
+      "club": "Zeekoe Vlei Yacht Club",
+      "text": "1st: Sean Kavanagh; 2nd: Elisa Falcon; 3rd: Max Celliers.",
+      "url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-optimist-a",
+      "as_of": "2021-04-05",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-optimist-a"
+      ]
+    },
+    {
+      "event_id": "2021-04-05-western-cape-championships-optimist-b",
+      "title": "2021 Western Cape Champs Optimist B",
+      "club": "Zeekoe Vlei Yacht Club",
+      "text": "1st: Jack Cumming; 2nd: George Muller; 3rd: Friso Hoogduyn.",
+      "url": "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-optimist-b",
+      "as_of": "2021-04-05",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-04-05-western-cape-championships-optimist-b"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T10:22:48.462039+00:00"
+}

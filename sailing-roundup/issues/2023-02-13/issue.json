@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-02-13",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-02-13",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-02-13",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "11–12 February 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-02-13",
+      "event_id": "sailing-2023-02-13",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nicholas Ryall won the 2023 Western Cape Hobie 14 Provincials at Langebaan, scoring 9 nett points across 7 races in a 21-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were LDYC Round-the-Island-Regatta and Team Sailing League."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-02-12-western-cape-hobie-14-provincials"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "LDYC Round-the-Island-Regatta",
+        "Team Sailing League"
+      ],
+      "weekend": [
+        "2023-02-11",
+        "2023-02-12"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-02-12-western-cape-hobie-14-provincials",
+          "name": "2023 Western Cape Hobie 14 Provincials",
+          "class_name": "Hobie 14",
+          "venue": "Langebaan Yacht Club",
+          "short_venue": "Langebaan",
+          "club": "LYC",
+          "start": "2023-02-11",
+          "end": "2023-02-12",
+          "winner": "Nicholas Ryall",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "9",
+          "second_nett": "10",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 21,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 14",
+              "entries": 21,
+              "winner": "Nicholas Ryall"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Western Cape Hobie 14 Provincials",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-02-13/sources/2023-02-12-western-cape-hobie-14-provincials-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-02-12-western-cape-hobie-14-provincials",
+      "type": "regatta_report",
+      "headline": "2023 Western Cape Hobie 14 Provincials dominated by Nicholas Ryall at Langebaan - LYC",
+      "deck": "2023 Western Cape Hobie 14 Provincials @ Langebaan Yacht Club · 21 entries",
+      "event_title": "2023 Western Cape Hobie 14 Provincials",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 14  ·  LYC",
+      "published_at": "2023-02-13",
+      "event_id": "2023-02-12-western-cape-hobie-14-provincials",
+      "layout": "photo-led",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nicholas Ryall dominated the 2023 Western Cape Hobie 14 Provincials at Langebaan Yacht Club over 11–12 February, scoring 9 nett points across 7 races in a 21-boat Hobie 14 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hein De Jamaer finished second on 10 nett points, 1 point behind. Douglas Edwards finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-02-12-western-cape-hobie-14-provincials",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nicholas Ryall",
+              "RCYC",
+              "63271",
+              "9"
+            ],
+            [
+              "2nd",
+              "Hein De Jamaer",
+              "RCYC",
+              "60546",
+              "10"
+            ],
+            [
+              "3rd",
+              "Douglas Edwards",
+              "MAC",
+              "60454",
+              "15"
+            ]
+          ],
+          "as_of": "2023-02-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-02-12-western-cape-hobie-14-provincials"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-02-12-western-cape-hobie-14-provincials",
+          "title": "2023 Western Cape Hobie 14 Provincials",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LYC",
+      "class_name": "Hobie 14",
+      "start_date": "2023-02-11",
+      "end_date": "2023-02-12",
+      "week_fact": {
+        "id": "2023-02-12-western-cape-hobie-14-provincials",
+        "name": "2023 Western Cape Hobie 14 Provincials",
+        "class_name": "Hobie 14",
+        "venue": "Langebaan Yacht Club",
+        "short_venue": "Langebaan",
+        "club": "LYC",
+        "start": "2023-02-11",
+        "end": "2023-02-12",
+        "winner": "Nicholas Ryall",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "9",
+        "second_nett": "10",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 21,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 14",
+            "entries": 21,
+            "winner": "Nicholas Ryall"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-02-13/sources/2023-02-12-western-cape-hobie-14-provincials-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "LDYC Round-the-Island-Regatta",
+    "Team Sailing League"
+  ],
+  "needs_external": [
+    "2023-02-12-western-cape-hobie-14-provincials"
+  ],
+  "enrichment": {
+    "2023-02-12-western-cape-hobie-14-provincials": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T08:40:47.209794+00:00"
+}

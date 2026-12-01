@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-01-15",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-01-15",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-01-15",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "8–14 January 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-01-15",
+      "event_id": "sailing-2024-01-15",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Malcolm Hall and Dylan Hall led the provisional Sonnet Nationals standings at Hermanus, scoring 13 nett points across 10 races in a 20-boat fleet."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-01-09-sa-sonnet-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-01-13",
+        "2024-01-14"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-01-09-sa-sonnet-nationals",
+          "name": "Sonnet Nationals",
+          "class_name": "Sonnet",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2024-01-09",
+          "end": "2024-01-09",
+          "winner": "Malcolm Hall and Dylan Hall",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "13",
+          "second_nett": "15",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Sonnet Fleet",
+              "entries": 20,
+              "winner": "Malcolm Hall and Dylan Hall"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Sonnet Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-01-15/sources/2024-01-09-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-01-09-sa-sonnet-nationals",
+      "type": "regatta_report",
+      "headline": "Sonnet Nationals 2024: Malcolm Hall and Dylan Hall first in the provisional standings at Hermanus - HYC",
+      "deck": "Sonnet Nationals @ Hermanus Yacht Club · 20 entries",
+      "event_title": "Sonnet Nationals",
+      "byline": "SailingSA",
+      "kicker": "SONNET  ·  HYC",
+      "published_at": "2024-01-15",
+      "event_id": "2024-01-09-sa-sonnet-nationals",
+      "layout": "photo-led",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Malcolm Hall and Dylan Hall finished first in the published Sonnet Nationals standings at Hermanus Yacht Club over 9 January, scoring 13 nett points across 10 races in a 20-boat Sonnet fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Roger Hudson and Benjamin Hudson finished second on 15 nett points, 2 points behind. Sieraj Jacobs finished third on 16 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-01-09-sa-sonnet-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Malcolm Hall",
+              "Dylan Hall",
+              "HYC",
+              "552",
+              "13"
+            ],
+            [
+              "2nd",
+              "Roger Hudson",
+              "Benjamin Hudson",
+              "RCYC",
+              "535",
+              "15"
+            ],
+            [
+              "3rd",
+              "Sieraj Jacobs",
+              "",
+              "ZVYC",
+              "578",
+              "16"
+            ]
+          ],
+          "as_of": "2024-01-15"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-01-09-sa-sonnet-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-01-09-sa-sonnet-nationals",
+          "title": "Sonnet Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HYC",
+      "class_name": "Sonnet",
+      "start_date": "2024-01-09",
+      "end_date": "2024-01-09",
+      "week_fact": {
+        "id": "2024-01-09-sa-sonnet-nationals",
+        "name": "Sonnet Nationals",
+        "class_name": "Sonnet",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2024-01-09",
+        "end": "2024-01-09",
+        "winner": "Malcolm Hall and Dylan Hall",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "13",
+        "second_nett": "15",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Sonnet Fleet",
+            "entries": 20,
+            "winner": "Malcolm Hall and Dylan Hall"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-01-15/sources/2024-01-09-sa-sonnet-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-01-09-sa-sonnet-nationals"
+  ],
+  "enrichment": {
+    "2024-01-09-sa-sonnet-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:33:22.132147+00:00"
+}

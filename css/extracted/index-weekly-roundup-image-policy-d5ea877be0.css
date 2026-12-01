@@ -1,0 +1,7 @@
+
+#landing-top-card .landing-roundup-hero{width:100%!important;aspect-ratio:auto!important;max-height:none!important;height:auto!important;background:transparent!important}
+#landing-top-card .landing-roundup-hero img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;background:transparent!important}
+#landing-roundup-track:empty{display:block!important;width:100%!important}
+#landing-roundup-track:empty::before{content:"";display:block;width:100%;aspect-ratio:16/9;box-sizing:content-box!important;padding-bottom:351px}
+@media(min-width:420px){#landing-roundup-track:empty::before{padding-bottom:317px}}
+@media(min-width:1024px){#landing-roundup-track:empty::before{padding-bottom:322px}}

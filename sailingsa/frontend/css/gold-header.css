@@ -17,5 +17,3 @@ html[data-ssa-layout="club"] .club-page{max-width:1100px!important;margin-left:a
  html[data-ssa-layout="class"] header.site-header>.container{width:calc(100% - 12px)!important}
  html[data-ssa-layout="sailor"] header.site-header>.container{padding:0 12px!important}
 }
-
-@media(max-width:767px){html[data-ssa-layout="regatta"] header.site-header>.container{padding:0 12px!important}}

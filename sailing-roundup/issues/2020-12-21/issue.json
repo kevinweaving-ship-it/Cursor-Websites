@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2020-12-21",
+  "title": "Weekly Roundup",
+  "edition_date": "2020-12-21",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2020-12-21",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "19–20 December 2020",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2020-12-21",
+      "event_id": "sailing-2020-12-21",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rudolph Holm led the Ilca 7 fleet in the provisional 2020 Laser National Champs standings at Stillbaai, while William Edwards and Lucinda Edwards led the provisional 2020 Robberg Hobie 16 Nationals standings at Plettenberg Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2020 Lipton Challenge and St Helena Race Start."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships",
+        "https://sailingsa.co.za/regatta/2020-12-20-robberg-hobie-16-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2020 Lipton Challenge",
+        "St Helena Race Start"
+      ],
+      "weekend": [
+        "2020-12-19",
+        "2020-12-20"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2020-12-20-laser-national-championships",
+          "name": "2020 Laser National Champs",
+          "class_name": "",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2020-12-17",
+          "end": "2020-12-20",
+          "winner": "James Matchette",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "17",
+          "second_nett": "16",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 42,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 7,
+              "winner": "James Matchette"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 16,
+              "winner": "Keagan Nel"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 19,
+              "winner": "Rudolph Holm"
+            }
+          ]
+        },
+        {
+          "id": "2020-12-20-robberg-hobie-16-nationals",
+          "name": "2020 Robberg Hobie 16 Nationals",
+          "class_name": "Hobie 16",
+          "venue": "Plettenberg Bay Yacht Club",
+          "short_venue": "Plettenberg Bay",
+          "club": "PBYC",
+          "start": "2020-12-17",
+          "end": "2020-12-20",
+          "winner": "William Edwards and Lucinda Edwards",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "24",
+          "second_nett": "31",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 13,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 26,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 26,
+              "winner": "William Edwards and Lucinda Edwards"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2020 Laser National Champs and 2020 Robberg Hobie 16 Nationals",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-12-21/sources/2020-12-20-laser-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2020-12-20-laser-national-championships",
+      "type": "regatta_report",
+      "headline": "2020 Laser National Champs: provisional fleet leaders at Stillbaai - SYC",
+      "deck": "2020 Laser National Champs @ Stillbaai Yacht Club",
+      "event_title": "2020 Laser National Champs",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / ILCA 6 / ILCA 7  ·  SYC",
+      "published_at": "2020-12-21",
+      "event_id": "2020-12-20-laser-national-championships",
+      "layout": "photo-led",
+      "entries": 42,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2020 Laser National Champs at Stillbaai Yacht Club brought together 42 entries across ILCA 4, Ilca 6 and Ilca 7. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "James Matchette led the provisional standings on 17 nett points. Elisa Falcon was second on 18 nett points. Chiara Fruet was third on 23 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "James Matchette",
+              "IYC",
+              "8",
+              "17"
+            ],
+            [
+              "2nd",
+              "Elisa Falcon",
+              "ZVYC",
+              "213022",
+              "18"
+            ],
+            [
+              "3rd",
+              "Chiara Fruet",
+              "MAC",
+              "11",
+              "23"
+            ]
+          ],
+          "as_of": "2020-12-21"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel led the provisional standings on 16 nett points. Alex Falcon was second on 16 nett points. Matthew Inglis was third on 27 nett points. The top two were level on nett points; the published standings rank Keagan Nel first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Keagan Nel",
+              "VLC",
+              "188566",
+              "16"
+            ],
+            [
+              "2nd",
+              "Alex Falcon",
+              "ZVYC",
+              "199426",
+              "16"
+            ],
+            [
+              "3rd",
+              "Matthew Inglis",
+              "BSC",
+              "151449",
+              "27"
+            ]
+          ],
+          "as_of": "2020-12-21"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 19 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rudolph Holm led the provisional standings on 13 nett points. Alan Keen was second on 27 nett points. Kai Leslie was third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rudolph Holm",
+              "AYC",
+              "157662",
+              "13"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "27"
+            ],
+            [
+              "3rd",
+              "Kai Leslie",
+              "ZVYC",
+              "154683",
+              "29"
+            ]
+          ],
+          "as_of": "2020-12-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2020-12-20-laser-national-championships",
+          "title": "2020 Laser National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "SYC",
+      "class_name": "",
+      "start_date": "2020-12-17",
+      "end_date": "2020-12-20",
+      "week_fact": {
+        "id": "2020-12-20-laser-national-championships",
+        "name": "2020 Laser National Champs",
+        "class_name": "",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2020-12-17",
+        "end": "2020-12-20",
+        "winner": "James Matchette",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "17",
+        "second_nett": "16",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 42,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 7,
+            "winner": "James Matchette"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 16,
+            "winner": "Keagan Nel"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 19,
+            "winner": "Rudolph Holm"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-12-21/sources/2020-12-20-laser-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2020-12-20-robberg-hobie-16-nationals",
+      "type": "regatta_report",
+      "headline": "2020 Robberg Hobie 16 Nationals: William Edwards and Lucinda Edwards first in the provisional standings at Plettenberg Bay - PBYC",
+      "deck": "2020 Robberg Hobie 16 Nationals @ Plettenberg Bay Yacht Club · 26 entries",
+      "event_title": "2020 Robberg Hobie 16 Nationals",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  PBYC",
+      "published_at": "2020-12-21",
+      "event_id": "2020-12-20-robberg-hobie-16-nationals",
+      "layout": "split",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "William Edwards and Lucinda Edwards finished first in the published 2020 Robberg Hobie 16 Nationals standings at Plettenberg Bay Yacht Club over 17–20 December, scoring 24 nett points across 13 races in a 26-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Jayden Lagesse finished second on 31 nett points, 7 points behind. Sean Ferry and Alison Ball finished third on 31 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-12-20-robberg-hobie-16-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "William Edwards",
+              "Lucinda Edwards",
+              "KYC",
+              "117227",
+              "24"
+            ],
+            [
+              "2nd",
+              "Paul Lagesse",
+              "Jayden Lagesse",
+              "LYC",
+              "91095",
+              "31"
+            ],
+            [
+              "3rd",
+              "Sean Ferry",
+              "Alison Ball",
+              "RCYC",
+              "91089",
+              "31"
+            ]
+          ],
+          "as_of": "2020-12-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-12-20-robberg-hobie-16-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2020-12-20-robberg-hobie-16-nationals",
+          "title": "2020 Robberg Hobie 16 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PBYC",
+      "class_name": "Hobie 16",
+      "start_date": "2020-12-17",
+      "end_date": "2020-12-20",
+      "week_fact": {
+        "id": "2020-12-20-robberg-hobie-16-nationals",
+        "name": "2020 Robberg Hobie 16 Nationals",
+        "class_name": "Hobie 16",
+        "venue": "Plettenberg Bay Yacht Club",
+        "short_venue": "Plettenberg Bay",
+        "club": "PBYC",
+        "start": "2020-12-17",
+        "end": "2020-12-20",
+        "winner": "William Edwards and Lucinda Edwards",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "24",
+        "second_nett": "31",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 13,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 26,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 26,
+            "winner": "William Edwards and Lucinda Edwards"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-12-21/sources/2020-12-20-robberg-hobie-16-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2020 Lipton Challenge",
+    "St Helena Race Start"
+  ],
+  "needs_external": [
+    "2020-12-20-laser-national-championships",
+    "2020-12-20-robberg-hobie-16-nationals"
+  ],
+  "enrichment": {
+    "2020-12-20-laser-national-championships": "ok",
+    "2020-12-20-robberg-hobie-16-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T13:04:43.271879+00:00"
+}

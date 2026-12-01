@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-11-27",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-11-27",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-11-27",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "25–26 November 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-11-27",
+      "event_id": "sailing-2023-11-27",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill and Aaron Ward won the 2023 Flying Fifteen National Regatta at Royal Natal, scoring 6 nett points across 4 races in a 7-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2023 Flying Fifteen National Regatta and Flying 15 Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-11-26-flying-fifteen-national-regatta"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2023 Flying Fifteen National Regatta",
+        "Flying 15 Nationals"
+      ],
+      "weekend": [
+        "2023-11-25",
+        "2023-11-26"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-11-26-flying-fifteen-national-regatta",
+          "name": "2023 Flying Fifteen National Regatta",
+          "class_name": "Flying 15",
+          "venue": "Royal Natal Yacht Club",
+          "short_venue": "Royal Natal",
+          "club": "RNYC",
+          "start": "2023-11-25",
+          "end": "2023-11-26",
+          "winner": "Rudy McNeill and Aaron Ward",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "6",
+          "second_nett": "8",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 4,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 7,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Flying 15",
+              "entries": 7,
+              "winner": "Rudy McNeill and Aaron Ward"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Flying Fifteen National Regatta",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-11-27/sources/2023-11-26-flying-fifteen-national-regatta-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-11-26-flying-fifteen-national-regatta",
+      "type": "regatta_report",
+      "headline": "2023 Flying Fifteen National Regatta dominated by Rudy McNeill and Aaron Ward at Royal Natal - RNYC",
+      "deck": "2023 Flying Fifteen National Regatta @ Royal Natal Yacht Club · 7 entries",
+      "event_title": "2023 Flying Fifteen National Regatta",
+      "byline": "SailingSA",
+      "kicker": "FLYING 15  ·  RNYC",
+      "published_at": "2023-11-27",
+      "event_id": "2023-11-26-flying-fifteen-national-regatta",
+      "layout": "photo-led",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill and Aaron Ward dominated the 2023 Flying Fifteen National Regatta at Royal Natal Yacht Club over 25–26 November, scoring 6 nett points across 4 races in a 7-boat Flying 15 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Patrick Harris and Jeremy Kriek finished second on 8 nett points, 2 points behind. Campbell Alexander and Ralph Thomas finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-11-26-flying-fifteen-national-regatta",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rudy McNeill",
+              "Aaron Ward",
+              "PYC",
+              "4066",
+              "6"
+            ],
+            [
+              "2nd",
+              "Patrick Harris",
+              "Jeremy Kriek",
+              "RNYC",
+              "3999",
+              "8"
+            ],
+            [
+              "3rd",
+              "Campbell Alexander",
+              "Ralph Thomas",
+              "PYC",
+              "3993",
+              "17"
+            ]
+          ],
+          "as_of": "2023-11-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-11-26-flying-fifteen-national-regatta"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-11-26-flying-fifteen-national-regatta",
+          "title": "2023 Flying Fifteen National Regatta",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RNYC",
+      "class_name": "Flying 15",
+      "start_date": "2023-11-25",
+      "end_date": "2023-11-26",
+      "week_fact": {
+        "id": "2023-11-26-flying-fifteen-national-regatta",
+        "name": "2023 Flying Fifteen National Regatta",
+        "class_name": "Flying 15",
+        "venue": "Royal Natal Yacht Club",
+        "short_venue": "Royal Natal",
+        "club": "RNYC",
+        "start": "2023-11-25",
+        "end": "2023-11-26",
+        "winner": "Rudy McNeill and Aaron Ward",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "6",
+        "second_nett": "8",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 4,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 7,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Flying 15",
+            "entries": 7,
+            "winner": "Rudy McNeill and Aaron Ward"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-11-27/sources/2023-11-26-flying-fifteen-national-regatta-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2023 Flying Fifteen National Regatta",
+    "Flying 15 Nationals"
+  ],
+  "needs_external": [
+    "2023-11-26-flying-fifteen-national-regatta"
+  ],
+  "enrichment": {
+    "2023-11-26-flying-fifteen-national-regatta": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:43:30.293380+00:00"
+}

@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<script id="sailingsa-login-page">
+    (function () {
+        try {
+            var params = new URLSearchParams(window.location.search || "");
+            var returnTo = params.get("returnTo") || params.get("next") || "";
+            if (!returnTo) return;
+            var u = new URL(returnTo, window.location.origin);
+            if (u.origin !== window.location.origin) return;
+            var path = (u.pathname || "").replace(/\/+$/, "") || "/";
+            if (path === "/login" || path === "/login.html" || path === "/signup" || path === "/signup.html") return;
+            sessionStorage.setItem("auth_returnTo", u.toString());
+        } catch (err) {}
+    })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SailingSA Login — sign in to your sailor profile</title>
+    <meta name="description" content="Sign in to your SailingSA sailor profile to view your results, claim your profile, and follow South African regattas.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sailingsa.co.za/login.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9edf3;
+            padding: 10px;
+            margin-top: -60px;
+        }
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            max-width: 420px;
+            width: 100%;
+            max-height: calc(100vh - 20px);
+            box-shadow: 0 18px 60px rgba(0,0,0,.45);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        @media (max-width: 767px) {
+            .login-container {
+                padding: 0.75rem;
+            }
+            .logo-section {
+                margin: -0.75rem -0.75rem 0.4rem -0.75rem !important;
+                padding: 0.3rem 0.6rem 0.4rem 0.6rem !important;
+                width: calc(100% + 1.5rem) !important;
+                text-align: center !important;
+            }
+            .login-logo-full {
+                max-height: 35px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                display: block !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+            }
+            .logo-section p {
+                font-size: 11px;
+                padding-top: 0.25rem;
+            }
+            .btn-group {
+                gap: 6px;
+                margin-top: 0.5rem;
+            }
+            .btn-login {
+                padding: 9px 14px;
+                min-height: 38px;
+                font-size: 13px;
+            }
+            .form-group {
+                margin-bottom: 0.6rem;
+            }
+            .form-group input,
+            .form-group select {
+                padding: 9px 11px;
+                font-size: 14px;
+            }
+            .divider {
+                margin: 0.6rem 0;
+            }
+        }
+        @media (min-width: 768px) {
+            .login-container {
+                max-width: 420px;
+                padding: 2.5rem;
+                max-height: none;
+            }
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+        .logo-section {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: -1rem -1rem 0.5rem -1rem !important;
+            padding: 0.4rem 0.75rem 0.5rem 0.75rem !important;
+            background: #1a365d !important;
+            border-radius: 12px 12px 0 0 !important;
+            width: calc(100% + 2rem) !important;
+            box-sizing: border-box !important;
+            text-align: center !important;
+        }
+        .login-logo-full {
+            width: auto !important;
+            max-width: 75% !important;
+            height: auto !important;
+            max-height: 40px !important;
+            display: block !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+        }
+        .login-header h1 {
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+            font-size: 24px;
+        }
+        .login-header h2 {
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .login-header p {
+            color: white;
+            font-weight: bold;
+            margin: 0;
+            padding-top: 0.75rem;
+        }
+        .logo-section p {
+            color: white !important;
+            font-weight: bold;
+            margin: 0;
+            padding-top: 0.35rem;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.2;
+        }
+        .login-section {
+            display: none;
+        }
+        .login-section.active {
+            display: block;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 0.75rem;
+        }
+        .divider {
+            text-align: center;
+            margin: 0.75rem 0;
+            position: relative;
+            color: #666;
+            font-size: 13px;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #ddd;
+        }
+        .divider::before {
+            left: 0;
+        }
+        .divider::after {
+            right: 0;
+        }
+        .forgot-password-link {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .forgot-password-link a {
+            color: #1a365d;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .forgot-password-link a:hover {
+            text-decoration: underline;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 0.75rem;
+        }
+        .register-link a {
+            color: #1a365d;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        .btn-login {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            min-height: 40px;
+        }
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .btn-login:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .btn-google { 
+            background: white; 
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        .btn-google:hover {
+            background: #f5f5f5;
+        }
+        .btn-facebook { background: #1877F2; }
+        .btn-register { background: #DC143C; color: white; }
+        .btn-email { background: #808080; }
+        .btn-username { background: #1a365d; }
+        .btn-primary { background: #1a365d; color: white; }
+        .btn-secondary { background: transparent; color: #1a365d; border: 1px solid #1a365d; }
+        .btn-back {
+            background: #ccc;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-group {
+            margin-bottom: 0.75rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0;
+            margin-top: 0;
+            color: #1a365d;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            width: 100%;
+            order: 1;
+            line-height: 1;
+            padding-bottom: 0.25rem;
+        }
+        .form-group input {
+            order: 2;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+            order: 2;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a365d;
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1a365d;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+            /* Sign-in / sign-up page switch links */
+            .auth-page-switch {
+                text-align: center;
+                margin-top: 1rem;
+                padding-top: 0.75rem;
+                border-top: 1px solid rgba(0,0,0,0.08);
+                font-size: 0.95rem;
+                color: #64748b;
+            }
+            .auth-page-switch a {
+                color: #1a365d;
+                font-weight: 700;
+                margin-left: 0.35rem;
+                text-decoration: none;
+            }
+            .auth-page-switch a:hover {
+                text-decoration: underline;
+            }
+            .signup-splash-card .auth-page-switch {
+                border-top-color: rgba(255,255,255,0.25);
+                color: rgba(255,255,255,0.85);
+            }
+            .signup-splash-card .auth-page-switch a {
+                color: #fef08a;
+            }
+    </style>
+    <style>
+        body.login-replacement-active {
+            background: linear-gradient(180deg, #f5f6f8 0%, #eef1f4 100%);
+        }
+        .login-replacement-active .login-page {
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin-top: 0;
+            padding: 8px;
+            background: linear-gradient(180deg, #f5f6f8 0%, #eef1f4 100%);
+            box-sizing: border-box;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .login-replacement-active .login-container {
+            position: relative;
+            max-width: 440px;
+            width: 100%;
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            max-height: none;
+            overflow: visible;
+        }
+        .login-replacement-active .logo-section,
+        .login-replacement-active .login-nav-back {
+            display: none !important;
+        }
+        .login-home-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+            padding: 0 14px;
+            min-height: 84px;
+            height: 84px;
+            border-radius: 8px;
+            background: #08184a;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .login-home-logo {
+            display: block;
+            width: auto;
+            height: 76px;
+            max-height: 76px;
+            max-width: 220px;
+            object-fit: contain;
+            object-position: left center;
+            flex: 0 0 auto;
+        }
+        .login-home-link {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            color: #fff !important;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            text-transform: none;
+        }
+        .login-art-card {
+            position: relative;
+            overflow: hidden;
+            padding: 10px 12px 12px;
+            border-radius: 0;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.98) 58%, rgba(255,255,255,0.2) 100%);
+            min-height: auto;
+        }
+        .login-art-card::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 0;
+            width: 52%;
+            height: 240px;
+            background-image:
+                linear-gradient(270deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.75) 100%),
+                url("https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=realistic%20white%20sailboat%20on%20bright%20blue%20ocean%20near%20dramatic%20mountain%20coastline%2C%20clean%20sky%2C%20high-end%20editorial%20travel%20photography%2C%20crisp%20water%20spray%2C%20elegant%20sailing%20scene&image_size=portrait_16_9");
+            background-size: cover;
+            background-position: center center;
+            clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+            pointer-events: none;
+        }
+        .login-art-brand {
+            position: relative;
+            z-index: 1;
+            max-width: 50%;
+            margin-bottom: 10px;
+            padding-top: 0;
+            min-height: 200px;
+        }
+        .login-art-logo {
+            display: block;
+            width: auto;
+            max-width: 148px;
+            max-height: 72px;
+            height: auto;
+            object-fit: contain;
+            object-position: left center;
+        }
+        .login-art-title {
+            margin: 6px 0 0;
+            color: #08184a;
+            font-size: 16px;
+            line-height: 1.05;
+            letter-spacing: 0.02em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .login-replacement-active #errorMessage {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border: 1px solid #ef9a9a;
+            background: rgba(255, 235, 238, 0.96);
+        }
+        .login-art-socials,
+        .login-art-fields {
+            position: relative;
+            z-index: 1;
+        }
+        .login-art-socials {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .login-social-button {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            width: 100%;
+            min-height: 40px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: 1px solid #d2d7e0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(8, 24, 74, 0.08);
+        }
+        .login-social-button svg {
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+        }
+        .login-social-button span {
+            flex: 1;
+            text-align: center;
+            padding-right: 12px;
+        }
+        .login-social-google {
+            background: #fff;
+            color: #1d2a57;
+        }
+        .login-social-facebook {
+            background: #0f39c9;
+            border-color: #0f39c9;
+            color: #fff;
+        }
+        .login-social-apple {
+            background: #000;
+            border-color: #000;
+            color: #fff;
+        }
+        .login-social-disabled {
+            background: #d9dde5 !important;
+            border-color: #c5cad6 !important;
+            color: #6d7485 !important;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .login-social-disabled svg {
+            opacity: 0.65;
+        }
+        .login-art-divider {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            color: #7d8198;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .login-art-divider::before,
+        .login-art-divider::after {
+            content: '';
+            flex: 1 1 auto;
+            height: 1px;
+            background: #d8dbe4;
+        }
+        .login-art-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .login-art-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .login-art-field-label {
+            color: #08184a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .login-art-input-wrap {
+            display: flex;
+            align-items: center;
+            min-height: 38px;
+            border: 1px solid #d3d7e0;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.96);
+        }
+        .login-art-input-wrap svg {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin: 0 10px;
+        }
+        .login-art-input-wrap input {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            padding: 0 10px 0 0;
+            height: 36px;
+            font-size: 16px;
+            color: #1d2a57;
+            box-shadow: none;
+        }
+        .login-art-input-wrap input::placeholder {
+            color: #a0a4b4;
+            font-size: 16px;
+        }
+        .password-visibility-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .password-visibility-toggle svg {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .password-visibility-toggle.is-visible svg path,
+        .password-visibility-toggle.is-visible svg circle {
+            stroke: #0c8aa9;
+        }
+        .login-art-submit {
+            width: 100%;
+            min-height: 40px;
+            margin-top: 2px;
+            border: 0;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #027c99 0%, #0a95b3 100%);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(2, 124, 153, 0.16);
+        }
+        .login-art-forgot {
+            margin-top: 6px;
+            text-align: center;
+        }
+        .login-art-forgot a {
+            color: #0b84a2;
+            font-size: 13px;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .login-art-hidden-toggle {
+            display: none;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        @media (max-width: 480px) {
+            .login-replacement-active .login-page {
+                padding: 4px;
+            }
+            .login-home-bar {
+                margin-bottom: 4px;
+                padding: 0 10px;
+                min-height: 80px;
+                height: 80px;
+                border-radius: 0;
+            }
+            .login-home-logo {
+                height: 72px;
+                max-height: 72px;
+                max-width: 200px;
+            }
+            .login-home-link {
+                min-height: 40px;
+                font-size: 20px;
+            }
+            .login-art-card {
+                padding: 8px 10px 10px;
+            }
+            .login-art-card::before {
+                top: 16px;
+                width: 50%;
+                height: 210px;
+            }
+            .login-art-brand {
+                max-width: 52%;
+                margin-bottom: 8px;
+                min-height: 180px;
+            }
+            .login-art-logo {
+                max-width: 120px;
+                max-height: 58px;
+            }
+            .login-art-title {
+                font-size: 14px;
+                margin-top: 4px;
+            }
+            .login-social-button {
+                min-height: 36px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+            .login-social-button svg {
+                width: 18px;
+                height: 18px;
+                flex-basis: 18px;
+            }
+            .login-social-button span {
+                padding-right: 4px;
+            }
+            .login-art-divider {
+                margin: 6px 0;
+                font-size: 11px;
+            }
+            .login-art-fields {
+                gap: 5px;
+            }
+            .login-art-field {
+                gap: 2px;
+            }
+            .login-art-field-label {
+                font-size: 10px;
+            }
+            .login-art-input-wrap {
+                min-height: 36px;
+            }
+            .login-art-input-wrap svg {
+                width: 16px;
+                height: 16px;
+                margin: 0 8px;
+            }
+            .login-art-input-wrap input {
+                height: 34px;
+                font-size: 16px;
+            }
+            .password-visibility-toggle {
+                width: 34px;
+                height: 34px;
+            }
+            .login-art-submit {
+                min-height: 38px;
+                font-size: 14px;
+            }
+            .login-art-forgot {
+                margin-top: 4px;
+            }
+            .login-art-forgot a {
+                font-size: 12px;
+            }
+        }
+        @media (max-height: 780px) {
+            .login-art-card::before {
+                height: 190px;
+                opacity: 0.95;
+            }
+            .login-art-brand {
+                min-height: 170px;
+            }
+                opacity: 0.9;
+            }
+            .login-art-logo {
+                max-height: 52px;
+                max-width: 110px;
+            }
+            .login-art-title {
+                font-size: 13px;
+                margin-top: 2px;
+            }
+            .login-art-socials {
+                gap: 4px;
+            }
+            .login-social-button {
+                min-height: 34px;
+            }
+            .login-art-divider {
+                margin: 4px 0;
+            }
+            .login-art-fields {
+                gap: 4px;
+            }
+            .login-art-input-wrap,
+            .login-art-input-wrap input {
+                min-height: 34px;
+                height: 32px;
+            }
+        }
+    </style>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <style id="login-choice-styles">
+        .login-choice-card { background:#fff; border:2px solid #7f97bc; border-radius:18px; padding:18px 16px 16px; box-shadow:0 3px 10px rgba(15,23,42,.1); }
+        .login-choice-card h1 { margin:0 0 14px; color:#08184a; font-size:1.2rem; text-align:center; letter-spacing:.04em; }
+        .login-provider { display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin:0 0 8px; border-radius:8px; font-weight:700; font-size:16px; cursor:pointer; }
+        .login-provider--google { background:#fff; color:#1d2a57; border:1px solid #dadce0; }
+        .login-provider--facebook { background:#0F39C9; color:#fff; border:0; }
+        .login-choice-or { text-align:center; color:#64748b; margin:10px 0; }
+        .login-choice-label { display:block; color:#08184a; font-size:13px; font-weight:800; letter-spacing:.03em; margin:0 0 6px; }
+        .login-choice-wrap { display:flex; align-items:center; border:1px solid #d3d7e0; border-radius:6px; background:#fff; min-height:48px; }
+        .login-choice-wrap input { flex:1; border:0; height:46px; font-size:16px; padding:0 12px; color:#1d2a57; background:transparent; }
+        .login-choice-eye { flex:0 0 44px; width:44px; height:44px; border:0; background:transparent; color:#08184a; cursor:pointer; }
+        #loginSavedList { display:none; margin-top:6px; border:1px solid #d3d7e0; border-radius:8px; overflow:hidden; background:#fff; }
+        #loginSavedList.is-open { display:block; }
+        #loginSavedList button { display:block; width:100%; text-align:left; min-height:44px; padding:10px 12px; border:0; border-bottom:1px solid #eef1f6; background:#fff; color:#1d2a57; font-size:15px; cursor:pointer; }
+        .login-forget { display:block; margin:8px 0 0; background:none; border:0; color:#64748b; font-size:13px; cursor:pointer; text-decoration:underline; }
+        .login-choice-card .auth-page-switch { text-align:center; margin-top:14px; }
+        .login-choice-card .auth-page-switch a { color:#1a365d; font-weight:700; margin-left:.35rem; }
+    </style>
+</head>
+<body class="login-replacement-active">
+    <div class="login-page">
+        <div class="login-container">
+            <div class="logo-section">
+                <img src="assets/logos/sailingsa-results-logo.png" alt="SailingSA Results" class="login-logo-full" style="display: block !important; margin-left: auto !important; margin-right: auto !important; position: relative !important; left: 50% !important; transform: translateX(-50%) !important;">
+                <p style="color: white; font-weight: bold; margin: 0; padding-top: 0.75rem; text-align: center;">Access your personal sailing history here</p>
+            </div>
+
+            <!-- Back / Cancel: return to originating page without signing in -->
+            <div style="margin-bottom: 0;">
+                <div class="login-home-bar">
+                    <img src="/assets/logos/Live/logo-wordmark-on-color.png?v=20260813-login-header-white" alt="SailingSA" class="login-home-logo">
+                    <a href="/" id="backToPageLink" class="login-home-link">Home</a>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message"></div>
+            <div id="loginChoices" class="login-section active">
+                <div class="login-choice-card">
+                    <h1>SIGN IN</h1>
+                    <button type="button" class="login-provider login-provider--google" onclick="loginCardProvider('google', event)">Sign in with Google</button>
+                    <button type="button" class="login-provider login-provider--facebook" onclick="loginCardProvider('facebook', event)">Sign in with Facebook</button>
+                    <div class="login-choice-or">or</div>
+                    <form id="usernamePasswordForm" autocomplete="on" onsubmit="handleUsernamePasswordLogin(event)">
+                        <label class="login-choice-label" for="usernameInput">Email, WhatsApp or SAS ID</label>
+                        <div class="login-choice-wrap">
+                            <input type="text" id="usernameInput" name="username" autocomplete="username" required oninput="refreshLoginSavedList()">
+                        </div>
+                        <div id="loginSavedList" role="listbox" aria-label="Accounts used on this computer"></div>
+                        <label class="login-choice-label" for="passwordInput" style="margin-top:12px;">Password</label>
+                        <div class="login-choice-wrap">
+                            <input type="password" id="passwordInput" name="password" autocomplete="current-password" required>
+                            <button type="button" id="passwordEye" class="login-choice-eye" aria-label="Show password" onclick="toggleLoginPassword(event)">
+                                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                            </button>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="btn-login btn-primary">Sign in</button>
+                        </div>
+                    </form>
+                    <button type="button" class="login-forget" onclick="forgetDeviceLogins()">Forget saved accounts on this computer</button>
+                    <div class="auth-page-switch">
+                        <span>No account yet?</span>
+                        <a href="/signup.html?signup=1">Sign up</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="initialChoice" class="login-section" hidden></div>
+
+            <!-- Registration: Find Profile -->
+            <div id="registrationForm" class="login-section">
+                <h2>Find Your Profile</h2>
+                <p>Search by SAS ID or Name & Surname</p>
+                <form id="searchProfileForm" onsubmit="handleProfileSearch(event)">
+                    <div class="form-group">
+                        <label for="searchInput">SAS ID or Name & Surname</label>
+                        <input type="text" id="searchInput" placeholder="SAS ID or Name & Surname" required>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-login btn-primary">Search</button>
+                        <button type="button" class="btn-login btn-back" onclick="showInitialChoice()">Back</button>
+                    </div>
+                </form>
+                <div id="searchResults"></div>
+            </div>
+
+            <!-- Confirm Profile -->
+            <div id="confirmProfile" class="login-section">
+                <h2>Confirm Your Profile</h2>
+                <div id="profileDetails"></div>
+                <div class="btn-group" id="profileConfirmButtons">
+                    <button class="btn-login btn-primary" onclick="handleProfileConfirm('me', currentProfile?.sas_id || '')">This is me</button>
+                    <button class="btn-login btn-secondary" onclick="handleProfileConfirm('child', currentProfile?.sas_id || '')">This is my child / family member</button>
+                    <button class="btn-login btn-back" onclick="showRegistrationForm()">Not me</button>
+                </div>
+            </div>
+
+            <!-- Relationship Form -->
+            <div id="relationshipForm" class="login-section">
+                <h2>Relationship</h2>
+                <form id="relationshipFormElement" onsubmit="handleRelationshipSubmit(event)">
+                    <div class="form-group">
+                        <label for="relationshipSelect">Relationship</label>
+                        <select id="relationshipSelect" required>
+                            <option value="">Select relationship</option>
+                            <option value="parent">Parent / Guardian</option>
+                            <option value="child">Child</option>
+                            <option value="sibling">Sibling</option>
+                            <option value="grandparent">Grandparent</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="consentCheckbox" required>
+                            I have consent to manage this profile
+                        </label>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-login btn-primary">Continue</button>
+                        <button type="button" class="btn-login btn-back" onclick="showConfirmProfile()">Back</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Registration Data Form (Email, WhatsApp, Password) -->
+            <div id="registrationDataForm" class="login-section">
+                <h2>Complete Your Registration</h2>
+                <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Please provide the following information to complete your account setup:</p>
+                
+                <form id="regDataForm" onsubmit="handleRegistrationData(event)">
+                    <div class="form-group">
+                        <label for="regEmail">Email Address <span style="color: red;">*</span></label>
+                        <input type="email" id="regEmail" name="email" required 
+                               placeholder="your.email@example.com"
+                               oninput="validateRegistrationEmail()">
+                        <div id="reg-email-error" style="margin-top: 0.4rem; font-size: 0.75rem; color: #dc3545; display: none;">
+                            Not valid email address
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Password <span style="color: red;">*</span></label>
+                        <input type="password" id="regPassword" name="password" required 
+                               placeholder="Enter password" oninput="validateRegistrationPassword()">
+                        <div id="reg-password-rules" style="margin-top: 0.4rem; font-size: 0.75rem; color: #666; line-height: 1.3;">
+                            <div id="reg-rule-length" style="color: #999;">✓ At least 7 characters</div>
+                            <div id="reg-rule-capital" style="color: #999;">✓ One capital letter</div>
+                            <div id="reg-rule-special" style="color: #999;">✓ One special character (#, @, !, etc.)</div>
+                            <div id="reg-rule-number" style="color: #999;">✓ One number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPasswordConfirm">Confirm Password <span style="color: red;">*</span></label>
+                        <input type="password" id="regPasswordConfirm" name="passwordConfirm" required 
+                               placeholder="Re-enter password" oninput="checkRegistrationPasswordMatch()">
+                        <div id="reg-password-match" style="margin-top: 0.4rem; font-size: 0.75rem; display: none;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regWhatsApp">WhatsApp Number <span style="color: #666;">optional</span></label>
+                        <input type="text" id="regWhatsApp" name="whatsapp"
+                               placeholder="082 123 4567" 
+                               oninput="formatRegistrationWhatsApp(this)">
+                        <div id="reg-whatsapp-error" style="margin-top: 0.4rem; font-size: 0.75rem; color: #dc3545; display: none;">
+                            Enter a 10-digit number starting with 0, or leave blank
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="submit" id="regSubmitBtn" class="btn-login btn-primary" disabled
+                                onclick="if(this.disabled) { event.preventDefault(); showError('Please complete all required fields correctly'); return false; }">
+                            Complete Registration
+                        </button>
+                        <button type="button" class="btn-login btn-back" onclick="showConfirmProfile()">Back</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="recoverySection" class="login-section">
+                <h2 class="section-title">Reset password</h2>
+                <p>We send a one-time PIN to the email or WhatsApp already on the account.</p>
+                <form id="recoveryStartForm" onsubmit="handleRecoveryStart(event)">
+                    <div class="form-group">
+                        <label for="recoveryDest">Email or WhatsApp</label>
+                        <input type="text" id="recoveryDest" name="destination" required placeholder="email or 082 123 4567">
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-login btn-primary">Send PIN</button>
+                        <button type="button" class="btn-login btn-back" onclick="showSection('initialChoice')">Back</button>
+                    </div>
+                </form>
+                <form id="recoveryCompleteForm" onsubmit="handleRecoveryComplete(event)" style="display:none;margin-top:1rem;">
+                    <input type="hidden" id="recoveryChallengeId">
+                    <div class="form-group">
+                        <label for="recoveryPin">PIN</label>
+                        <input type="text" id="recoveryPin" inputmode="numeric" maxlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recoveryPassword">New password</label>
+                        <input type="password" id="recoveryPassword" required>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-login btn-primary">Save new password</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="login-section">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+
+            <!-- Success State -->
+            <div id="successState" class="login-section">
+                <div class="success-message">
+                    <h3>Success!</h3>
+                    <p>Redirecting to SailingSA...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        window.API_BASE = window.location.origin;
+        let currentProfile = null;
+        let registrationRelationship = null;
+
+        // Debug logging initialization
+        console.log('[DEBUG] login.html: Script loading...');
+        console.log('[DEBUG] login.html: Current URL:', window.location.href);
+        console.log('[DEBUG] login.html: API_BASE:', window.API_BASE || API_BASE);
+        
+        // Check if already logged in on page load
+        window.addEventListener('DOMContentLoaded', async function() {
+            console.log('[DEBUG] login.html: DOMContentLoaded fired');
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var urlReturnTo = params.get('returnTo') || params.get('next');
+                if (urlReturnTo) sessionStorage.setItem('auth_returnTo', urlReturnTo);
+
+            } catch (e) {}
+            try {
+                var userEl = document.getElementById('usernameInput');
+                var emailEl = document.getElementById('emailInput');
+                if (userEl) {
+                    userEl.addEventListener('change', function() { applyChosenLoginId(userEl.value, 'username'); });
+                    userEl.addEventListener('input', function() {
+                        if (!userEl.value) {
+                            var pw = document.getElementById('passwordInput');
+                            if (pw) pw.value = '';
+                        }
+                    });
+                }
+                if (emailEl) {
+                    emailEl.addEventListener('change', function() { applyChosenLoginId(emailEl.value, 'email'); });
+                    emailEl.addEventListener('input', function() {
+                        if (!emailEl.value) {
+                            var pw2 = document.getElementById('passwordInput');
+                            if (pw2) pw2.value = '';
+                        }
+                    });
+                }
+            } catch (ePick) {}
+
+            var openRecovery = false;
+            try {
+                openRecovery = ((window.location.hash || '').replace(/^#/, '') === 'recovery');
+            } catch (eHash) {}
+            if (openRecovery) {
+                showSection('recoverySection');
+                return;
+            }
+            
+            // Check for existing session
+            await checkExistingSession();
+            
+            // A remembered credential may restore sign-in. A failure stays on this page.
+            await tryAutoLogin();
+            var errCode = '';
+            try { errCode = new URLSearchParams(window.location.search).get('error') || ''; } catch (eErr) {}
+            if (errCode === 'facebook_not_linked' || errCode === 'google_not_linked') {
+                showError('That ' + (errCode.indexOf('facebook') === 0 ? 'Facebook' : 'Google') + ' account is not linked yet. Sign in with email, WhatsApp or SAS ID. Sign up is only for a new account.');
+            } else if (errCode) {
+                showError('Sign-in did not finish. Try again, or use email, WhatsApp or SAS ID.');
+            }
+            if (!openRecovery) showSection('loginChoices');
+        });
+        window.addEventListener('hashchange', function() {
+            try {
+                if ((window.location.hash || '').replace(/^#/, '') === 'recovery') {
+                    showSection('recoverySection');
+                }
+            } catch (eHashChange) {}
+        });
+        
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('passwordInput');
+            const showPasswordCheckbox = document.getElementById('showPasswordCheckbox');
+            const passwordToggleBtn = document.getElementById('passwordToggleBtn');
+            if (passwordInput && showPasswordCheckbox) {
+                showPasswordCheckbox.checked = !showPasswordCheckbox.checked;
+                const shouldShow = showPasswordCheckbox.checked;
+                passwordInput.type = shouldShow ? 'text' : 'password';
+                if (passwordToggleBtn) {
+                    passwordToggleBtn.classList.toggle('is-visible', shouldShow);
+                    passwordToggleBtn.setAttribute('aria-pressed', shouldShow ? 'true' : 'false');
+                }
+            }
+        }
+        
+        // Make function globally accessible
+        window.togglePasswordVisibility = togglePasswordVisibility;
+        
+        function readLoginHistory() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('ssa_login_history') || '{}');
+                return {
+                    usernames: Array.isArray(raw.usernames) ? raw.usernames : [],
+                    emails: Array.isArray(raw.emails) ? raw.emails : []
+                };
+            } catch (e) {
+                return { usernames: [], emails: [] };
+            }
+        }
+
+        function writeLoginHistory(hist) {
+            localStorage.setItem('ssa_login_history', JSON.stringify({
+                usernames: (hist.usernames || []).slice(0, 8),
+                emails: (hist.emails || []).slice(0, 8)
+            }));
+        }
+
+        function pushLoginHistory(kind, value) {
+            const v = String(value || '').trim();
+            if (!v) return;
+            const hist = readLoginHistory();
+            hist[kind] = [v].concat((hist[kind] || []).filter(function(x) { return x !== v; }));
+            writeLoginHistory(hist);
+        }
+
+
+
+
+
+
+
+        function refreshLoginDatalists() {
+            const hist = readLoginHistory();
+            const userList = document.getElementById('recentUsernames');
+            const emailList = document.getElementById('recentEmails');
+            if (userList) {
+                userList.innerHTML = hist.usernames.map(function(v) {
+                    return '<option value="' + String(v).replace(/"/g, '&quot;') + '">';
+                }).join('');
+            }
+            if (emailList) {
+                emailList.innerHTML = hist.emails.map(function(v) {
+                    return '<option value="' + String(v).replace(/"/g, '&quot;') + '">';
+                }).join('');
+            }
+        }
+
+        function clearLoginFields() {
+            const usernameInput = document.getElementById('usernameInput');
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            if (usernameInput) usernameInput.value = '';
+            if (emailInput) emailInput.value = '';
+            if (passwordInput) passwordInput.value = '';
+        }
+
+        function applyChosenLoginId(value, source) {
+            const v = String(value || '').trim();
+            const usernameInput = document.getElementById('usernameInput');
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            if (!v) {
+                if (passwordInput) passwordInput.value = '';
+                return;
+            }
+            const isEmail = v.indexOf('@') !== -1;
+            if (source === 'email' || isEmail) {
+                if (emailInput) emailInput.value = v;
+                if (usernameInput) usernameInput.value = '';
+            } else {
+                if (usernameInput) usernameInput.value = v;
+                if (emailInput) emailInput.value = '';
+            }
+            // Browser password manager owns credential autofill. Never read passwords from localStorage.
+        }
+
+        function storeCredentials(username, password, email) {
+            try {
+                const id = (username || '').trim();
+                const em = (email || '').trim();
+                if (id && id.indexOf('@') === -1) pushLoginHistory('usernames', id);
+                if (id && id.indexOf('@') !== -1) pushLoginHistory('emails', id);
+                if (em) pushLoginHistory('emails', em);
+                localStorage.removeItem('ssa_id_passwords');
+                localStorage.removeItem('saved_password');
+                localStorage.removeItem('saved_username');
+                localStorage.removeItem('saved_email');
+                localStorage.setItem('remember_credentials', 'true');
+                refreshLoginDatalists();
+            } catch (_) {}
+        }
+        
+        function loadStoredCredentials() {
+            try {
+                localStorage.removeItem('ssa_id_passwords');
+                localStorage.removeItem('saved_password');
+                localStorage.removeItem('saved_username');
+                localStorage.removeItem('saved_email');
+                refreshLoginDatalists();
+            } catch (_) {}
+        }
+        
+        // Clear stored credentials (only when user explicitly opts out — not on logout).
+        function clearStoredCredentials() {
+            try {
+                ['ssa_id_passwords', 'saved_password', 'saved_username', 'saved_email', 'remember_credentials', 'ssa_login_history'].forEach(function(key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (_) {}
+        }
+        
+        // Try auto-login with stored credentials
+        async function tryAutoLogin() {
+            try {
+                try {
+                    if (sessionStorage.getItem('disable_auto_login_once') === 'true') {
+                        console.log('[DEBUG] Auto-login suppressed for this tab — form still prefilled');
+                        return;
+                    }
+                } catch (eAutoSuppress) {}
+                const rememberCredentials = localStorage.getItem('remember_credentials');
+                if (rememberCredentials !== 'true') {
+                    return;
+                }
+                
+                const session = await checkSession();
+                if (session && session.valid) {
+                    return;
+                }
+                const resume = await fetch((window.location.origin || '') + '/auth/remember/resume', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const result = await resume.json();
+                if (result && result.success) {
+                    storeSession(result.session || result.session_token);
+                    redirectToLandingPage();
+                }
+            } catch (error) {
+                console.error('[DEBUG] Auto-login error (keeping saved credentials):', error);
+            }
+        }
+
+        function storeSession(sessionToken) {
+            // Store session token in cookie and localStorage
+            if (sessionToken) {
+                document.cookie = `session=${sessionToken}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
+                localStorage.setItem('session', sessionToken);
+                // Never log bearer credentials.
+            }
+        }
+        
+        function clearSession() {
+            // Clear session from cookie and localStorage
+            document.cookie = "session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            localStorage.removeItem('session');
+            console.log('[DEBUG] Session cleared');
+        }
+        
+        async function checkExistingSession() {
+            try {
+                // Check for session in URL parameter first (from Facebook redirect)
+                const urlParams = new URLSearchParams(window.location.search);
+                const sessionToken = urlParams.get('session');
+                
+                if (sessionToken) {
+                    // New session from redirect - store it
+                    storeSession(sessionToken);
+                    try {
+                        var lm = (urlParams.get('login_method') || '').toLowerCase();
+                        if (lm === 'google' || lm === 'facebook' || lm === 'password') {
+                            localStorage.setItem('saved_login_method', lm);
+                            localStorage.setItem('remember_credentials', 'true');
+                        }
+                    } catch (_lm) {}
+                    // Remove from URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    // Check if valid and redirect
+                    const session = await checkSession();
+                    if (session && session.valid) {
+                        redirectToLandingPage();
+                        return;
+                    }
+                }
+                
+                // Check existing session from cookie/storage
+                const existingToken = document.cookie.split('; ').find(row => row.startsWith('session='))?.split('=')[1] || localStorage.getItem('session');
+                
+                if (existingToken) {
+                    // Check if session is still valid
+                    const session = await checkSession();
+                    if (session && session.valid) {
+                        redirectToLandingPage();
+                        return;
+                    } else {
+                        // Session expired or invalid - clear it
+                        clearSession();
+                    }
+                }
+                
+                // No valid session - show login form
+                console.log('[DEBUG] No valid session, showing login form');
+            } catch (error) {
+                console.warn('[DEBUG] Session check failed:', error);
+                // On error, clear any stored session and show login form
+                clearSession();
+            }
+        }
+
+        function showSection(sectionId) {
+            console.log('[DEBUG] showSection: Showing section:', sectionId);
+            document.querySelectorAll('.login-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+                console.log('[DEBUG] showSection: Section', sectionId, 'is now active');
+            } else {
+                console.error('[DEBUG] showSection: Section', sectionId, 'not found!');
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            setTimeout(() => errorDiv.classList.remove('show'), 5000);
+        }
+
+        function showInitialChoice() {
+            showSection('initialChoice');
+        }
+
+        function showLoginOptions() {
+            showSection('loginOptions');
+        }
+
+        function showUsernamePasswordLogin() {
+            showSection('usernamePasswordLogin');
+        }
+
+        function showRegistrationForm(e) {
+            if (e) e.preventDefault();
+            goToSignup(e);
+        }
+
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            hideError();
+            showSection('recoverySection');
+        }
+
+        async function handleRecoveryStart(e) {
+            e.preventDefault();
+            const dest = (document.getElementById('recoveryDest') || {}).value || '';
+            try {
+                const res = await fetch((window.location.origin || '') + '/auth/recovery/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ destination: dest })
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    showError(data.error || 'Could not send a recovery PIN');
+                    return;
+                }
+                document.getElementById('recoveryChallengeId').value = data.challenge_id;
+                document.getElementById('recoveryCompleteForm').style.display = 'block';
+                hideError();
+            } catch (err) {
+                showError('Could not send a recovery PIN');
+            }
+        }
+
+        async function handleRecoveryComplete(e) {
+            e.preventDefault();
+            try {
+                const res = await fetch((window.location.origin || '') + '/auth/recovery/complete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        challenge_id: document.getElementById('recoveryChallengeId').value,
+                        pin: document.getElementById('recoveryPin').value,
+                        password: document.getElementById('recoveryPassword').value
+                    })
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    showError(data.error || 'Could not reset password');
+                    return;
+                }
+                if (data.session || data.session_token) {
+                    try { localStorage.setItem('session', data.session || data.session_token); } catch (eSess) {}
+                }
+                hideError();
+                window.location.replace(data.return_to || '/login.html');
+            } catch (err) {
+                showError('Could not reset password');
+            }
+        }
+
+        function showConfirmProfile() {
+            showSection('confirmProfile');
+        }
+
+        function showRelationshipForm() {
+            showSection('relationshipForm');
+        }
+
+        function showVerificationOptions() {
+            showSection('initialChoice');
+        }
+
+        function showLoading() {
+            showSection('loadingState');
+        }
+        
+        function hideLoading() {
+            // Hide loading by showing the appropriate section
+            // Don't hide if we're about to show another section
+        }
+
+        function showSuccess() {
+            showSection('successState');
+            setTimeout(() => {
+                redirectToLandingPage();
+            }, 2000);
+        }
+        
+        function hideError() {
+            const errorDiv = document.getElementById('errorMessage');
+            if (errorDiv) {
+                errorDiv.classList.remove('show');
+                errorDiv.textContent = '';
+            }
+        }
+
+        function _allowedReturnHost(hostname) {
+            var h = (hostname || '').toLowerCase();
+            return h === 'sailingsa.co.za' || h === 'www.sailingsa.co.za' || h === 'timadvisor.co.za' || h === 'www.timadvisor.co.za' || h === window.location.hostname;
+        }
+        function _sessionTokenForHandoff() {
+            try {
+                var fromCookie = document.cookie.split('; ').find(function(row) { return row.indexOf('session=') === 0; });
+                if (fromCookie) return decodeURIComponent((fromCookie.split('=')[1] || ''));
+            } catch (e) {}
+            try { return localStorage.getItem('session') || ''; } catch (e2) { return ''; }
+        }
+        function goBackToReturnUrl() {
+            var returnTo = null;
+            try {
+                returnTo = sessionStorage.getItem('auth_returnTo');
+                if (!returnTo && typeof URLSearchParams !== 'undefined') {
+                    var params = new URLSearchParams(window.location.search);
+                    returnTo = params.get('returnTo') || params.get('next') || null;
+                }
+            } catch (err) {}
+            try { sessionStorage.removeItem('auth_returnTo'); } catch (e) {}
+            var target = returnTo;
+            if (target && target.charAt(0) === '/') {
+                /* same-origin relative path, e.g. /club-manage */
+            } else if (target) {
+                try {
+                    var u = new URL(target);
+                    if (!_allowedReturnHost(u.hostname)) target = null;
+                    else if (u.origin !== window.location.origin) {
+                        var tok = _sessionTokenForHandoff();
+                        if (tok) { u.searchParams.set('session', tok); target = u.toString(); }
+                    }
+                } catch (err) { target = null; }
+            }
+            if (!target) {
+                var ref = document.referrer;
+                if (ref && (ref.indexOf('login') === -1)) target = ref;
+            }
+            if (!target) {
+                target = window.location.origin + '/';
+            }
+            window.location.replace(target);
+        }
+
+        function redirectToLandingPage() {
+            console.log('[DEBUG] redirectToLandingPage: Called');
+            var stored = null;
+            try { stored = sessionStorage.getItem('auth_returnTo'); } catch (e) {}
+            if (stored) {
+                try { sessionStorage.setItem('auth_returnTo', stored); } catch (e2) {}
+                goBackToReturnUrl();
+                return;
+            }
+            const landingUrl = window.location.origin + '/';
+            console.log('[DEBUG] redirectToLandingPage: Redirecting to:', landingUrl);
+            window.location.replace(landingUrl);
+        }
+
+
+        function buildSignupUrl(extra) {
+            var u = new URL((window.location.origin || '') + '/signup.html');
+            var returnTo = getAuthReturnToValue();
+            if (returnTo) u.searchParams.set('returnTo', returnTo);
+            extra = extra || {};
+            Object.keys(extra).forEach(function(k) {
+                if (extra[k]) u.searchParams.set(k, extra[k]);
+            });
+            return u.toString();
+        }
+
+        function goToSignup(e) {
+            if (e) e.preventDefault();
+            window.location.href = buildSignupUrl({});
+        }
+        window.goToSignup = goToSignup;
+
+        function getAuthReturnToValue() {
+            try {
+                const stored = sessionStorage.getItem('auth_returnTo');
+                if (stored) return stored;
+            } catch (e) {}
+            try {
+                const params = new URLSearchParams(window.location.search);
+                return params.get('returnTo') || '';
+            } catch (e2) {}
+            return '';
+        }
+
+        // Login functions
+        function loginWithGoogle() {
+            try {
+                const oauthUrl = new URL((window.location.origin || '') + '/auth/google');
+                oauthUrl.searchParams.set('flow', 'login');
+                const returnTo = getAuthReturnToValue();
+                if (returnTo) {
+                    oauthUrl.searchParams.set('returnTo', returnTo);
+                }
+                window.location.href = oauthUrl.toString();
+            } catch (error) {
+                console.error('[ERROR] Failed to start Google login:', error);
+                showError('Failed to start Google login. Please try again.');
+            }
+        }
+
+        function loginWithApple() {
+            // TODO: Implement Apple login
+            showError('Apple login - Coming soon');
+        }
+
+        function loginWithFacebook() {
+            console.log('[DEBUG] loginWithFacebook() function called');
+            try {
+                const oauthUrl = new URL((window.location.origin || '') + '/auth/facebook');
+                oauthUrl.searchParams.set('flow', 'login');
+                const returnTo = getAuthReturnToValue();
+                if (returnTo) {
+                    oauthUrl.searchParams.set('returnTo', returnTo);
+                }
+                console.log('[DEBUG] Redirecting to:', oauthUrl.toString());
+                window.location.href = oauthUrl.toString();
+            } catch (error) {
+                console.error('[ERROR] Failed to redirect:', error);
+                showError('Failed to start Facebook login. Please try again.');
+            }
+        }
+        
+        // Make functions globally accessible for onclick handlers
+        window.loginWithGoogle = loginWithGoogle;
+        window.loginWithFacebook = loginWithFacebook;
+        window.loginWithApple = loginWithApple;
+
+
+
+        function readDeviceLogins() {
+            var names = [];
+            function add(value) {
+                var name = String(value || '').trim();
+                if (!name) return;
+                if (names.some(function(item) { return item.toLowerCase() === name.toLowerCase(); })) return;
+                names.push(name);
+            }
+            try {
+                JSON.parse(localStorage.getItem('ssa_device_logins') || '[]').forEach(function(item) {
+                    add(item && item.username);
+                });
+                JSON.parse(localStorage.getItem('ssa_pc_logins') || '[]').forEach(function(item) {
+                    add(item && item.username);
+                });
+                localStorage.removeItem('ssa_pc_logins');
+                localStorage.removeItem('saved_password');
+                localStorage.removeItem('ssa_id_passwords');
+                localStorage.setItem('ssa_device_logins', JSON.stringify(names.map(function(name) { return {username: name}; })));
+            } catch (err) {}
+            return names;
+        }
+        function rememberDeviceLogin(username) {
+            var name = String(username || '').trim();
+            if (!name) return;
+            var names = readDeviceLogins().filter(function(item) { return item.toLowerCase() !== name.toLowerCase(); });
+            names.unshift(name);
+            try { localStorage.setItem('ssa_device_logins', JSON.stringify(names.slice(0, 30).map(function(item) { return {username: item}; }))); } catch (err) {}
+        }
+        function forgetDeviceLogins() {
+            try {
+                localStorage.removeItem('ssa_device_logins');
+                localStorage.removeItem('ssa_pc_logins');
+                localStorage.removeItem('saved_password');
+                localStorage.removeItem('ssa_id_passwords');
+            } catch (err) {}
+            var list = document.getElementById('loginSavedList');
+            if (list) { list.className = ''; list.innerHTML = ''; }
+        }
+        function refreshLoginSavedList() {
+            var input = document.getElementById('usernameInput');
+            var list = document.getElementById('loginSavedList');
+            if (!input || !list) return;
+            var query = input.value.trim().toLowerCase();
+            if (!query) { list.className = ''; list.innerHTML = ''; return; }
+            var matches = readDeviceLogins().filter(function(name) {
+                return name.toLowerCase().indexOf(query) !== -1;
+            }).slice(0, 6);
+            if (!matches.length) { list.className = ''; list.innerHTML = ''; return; }
+            list.className = 'is-open';
+            list.innerHTML = matches.map(function(name) {
+                return '<button type="button"></button>';
+            }).join('');
+            list.querySelectorAll('button').forEach(function(button, index) {
+                button.textContent = matches[index];
+                button.onclick = function() {
+                    input.value = matches[index];
+                    list.className = '';
+                    list.innerHTML = '';
+                    var password = document.getElementById('passwordInput');
+                    if (password) { password.value = ''; password.type = 'password'; password.focus(); }
+                };
+            });
+        }
+        function toggleLoginPassword(e) {
+            if (e) e.preventDefault();
+            var input = document.getElementById('passwordInput');
+            var btn = document.getElementById('passwordEye');
+            if (!input) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            if (btn) btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        }
+        function loginCardProvider(provider, e) {
+            if (e) e.preventDefault();
+            var oauthUrl = new URL((window.location.origin || '') + '/auth/' + provider);
+            oauthUrl.searchParams.set('flow', 'login');
+            var returnTo = '';
+            try { returnTo = sessionStorage.getItem('auth_returnTo') || ''; } catch (err) {}
+            if (!returnTo) {
+                try { returnTo = new URLSearchParams(window.location.search).get('returnTo') || ''; } catch (err2) {}
+            }
+            if (returnTo) oauthUrl.searchParams.set('returnTo', returnTo);
+            window.location.href = oauthUrl.toString();
+        }
+
+        async function handleUsernamePasswordLogin(e) {
+            e.preventDefault();
+            const usernameField = document.getElementById('usernameInput');
+            const emailField = document.getElementById('emailInput');
+            const username = usernameField ? usernameField.value.trim() : '';
+            const email = emailField ? emailField.value.trim() : '';
+            const identifier = username || email;
+            const password = document.getElementById('passwordInput').value;
+
+            if (!identifier || !password) {
+                showError('Please enter your email or phone number, plus your password');
+                return;
+            }
+
+            // Always remember for easy login after logout
+            storeCredentials(username || identifier, password, email);
+
+            // Auto-detect if input is SAS ID (numeric) or WhatsApp number (starts with +)
+            // The backend will handle the lookup
+
+            showLoading();
+
+            try {
+                console.log('[DEBUG] handleUsernamePasswordLogin: Calling loginWithUsernamePassword');
+                const result = await loginWithUsernamePassword(identifier, password);
+                // Login responses may contain bearer credentials; do not log them.
+
+                if (result.success) {
+                    console.log('[DEBUG] handleUsernamePasswordLogin: Login successful, storing session');
+                    storeSession(result.session || result.session_token);
+                    rememberDeviceLogin(identifier);
+                    goBackToReturnUrl();
+                } else {
+                    console.error('[DEBUG] handleUsernamePasswordLogin: Login failed:', result.error);
+                    showSection('loginChoices');
+                    showError(result.error || 'Login failed. Please check your credentials.');
+                }
+            } catch (error) {
+                console.error('[DEBUG] handleUsernamePasswordLogin: Exception caught:', error);
+                console.error('[DEBUG] handleUsernamePasswordLogin: Stack trace:', error.stack);
+                showSection('loginChoices');
+                showError(error.message && error.message.indexOf('HTTP') === -1 ? error.message : 'Login failed. Please try again.');
+            }
+        }
+
+        // Registration functions
+        async function handleProfileSearch(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim();
+
+            if (!query) {
+                showError('Please enter a SAS ID or Name & Surname');
+                return;
+            }
+
+            console.log('[DEBUG] handleProfileSearch: Starting search with query:', query);
+            showLoading();
+            hideError();
+
+            try {
+                const results = await searchProfiles(query);
+                console.log('[DEBUG] handleProfileSearch: Search results:', results);
+                console.log('[DEBUG] handleProfileSearch: Results length:', results ? results.length : 0);
+                console.log('[DEBUG] handleProfileSearch: First result:', results && results.length > 0 ? results[0] : 'none');
+
+                // Hide loading before showing results
+                const loadingSection = document.getElementById('loadingState');
+                if (loadingSection) {
+                    loadingSection.classList.remove('active');
+                }
+
+                if (!results || results.length === 0) {
+                    console.log('[DEBUG] handleProfileSearch: No results, showing error');
+                    showError('No profiles found. Please try again or create a new account.');
+                    showRegistrationForm();
+                } else if (results.length === 1) {
+                    currentProfile = results[0];
+                    console.log('[DEBUG] handleProfileSearch: Single result found, displaying confirmation');
+                    console.log('[DEBUG] handleProfileSearch: Profile data:', JSON.stringify(currentProfile, null, 2));
+                    displayProfileConfirmation(currentProfile);
+                } else {
+                    console.log('[DEBUG] handleProfileSearch: Multiple results found, displaying list');
+                    displayProfileResults(results);
+                }
+            } catch (error) {
+                console.error('[DEBUG] handleProfileSearch: Search failed:', error);
+                console.error('[DEBUG] handleProfileSearch: Error details:', error.message, error.stack);
+                
+                // Hide loading on error
+                const loadingSection = document.getElementById('loadingState');
+                if (loadingSection) {
+                    loadingSection.classList.remove('active');
+                }
+                
+                showError('Search failed. Please try again.');
+                showRegistrationForm();
+            }
+        }
+
+        function displayProfileConfirmation(profile) {
+            console.log('[DEBUG] displayProfileConfirmation: Called with profile:', profile);
+            currentProfile = profile;
+            
+            // Check if profile already has a login account
+            if (profile.has_existing_login) {
+                console.log('[DEBUG] displayProfileConfirmation: Profile has existing login, showing message');
+                displayExistingAccountMessage(profile);
+                return;
+            }
+            
+            console.log('[DEBUG] displayProfileConfirmation: Profile does not have existing login, showing confirmation');
+            const detailsDiv = document.getElementById('profileDetails');
+            
+            // Get name - handle both API formats
+            const fullName = profile.full_name || 
+                           (profile.first_name && profile.last_name ? `${profile.first_name} ${profile.last_name}` : '') ||
+                           (profile.firstName && profile.surname ? `${profile.firstName} ${profile.surname}` : '') ||
+                           'Name not available';
+            
+            // Get SAS ID - handle both formats
+            const sasId = profile.sas_id || profile.sasId || 'N/A';
+            
+            // Format age - show "15/15" when only year of birth available
+            let ageDisplay = '';
+            if (profile.age !== undefined && profile.age !== null) {
+                if (profile.year_of_birth && !profile.date_of_birth) {
+                    // Only year of birth - show as "15/15" format
+                    const currentYear = new Date().getFullYear();
+                    const age = currentYear - profile.year_of_birth;
+                    ageDisplay = `${age}/${age + 1}`;
+                } else {
+                    // Exact age available
+                    ageDisplay = String(profile.age);
+                }
+            } else if (profile.year_of_birth) {
+                // Calculate from year of birth
+                const currentYear = new Date().getFullYear();
+                const age = currentYear - profile.year_of_birth;
+                ageDisplay = `${age}/${age + 1}`;
+            }
+            
+            // Format classes - show all classes in compact format (smaller, one line, first 3 words of regatta)
+            let classesHtml = '';
+            if (profile.classes && Array.isArray(profile.classes) && profile.classes.length > 0) {
+                classesHtml = '<div class="classes-list"><strong>Classes:</strong>';
+                profile.classes.forEach(cls => {
+                    const className = cls.class_name || cls.class || '';
+                    const count = cls.count || 0;
+                    const lastDate = cls.last_date ? new Date(cls.last_date).toLocaleDateString('en-GB') : '';
+                    
+                    // Truncate regatta name to first 3 words only
+                    let regattaName = cls.last_event || '';
+                    if (regattaName) {
+                        const words = regattaName.trim().split(/\s+/).filter(w => w.length > 0);
+                        if (words.length > 3) {
+                            regattaName = words.slice(0, 3).join(' ');
+                        }
+                    }
+                    
+                    // Compact one-line format with smaller font
+                    classesHtml += `
+                        <div class="class-item" style="font-size: 0.7rem; line-height: 1.2; padding: 0.25rem 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            <strong>${className}</strong>${count > 0 ? ` (X${count})` : ''}${lastDate ? ` - Last: ${lastDate}` : ''}${regattaName ? ` - ${regattaName}` : ''}
+                        </div>
+                    `;
+                });
+                classesHtml += '</div>';
+            } else {
+                classesHtml = '<div class="classes-list"><strong>Classes:</strong> N/A</div>';
+            }
+            
+            // Display format matching the image (light purple box with detailed classes)
+            detailsDiv.innerHTML = `
+                <div style="padding: 1rem; background: #f0e6ff; border: 2px solid #6B2C91; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="color: #6B2C91; font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem;">${fullName}</div>
+                    <div style="margin: 0.25rem 0;"><strong>SAS ID:</strong> ${sasId}</div>
+                    ${ageDisplay ? `<div style="margin: 0.25rem 0;"><strong>Age:</strong> ${ageDisplay}</div>` : ''}
+                    ${classesHtml}
+                </div>
+            `;
+            console.log('[DEBUG] displayProfileConfirmation: Profile HTML set, showing confirm section');
+            showConfirmProfile();
+        }
+        
+        function displayExistingAccountMessage(profile) {
+            console.log('[DEBUG] displayExistingAccountMessage: Called with profile:', profile);
+            const detailsDiv = document.getElementById('profileDetails');
+            if (!detailsDiv) {
+                console.error('[DEBUG] displayExistingAccountMessage: profileDetails div not found!');
+                return;
+            }
+            
+            const fullName = profile.full_name || 
+                           (profile.first_name && profile.last_name ? `${profile.first_name} ${profile.last_name}` : '') ||
+                           'Name not available';
+            const sasId = profile.sas_id || profile.sasId || 'N/A';
+            
+            detailsDiv.innerHTML = `
+                <div style="padding: 1.5rem; background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; margin-bottom: 1rem; text-align: center;">
+                    <h3 style="margin: 0 0 1rem 0; color: #856404;">You seem to have a profile already</h3>
+                    <p style="margin: 0.5rem 0; color: #856404;"><strong>${fullName}</strong></p>
+                    <p style="margin: 0.5rem 0; color: #856404;">SAS ID: ${sasId}</p>
+                    <p style="margin: 1rem 0 0 0; color: #856404;">Is this you?</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                        <button class="btn-login btn-primary" onclick="redirectToLogin()" style="padding: 0.75rem 2rem;">Yes</button>
+                        <button class="btn-login btn-back" onclick="showRegistrationForm()" style="padding: 0.75rem 2rem;">No</button>
+                    </div>
+                </div>
+            `;
+            console.log('[DEBUG] displayExistingAccountMessage: HTML set, showing confirm section');
+            showConfirmProfile();
+        }
+        
+        function redirectToLogin() {
+            window.location.href = (window.location.origin || '') + '/login.html';
+        }
+
+        function displayProfileResults(results) {
+            console.log('[DEBUG] displayProfileResults: Called with', results.length, 'results');
+            
+            // Hide loading
+            const loadingSection = document.getElementById('loadingState');
+            if (loadingSection) {
+                loadingSection.classList.remove('active');
+            }
+            
+            // Show registration form section (which contains searchResults)
+            showRegistrationForm();
+            
+            const resultsDiv = document.getElementById('searchResults');
+            if (!resultsDiv) {
+                console.error('[DEBUG] displayProfileResults: searchResults div not found!');
+                return;
+            }
+            
+            resultsDiv.innerHTML = '<h3>Select your profile:</h3>';
+            
+            results.forEach((profile, index) => {
+                console.log(`[DEBUG] displayProfileResults: Processing result ${index}:`, profile);
+                
+                // Get name - handle both API formats
+                const fullName = profile.full_name || 
+                               (profile.first_name && profile.last_name ? `${profile.first_name} ${profile.last_name}` : '') ||
+                               (profile.firstName && profile.surname ? `${profile.firstName} ${profile.surname}` : '') ||
+                               'Name not available';
+                
+                // Get SAS ID
+                const sasId = profile.sas_id || profile.sasId || 'N/A';
+                
+                // Format classes - show all classes
+                let classesDisplay = 'N/A';
+                if (profile.classes && Array.isArray(profile.classes) && profile.classes.length > 0) {
+                    const classNames = profile.classes.map(cls => {
+                        const className = cls.class_name || cls.class || '';
+                        const count = cls.count || 0;
+                        return count > 0 ? `${className} (${count})` : className;
+                    }).filter(Boolean);
+                    classesDisplay = classNames.length > 0 ? classNames.join(', ') : 'N/A';
+                } else if (profile.class) {
+                    classesDisplay = profile.class;
+                }
+                
+                const div = document.createElement('div');
+                div.style.cssText = 'padding: 1rem; margin: 0.5rem 0; background: #f5f5f5; border-radius: 8px; cursor: pointer;';
+                div.innerHTML = `
+                    <p><strong>${fullName}</strong></p>
+                    <p>SAS ID: ${sasId}</p>
+                    <p>Class: ${classesDisplay}</p>
+                `;
+                div.onclick = () => {
+                    console.log('[DEBUG] displayProfileResults: Profile clicked:', profile);
+                    displayProfileConfirmation(profile);
+                };
+                resultsDiv.appendChild(div);
+            });
+            
+            console.log('[DEBUG] displayProfileResults: Finished displaying', results.length, 'results');
+        }
+
+        function handleThisIsMe() {
+            // This function is kept for backward compatibility but now uses handleProfileConfirm
+            handleProfileConfirm('me', currentProfile?.sas_id || '');
+        }
+
+        function handleProfileConfirm(relationship, sasId) {
+            console.log('[DEBUG] handleProfileConfirm: Called with', { relationship, sasId });
+            
+            if (!currentProfile && sasId) {
+                // If we have sasId but no currentProfile, try to use it
+                currentProfile = { sas_id: sasId };
+            }
+            
+            if (!currentProfile) {
+                showError('No profile selected. Please try again.');
+                return;
+            }
+            
+            // Set relationship
+            registrationRelationship = relationship === 'me' ? 'self' : relationship;
+            
+            // If "This is me", skip relationship form and go straight to registration data
+            if (relationship === 'me') {
+                console.log('[DEBUG] handleProfileConfirm: This is me - showing registration data form');
+                showRegistrationDataForm();
+            } else {
+                // For child/family member, show relationship form first
+                console.log('[DEBUG] handleProfileConfirm: Child/family - showing relationship form');
+                showRelationshipForm();
+            }
+        }
+
+        function showRegistrationDataForm() {
+            console.log('[DEBUG] showRegistrationDataForm: Showing registration data form');
+            showSection('registrationDataForm');
+            
+            // Reset form
+            const form = document.getElementById('regDataForm');
+            if (form) {
+                form.reset();
+            }
+            
+            // Reset submit button state
+            const submitBtn = document.getElementById('regSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+            }
+            
+            // Clear any validation messages
+            const matchDiv = document.getElementById('reg-password-match');
+            if (matchDiv) {
+                matchDiv.style.display = 'none';
+            }
+            
+            // Clear email error message
+            const emailErrorDiv = document.getElementById('reg-email-error');
+            if (emailErrorDiv) {
+                emailErrorDiv.style.display = 'none';
+            }
+            
+            // Reset email field border
+            const emailInput = document.getElementById('regEmail');
+            if (emailInput) {
+                emailInput.style.borderColor = '#ddd';
+            }
+            
+            // Reset password rule colors
+            const rules = ['reg-rule-length', 'reg-rule-capital', 'reg-rule-special', 'reg-rule-number'];
+            rules.forEach(ruleId => {
+                const rule = document.getElementById(ruleId);
+                if (rule) {
+                    rule.style.color = '#999';
+                }
+            });
+            
+            // Trigger initial validation check after a short delay to ensure DOM is ready
+            setTimeout(() => {
+                updateRegistrationSubmitButton();
+            }, 100);
+        }
+
+        function handleRelationshipSubmit(e) {
+            e.preventDefault();
+            const relationship = document.getElementById('relationshipSelect').value;
+            const consent = document.getElementById('consentCheckbox').checked;
+
+            if (!consent) {
+                showError('You must provide consent to manage this profile');
+                return;
+            }
+
+            registrationRelationship = relationship;
+            console.log('[DEBUG] handleRelationshipSubmit: Setting relationship to', relationship, ', showing registration form');
+            showRegistrationDataForm();
+        }
+
+        function validateRegistrationEmail() {
+            const email = document.getElementById('regEmail')?.value || '';
+            const errorDiv = document.getElementById('reg-email-error');
+            const emailInput = document.getElementById('regEmail');
+            
+            // Check if email is valid
+            const isValid = isValidEmail(email);
+            
+            if (errorDiv) {
+                if (email.length > 0 && !isValid) {
+                    errorDiv.style.display = 'block';
+                    if (emailInput) {
+                        emailInput.style.borderColor = '#dc3545';
+                    }
+                } else {
+                    errorDiv.style.display = 'none';
+                    if (emailInput) {
+                        emailInput.style.borderColor = isValid && email.length > 0 ? '#28a745' : '#ddd';
+                    }
+                }
+            }
+            
+            updateRegistrationSubmitButton();
+        }
+        
+        function isValidEmail(email) {
+            if (!email || email.length === 0) {
+                return false;
+            }
+            
+            // Cannot be numbers only
+            if (/^\d+$/.test(email)) {
+                return false;
+            }
+            
+            // Must contain @
+            if (!email.includes('@')) {
+                return false;
+            }
+            
+            // Must contain at least one .
+            if (!email.includes('.')) {
+                return false;
+            }
+            
+            // @ must not be at start or end
+            const atIndex = email.indexOf('@');
+            if (atIndex === 0 || atIndex === email.length - 1) {
+                return false;
+            }
+            
+            // . must come after @
+            const dotIndex = email.lastIndexOf('.');
+            if (dotIndex <= atIndex) {
+                return false;
+            }
+            
+            // Must have characters before @
+            if (email.substring(0, atIndex).trim().length === 0) {
+                return false;
+            }
+            
+            // Must have characters between @ and .
+            if (email.substring(atIndex + 1, dotIndex).trim().length === 0) {
+                return false;
+            }
+            
+            // Must have characters after last .
+            if (email.substring(dotIndex + 1).trim().length === 0) {
+                return false;
+            }
+            
+            // Basic email regex pattern
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                return false;
+            }
+            
+            return true;
+        }
+        
+        function validateRegistrationPassword() {
+            const password = document.getElementById('regPassword')?.value || '';
+            const rules = {
+                length: password.length >= 7,
+                capital: /[A-Z]/.test(password),
+                special: /[#@!$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password),
+                number: /[0-9]/.test(password)
+            };
+            
+            const ruleLength = document.getElementById('reg-rule-length');
+            const ruleCapital = document.getElementById('reg-rule-capital');
+            const ruleSpecial = document.getElementById('reg-rule-special');
+            const ruleNumber = document.getElementById('reg-rule-number');
+            
+            if (ruleLength) ruleLength.style.color = rules.length ? '#28a745' : '#999';
+            if (ruleCapital) ruleCapital.style.color = rules.capital ? '#28a745' : '#999';
+            if (ruleSpecial) ruleSpecial.style.color = rules.special ? '#28a745' : '#999';
+            if (ruleNumber) ruleNumber.style.color = rules.number ? '#28a745' : '#999';
+            
+            checkRegistrationPasswordMatch();
+            updateRegistrationSubmitButton();
+        }
+        
+        function checkRegistrationPasswordMatch() {
+            const password = document.getElementById('regPassword')?.value || '';
+            const confirm = document.getElementById('regPasswordConfirm')?.value || '';
+            const matchDiv = document.getElementById('reg-password-match');
+            
+            if (!matchDiv) return;
+            
+            if (confirm.length === 0) {
+                matchDiv.style.display = 'none';
+                return;
+            }
+            
+            matchDiv.style.display = 'block';
+            if (password === confirm) {
+                matchDiv.textContent = '✓ Passwords match';
+                matchDiv.style.color = '#28a745';
+            } else {
+                matchDiv.textContent = '✗ Passwords do not match';
+                matchDiv.style.color = '#dc3545';
+            }
+            
+            updateRegistrationSubmitButton();
+        }
+        
+        function formatRegistrationWhatsApp(input) {
+            // Remove all non-digits
+            let value = input.value.replace(/\D/g, '');
+            
+            // Limit to 10 digits
+            if (value.length > 10) {
+                value = value.substring(0, 10);
+            }
+            
+            // Format as 082 123 4567
+            if (value.length >= 3) {
+                value = value.substring(0, 3) + ' ' + value.substring(3);
+            }
+            if (value.length >= 7) {
+                value = value.substring(0, 7) + ' ' + value.substring(7);
+            }
+            
+            input.value = value;
+            updateRegistrationSubmitButton();
+        }
+        
+        function updateRegistrationSubmitButton() {
+            const password = document.getElementById('regPassword')?.value || '';
+            const confirm = document.getElementById('regPasswordConfirm')?.value || '';
+            const whatsapp = document.getElementById('regWhatsApp')?.value || '';
+            const email = document.getElementById('regEmail')?.value || '';
+            
+            console.log('[DEBUG] updateRegistrationSubmitButton: Current values:', {
+                passwordLength: password.length,
+                confirmLength: confirm.length,
+                whatsapp: whatsapp,
+                email: email
+            });
+            
+            const passwordValid = password.length >= 7 &&
+                                 /[A-Z]/.test(password) &&
+                                 /[#@!$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password) &&
+                                 /[0-9]/.test(password) &&
+                                 password === confirm;
+            
+            const whatsappDigits = whatsapp.replace(/\D/g, '');
+            const whatsappValid = whatsappDigits.length === 0 || (whatsappDigits.length === 10 && whatsappDigits.charAt(0) === '0');
+            const emailValid = isValidEmail(email);
+            const waErr = document.getElementById('reg-whatsapp-error');
+            if (waErr) waErr.style.display = whatsappValid ? 'none' : 'block';
+            
+            const allValid = passwordValid && whatsappValid && emailValid;
+            
+            console.log('[DEBUG] updateRegistrationSubmitButton: Validation results:', {
+                passwordValid,
+                whatsappValid,
+                emailValid,
+                allValid: allValid
+            });
+            
+            const submitBtn = document.getElementById('regSubmitBtn');
+            if (submitBtn) {
+                const wasDisabled = submitBtn.disabled;
+                submitBtn.disabled = !allValid;
+                console.log('[DEBUG] updateRegistrationSubmitButton: Button state changed from', wasDisabled, 'to', submitBtn.disabled, '(disabled=' + submitBtn.disabled + ', allValid=' + allValid + ')');
+            } else {
+                console.error('[DEBUG] updateRegistrationSubmitButton: Submit button not found!');
+            }
+        }
+        
+        async function handleRegistrationData(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            console.log('[DEBUG] handleRegistrationData: Called');
+            
+            // Double-check button state
+            const submitBtn = document.getElementById('regSubmitBtn');
+            if (submitBtn && submitBtn.disabled) {
+                console.warn('[DEBUG] handleRegistrationData: Button is disabled, preventing submission');
+                showError('Please complete all required fields correctly');
+                return;
+            }
+            
+            if (!currentProfile) {
+                showError('No profile selected. Please try again.');
+                return;
+            }
+            
+            const email = document.getElementById('regEmail')?.value || '';
+            const password = document.getElementById('regPassword')?.value || '';
+            const whatsapp = document.getElementById('regWhatsApp')?.value || '';
+            const whatsappDigits = whatsapp.replace(/\D/g, '');
+            
+            console.log('[DEBUG] handleRegistrationData: Form values:', {
+                email,
+                passwordLength: password.length,
+                whatsapp,
+                whatsappDigits,
+                sasId: currentProfile.sas_id,
+                relationship: registrationRelationship || 'self'
+            });
+            
+            // Validate
+            if (password.length < 7 || !/[A-Z]/.test(password) || !/[#@!$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password) || !/[0-9]/.test(password)) {
+                showError('Password does not meet requirements');
+                return;
+            }
+            
+            if (whatsappDigits && (whatsappDigits.length !== 10 || whatsappDigits.charAt(0) !== '0')) {
+                showError('Enter a 10-digit WhatsApp number starting with 0, or leave it blank');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            if (!currentProfile.sas_id) {
+                showError('No SAS ID selected. Please try again.');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const API_BASE = window.location.origin;
+                console.log('[DEBUG] handleRegistrationData: Calling API:', `${API_BASE}/api/register-account`);
+                const response = await fetch(`${API_BASE}/api/register-account`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sas_id: currentProfile.sas_id,
+                        relationship: registrationRelationship || 'self',
+                        email: email,
+                        password: password,
+                        whatsapp: whatsappDigits
+                    })
+                });
+                
+                console.log('[DEBUG] handleRegistrationData: Response status:', response.status);
+                const data = await response.json();
+                console.log('[DEBUG] handleRegistrationData: Response data:', data);
+                
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+                
+                if (data.success) {
+                    // Store session and redirect
+                    if (data.session_token) {
+                        storeSession(data.session_token);
+                    }
+                    showSuccess();
+                } else {
+                    showError('Registration failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('[DEBUG] handleRegistrationData: Error:', error);
+                showError('Failed to complete registration. Please try again.');
+            }
+        }
+
+        function handleEmailVerification() {
+            showSection('recoverySection');
+        }
+
+        // Make functions globally accessible
+        window.handleProfileConfirm = handleProfileConfirm;
+        window.showRegistrationDataForm = showRegistrationDataForm;
+        window.validateRegistrationEmail = validateRegistrationEmail;
+        window.isValidEmail = isValidEmail;
+        window.validateRegistrationPassword = validateRegistrationPassword;
+        window.checkRegistrationPasswordMatch = checkRegistrationPasswordMatch;
+        window.formatRegistrationWhatsApp = formatRegistrationWhatsApp;
+        window.updateRegistrationSubmitButton = updateRegistrationSubmitButton;
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-10-19",
+  "title": "Weekly Roundup",
+  "edition_date": "2026-10-19",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2026-10-19",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "17–18 October 2026",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2026-10-19",
+      "event_id": "sailing-2026-10-19",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2026-10-17-pyc-kzn-mirror-regionals-hero.jpg",
+        "source_url": "https://www.citizen.co.za/north-coast-courier/sports-news/local-sports/2026/10/20/young-ballito-sailors-claim-silver-at-provincial-mirror-championship/",
+        "caption": "Gust and Kai Funke, runners-up in the KZN Mirror Regionals at Point Yacht Club.",
+        "credit": "Photograph: North Coast Courier",
+        "verification": "reviewed_source_and_pixels",
+        "event_id": "2026-10-17-pyc-kzn-mirror-regionals"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mark Flack and Ila Gebuza won the KZN Mirror Regionals at PYC. RCYC Sailing Academy A won the SA Sailing WC Team Sailing Event at MAC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2026 DF 95 Global Championship."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-17-pyc-kzn-mirror-regionals",
+        "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2026 DF 95 Global Championship"
+      ],
+      "weekend": [
+        "2026-10-17",
+        "2026-10-18"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2026-10-17-pyc-kzn-mirror-regionals",
+          "name": "KZN Mirror Regionals",
+          "class_name": "Mirror",
+          "venue": "PYC",
+          "short_venue": "PYC",
+          "club": "PYC",
+          "start": "2026-10-17",
+          "end": "2026-10-18",
+          "winner": "Mark Flack and Ila Gebuza",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 8,
+          "mixed_class": false,
+          "fleet_winners": [
+            {
+              "fleet": "Mirror",
+              "winner": "Mark Flack and Ila Gebuza"
+            }
+          ]
+        },
+        {
+          "id": "2026-10-17-mac-tsl-wc-team-sailing",
+          "name": "SA Sailing WC Team Sailing Event",
+          "class_name": "TSL",
+          "venue": "MAC",
+          "short_venue": "MAC",
+          "club": "MAC",
+          "start": "2026-10-17",
+          "end": "2026-10-18",
+          "winner": "RCYC Sailing Academy A",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "races": 15,
+          "sweep": false,
+          "angle": "win",
+          "entries": 6,
+          "mixed_class": false,
+          "fleet_winners": [
+            {
+              "fleet": "TSL",
+              "winner": "RCYC Sailing Academy A"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "KZN Mirror Regionals and SA Sailing WC Team Sailing Event"
+    },
+    {
+      "id": "2026-10-17-pyc-kzn-mirror-regionals",
+      "type": "regatta_report",
+      "headline": "KZN Mirror Regionals 2026 dominated by Mark Flack and Ila Gebuza at PYC",
+      "deck": "KZN Mirror Regionals @ PYC · 8 entries",
+      "event_title": "KZN Mirror Regionals",
+      "byline": "SailingSA",
+      "kicker": "MIRROR  ·  PYC",
+      "published_at": "2026-10-19",
+      "event_id": "2026-10-17-pyc-kzn-mirror-regionals",
+      "layout": "photo-led",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-10-17-pyc-kzn-mirror-regionals-hero.jpg",
+        "source_url": "https://www.citizen.co.za/north-coast-courier/sports-news/local-sports/2026/10/20/young-ballito-sailors-claim-silver-at-provincial-mirror-championship/",
+        "caption": "Gust and Kai Funke, runners-up in the KZN Mirror Regionals at Point Yacht Club.",
+        "credit": "Photograph: North Coast Courier",
+        "verification": "reviewed_source_and_pixels"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2026-10-17-pyc-kzn-mirror-regionals-hero.jpg",
+          "alt": "Gust and Kai Funke, runners-up in the KZN Mirror Regionals at Point Yacht Club",
+          "caption": "Gust and Kai Funke, runners-up in the KZN Mirror Regionals at Point Yacht Club.",
+          "credit": "Photograph: North Coast Courier",
+          "source_url": "https://www.citizen.co.za/north-coast-courier/sports-news/local-sports/2026/10/20/young-ballito-sailors-claim-silver-at-provincial-mirror-championship/",
+          "rights_status": "source_attributed",
+          "content_hash": "70aa919c54e8ecfa652fe0053aed1f25809ccb72dc9641c7d7c68864b11cc58a",
+          "event_verified": true,
+          "verified_event_id": "2026-10-17-pyc-kzn-mirror-regionals",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mark Flack and Ila Gebuza dominated the KZN Mirror Regionals at PYC over 17–18 October, scoring 9 nett points across 8 races in a 8-boat Mirror fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gust Funke and Kai Funke finished second on 17 nett points, 8 points behind. Jerome Vermaak and John-Alan Harding finished third on 26 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gust and Kai Funke placed second for Point Yacht Club. The North Coast Courier reported that the brothers finished in the top three in each of their seven counting races, describing stronger conditions on Saturday and lighter winds on Sunday.",
+          "source_urls": [
+            "https://www.citizen.co.za/north-coast-courier/sports-news/local-sports/2026/10/20/young-ballito-sailors-claim-silver-at-provincial-mirror-championship/"
+          ]
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-17-pyc-kzn-mirror-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Mark Flack",
+              "Ila Gebuza",
+              "HMYC",
+              "60522",
+              "9"
+            ],
+            [
+              "2nd",
+              "Gust Funke",
+              "Kai Funke",
+              "PYC",
+              "70207",
+              "17"
+            ],
+            [
+              "3rd",
+              "Jerome Vermaak",
+              "John-Alan Harding",
+              "PYC",
+              "50637",
+              "26"
+            ]
+          ],
+          "as_of": "2026-10-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-17-pyc-kzn-mirror-regionals",
+        "https://www.citizen.co.za/north-coast-courier/sports-news/local-sports/2026/10/20/young-ballito-sailors-claim-silver-at-provincial-mirror-championship/"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-10-17-pyc-kzn-mirror-regionals",
+          "title": "KZN Mirror Regionals",
+          "text": ""
+        }
+      ],
+      "review_status": "rewritten",
+      "third_party": true,
+      "needs_external": false,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "Mirror",
+      "start_date": "2026-10-17",
+      "end_date": "2026-10-18",
+      "week_fact": {
+        "id": "2026-10-17-pyc-kzn-mirror-regionals",
+        "name": "KZN Mirror Regionals",
+        "class_name": "Mirror",
+        "venue": "PYC",
+        "short_venue": "PYC",
+        "club": "PYC",
+        "start": "2026-10-17",
+        "end": "2026-10-18",
+        "winner": "Mark Flack and Ila Gebuza",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 8,
+        "mixed_class": false,
+        "fleet_winners": [
+          {
+            "fleet": "Mirror",
+            "winner": "Mark Flack and Ila Gebuza"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-10-17-mac-tsl-wc-team-sailing",
+      "type": "regatta_report",
+      "headline": "SA Sailing WC Team Sailing Event 2026 won by RCYC Sailing Academy A at MAC",
+      "deck": "SA Sailing WC Team Sailing Event @ MAC · 6 entries",
+      "event_title": "SA Sailing WC Team Sailing Event",
+      "byline": "SailingSA",
+      "kicker": "TSL  ·  MAC",
+      "published_at": "2026-10-19",
+      "event_id": "2026-10-17-mac-tsl-wc-team-sailing",
+      "layout": "split",
+      "entries": 6,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-10-17-mac-tsl-wc-team-sailing-hero.jpg",
+        "source_url": "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing",
+        "caption": "WC team sailing at Milnerton Aquatic Club, 17 October 2026.",
+        "credit": "SailingSA event video still",
+        "verification": "reviewed_source_and_pixels"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2026-10-17-mac-tsl-wc-team-sailing-hero.jpg",
+          "alt": "WC team sailing at Milnerton Aquatic Club, 17 October 2026",
+          "caption": "WC team sailing at Milnerton Aquatic Club, 17 October 2026.",
+          "credit": "SailingSA event video still",
+          "source_url": "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing",
+          "rights_status": "source_attributed",
+          "content_hash": "c42f5ad2faba2f132f7d2f254ba8e2432b5e13c7728bf706e56c7d1c621b9e11",
+          "event_verified": true,
+          "verified_event_id": "2026-10-17-mac-tsl-wc-team-sailing",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "RCYC Sailing Academy A won the SA Sailing WC Team Sailing Event at MAC over 17–18 October, scoring 5 race wins in a 6-team TSL field."
+        },
+        {
+          "type": "paragraph",
+          "text": "RCYC Sailing Academy B finished second. Eden District finished third."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing",
+          "columns": [
+            "Rank",
+            "Team",
+            "Wins",
+            "Total"
+          ],
+          "rows": [
+            [
+              "1st",
+              "RCYC Sailing Academy A",
+              "5",
+              "34"
+            ],
+            [
+              "2nd",
+              "RCYC Sailing Academy B",
+              "3",
+              "50"
+            ],
+            [
+              "3rd",
+              "Eden District",
+              "3",
+              "50"
+            ]
+          ],
+          "as_of": "2026-10-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-10-17-mac-tsl-wc-team-sailing",
+          "title": "SA Sailing WC Team Sailing Event",
+          "text": ""
+        }
+      ],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "MAC",
+      "class_name": "TSL",
+      "start_date": "2026-10-17",
+      "end_date": "2026-10-18",
+      "week_fact": {
+        "id": "2026-10-17-mac-tsl-wc-team-sailing",
+        "name": "SA Sailing WC Team Sailing Event",
+        "class_name": "TSL",
+        "venue": "MAC",
+        "short_venue": "MAC",
+        "club": "MAC",
+        "start": "2026-10-17",
+        "end": "2026-10-18",
+        "winner": "RCYC Sailing Academy A",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "races": 15,
+        "sweep": false,
+        "angle": "win",
+        "entries": 6,
+        "mixed_class": false,
+        "fleet_winners": [
+          {
+            "fleet": "TSL",
+            "winner": "RCYC Sailing Academy A"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2026 DF 95 Global Championship"
+  ],
+  "needs_external": [
+    "2026-10-17-mac-tsl-wc-team-sailing"
+  ],
+  "enrichment": {
+    "2026-10-17-pyc-kzn-mirror-regionals": "degraded",
+    "2026-10-17-mac-tsl-wc-team-sailing": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "updated_at": "2026-10-23T14:47:54.973694+00:00"
+}

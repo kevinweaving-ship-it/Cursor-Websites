@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-10-21",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-10-21",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-10-21",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "19–20 October 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-10-21",
+      "event_id": "sailing-2024-10-21",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dirk Manten, Tammy Van Niekerk and Nicolaas Kroucamp won the Formula One Nationals at Deneysville Aquatic. Roy Gardener won the DF95 WC Regionals at Cape Radio. Norrie Taylor won the IOM Nationals at Witbank Yacht and Aquatic, while Dale Kushner and Antonio Matthews led the Offshore fleet in the provisional Canyon Cup standings at Royal Cape."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2024 Formula One Nationals, ORC DH Nationals and GP 6 - 6 HR Endurance Race."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-20-canyon-cup",
+        "https://sailingsa.co.za/regatta/2024-10-20-formula-one-nationals",
+        "https://sailingsa.co.za/regatta/2024-10-20-df95-wc-regionals",
+        "https://sailingsa.co.za/regatta/2024-10-20-iom-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2024 Formula One Nationals",
+        "ORC DH Nationals",
+        "GP 6 - 6 HR Endurance Race"
+      ],
+      "weekend": [
+        "2024-10-19",
+        "2024-10-20"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-10-20-canyon-cup",
+          "name": "Canyon Cup",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-10-19",
+          "end": "2024-10-20",
+          "winner": "Dale Kushner and Antonio Matthews",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "Fomo-Kia Paarl",
+          "second_boat": "TinTin",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 36,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Offshore",
+              "entries": 36,
+              "winner": "Dale Kushner and Antonio Matthews"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-20-formula-one-nationals",
+          "name": "Formula One Nationals",
+          "class_name": "Formula 1",
+          "venue": "Deneysville Aquatic Club",
+          "short_venue": "Deneysville Aquatic",
+          "club": "DAC",
+          "start": "2024-10-19",
+          "end": "2024-10-20",
+          "winner": "Dirk Manten, Tammy Van Niekerk and Nicolaas Kroucamp",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "5",
+          "second_nett": "12",
+          "winner_boat": "FAAFO",
+          "second_boat": "Finesse",
+          "races": 6,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 22,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Formula 1",
+              "entries": 22,
+              "winner": "Dirk Manten and Tammy Van Niekerk, Nicolaas Kroucamp"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-20-df95-wc-regionals",
+          "name": "DF95 WC Regionals",
+          "class_name": "DF95",
+          "venue": "Cape Radio Yacht Club",
+          "short_venue": "Cape Radio",
+          "club": "CRYC",
+          "start": "2024-10-18",
+          "end": "2024-10-20",
+          "winner": "Roy Gardener",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 19,
+          "winner_nett": "38",
+          "second_nett": "100",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 32,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 18,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "DF95",
+              "entries": 18,
+              "winner": "Roy Gardener"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-20-iom-nationals",
+          "name": "IOM Nationals",
+          "class_name": "IOM",
+          "venue": "Witbank Yacht and Aquatic Club",
+          "short_venue": "Witbank Yacht and Aquatic",
+          "club": "WYAC",
+          "start": "2024-10-18",
+          "end": "2024-10-20",
+          "winner": "Norrie Taylor",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 19,
+          "winner_nett": "48",
+          "second_nett": "64",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 34,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 14,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "IOM",
+              "entries": 14,
+              "winner": "Norrie Taylor"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Canyon Cup, Formula One Nationals, DF95 WC Regionals and IOM Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-21/sources/2024-10-20-canyon-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-20-canyon-cup",
+      "type": "regatta_report",
+      "headline": "Canyon Cup 2024: provisional fleet leaders at Royal Cape - RCYC",
+      "deck": "Canyon Cup @ Royal Cape Yacht Club",
+      "event_title": "Canyon Cup",
+      "byline": "SailingSA",
+      "kicker": "SUN FAST 3300 / JPK 1010 / J/99 / FARR 38 / MIURA / J-111 / SUN FAST 3200 / LAVRANOS 34 / FAST 42 / FIRST 44.7 / PACER 27 / SUN ODYSSEY 39I / VAN DE STADT 34 / CLASS 40 / AVANTI26 / HOLIDAY 23 / LAVRANOS 52 / OCEAN 31 / FIRST 375 / SIMONIS 35 / CAPE 31 / MAURITIUS 43 / SUN ODYSSEY 34.2  ·  RCYC",
+      "published_at": "2024-10-21",
+      "event_id": "2024-10-20-canyon-cup",
+      "layout": "photo-led",
+      "entries": 36,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Canyon Cup at Royal Cape Yacht Club brought together 36 entries across Offshore. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Offshore · 36 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dale Kushner and Antonio Matthews led the provisional standings on 1 nett points. Diana Hutton-Squire was second on 2 nett points. Rijk Kuttel was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-20-canyon-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dale Kushner",
+              "Antonio Matthews",
+              "",
+              "4750",
+              "1"
+            ],
+            [
+              "2nd",
+              "Diana Hutton-Squire",
+              "",
+              "",
+              "4564",
+              "2"
+            ],
+            [
+              "3rd",
+              "Rijk Kuttel",
+              "",
+              "",
+              "4809",
+              "3"
+            ]
+          ],
+          "as_of": "2024-10-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-20-canyon-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-20-canyon-cup",
+          "title": "Canyon Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-10-19",
+      "end_date": "2024-10-20",
+      "week_fact": {
+        "id": "2024-10-20-canyon-cup",
+        "name": "Canyon Cup",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-10-19",
+        "end": "2024-10-20",
+        "winner": "Dale Kushner and Antonio Matthews",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "Fomo-Kia Paarl",
+        "second_boat": "TinTin",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 36,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Offshore",
+            "entries": 36,
+            "winner": "Dale Kushner and Antonio Matthews"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-21/sources/2024-10-20-canyon-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-20-formula-one-nationals",
+      "type": "regatta_report",
+      "headline": "Formula One Nationals 2024 dominated by Dirk Manten, Tammy Van Niekerk and Nicolaas Kroucamp at Deneysville Aquatic - DAC",
+      "deck": "Formula One Nationals @ Deneysville Aquatic Club · 22 entries",
+      "event_title": "Formula One Nationals",
+      "byline": "SailingSA",
+      "kicker": "FORMULA 1  ·  DAC",
+      "published_at": "2024-10-21",
+      "event_id": "2024-10-20-formula-one-nationals",
+      "layout": "split",
+      "entries": 22,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dirk Manten, Tammy Van Niekerk and Nicolaas Kroucamp dominated the Formula One Nationals at Deneysville Aquatic Club over 19–20 October, scoring 5 nett points across 6 races in a 22-boat Formula 1 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jessica Rossouw, Neil Armstrong and Leon Rossouw finished second on 12 nett points, 7 points behind. Damian Muller, Aydin O'Hara and Kaynisa Mancoba finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-20-formula-one-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dirk Manten",
+              "Tammy Van Niekerk, Nicolaas Kroucamp",
+              "SPYC",
+              "939",
+              "5"
+            ],
+            [
+              "2nd",
+              "Jessica Rossouw",
+              "Neil Armstrong, Leon Rossouw",
+              "VCA",
+              "930",
+              "12"
+            ],
+            [
+              "3rd",
+              "Damian Muller",
+              "Aydin O'Hara, Kaynisa Mancoba",
+              "SYC",
+              "910",
+              "17"
+            ]
+          ],
+          "as_of": "2024-10-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-20-formula-one-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-20-formula-one-nationals",
+          "title": "Formula One Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "DAC",
+      "class_name": "Formula 1",
+      "start_date": "2024-10-19",
+      "end_date": "2024-10-20",
+      "week_fact": {
+        "id": "2024-10-20-formula-one-nationals",
+        "name": "Formula One Nationals",
+        "class_name": "Formula 1",
+        "venue": "Deneysville Aquatic Club",
+        "short_venue": "Deneysville Aquatic",
+        "club": "DAC",
+        "start": "2024-10-19",
+        "end": "2024-10-20",
+        "winner": "Dirk Manten, Tammy Van Niekerk and Nicolaas Kroucamp",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "5",
+        "second_nett": "12",
+        "winner_boat": "FAAFO",
+        "second_boat": "Finesse",
+        "races": 6,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 22,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Formula 1",
+            "entries": 22,
+            "winner": "Dirk Manten and Tammy Van Niekerk, Nicolaas Kroucamp"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-21/sources/2024-10-20-formula-one-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-20-df95-wc-regionals",
+      "type": "regatta_report",
+      "headline": "DF95 WC Regionals 2024 dominated by Roy Gardener at Cape Radio - CRYC",
+      "deck": "DF95 WC Regionals @ Cape Radio Yacht Club · 18 entries",
+      "event_title": "DF95 WC Regionals",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  CRYC",
+      "published_at": "2024-10-21",
+      "event_id": "2024-10-20-df95-wc-regionals",
+      "layout": "classic",
+      "entries": 18,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-10-20-df95-wc-regionals-hero.jpg",
+        "source_url": "https://www.df95racing.com/news-sailing-gallery",
+        "caption": "2024 WC Regionals.",
+        "credit": "Cape Radio Yachting",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-10-20-df95-wc-regionals-hero.jpg",
+          "alt": "2024 WC Regionals",
+          "caption": "2024 WC Regionals.",
+          "credit": "Cape Radio Yachting",
+          "source_url": "https://www.df95racing.com/news-sailing-gallery",
+          "rights_status": "source_attributed",
+          "content_hash": "a9dbcdf29adbf24add39bc0cc7d6c1460fbfd2964c09584efe527004e95473ef",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9269023633324138,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9269023633324138,
+            "visible_text": ""
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-10-20-df95-wc-regionals",
+          "source_identity_label": "2024 WC Regionals",
+          "source_class_namespace": "DF95",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener dominated the DF95 WC Regionals at Cape Radio Yacht Club over 18–20 October, scoring 38 nett points across 32 races in an 18-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Bosworth finished second on 100 nett points, 62 points behind. George Winter finished third on 126 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-20-df95-wc-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roy Gardener",
+              "",
+              "85",
+              "38"
+            ],
+            [
+              "2nd",
+              "Andrew Bosworth",
+              "",
+              "96",
+              "100"
+            ],
+            [
+              "3rd",
+              "George Winter",
+              "",
+              "61",
+              "126"
+            ]
+          ],
+          "as_of": "2024-10-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-20-df95-wc-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-20-df95-wc-regionals",
+          "title": "DF95 WC Regionals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "CRYC",
+      "class_name": "DF95",
+      "start_date": "2024-10-18",
+      "end_date": "2024-10-20",
+      "week_fact": {
+        "id": "2024-10-20-df95-wc-regionals",
+        "name": "DF95 WC Regionals",
+        "class_name": "DF95",
+        "venue": "Cape Radio Yacht Club",
+        "short_venue": "Cape Radio",
+        "club": "CRYC",
+        "start": "2024-10-18",
+        "end": "2024-10-20",
+        "winner": "Roy Gardener",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 19,
+        "winner_nett": "38",
+        "second_nett": "100",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 32,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 18,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "DF95",
+            "entries": 18,
+            "winner": "Roy Gardener"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2024-10-20-iom-nationals",
+      "type": "regatta_report",
+      "headline": "IOM Nationals 2024 dominated by Norrie Taylor at Witbank Yacht and Aquatic - WYAC",
+      "deck": "IOM Nationals @ Witbank Yacht and Aquatic Club · 14 entries",
+      "event_title": "IOM Nationals",
+      "byline": "SailingSA",
+      "kicker": "IOM  ·  WYAC",
+      "published_at": "2024-10-21",
+      "event_id": "2024-10-20-iom-nationals",
+      "layout": "compact",
+      "entries": 14,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Norrie Taylor dominated the IOM Nationals at Witbank Yacht and Aquatic Club over 18–20 October, scoring 48 nett points across 34 races in a 14-boat IOM fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Des Fairbank finished second on 64 nett points, 16 points behind. John Jorgensen finished third on 118 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-20-iom-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Norrie Taylor",
+              "DRSC",
+              "19",
+              "48"
+            ],
+            [
+              "2nd",
+              "Des Fairbank",
+              "MRYC",
+              "56",
+              "64"
+            ],
+            [
+              "3rd",
+              "John Jorgensen",
+              "MRYC",
+              "46",
+              "118"
+            ]
+          ],
+          "as_of": "2024-10-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-20-iom-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-20-iom-nationals",
+          "title": "IOM Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "WYAC",
+      "class_name": "IOM",
+      "start_date": "2024-10-18",
+      "end_date": "2024-10-20",
+      "week_fact": {
+        "id": "2024-10-20-iom-nationals",
+        "name": "IOM Nationals",
+        "class_name": "IOM",
+        "venue": "Witbank Yacht and Aquatic Club",
+        "short_venue": "Witbank Yacht and Aquatic",
+        "club": "WYAC",
+        "start": "2024-10-18",
+        "end": "2024-10-20",
+        "winner": "Norrie Taylor",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 19,
+        "winner_nett": "48",
+        "second_nett": "64",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 34,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 14,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "IOM",
+            "entries": 14,
+            "winner": "Norrie Taylor"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-21/sources/2024-10-20-iom-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2024 Formula One Nationals",
+    "ORC DH Nationals",
+    "GP 6 - 6 HR Endurance Race"
+  ],
+  "needs_external": [
+    "2024-10-20-canyon-cup",
+    "2024-10-20-formula-one-nationals",
+    "2024-10-20-df95-wc-regionals",
+    "2024-10-20-iom-nationals"
+  ],
+  "enrichment": {
+    "2024-10-20-canyon-cup": "degraded",
+    "2024-10-20-formula-one-nationals": "degraded",
+    "2024-10-20-df95-wc-regionals": "degraded",
+    "2024-10-20-iom-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:34:33.425162+00:00"
+}

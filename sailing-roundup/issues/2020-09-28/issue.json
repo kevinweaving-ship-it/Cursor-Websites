@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2020-09-28",
+  "title": "Weekly Roundup",
+  "edition_date": "2020-09-28",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2020-09-28",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "26–27 September 2020",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2020-09-28",
+      "event_id": "sailing-2020-09-28",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ross Mackinnon and Alex Falcon won the 2020 420 National Champs at Milnerton Aquatic, scoring 9 nett points across 10 races in a 13-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were FBYC Spring Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-09-27-420-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "FBYC Spring Regatta"
+      ],
+      "weekend": [
+        "2020-09-26",
+        "2020-09-27"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2020-09-27-420-national-championships",
+          "name": "2020 420 National Champs",
+          "class_name": "420",
+          "venue": "Milnerton Aquatic Club",
+          "short_venue": "Milnerton Aquatic",
+          "club": "MAC",
+          "start": "2020-09-24",
+          "end": "2020-09-27",
+          "winner": "Ross Mackinnon and Alex Falcon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "9",
+          "second_nett": "15",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 13,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 13,
+              "winner": "Ross Mackinnon and Alex Falcon"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2020 420 National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-09-28/sources/2020-09-27-420-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2020-09-27-420-national-championships",
+      "type": "regatta_report",
+      "headline": "2020 420 National Champs dominated by Ross Mackinnon and Alex Falcon at Milnerton Aquatic - MAC",
+      "deck": "2020 420 National Champs @ Milnerton Aquatic Club · 13 entries",
+      "event_title": "2020 420 National Champs",
+      "byline": "SailingSA",
+      "kicker": "420  ·  MAC",
+      "published_at": "2020-09-28",
+      "event_id": "2020-09-27-420-national-championships",
+      "layout": "photo-led",
+      "entries": 13,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ross Mackinnon and Alex Falcon dominated the 2020 420 National Champs at Milnerton Aquatic Club over 24–27 September, scoring 9 nett points across 10 races in a 13-boat 420 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Matt Ashwell and Rivaldo Arendse finished second on 15 nett points, 6 points behind. Tristan Tomlinson and Thomas Raynham finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-09-27-420-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ross Mackinnon",
+              "Alex Falcon",
+              "ZVYC",
+              "53001",
+              "9"
+            ],
+            [
+              "2nd",
+              "Matt Ashwell",
+              "Rivaldo Arendse",
+              "ZVYC",
+              "54975",
+              "15"
+            ],
+            [
+              "3rd",
+              "Tristan Tomlinson",
+              "Thomas Raynham",
+              "HYC",
+              "54054",
+              "24"
+            ]
+          ],
+          "as_of": "2020-09-28"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-09-27-420-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2020-09-27-420-national-championships",
+          "title": "2020 420 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "MAC",
+      "class_name": "420",
+      "start_date": "2020-09-24",
+      "end_date": "2020-09-27",
+      "week_fact": {
+        "id": "2020-09-27-420-national-championships",
+        "name": "2020 420 National Champs",
+        "class_name": "420",
+        "venue": "Milnerton Aquatic Club",
+        "short_venue": "Milnerton Aquatic",
+        "club": "MAC",
+        "start": "2020-09-24",
+        "end": "2020-09-27",
+        "winner": "Ross Mackinnon and Alex Falcon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "9",
+        "second_nett": "15",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 13,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 13,
+            "winner": "Ross Mackinnon and Alex Falcon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-09-28/sources/2020-09-27-420-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "FBYC Spring Regatta"
+  ],
+  "needs_external": [
+    "2020-09-27-420-national-championships"
+  ],
+  "enrichment": {
+    "2020-09-27-420-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:45:26.070766+00:00"
+}

@@ -178,7 +178,7 @@
     var link = document.createElement("link");
     link.id = "roundup-editorial-font-css";
     link.rel = "stylesheet";
-    link.href = "/sailing-roundup/roundup-editorial-font.css?v=20261108";
+    link.href = "/sailing-roundup/roundup-editorial-font.css?v=20261130lead";
     document.head.appendChild(link);
   }
   document.head.appendChild(layoutStyle);
@@ -652,13 +652,15 @@
     requestAnimationFrame(loadRoundupEditorialStyles);
   }
 
-  var roundupReadMap = null;
+  var roundupOpenCounts = null;
   function paintReads() {
-    if (!roundupReadMap) return;
-    Array.prototype.forEach.call(track.children, function (slide) {
+    if (!roundupOpenCounts) return;
+    Array.prototype.forEach.call(track.children, function (slide, index) {
       var url = slide.getAttribute("data-issue-url") || "";
       var match = url.match(/(\d{4}-\d{2}-\d{2})/);
-      var reads = match ? roundupReadMap[match[1]] : null;
+      var latest = index === 0;
+      var counts = latest ? roundupOpenCounts.by_date : roundupOpenCounts.recorded_by_date;
+      var reads = match ? (counts[match[1]] || 0) : null;
       var node = slide.querySelector(".landing-roundup-reads");
       if (!node) {
         node = document.createElement("span");
@@ -669,22 +671,24 @@
         node.hidden = true;
         return;
       }
+      var label = reads + (latest ? " opens today" : " recorded edition opens");
       node.hidden = false;
       node.textContent = String(reads);
-      node.setAttribute("aria-label", reads + " reads");
+      node.title = label;
+      node.setAttribute("aria-label", label);
     });
   }
 
-  fetch("/api/roundup-read-counts", { cache: "no-store" })
+  fetch("/js/roundup-today.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      if (!data || !data.by_date) return;
-      roundupReadMap = data.by_date;
+      if (!data || !data.by_date || !data.recorded_by_date) return;
+      roundupOpenCounts = data;
       paintReads();
     })
     .catch(function () {});
 
-  fetch("/sailing-roundup/feed.json", { cache: "default" })
+  fetch("/sailing-roundup/feed.json", { cache: "no-cache" })
     .then(function (r) {
       return r.json();
     })

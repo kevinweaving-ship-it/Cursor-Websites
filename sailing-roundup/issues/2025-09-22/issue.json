@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-09-22",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-09-22",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-09-22",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "20–21 September 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-09-22",
+      "event_id": "sailing-2025-09-22",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rian Leisegang led the Class D fleet in the provisional Spring Regatta Series A - E standings at False Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were FBYC Spring Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "FBYC Spring Regatta"
+      ],
+      "weekend": [
+        "2025-09-20",
+        "2025-09-21"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-09-21-spring-regatta-series-a-e",
+          "name": "Spring Regatta Series A - E",
+          "class_name": "",
+          "venue": "False Bay Yacht Club",
+          "short_venue": "False Bay",
+          "club": "FBYC",
+          "start": "2025-09-19",
+          "end": "2025-09-21",
+          "winner": "Raymond Squire",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "4",
+          "second_nett": "6",
+          "winner_boat": "TinTin",
+          "second_boat": "Donna Mia Always",
+          "races": 5,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 36,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Class Ab",
+              "entries": 7,
+              "winner": "Raymond Squire"
+            },
+            {
+              "fleet": "Class C",
+              "entries": 7,
+              "winner": "Donna Mia Always and Thando Mntambo"
+            },
+            {
+              "fleet": "Class D",
+              "entries": 16,
+              "winner": "Rian Leisegang"
+            },
+            {
+              "fleet": "Class E",
+              "entries": 6,
+              "winner": "David Munro and Patrick Holloway"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Spring Regatta Series A - E · 2025 HBYC - Hunter 19 - Winter 25 Saturdays",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-22/sources/2025-09-21-spring-regatta-series-a-e-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-09-21-spring-regatta-series-a-e",
+      "type": "regatta_report",
+      "headline": "Spring Regatta Series A - E 2025: provisional fleet leaders at False Bay - FBYC",
+      "deck": "Spring Regatta Series A - E @ False Bay Yacht Club",
+      "event_title": "Spring Regatta Series A - E",
+      "byline": "SailingSA",
+      "kicker": "JPK 1010 / L26 / FLAMENCA / J-133 / CAPE 31 / LADD 27 / ASTOVE 30 MK2 / FAST 42 / J-105 / NORLIN 34 / FIRST 40 CR / WHITBREAD MG30 / TUMLAREN / ELVSTROM 1/4 TON / LAVRANOS 52 / MOUNT GAY 30 / CLASS 40 / PACER 27 / SADLER 32 / BAVARIA 35 / DIDI 40 / FLAMENCA MODIFIED / MIURA / RCOD (MOD) / HOLIDAY 23 / VAN DE STADT 34 / BAVARIA 36 / TLC 19 WING KEEL / SADLER 26 / FLAMENCA DUTTON  ·  FBYC",
+      "published_at": "2025-09-22",
+      "event_id": "2025-09-21-spring-regatta-series-a-e",
+      "layout": "photo-led",
+      "entries": 36,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Spring Regatta Series A - E at False Bay Yacht Club brought together 36 entries across Class Ab, Class C, Class D and Class E. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Class Ab · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Raymond Squire led the provisional standings on 4 nett points. Tielman Burger was second on 9 nett points. Jason Deane was third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Raymond Squire",
+              "",
+              "4564",
+              "4"
+            ],
+            [
+              "2nd",
+              "Tielman Burger",
+              "",
+              "31003",
+              "9"
+            ],
+            [
+              "3rd",
+              "Jason Deane",
+              "",
+              "3786",
+              "13"
+            ]
+          ],
+          "as_of": "2025-09-22"
+        },
+        {
+          "type": "heading",
+          "text": "Class C · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Donna Mia Always led the provisional standings on 6 nett points. Dennis Cochrane was second on 11 nett points. Hooligan was third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Donna Mia Always",
+              "Thando Mntambo",
+              "",
+              "033",
+              "6"
+            ],
+            [
+              "2nd",
+              "Dennis Cochrane",
+              "",
+              "",
+              "4860",
+              "11"
+            ],
+            [
+              "3rd",
+              "Hooligan",
+              "Nico Liebenberg",
+              "",
+              "71",
+              "14"
+            ]
+          ],
+          "as_of": "2025-09-22"
+        },
+        {
+          "type": "heading",
+          "text": "Class D · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rian Leisegang led the provisional standings on 4 nett points. Basil Langley was second on 6 nett points. Tobias Bechtel was third on 7 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rian Leisegang",
+              "",
+              "25",
+              "4"
+            ],
+            [
+              "2nd",
+              "Basil Langley",
+              "",
+              "2477",
+              "6"
+            ],
+            [
+              "3rd",
+              "Tobias Bechtel",
+              "",
+              "202",
+              "7"
+            ]
+          ],
+          "as_of": "2025-09-22"
+        },
+        {
+          "type": "heading",
+          "text": "Class E · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Munro and Patrick Holloway led the provisional standings on 3 nett points. David Garrard was second on 4 nett points. Richard Wiederhold was third on 5 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Munro",
+              "Patrick Holloway",
+              "",
+              "5733R",
+              "3"
+            ],
+            [
+              "2nd",
+              "David Garrard",
+              "",
+              "",
+              "2405",
+              "4"
+            ],
+            [
+              "3rd",
+              "Richard Wiederhold",
+              "",
+              "",
+              "4478",
+              "5"
+            ]
+          ],
+          "as_of": "2025-09-22"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-09-21-spring-regatta-series-a-e",
+          "title": "Spring Regatta Series A - E",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "FBYC",
+      "class_name": "",
+      "start_date": "2025-09-19",
+      "end_date": "2025-09-21",
+      "week_fact": {
+        "id": "2025-09-21-spring-regatta-series-a-e",
+        "name": "Spring Regatta Series A - E",
+        "class_name": "",
+        "venue": "False Bay Yacht Club",
+        "short_venue": "False Bay",
+        "club": "FBYC",
+        "start": "2025-09-19",
+        "end": "2025-09-21",
+        "winner": "Raymond Squire",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "4",
+        "second_nett": "6",
+        "winner_boat": "TinTin",
+        "second_boat": "Donna Mia Always",
+        "races": 5,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 36,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Class Ab",
+            "entries": 7,
+            "winner": "Raymond Squire"
+          },
+          {
+            "fleet": "Class C",
+            "entries": 7,
+            "winner": "Donna Mia Always and Thando Mntambo"
+          },
+          {
+            "fleet": "Class D",
+            "entries": 16,
+            "winner": "Rian Leisegang"
+          },
+          {
+            "fleet": "Class E",
+            "entries": 6,
+            "winner": "David Munro and Patrick Holloway"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-22/sources/2025-09-21-spring-regatta-series-a-e-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "FBYC Spring Regatta"
+  ],
+  "needs_external": [
+    "2025-09-21-spring-regatta-series-a-e"
+  ],
+  "enrichment": {
+    "2025-09-21-spring-regatta-series-a-e": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2025-09-21-hbyc-hunter-19-winter-25-saturdays",
+      "title": "2025 HBYC - Hunter 19 - Winter 25 Saturdays",
+      "club": "Hout Bay Yacht Club",
+      "text": "1st: Paul Tomes and Mary-Clare Tomes; 2nd: Barrett Jerling; 3rd: Howard Donnelly.",
+      "url": "https://sailingsa.co.za/regatta/2025-09-21-hbyc-hunter-19-winter-25-saturdays",
+      "as_of": "2025-09-21",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-21-hbyc-hunter-19-winter-25-saturdays"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-24T15:48:13.550628+00:00"
+}

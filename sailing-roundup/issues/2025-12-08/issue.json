@@ -1,0 +1,683 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-12-08",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-12-08",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-12-08",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "6–7 December 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-12-08",
+      "event_id": "sailing-2025-12-08",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-12-08-tsc-cape-classic-hero.jpg",
+        "source_url": "https://www.capeclassicseries.co.za/gallery/35-tsc-classic-december-2024",
+        "caption": "Archive photograph: racing at the 2024 TSC Cape Classic.",
+        "credit": "Cape Classic Series gallery",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null,
+        "event_id": "2025-12-08-tsc-cape-classic"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the ILCA 4 fleet in the provisional TSC CAPE CLASSIC standings at Theewater, with 8 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Cape 31 Performance Cup."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Cape 31 Performance Cup"
+      ],
+      "weekend": [
+        "2025-12-06",
+        "2025-12-07"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-12-08-tsc-cape-classic",
+          "name": "TSC CAPE CLASSIC",
+          "class_name": "",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2025-12-06",
+          "end": "2025-12-07",
+          "winner": "Hayden Miller and Howard Leoto",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "5",
+          "second_nett": "3",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 4,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 53,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 6,
+              "winner": "Hayden Miller and Howard Leoto"
+            },
+            {
+              "fleet": "Hobie 14",
+              "entries": 4,
+              "winner": "Henning Kock"
+            },
+            {
+              "fleet": "Hobie 16",
+              "entries": 4,
+              "winner": "Gordon Guthrie and Rob Skinner"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 8,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 8,
+              "winner": "Blake Madel"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 6,
+              "winner": "Grant Ekermans"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 8,
+              "winner": "Timothy Weaving"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 6,
+              "winner": "Liam Geldenhuys"
+            },
+            {
+              "fleet": "Topaz",
+              "entries": 3,
+              "winner": "Nadia Adams and Holden van Listenborgh"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "TSC CAPE CLASSIC"
+    },
+    {
+      "id": "2025-12-08-tsc-cape-classic",
+      "type": "regatta_report",
+      "headline": "TSC CAPE CLASSIC 2025: provisional fleet leaders at Theewater - TSC",
+      "deck": "TSC CAPE CLASSIC @ Theewater Sports Club",
+      "event_title": "TSC CAPE CLASSIC",
+      "byline": "SailingSA",
+      "kicker": "420 / HOBIE 14 / HOBIE 16 / ILCA 4 / ILCA 6 / MIRROR / OPTIMIST A / OPTIMIST B / TOPAZ  ·  TSC",
+      "published_at": "2025-12-08",
+      "event_id": "2025-12-08-tsc-cape-classic",
+      "layout": "photo-led",
+      "entries": 53,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-12-08-tsc-cape-classic-hero.jpg",
+        "source_url": "https://www.capeclassicseries.co.za/gallery/35-tsc-classic-december-2024",
+        "caption": "Archive photograph: racing at the 2024 TSC Cape Classic.",
+        "credit": "Cape Classic Series gallery",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-12-08-tsc-cape-classic-hero.jpg",
+          "alt": "Archive photograph: racing at the 2024 TSC Cape Classic",
+          "caption": "Archive photograph: racing at the 2024 TSC Cape Classic.",
+          "credit": "Cape Classic Series gallery",
+          "source_url": "https://www.capeclassicseries.co.za/gallery/35-tsc-classic-december-2024",
+          "rights_status": "source_attributed",
+          "content_hash": "40e6647920df40f8e305cae5fb3bb1f39557a33440116285faacd247257038fc",
+          "event_verified": true,
+          "verified_event_id": "2025-12-08-tsc-cape-classic",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "The TSC CAPE CLASSIC at Theewater Sports Club brought together 53 entries across 420, Hobie 14, Hobie 16, ILCA 4, Ilca 6, Mirror, Optimist A, Optimist B and Topaz. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "420 · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hayden Miller and Howard Leoto led the provisional standings on 5 nett points. Athenkosi Vena and Maddison Smit was second on 9 nett points. Who are you? was third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hayden Miller",
+              "Howard Leoto",
+              "HBYC",
+              "53095",
+              "5"
+            ],
+            [
+              "2nd",
+              "Athenkosi Vena",
+              "Maddison Smit",
+              "MAC",
+              "54809",
+              "9"
+            ],
+            [
+              "3rd",
+              "Who are you?",
+              "",
+              "",
+              "52998",
+              "13"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Hobie 14 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Henning Kock led the provisional standings on 3 nett points. Pierre Swanepoel was second on 9 nett points. Johan Van Dyk was third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Henning Kock",
+              "TSC",
+              "24588",
+              "3"
+            ],
+            [
+              "2nd",
+              "Pierre Swanepoel",
+              "TSC",
+              "60888",
+              "9"
+            ],
+            [
+              "3rd",
+              "Johan Van Dyk",
+              "TSC",
+              "24251",
+              "15"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Hobie 16 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gordon Guthrie and Rob Skinner led the provisional standings on 4 nett points. Neal Delport was second on 8 nett points. Andrew Gray and Neil Schalkwyk was third on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Gordon Guthrie",
+              "Rob Skinner",
+              "HYC",
+              "108724",
+              "4"
+            ],
+            [
+              "2nd",
+              "Neal Delport",
+              "",
+              "HYC",
+              "90606",
+              "8"
+            ],
+            [
+              "3rd",
+              "Andrew Gray",
+              "Neil Schalkwyk",
+              "TSC",
+              "90165",
+              "12"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the provisional standings on 4 nett points. Elisa Falcon was second on 11 nett points. Oliver Steenkamp was third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "191080",
+              "4"
+            ],
+            [
+              "2nd",
+              "Elisa Falcon",
+              "ZVYC",
+              "23571",
+              "11"
+            ],
+            [
+              "3rd",
+              "Oliver Steenkamp",
+              "ZVYC",
+              "01",
+              "14"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Blake Madel led the provisional standings on 5 nett points. Alan Keen was second on 7 nett points. Henri Frencken was third on 14 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Blake Madel",
+              "ZVYC",
+              "188566",
+              "5"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "ZVYC",
+              "18885",
+              "7"
+            ],
+            [
+              "3rd",
+              "Henri Frencken",
+              "TSC",
+              "188",
+              "14"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Grant Ekermans led the provisional standings on 11 nett points. Simankele Mtshofeni and Bradwin Fritz was second on 14 nett points. Zubair Davids and Giovanni Jansen was third on 16 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Grant Ekermans",
+              "",
+              "TSC",
+              "70848",
+              "11"
+            ],
+            [
+              "2nd",
+              "Simankele Mtshofeni",
+              "Bradwin Fritz",
+              "IZI",
+              "70842",
+              "14"
+            ],
+            [
+              "3rd",
+              "Zubair Davids",
+              "Giovanni Jansen",
+              "IZI",
+              "70843",
+              "16"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving led the provisional standings on 6 nett points. Nathan McCombe was second on 12 nett points. Bazolele Mseswa was third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "HYC",
+              "1365",
+              "6"
+            ],
+            [
+              "2nd",
+              "Nathan McCombe",
+              "HYC",
+              "1369",
+              "12"
+            ],
+            [
+              "3rd",
+              "Bazolele Mseswa",
+              "HYC",
+              "1441",
+              "13"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Liam Geldenhuys led the provisional standings on 8 nett points. Sebastian Fourie was second on 12 nett points. Cameron Starke was third on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Liam Geldenhuys",
+              "HYC",
+              "1445",
+              "8"
+            ],
+            [
+              "2nd",
+              "Sebastian Fourie",
+              "ZVYC",
+              "1390",
+              "12"
+            ],
+            [
+              "3rd",
+              "Cameron Starke",
+              "ZVYC",
+              "1267",
+              "12"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        },
+        {
+          "type": "heading",
+          "text": "Topaz · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nadia Adams and Holden van Listenborgh led the provisional standings on 6 nett points. Richard Carter and Matthew Carter was second on 6 nett points. Stephan Buys and Michael Uys was third on 14 nett points. The top two were level on nett points; the published standings rank Nadia Adams and Holden van Listenborgh first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nadia Adams",
+              "Holden van Listenborgh",
+              "TSC",
+              "11282",
+              "6"
+            ],
+            [
+              "2nd",
+              "Richard Carter",
+              "Matthew Carter",
+              "TSC",
+              "9630",
+              "6"
+            ],
+            [
+              "3rd",
+              "Stephan Buys",
+              "Michael Uys",
+              "TSA",
+              "2",
+              "14"
+            ]
+          ],
+          "as_of": "2025-12-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-12-08-tsc-cape-classic",
+          "title": "TSC CAPE CLASSIC",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TSC",
+      "class_name": "",
+      "start_date": "2025-12-06",
+      "end_date": "2025-12-07",
+      "week_fact": {
+        "id": "2025-12-08-tsc-cape-classic",
+        "name": "TSC CAPE CLASSIC",
+        "class_name": "",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2025-12-06",
+        "end": "2025-12-07",
+        "winner": "Hayden Miller and Howard Leoto",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "5",
+        "second_nett": "3",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 4,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 53,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 6,
+            "winner": "Hayden Miller and Howard Leoto"
+          },
+          {
+            "fleet": "Hobie 14",
+            "entries": 4,
+            "winner": "Henning Kock"
+          },
+          {
+            "fleet": "Hobie 16",
+            "entries": 4,
+            "winner": "Gordon Guthrie and Rob Skinner"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 8,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 8,
+            "winner": "Blake Madel"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 6,
+            "winner": "Grant Ekermans"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 8,
+            "winner": "Timothy Weaving"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 6,
+            "winner": "Liam Geldenhuys"
+          },
+          {
+            "fleet": "Topaz",
+            "entries": 3,
+            "winner": "Nadia Adams and Holden van Listenborgh"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Cape 31 Performance Cup"
+  ],
+  "needs_external": [
+    "2025-12-08-tsc-cape-classic"
+  ],
+  "enrichment": {
+    "2025-12-08-tsc-cape-classic": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T06:28:48.814116+00:00"
+}

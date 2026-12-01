@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-09-20",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-09-20",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-09-20",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "18–19 September 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-09-20",
+      "event_id": "sailing-2021-09-20",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nigel Ormond won the Offshore fleet at the 2021 Cape Point Challenge at False Bay, with 8 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Cape 31 Race Day."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-18-cape-point-challenge"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Cape 31 Race Day"
+      ],
+      "weekend": [
+        "2021-09-18",
+        "2021-09-19"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-09-18-cape-point-challenge",
+          "name": "2021 Cape Point Challenge",
+          "class_name": "",
+          "venue": "False Bay Yacht Club",
+          "short_venue": "False Bay",
+          "club": "FBYC",
+          "start": "2021-09-18",
+          "end": "2021-09-18",
+          "winner": "Nigel Ormond",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "1",
+          "second_nett": "7",
+          "winner_boat": "Regardless 2",
+          "second_boat": "Argonaut",
+          "races": 1,
+          "sweep": false,
+          "angle": "win",
+          "entries": 8,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Offshore",
+              "entries": 8,
+              "winner": "Nigel Ormond"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 Cape Point Challenge",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-20/sources/2021-09-18-cape-point-challenge-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-18-cape-point-challenge",
+      "type": "regatta_report",
+      "headline": "2021 Cape Point Challenge: fleet honours at False Bay - FBYC",
+      "deck": "2021 Cape Point Challenge @ False Bay Yacht Club",
+      "event_title": "2021 Cape Point Challenge",
+      "byline": "SailingSA",
+      "kicker": "FARR 40 / SAMOA 47 / MOUNT GAY 30 / J-133 / SIMONIS 35 MOD. / SWEDE 55 / JPK 1030 / SUNFAST 3300  ·  FBYC",
+      "published_at": "2021-09-20",
+      "event_id": "2021-09-18-cape-point-challenge",
+      "layout": "photo-led",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 Cape Point Challenge at False Bay Yacht Club brought together 8 entries across Offshore."
+        },
+        {
+          "type": "heading",
+          "text": "Offshore · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nigel Ormond won the Offshore fleet on 1 nett points. Lucy McDonald finished second on 7 nett points. Jurie Fourie finished second on 7 nett points. Patrick Holloway finished second on 7 nett points. Francesco Maccioni finished second on 7 nett points. Rijk Kuttel finished second on 7 nett points. Adrian Kuttel finished second on 3 nett points. Dale Kushner finished second on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-18-cape-point-challenge",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nigel Ormond",
+              "FBYC",
+              "RSA-4585",
+              "1"
+            ],
+            [
+              "2nd",
+              "Lucy McDonald",
+              "FBYC",
+              "RSA-1366",
+              "7"
+            ],
+            [
+              "2nd",
+              "Jurie Fourie",
+              "FBYC",
+              "RSA-4387",
+              "7"
+            ],
+            [
+              "2nd",
+              "Patrick Holloway",
+              "FBYC",
+              "GBR-5733R",
+              "7"
+            ],
+            [
+              "2nd",
+              "Francesco Maccioni",
+              "FBYC",
+              "RSA-1245",
+              "7"
+            ],
+            [
+              "2nd",
+              "Rijk Kuttel",
+              "FBYC",
+              "USA-43434",
+              "7"
+            ],
+            [
+              "2nd",
+              "Adrian Kuttel",
+              "FBYC",
+              "GBR-5289L",
+              "3"
+            ],
+            [
+              "2nd",
+              "Dale Kushner",
+              "FBYC",
+              "RSA-4750",
+              "3"
+            ]
+          ],
+          "as_of": "2021-09-20"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-18-cape-point-challenge"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-18-cape-point-challenge",
+          "title": "2021 Cape Point Challenge",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "FBYC",
+      "class_name": "",
+      "start_date": "2021-09-18",
+      "end_date": "2021-09-18",
+      "week_fact": {
+        "id": "2021-09-18-cape-point-challenge",
+        "name": "2021 Cape Point Challenge",
+        "class_name": "",
+        "venue": "False Bay Yacht Club",
+        "short_venue": "False Bay",
+        "club": "FBYC",
+        "start": "2021-09-18",
+        "end": "2021-09-18",
+        "winner": "Nigel Ormond",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "1",
+        "second_nett": "7",
+        "winner_boat": "Regardless 2",
+        "second_boat": "Argonaut",
+        "races": 1,
+        "sweep": false,
+        "angle": "win",
+        "entries": 8,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Offshore",
+            "entries": 8,
+            "winner": "Nigel Ormond"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-20/sources/2021-09-18-cape-point-challenge-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Cape 31 Race Day"
+  ],
+  "needs_external": [
+    "2021-09-18-cape-point-challenge"
+  ],
+  "enrichment": {
+    "2021-09-18-cape-point-challenge": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:09:46.921111+00:00"
+}

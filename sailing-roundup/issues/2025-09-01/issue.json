@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-09-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-09-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-09-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "30–31 August 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-09-01",
+      "event_id": "sailing-2025-09-01",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-08-30-lipton-challenge-cup-hero.jpg",
+        "source_url": "https://www.sail-world.com/news/289561/2025-Lipton-Cup-Sailing-Challenge-overall",
+        "caption": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club.",
+        "credit": "www.sail-world.com",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-08-30-lipton-challenge-cup"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hein De Jamaer and Hilary Ackermann won all 1 races in the Triple Crown #1 Results (Final) at Henley Midmar, while Nitro Juice led the provisional Lipton Challenge Cup standings at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-08-30-lipton-challenge-cup",
+        "https://sailingsa.co.za/regatta/2025-08-30-triple-crown-1"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2025-08-30",
+        "2025-08-31"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-08-30-lipton-challenge-cup",
+          "name": "Lipton Challenge Cup",
+          "class_name": "J22",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2025-08-25",
+          "end": "2025-08-30",
+          "winner": "Nitro Juice",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "35",
+          "second_nett": "39",
+          "winner_boat": "Nitro Juice",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 18,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "J22",
+              "entries": 18,
+              "winner": "Nitro Juice and Calvin Gibbs"
+            }
+          ]
+        },
+        {
+          "id": "2025-08-30-triple-crown-1",
+          "name": "Triple Crown #1 Results (Final)",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2025-08-30",
+          "end": "2025-08-30",
+          "winner": "Hein De Jamaer and Hilary Ackermann",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 5,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 5,
+              "winner": "Hein De Jamaer and Hilary Ackermann"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Lipton Challenge Cup and Triple Crown #1 Results (Final)"
+    },
+    {
+      "id": "2025-08-30-lipton-challenge-cup",
+      "type": "regatta_report",
+      "headline": "Lipton Challenge Cup 2025: Nitro Juice first in the provisional standings at Royal Cape - RCYC",
+      "deck": "Lipton Challenge Cup @ Royal Cape Yacht Club · 18 entries",
+      "event_title": "Lipton Challenge Cup",
+      "byline": "SailingSA",
+      "kicker": "J22  ·  RCYC",
+      "published_at": "2025-09-01",
+      "event_id": "2025-08-30-lipton-challenge-cup",
+      "layout": "photo-led",
+      "entries": 18,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-08-30-lipton-challenge-cup-hero.jpg",
+        "source_url": "https://www.sail-world.com/news/289561/2025-Lipton-Cup-Sailing-Challenge-overall",
+        "caption": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club.",
+        "credit": "www.sail-world.com",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-08-30-lipton-challenge-cup-hero.jpg",
+          "alt": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club",
+          "caption": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club.",
+          "credit": "www.sail-world.com",
+          "source_url": "https://www.sail-world.com/news/289561/2025-Lipton-Cup-Sailing-Challenge-overall",
+          "rights_status": "source_attributed",
+          "content_hash": "77bac80a0b2b7b473e56c50e41c8bf4f15c3aa48f98a152197903b4873a04da0",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9514131879109148,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9514131879109148,
+            "visible_text": "清月 RSA A2R"
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-08-30-lipton-challenge-cup",
+          "source_identity_label": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "image",
+          "url": "media/2025-08-30-lipton-challenge-cup-2-hero.jpg",
+          "alt": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club",
+          "caption": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club.",
+          "credit": "www.sail-world.com",
+          "source_url": "https://www.sail-world.com/news/289561/2025-Lipton-Cup-Sailing-Challenge-overall",
+          "rights_status": "source_attributed",
+          "content_hash": "618a2acc0ae7d1f5c6957e19abbfb6d8fcc5d3533c4e79e3b6dba966366231a6",
+          "vision": {
+            "category": "prizegiving",
+            "role": "supporting",
+            "relevance": 0.9794659889170315,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9794659889170315,
+            "visible_text": "MUSTOA"
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-08-30-lipton-challenge-cup",
+          "source_identity_label": "2025 Lipton Cup Sailing Challenge at Royal Cape Yacht Club",
+          "source_class_namespace": "",
+          "role": "support",
+          "category": "prizegiving",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nitro Juice finished first in the published Lipton Challenge Cup standings at Royal Cape Yacht Club over 25–30 August, scoring 35 nett points across 10 races in an 18-boat J22 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "RCYC finished second on 39 nett points, 4 points behind. Ullman Sails finished third on 43 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-08-30-lipton-challenge-cup",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nitro Juice",
+              "Calvin Gibbs",
+              "HYC",
+              "35"
+            ],
+            [
+              "2nd",
+              "RCYC",
+              "David Rae",
+              "RCYC",
+              "39"
+            ],
+            [
+              "3rd",
+              "Ullman Sails",
+              "Mike Farrington",
+              "RNYC",
+              "43"
+            ]
+          ],
+          "as_of": "2025-09-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-08-30-lipton-challenge-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-08-30-lipton-challenge-cup",
+          "title": "Lipton Challenge Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RCYC",
+      "class_name": "J22",
+      "start_date": "2025-08-25",
+      "end_date": "2025-08-30",
+      "week_fact": {
+        "id": "2025-08-30-lipton-challenge-cup",
+        "name": "Lipton Challenge Cup",
+        "class_name": "J22",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2025-08-25",
+        "end": "2025-08-30",
+        "winner": "Nitro Juice",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "35",
+        "second_nett": "39",
+        "winner_boat": "Nitro Juice",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 18,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "J22",
+            "entries": 18,
+            "winner": "Nitro Juice and Calvin Gibbs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2025-08-30-triple-crown-1",
+      "type": "regatta_report",
+      "headline": "Triple Crown #1 Results (Final) 2025 won by Hein De Jamaer and Hilary Ackermann at Henley Midmar - HMYC",
+      "deck": "Triple Crown #1 Results (Final) @ Henley Midmar Yacht Club · 5 entries",
+      "event_title": "Triple Crown #1 Results (Final)",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / HOBIE 14  ·  HMYC",
+      "published_at": "2025-09-01",
+      "event_id": "2025-08-30-triple-crown-1",
+      "layout": "split",
+      "entries": 5,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hein De Jamaer and Hilary Ackermann swept the Triple Crown #1 Results (Final) at Henley Midmar Yacht Club, winning all 1 races over 30 August, scoring 1 nett points in a 5-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Simon Russell finished second on 2 nett points, 1 point behind. John Ryall and Caroline Hutchison finished third on 3 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 5 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-08-30-triple-crown-1",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hein De Jamaer",
+              "Hilary Ackermann",
+              "RCYC",
+              "90915",
+              "1"
+            ],
+            [
+              "2nd",
+              "Simon Russell",
+              "",
+              "UNK",
+              "63295",
+              "2"
+            ],
+            [
+              "3rd",
+              "John Ryall",
+              "Caroline Hutchison",
+              "UNK",
+              "112489",
+              "3"
+            ]
+          ],
+          "as_of": "2025-09-01"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-08-30-triple-crown-1"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-08-30-triple-crown-1",
+          "title": "Triple Crown #1 Results (Final)",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2025-08-30",
+      "end_date": "2025-08-30",
+      "week_fact": {
+        "id": "2025-08-30-triple-crown-1",
+        "name": "Triple Crown #1 Results (Final)",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2025-08-30",
+        "end": "2025-08-30",
+        "winner": "Hein De Jamaer and Hilary Ackermann",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 5,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 5,
+            "winner": "Hein De Jamaer and Hilary Ackermann"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-01/sources/2025-08-30-triple-crown-1-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2025-08-30-lipton-challenge-cup",
+    "2025-08-30-triple-crown-1"
+  ],
+  "enrichment": {
+    "2025-08-30-lipton-challenge-cup": "degraded",
+    "2025-08-30-triple-crown-1": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T18:43:53.980871+00:00"
+}

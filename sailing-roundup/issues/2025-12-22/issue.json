@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-12-22",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-12-22",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-12-22",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "15–21 December 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-12-22",
+      "event_id": "sailing-2025-12-22",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-12-19-hyc-youth-nationals-hero.jpg",
+        "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+        "caption": "ILCAs racing at the 2025 Youth Nationals in Hermanus.",
+        "credit": "Ullman Sails South Africa",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null,
+        "event_id": "2025-12-19-hyc-youth-nationals"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving won the Optimist A fleet at the Youth Nationals at Hermanus, with 33 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were USSA Sailing Championships, 2025 Youth Sailing World Championships and Hobie Robberg Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "USSA Sailing Championships",
+        "2025 Youth Sailing World Championships",
+        "Hobie Robberg Regatta"
+      ],
+      "weekend": [
+        "2025-12-20",
+        "2025-12-21"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-12-19-hyc-youth-nationals",
+          "name": "Youth Nationals",
+          "class_name": "",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2025-12-14",
+          "end": "2025-12-19",
+          "winner": "Sean Kavanagh",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "11",
+          "second_nett": "12",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 149,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 31,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 19,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 22,
+              "winner": "Jacques Dugas"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 10,
+              "winner": "Simankele Mtshofeni and Giovanni Jansen"
+            },
+            {
+              "fleet": "Open",
+              "entries": 11,
+              "winner": "Ekow Bali"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 33,
+              "winner": "Timothy Weaving"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 23,
+              "winner": "Liam Geldenhuys"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Youth Nationals · 2025 Congella Cup"
+    },
+    {
+      "id": "2025-12-19-hyc-youth-nationals",
+      "type": "regatta_report",
+      "headline": "Youth Nationals 2025: fleet honours at Hermanus - HYC",
+      "deck": "Youth Nationals @ Hermanus Yacht Club",
+      "event_title": "Youth Nationals",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / ILCA 4 / ILCA 6 / MIRROR / TOPPER 5.3 / OPTIMIST A / OPTIMIST B / RS TERA SPORT  ·  HYC",
+      "published_at": "2025-12-22",
+      "event_id": "2025-12-19-hyc-youth-nationals",
+      "layout": "photo-led",
+      "entries": 149,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-12-19-hyc-youth-nationals-hero.jpg",
+        "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+        "caption": "ILCAs racing at the 2025 Youth Nationals in Hermanus.",
+        "credit": "Ullman Sails South Africa",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-12-19-hyc-youth-nationals-hero.jpg",
+          "alt": "ILCAs racing at the 2025 Youth Nationals in Hermanus",
+          "caption": "ILCAs racing at the 2025 Youth Nationals in Hermanus.",
+          "credit": "Ullman Sails South Africa",
+          "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+          "rights_status": "source_attributed",
+          "content_hash": "23b8f2367a069fcae7bc8616b96e0ff80284bd6e470bccfe36bc5543c219d26d",
+          "event_verified": true,
+          "verified_event_id": "2025-12-19-hyc-youth-nationals",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "image",
+          "url": "media/2025-12-19-hyc-youth-nationals-2-hero.jpg",
+          "alt": "Dabchick prizegiving at the 2025 Youth Nationals",
+          "caption": "Dabchick prizegiving at the 2025 Youth Nationals.",
+          "credit": "Ullman Sails South Africa",
+          "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+          "rights_status": "source_attributed",
+          "content_hash": "8c2ea031df8fa53130ae103011926bcdfc6b5f8f8dc595b8bd9343c82e996dae",
+          "event_verified": true,
+          "verified_event_id": "2025-12-19-hyc-youth-nationals",
+          "role": "support",
+          "category": "prizegiving",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "image",
+          "url": "media/2025-12-19-hyc-youth-nationals-3-hero.jpg",
+          "alt": "Optimists on the water during the 2025 Youth Nationals",
+          "caption": "Optimists on the water during the 2025 Youth Nationals.",
+          "credit": "Ullman Sails South Africa",
+          "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+          "rights_status": "source_attributed",
+          "content_hash": "58a3ec572a5189d1ab5d79ae4f698ba70bfe2e94c443516951dd9b8aa0453209",
+          "event_verified": true,
+          "verified_event_id": "2025-12-19-hyc-youth-nationals",
+          "role": "support",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Youth Nationals at Hermanus Yacht Club brought together 149 entries across Dabchick, ILCA 4, Ilca 6, Mirror, Open, Optimist A and Optimist B."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 31 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Dabchick fleet on 11 nett points. Thomas Henshilwood finished second on 26 nett points. Dylan Hall finished third on 30 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ullman Sails reported that Sean Kavanagh became the first sailor to win four consecutive Dabchick national titles."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "SBYC",
+              "3451",
+              "11"
+            ],
+            [
+              "2nd",
+              "Thomas Henshilwood",
+              "HYC",
+              "3439",
+              "26"
+            ],
+            [
+              "3rd",
+              "Dylan Hall",
+              "HYC",
+              "3471",
+              "30"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 19 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the ILCA 4 fleet on 12 nett points. Elisa Falcon finished second on 19 nett points. Oliver Steenkamp finished third on 36 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "4158285",
+              "12"
+            ],
+            [
+              "2nd",
+              "Elisa Falcon",
+              "ZVYC",
+              "423571",
+              "19"
+            ],
+            [
+              "3rd",
+              "Oliver Steenkamp",
+              "ZVYC",
+              "4191080",
+              "36"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jacques Dugas won the Ilca 6 fleet on 19 nett points. Blake Madel finished second on 20 nett points. Patrick Kessel finished third on 30 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jacques Dugas",
+              "ZVYC",
+              "6161599",
+              "19"
+            ],
+            [
+              "2nd",
+              "Blake Madel",
+              "ZVYC",
+              "6188566",
+              "20"
+            ],
+            [
+              "3rd",
+              "Patrick Kessel",
+              "RCYC",
+              "6201754",
+              "30"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Simankele Mtshofeni and Giovanni Jansen won the Mirror fleet on 16 nett points. Luke Liebrecht and Jordan van Dyk finished second on 18 nett points. Hayden Miller and Maddison Smit finished third on 23 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Simankele Mtshofeni",
+              "Giovanni Jansen",
+              "IZI",
+              "70842",
+              "16"
+            ],
+            [
+              "2nd",
+              "Luke Liebrecht",
+              "Jordan van Dyk",
+              "TSC",
+              "70846",
+              "18"
+            ],
+            [
+              "3rd",
+              "Hayden Miller",
+              "Maddison Smit",
+              "RNYC",
+              "70844",
+              "23"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ekow Bali won the Open fleet on 17.5 nett points. Neo Fredericks finished second on 23.5 nett points. Khanya Jam-Jam finished third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ekow Bali",
+              "MBSC",
+              "5501",
+              "17.5"
+            ],
+            [
+              "2nd",
+              "Neo Fredericks",
+              "MBSC",
+              "9307",
+              "23.5"
+            ],
+            [
+              "3rd",
+              "Khanya Jam-Jam",
+              "MBSC",
+              "3183",
+              "29"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 33 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving won the Optimist A fleet on 14 nett points. Ben Henshilwood finished second on 28 nett points. Bazolele Mseswa finished third on 31 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Taylor Milln received the Dave Bruce Trophy for first girl in the Optimist fleet, according to Ullman Sails."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "HYC",
+              "1365",
+              "14"
+            ],
+            [
+              "2nd",
+              "Ben Henshilwood",
+              "HYC",
+              "1444",
+              "28"
+            ],
+            [
+              "3rd",
+              "Bazolele Mseswa",
+              "HYC",
+              "1441",
+              "31"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 23 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Liam Geldenhuys won the Optimist B fleet on 12 nett points. Cameron Starke finished second on 14 nett points. Sebastian Fourie finished third on 34 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Liam Geldenhuys",
+              "HYC",
+              "144",
+              "12"
+            ],
+            [
+              "2nd",
+              "Cameron Starke",
+              "ZVYC",
+              "1433",
+              "14"
+            ],
+            [
+              "3rd",
+              "Sebastian Fourie",
+              "ZVYC",
+              "1390",
+              "34"
+            ]
+          ],
+          "as_of": "2025-12-22"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-12-19-hyc-youth-nationals",
+          "title": "Youth Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [
+        {
+          "fleet": "Optimist A",
+          "text": "Taylor Milln received the Dave Bruce Trophy for first girl in the Optimist fleet, according to Ullman Sails.",
+          "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+          "evidence": "taking home the Dave Bruce Trophy for first girl in the Optimist fleet",
+          "recipient_evidence": "Taylor Milln sailed her second Youth Nationals",
+          "reviewer": "audit",
+          "event_year": "2025"
+        },
+        {
+          "fleet": "Dabchick",
+          "text": "Ullman Sails reported that Sean Kavanagh became the first sailor to win four consecutive Dabchick national titles.",
+          "source_url": "https://ullmansails.h5mag.com/newsletter/youthnationals",
+          "evidence": "Sean Kavanagh won his fourth National Dabchick Championship in a row",
+          "recipient_evidence": "For the first time in Dabchick history",
+          "reviewer": "audit",
+          "event_year": "2025"
+        }
+      ],
+      "review_status": "rewritten",
+      "third_party": true,
+      "needs_external": false,
+      "ai_writer": null,
+      "club": "HYC",
+      "class_name": "",
+      "start_date": "2025-12-14",
+      "end_date": "2025-12-19",
+      "week_fact": {
+        "id": "2025-12-19-hyc-youth-nationals",
+        "name": "Youth Nationals",
+        "class_name": "",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2025-12-14",
+        "end": "2025-12-19",
+        "winner": "Sean Kavanagh",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "11",
+        "second_nett": "12",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 149,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 31,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 19,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 22,
+            "winner": "Jacques Dugas"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 10,
+            "winner": "Simankele Mtshofeni and Giovanni Jansen"
+          },
+          {
+            "fleet": "Open",
+            "entries": 11,
+            "winner": "Ekow Bali"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 33,
+            "winner": "Timothy Weaving"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 23,
+            "winner": "Liam Geldenhuys"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "USSA Sailing Championships",
+    "2025 Youth Sailing World Championships",
+    "Hobie Robberg Regatta"
+  ],
+  "needs_external": [],
+  "enrichment": {
+    "2025-12-19-hyc-youth-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [
+    {
+      "event_id": "2026-06-09-congella-cup-2025",
+      "title": "2025 Congella Cup",
+      "club": "PYC",
+      "text": "Published fleet leaders: L26 Fleet: Velocity; ORC Fleet: Luke Wagner; WSEH 1 lap Fleet: Frans Van Oers; WSEH Fleet: Jeremy Kriek.",
+      "url": "https://sailingsa.co.za/regatta/2026-06-09-congella-cup-2025",
+      "as_of": "2025-12-15",
+      "kind": "result_brief",
+      "provisional": true,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-06-09-congella-cup-2025",
+        "https://www.sailwave.com/results/PYC%20Congella%20Cup%202025.htm"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-24T07:11:04.993465+00:00"
+}
