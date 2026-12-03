@@ -230,8 +230,8 @@ def _fetch_regattas(cur, today: str) -> list[tuple[str, str]]:
 
 def _fetch_sailors(cur, today: str) -> list[tuple[str, str]]:
     """
-    One canonical /sailor/{slug} per sas_id_personal sailor who has raced results.
-    Slug matches api.py: name-only if the official name is unique, else name-{sas_id}.
+    One canonical /sailor/{name-slug} per unique live public slug.
+    Live api.py never appends SAS id; name-{sasid} URLs 301 to the name slug.
     """
     cur.execute(
         """
@@ -294,7 +294,7 @@ def _fetch_sailors(cur, today: str) -> list[tuple[str, str]]:
 
 
 def _fetch_classes(cur, today: str) -> list[tuple[int, str, str]]:
-    """Current class_id + current class_name so /class/{id}-{canonical-slug} cannot be an outdated slug."""
+    """Current class_name so /class/{canonical-slug} matches live _class_public_path (never id-prefixed)."""
     cur.execute(
         """
         SELECT
