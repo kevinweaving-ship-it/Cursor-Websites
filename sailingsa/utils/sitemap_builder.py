@@ -62,6 +62,14 @@ CHILD_STEMS = (
 
 LASTMOD_FLOOR = "2000-01-01"
 
+# Live boat HTML (api.py): noindex, follow when len(results) < 2.
+# sitemap-boats.xml must use the identical threshold. Named one-result
+# boats stay noindex on the page — do not list them in the sitemap.
+BOAT_SITEMAP_MIN_RESULTS = 2
+BOAT_SITEMAP_WHERE_SQL = (
+    "(SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id) >= 2"
+)
+
 
 def _utc_today_iso() -> str:
     """Ceiling for lastmod only — never used as a fabricated entity lastmod."""
