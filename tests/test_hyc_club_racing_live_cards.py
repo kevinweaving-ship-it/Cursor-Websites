@@ -16,7 +16,7 @@ def test_api_injects_hyc_club_racing_std_cards():
     block = _club_racing_block()
     assert f'elif str(regatta_id) == "{RID}":' in src
     assert "midmar-live-media.js?v=hycclub7" in block
-    assert "midmar-leaderboard.js?v=hycclub3" in block
+    assert "midmar-leaderboard.js?v=hycclub4" in block
     assert "club-live-media.js?v=wxlive7" in block
     assert "live-cam-sources.js?v=clubwx23" in block
     assert "midmar-media-rotate.js" not in block
@@ -57,6 +57,8 @@ def test_leaderboard_omits_day_on_fleet_cards():
 def test_leaderboard_keeps_all_club_racing_fleets():
     src = (ROOT / "js/midmar-leaderboard.js").read_text()
     assert "HYC_CLUB_FLEET_ORDER" in src
+    assert "HYC_CLUB_FLEET_TITLES" in src
+    assert "optimist: 'Optimist'" in src
     assert "var groups = isHycClubRacing()" in src
     for slug in ("carioca", "optimist", "ilca-club-champs", "sonnet", "lt-windsurfer", "dabchick"):
         assert slug in src
@@ -146,3 +148,32 @@ def test_carioca_races_4_5_6_low_point():
     assert '"races_sailed": 6' in src
     assert "def update_carioca_only" in src
     assert "--carioca-only" in src
+    assert "def replace_named_fleets" in src
+    assert '"class_id": 62' in src
+    assert "block_fleet_label" in src
+
+
+def test_ilca_club_champs_parse():
+    import json
+    data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-ilca.json").read_text())
+    assert data["fleet"]["sailed"] == 6
+    assert data["fleet"]["entries"] == 10
+    assert data["fleet"]["discards"] == 0
+    by_sail = {r["sail"]: r for r in data["rows"]}
+    assert [r["sail"] for r in data["rows"]] == ["25", "191080", "188083", "188049", "160028", "191053", "160042", "142919", "6916", "191120"]
+    assert by_sail["25"]["helm_id"] == 22714 and by_sail["25"]["nett"] == 11.0
+    assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 14.0
+    assert by_sail["191120"]["scores"]["R1"] == "11.0 OCS"
+    assert by_sail["6916"]["scores"]["R3"] == "11.0 OCS"
+
+
+def test_optimist_parse():
+    import json
+    data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-optimist.json").read_text())
+    assert data["fleet"]["sailed"] == 6
+    assert data["fleet"]["entries"] == 9
+    by_sail = {r["sail"]: r for r in data["rows"]}
+    assert by_sail["1431"]["helm"] == "Ben Madel" and by_sail["1431"]["nett"] == 12.0
+    assert by_sail["1445"]["helm_id"] == 25653
+    assert by_sail["5"]["helm"] == "Eric Haering"
+    assert by_sail["1368"]["helm_id"] is None

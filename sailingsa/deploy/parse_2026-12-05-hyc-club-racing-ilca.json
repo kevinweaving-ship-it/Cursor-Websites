@@ -1,0 +1,37 @@
+{
+  "pass": "HYC club racing — ILCA Club Champs",
+  "status": "6 races 5–6 Dec. Mixed ILCA 6/7 scored as one club-champs fleet. 0 discards (user set discard only on Carioca).",
+  "fleet": {
+    "tail": "ilca-club-champs",
+    "class_equals_fleet": "Ilca 7",
+    "trophy": "ILCA Club Champs",
+    "sailed": 6,
+    "discards": 0,
+    "to_count": 6,
+    "entries": 10,
+    "penalty_points": 11.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 13:35:00+02"
+  },
+  "notes": [
+    "Race 1 header 191120 OCS — scored OCS 11, later finishers closed up.",
+    "Race 3 margin 69116 OCS — sail is HYC 6916 Harold Schultz (sheet wrote 69116).",
+    "Race 2 pos 5 written 188082; treated as 188083 (same boat all other races).",
+    "Race 6 160042 DNS (scratched), 191120 RET. Pos 17 'D' on race 3 ignored.",
+    "Sail 25 matched Ralph Walton 22714 (TSC Cape Classic 28 Nov ILCA 6). He also helms Carioca 10 on Sunday.",
+    "160028 matched Shaun Du Preez 3487 HYC (local). Jens Dugas 13995 also used this sail at HYC Cape Classic ILCA 4."
+  ],
+  "rows": [
+    {"rank": 1, "ordinal": "1st", "sail": "25", "boat": null, "club": "HYC", "helm": "Ralph Walton", "helm_id": 22714, "scores": {"R1": "1.0", "R2": "2.0", "R3": "2.0", "R4": "2.0", "R5": "3.0", "R6": "1.0"}, "total": 11.0, "nett": 11.0},
+    {"rank": 2, "ordinal": "2nd", "sail": "191080", "boat": null, "club": "ZVYC", "helm": "Alistair Keytel", "helm_id": 2798, "scores": {"R1": "3.0", "R2": "1.0", "R3": "1.0", "R4": "1.0", "R5": "6.0", "R6": "2.0"}, "total": 14.0, "nett": 14.0},
+    {"rank": 3, "ordinal": "3rd", "sail": "188083", "boat": null, "club": "ZVYC", "helm": "Joshua Keytel", "helm_id": 13522, "scores": {"R1": "2.0", "R2": "5.0", "R3": "4.0", "R4": "3.0", "R5": "1.0", "R6": "3.0"}, "total": 18.0, "nett": 18.0},
+    {"rank": 4, "ordinal": "4th", "sail": "188049", "boat": null, "club": "HYC", "helm": "Frank Van Baarsel", "helm_id": 3393, "scores": {"R1": "7.0", "R2": "3.0", "R3": "5.0", "R4": "6.0", "R5": "5.0", "R6": "11.0 DNC"}, "total": 37.0, "nett": 37.0},
+    {"rank": 5, "ordinal": "5th", "sail": "160028", "boat": null, "club": "HYC", "helm": "Shaun Du Preez", "helm_id": 3487, "scores": {"R1": "4.0", "R2": "11.0 DNC", "R3": "11.0 DNC", "R4": "4.0", "R5": "4.0", "R6": "5.0"}, "total": 39.0, "nett": 39.0},
+    {"rank": 6, "ordinal": "6th", "sail": "191053", "boat": null, "club": "HYC", "helm": "James Matchette", "helm_id": 17394, "scores": {"R1": "8.0", "R2": "7.0", "R3": "6.0", "R4": "7.0", "R5": "8.0", "R6": "4.0"}, "total": 40.0, "nett": 40.0},
+    {"rank": 7, "ordinal": "7th", "sail": "160042", "boat": null, "club": "HYC", "helm": "Robert Collingridge", "helm_id": 2777, "scores": {"R1": "5.0", "R2": "11.0 DNC", "R3": "11.0 DNC", "R4": "5.0", "R5": "2.0", "R6": "11.0 DNS"}, "total": 45.0, "nett": 45.0},
+    {"rank": 8, "ordinal": "8th", "sail": "142919", "boat": null, "club": "ZVYC", "helm": "Jacques Dugas", "helm_id": 13994, "scores": {"R1": "6.0", "R2": "4.0", "R3": "3.0", "R4": "11.0 DNC", "R5": "11.0 DNC", "R6": "11.0 DNC"}, "total": 46.0, "nett": 46.0},
+    {"rank": 9, "ordinal": "9th", "sail": "6916", "boat": null, "club": "HYC", "helm": "Harold Schultz", "helm_id": 23152, "scores": {"R1": "9.0", "R2": "8.0", "R3": "11.0 OCS", "R4": "8.0", "R5": "9.0", "R6": "6.0"}, "total": 51.0, "nett": 51.0, "match": "Sheet sail 69116; TSC Cape Classic 6916 Laser Radial Harold Schultz."},
+    {"rank": 10, "ordinal": "10th", "sail": "191120", "boat": null, "club": "HYC", "helm": "Nathan McCombe", "helm_id": 21517, "scores": {"R1": "11.0 OCS", "R2": "6.0", "R3": "7.0", "R4": "11.0 DNC", "R5": "7.0", "R6": "11.0 RET"}, "total": 53.0, "nett": 53.0}
+  ]
+}

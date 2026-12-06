@@ -5,15 +5,12 @@ Parent Event URL: /regatta/2026-12-05-hyc-club-racing
   origin=club, source=club, regatta_type=Club, source_platform=club_sheet
 
 Fleets:
-  Carioca Schultz Single Handed  (class Carioca) — parsed Low Point sheet
-  Optimist
-  ILCA Club Champs
-  Sonnet
-  LT Windsurfer
-  Dabchick
+  Carioca Schultz Single Handed  (class Carioca) — 6 races, 1 discard
+  Optimist — 6 races, 0 discards (race class Optimist A)
+  ILCA Club Champs — 6 races, 0 discards (mixed ILCA 6/7)
+  Sonnet / LT Windsurfer / Dabchick — placeholders (no usable sheets yet)
 
-Empty fleets are placeholders until those sheets are parsed.
-Idempotent: safe to re-run; Carioca results are replaced from the parse JSON.
+Idempotent. Carioca: --carioca-only. Other parsed fleets: --fleets=ilca-club-champs,optimist.
 """
 from __future__ import annotations
 
@@ -61,29 +58,31 @@ FLEETS = [
     },
     {
         "tail": "optimist",
-        "class_id": 1,
-        "class_name": "Optimist",
+        "class_id": 62,
+        "class_name": "Optimist A",
         "fleet_label": "Optimist",
-        "races_sailed": 0,
+        "races_sailed": 6,
         "discard_count": 0,
-        "to_count": 0,
-        "entries_raced": 0,
-        "scoring_system": None,
+        "to_count": 6,
+        "entries_raced": 9,
+        "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Optimist-Class-Logo.png",
-        "has_results": False,
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-optimist.json",
     },
     {
         "tail": "ilca-club-champs",
         "class_id": 46,
         "class_name": "Ilca 7",
         "fleet_label": "ILCA Club Champs",
-        "races_sailed": 0,
+        "races_sailed": 6,
         "discard_count": 0,
-        "to_count": 0,
-        "entries_raced": 0,
-        "scoring_system": None,
+        "to_count": 6,
+        "entries_raced": 10,
+        "scoring_system": "Appendix A",
         "logo": ILCA_FLEET_LOGO,
-        "has_results": False,
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-ilca.json",
     },
     {
         "tail": "sonnet",
@@ -172,20 +171,22 @@ def _score_map(scores: dict) -> dict:
     return out
 
 
-def _load_carioca_rows():
-    data = json.loads(PARSE_JSON.read_text(encoding="utf-8"))
+def _load_parse_rows(path: Path):
+    data = json.loads(path.read_text(encoding="utf-8"))
     rows = []
     for i, r in enumerate(data["rows"], start=1):
         scores = _score_map(r["scores"])
         helm_id = r.get("helm_id")
+        helm = (r.get("helm") or "").strip()
         rows.append(
             {
                 "rank": int(r["rank"]),
                 "sail_number": str(r["sail"]),
-                "boat_name": r["boat"],
-                "helm_name": r["helm"],
+                "boat_name": r.get("boat"),
+                "helm_name": helm,
                 "helm_id": helm_id,
                 "helm_temp_id": None if helm_id else f"TMP:{i}",
+                "club": (r.get("club") or HOST_CLUB_CODE).strip(),
                 "scores": scores,
                 "total": float(r["total"]),
                 "nett": float(r["nett"]),
@@ -194,6 +195,10 @@ def _load_carioca_rows():
             }
         )
     return rows, data
+
+
+def _load_carioca_rows():
+    return _load_parse_rows(PARSE_JSON)
 
 
 def upsert_header_json():
@@ -282,9 +287,117 @@ def update_carioca_only(cur, rows, parse, as_at) -> None:
         raise SystemExit("expected 6 carioca rows, updated %s" % updated)
 
 
+def _club_ids(cur):
+    cur.execute("SELECT club_id, club_abbrev FROM public.clubs WHERE club_abbrev IS NOT NULL")
+    return {str(r["club_abbrev"]).upper(): int(r["club_id"]) for r in cur.fetchall()}
+
+
+def replace_named_fleets(cur, tails, as_at_default) -> None:
+    """Replace results for named fleets only. Leaves Carioca and empty placeholders alone."""
+    clubs = _club_ids(cur)
+    for tail in tails:
+        spec = next((f for f in FLEETS if f["tail"] == tail), None)
+        if not spec or not spec.get("parse_file"):
+            raise SystemExit("no parse for fleet %s" % tail)
+        path = HERE / spec["parse_file"]
+        rows, parse = _load_parse_rows(path)
+        as_at = _parse_as_at(parse) if (parse.get("fleet") or {}).get("as_at_time") else as_at_default
+        fleet_label = spec["fleet_label"]
+        # validate_fleet_label() NULLs block.fleet_label when it equals a class name.
+        # NBSP keeps "Optimist" visible on the results sheet without matching classes.class_name.
+        cur.execute(
+            """
+            SELECT 1 FROM public.classes WHERE lower(class_name)=lower(%s)
+            UNION
+            SELECT 1 FROM public.class_aliases WHERE lower(alias)=lower(%s)
+            LIMIT 1
+            """,
+            (fleet_label, fleet_label),
+        )
+        block_fleet_label = (fleet_label + "\u00a0") if cur.fetchone() else fleet_label
+        bid = "%s:%s" % (RID, tail)
+        ids = [str(r["helm_id"]) for r in rows if r["helm_id"]]
+        names = {}
+        if ids:
+            cur.execute(
+                "SELECT sa_sailing_id::text AS sa_sailing_id, full_name FROM public.sas_id_personal WHERE sa_sailing_id::text = ANY(%s)",
+                (ids,),
+            )
+            for r in cur.fetchall():
+                names[str(r["sa_sailing_id"])] = (r["full_name"] or "").strip()
+        for r in rows:
+            if r["helm_id"] and names.get(str(r["helm_id"])):
+                r["helm_name"] = names[str(r["helm_id"])]
+        cur.execute(
+            """
+            UPDATE public.regatta_blocks SET
+              races_sailed=%s, discard_count=%s, to_count=%s,
+              scoring_system=%s, entries_raced=%s, fleet_label=%s,
+              class_original=%s, class_canonical=%s, class_id=%s
+            WHERE block_id=%s AND regatta_id=%s
+            """,
+            (
+                spec["races_sailed"], spec["discard_count"], spec["to_count"],
+                spec["scoring_system"], spec["entries_raced"], block_fleet_label,
+                spec["class_name"], spec["class_name"], spec["class_id"],
+                bid, RID,
+            ),
+        )
+        if cur.rowcount != 1:
+            raise SystemExit("block missing: %s" % bid)
+        cur.execute("DELETE FROM public.results WHERE regatta_id=%s AND block_id=%s", (RID, bid))
+        for r in rows:
+            club = r.get("club") or HOST_CLUB_CODE
+            cur.execute(
+                """
+                INSERT INTO public.results (
+                  regatta_id, block_id, rank, fleet_label, class_original, class_canonical,
+                  class_id, sail_number, boat_name, club_raw, club_id,
+                  helm_name, helm_sa_sailing_id, helm_temp_id, crew_name,
+                  races_sailed, discard_count, ranks_sailed, raced,
+                  race_scores, total_points_raw, nett_points_raw,
+                  identity_status, match_status_helm, result_status, as_at_time,
+                  event_name, start_date, end_date, host_club_name, entry_source
+                ) VALUES (
+                  %s,%s,%s,%s,%s,%s,
+                  %s,%s,%s,%s,%s,
+                  %s,%s,%s,%s,
+                  %s,%s,%s,%s,
+                  %s::jsonb,%s,%s,
+                  %s,%s,%s,%s,
+                  %s,%s,%s,%s,%s
+                )
+                """,
+                (
+                    RID, bid, r["rank"], fleet_label,
+                    spec["class_name"], spec["class_name"], spec["class_id"],
+                    r["sail_number"], r["boat_name"],
+                    club, clubs.get(club.upper()),
+                    r["helm_name"] or "", r["helm_id"], r["helm_temp_id"], "",
+                    spec["races_sailed"], spec["discard_count"], spec["races_sailed"], True,
+                    json.dumps(r["scores"]), r["total"], r["nett"],
+                    r["identity_status"], r["match_status_helm"], "Provisional", as_at,
+                    EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
+                ),
+            )
+        print("replaced", tail, "rows", len(rows))
+    cur.execute(
+        """
+        UPDATE public.regattas SET
+          result_status=%s, as_at_time=%s, scoring_system=%s, updated_at=NOW()
+        WHERE regatta_id=%s
+        """,
+        ("Provisional", as_at_default, "Appendix A", RID),
+    )
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv
     carioca_only = "--carioca-only" in sys.argv
+    fleet_arg = None
+    for a in sys.argv[1:]:
+        if a.startswith("--fleets="):
+            fleet_arg = a.split("=", 1)[1]
     rows, parse = _load_carioca_rows()
     as_at = _parse_as_at(parse) if carioca_only else _as_at()
     conn = psycopg2.connect(_db_url())
@@ -321,6 +434,19 @@ def main() -> int:
 
         cur.execute("SELECT 1 FROM public.regattas WHERE regatta_id=%s", (RID,))
         exists = bool(cur.fetchone())
+        if fleet_arg:
+            if not exists:
+                raise SystemExit("regatta missing; cannot --fleets")
+            tails = [t.strip() for t in fleet_arg.split(",") if t.strip()]
+            as_at = datetime(2026, 12, 6, 13, 35, tzinfo=TZ)
+            replace_named_fleets(cur, tails, as_at)
+            if dry:
+                conn.rollback()
+                print("DRY RUN rolled back. Would replace fleets", tails)
+                return 0
+            conn.commit()
+            print("OK fleets", tails, RID)
+            return 0
         if carioca_only:
             if not exists:
                 raise SystemExit("regatta missing; cannot --carioca-only")

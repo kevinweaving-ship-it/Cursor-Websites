@@ -54,6 +54,14 @@
   }
 
   var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'lt-windsurfer', 'dabchick'];
+  var HYC_CLUB_FLEET_TITLES = {
+    carioca: 'Carioca Schultz Single Handed',
+    optimist: 'Optimist',
+    'ilca-club-champs': 'ILCA Club Champs',
+    sonnet: 'Sonnet',
+    'lt-windsurfer': 'LT Windsurfer',
+    dabchick: 'Dabchick'
+  };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -568,6 +576,10 @@
   }
 
   function fleetLabelOf(r) {
+    if (isHycClubRacing()) {
+      var tail = String((r && r.block_id) || '').split(':').pop();
+      if (HYC_CLUB_FLEET_TITLES[tail]) return HYC_CLUB_FLEET_TITLES[tail];
+    }
     return String((r && (r.fleet_label || r.class_canonical || r.class_name)) || 'Fleet').trim() || 'Fleet';
   }
 
