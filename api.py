@@ -70534,8 +70534,18 @@ def _render_result_sheet_fleet(
                 or "rcyc academy" in bn.casefold()
             ) else bn
             if _regatta_is_tsl_team_sheet(_rid_ft):
+                code = str(club_raw or "").strip()
+                label = bn.strip()
+                rest = ""
+                if code and label.upper().startswith(code.upper()):
+                    rest = label[len(code) :].strip()
+                    linked = club_link_html or html_module.escape(code)
+                    if rest:
+                        linked = f"{linked} {html_module.escape(rest)}"
+                else:
+                    linked = html_module.escape(label)
                 bn_html = _fleet_sheet_club_cell_with_logo_html(
-                    html_module.escape(bn), club_raw, compact=True
+                    linked, club_raw, compact=True
                 )
                 bn_edit = bn
             row_html += f'<td class="wc-meta-col boat-col">{_wc_cell(bn_html, bn_edit, "boat_name", None, 120)}</td>'

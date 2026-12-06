@@ -7,8 +7,8 @@
     "Do not copy last TSL live-page extras (wind, media, admin, stored PDF, hidden fleet table).",
     "Reuse last TSL portions: Team column, TSL class 148, TSL event logo, MAC host, Team Racing.",
     "No sailor names on the sheet — leave helm unmatched.",
-    "SU → USYC 116; MAC A/B → MAC 58; UCT → UCT 67.",
-    "Match wins from races 1–6: SU beat UCT, MAC A, MAC B; MAC A beat MAC B and UCT; MAC B beat UCT."
+    "Team labels are real club codes: USYC (Stellenbosch) 116; MAC A/B → MAC 58; UCT 67.",
+    "Match wins from races 1–6: USYC beat UCT, MAC A, MAC B; MAC A beat MAC B and UCT; MAC B beat UCT."
   ],
   "fleet": {
     "tail": "tsl",
@@ -26,17 +26,17 @@
   },
   "races": [
     {"n": 1, "blue": "MAC A", "green": "MAC B", "winner": "MAC A", "score_w": 7, "score_l": 14},
-    {"n": 2, "blue": "UCT", "green": "SU", "winner": "SU", "score_w": 6, "score_l": 15},
-    {"n": 3, "blue": "SU", "green": "MAC A", "winner": "SU", "score_w": 9, "score_l": 12},
+    {"n": 2, "blue": "UCT", "green": "USYC", "winner": "USYC", "score_w": 6, "score_l": 15},
+    {"n": 3, "blue": "USYC", "green": "MAC A", "winner": "USYC", "score_w": 9, "score_l": 12},
     {"n": 4, "blue": "MAC B", "green": "UCT", "winner": "MAC B", "score_w": 9, "score_l": 12},
     {"n": 5, "blue": "MAC A", "green": "UCT", "winner": "MAC A", "score_w": 8, "score_l": 13},
-    {"n": 6, "blue": "SU", "green": "MAC B", "winner": "SU", "score_w": 7, "score_l": 14}
+    {"n": 6, "blue": "USYC", "green": "MAC B", "winner": "USYC", "score_w": 7, "score_l": 14}
   ],
   "rows": [
     {
       "rank": 1,
       "ordinal": "1st",
-      "boat": "SU",
+      "boat": "USYC",
       "club": "USYC",
       "wins": 3,
       "losses": 0,

@@ -15,17 +15,19 @@ def test_mac_tsl_lite_parse_from_scoresheet():
     assert data["fleet"]["race_column_labels"] is None
     assert data["fleet"]["scoring_system"] == "Team Racing"
     boats = [r["boat"] for r in data["rows"]]
-    assert boats == ["SU", "MAC A", "MAC B", "UCT"]
+    assert boats == ["USYC", "MAC A", "MAC B", "UCT"]
+    clubs = [r["club"] for r in data["rows"]]
+    assert clubs == ["USYC", "MAC", "MAC", "UCT"]
     wins = {r["boat"]: r["wins"] for r in data["rows"]}
-    assert wins == {"SU": 3, "MAC A": 2, "MAC B": 1, "UCT": 0}
+    assert wins == {"USYC": 3, "MAC A": 2, "MAC B": 1, "UCT": 0}
     scores = {r["boat"]: r["race_scores"] for r in data["rows"]}
-    assert scores["SU"] == {"R2": "W", "R3": "W", "R6": "W"}
+    assert scores["USYC"] == {"R2": "W", "R3": "W", "R6": "W"}
     assert scores["MAC A"] == {"R1": "W", "R3": "L", "R5": "W"}
     assert scores["MAC B"] == {"R1": "L", "R4": "W", "R6": "L"}
     assert scores["UCT"] == {"R2": "L", "R4": "L", "R5": "L"}
     assert [r["n"] for r in data["races"]] == [1, 2, 3, 4, 5, 6]
     assert data["races"][0]["winner"] == "MAC A"
-    assert data["races"][2]["winner"] == "SU"
+    assert data["races"][2]["winner"] == "USYC"
     src = INGEST.read_text()
     assert f'RID = "{RID}"' in src
     assert "mac-tsl-live-cards" not in src
@@ -55,6 +57,7 @@ def test_mac_tsl_lite_reuses_team_column_not_live_page():
         assert '("2026 12 06 mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png"' in src
         assert "if _regatta_is_tsl_team_sheet(_rid_ft) and key in (\"sail_no\", \"helm\", \"crew\", \"class\"):" in src
         assert "if _fleet_has_race_scores or _tsl_standings:" in src
+        assert "code and label.upper().startswith(code.upper())" in src
         assert "and not _regatta_is_tsl_team_sheet(regatta_id)" in src
         assert src.count("and not _regatta_is_tsl_team_sheet(regatta_id)") >= 2
         assert 'str(regatta_id) != "2026-12-05-hyc-club-racing"' in src
