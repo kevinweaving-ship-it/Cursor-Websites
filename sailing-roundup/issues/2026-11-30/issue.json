@@ -833,7 +833,7 @@
       "kicker": "CLASS A / CLASS B  ·  SSSA",
       "published_at": "2026-11-30",
       "event_id": "2026-11-28-sssa-dassen-island-race",
-      "layout": "classic",
+      "layout": "photo-led",
       "entries": 6,
       "blocks": [
         {
@@ -991,7 +991,16 @@
           }
         ]
       },
-      "report_scope": "brief"
+      "report_scope": "brief",
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-11-28-sssa-dassen-island-race-hero.jpg",
+        "source_url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+        "caption": "Atura (SA 3786) on the Dassen Island Race.",
+        "credit": "SSSA",
+        "verification": "user_supplied",
+        "event_id": "2026-11-28-sssa-dassen-island-race"
+      }
     }
   ],
   "unlisted_events": [],

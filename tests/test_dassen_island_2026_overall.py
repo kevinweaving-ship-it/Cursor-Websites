@@ -63,6 +63,12 @@ def test_weekend_roundup_lists_dassen_class_overalls():
     assert "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race" in dassen["sources"]
     # TSC article stays the lead photo story.
     assert any(a.get("id") == "2026-11-28-tsc-cape-classic" for a in data["articles"])
+    html = (ROOT / "sailing-roundup/issues/2026-11-30/index.html").read_text(encoding="utf-8")
+    assert "media/2026-11-28-sssa-dassen-island-race-hero.jpg" in html
+    assert html.count("Photo: SSSA") == 1
+    assert "SailingSA event media" not in html
+    assert dassen["hero_image"]["credit"] == "SSSA"
+    assert dassen["layout"] == "photo-led"
     excerpt = (ROOT / "sailing-roundup/latest.json").read_text()
     assert "class overalls only" in excerpt
     assert "Other events in the past week were Dassen Island Race." not in excerpt
