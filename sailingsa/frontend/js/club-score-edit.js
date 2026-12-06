@@ -4,10 +4,12 @@
   var jointNats = path.replace(/\/+$/, "") === "/regatta/2026-11-14-hmyc-flying-fifteen-soling-nationals";
   var tscClassic = path.replace(/\/+$/, "") === "/regatta/2026-11-28-tsc-cape-classic";
   var stagedScoreHost = document.currentScript && document.currentScript.getAttribute("data-event-score-host");
-  /* Team Racing sheets keep official wins. Do not low-point rerank empty race cells. */
+  /* Published public sheets: no Cape Classic R+/R1 fleet-header chrome. */
   if (
     path.indexOf("/regatta/2026-12-06-mac-tsl") !== -1 ||
-    path.indexOf("/regatta/2026-10-17-mac-tsl-wc-team-sailing") !== -1
+    path.indexOf("/regatta/2026-10-17-mac-tsl-wc-team-sailing") !== -1 ||
+    path.indexOf("/regatta/2026-11-28-sssa-dassen-island-race") !== -1 ||
+    path.indexOf("/regatta/2026-12-05-hyc-club-racing") !== -1
   )
     return;
   if (
@@ -450,7 +452,8 @@
       ".club-race-step button:disabled{opacity:.45;cursor:not-allowed}" +
       ".class-header-club-logo-col .club-race-step{order:-1}" +
       ".cape-crew .club-race-step{display:none!important}" +
-      ".regatta-page:not(.regatta-page--super-admin-edit) .club-race-step{display:none!important}";
+      ".regatta-page:not(.regatta-page--super-admin-edit) .club-race-step{display:none!important}" +
+      ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}";
     document.head.appendChild(st);
   }
 
@@ -1405,7 +1408,14 @@
       });
   }
 
+  function removeRaceSteppers() {
+    document.querySelectorAll(".club-race-step").forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
   function injectRaceStepper(sec) {
+    if (!saEditOn()) return;
     if (!sec || sec.classList.contains("cape-crew") || sec.id === "capeClassicCrew") return;
     if (sec.querySelector(".club-race-step")) return;
     var box = document.createElement("div");
@@ -1468,11 +1478,26 @@
         if (!tog._saBound) {
           tog.addEventListener("change", function () {
             page.classList.toggle("regatta-page--super-admin-edit", !!tog.checked);
+            if (tog.checked) {
+              page.querySelectorAll(".fleet-section").forEach(injectRaceStepper);
+              page.querySelectorAll("table.fleet-results-table").forEach(function (table) {
+                ensureOpenRaces(table);
+                applySaRaceClosed(table);
+                wireSaWaitOnly(table);
+                rerankFleet(table);
+              });
+            } else {
+              removeRaceSteppers();
+              hideEmptyRacesForPublic();
+            }
           });
           tog._saBound = true;
         }
-      } else {
-        page.classList.add("regatta-page--super-admin-edit");
+      }
+      if (!saEditOn()) {
+        removeRaceSteppers();
+        hideEmptyRacesForPublic();
+        return;
       }
       page.querySelectorAll(".fleet-section").forEach(injectRaceStepper);
       page.querySelectorAll("table.fleet-results-table").forEach(function (table) {

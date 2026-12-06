@@ -9919,6 +9919,18 @@ def _regatta_is_tsl_team_sheet(rid) -> bool:
     return str(rid or "").strip() in (MAC_TSL_LIVE_RID, MAC_TSL_LITE_RID)
 
 
+DASSEN_ISLAND_RID = "2026-11-28-sssa-dassen-island-race"
+HYC_DEC_CLUB_RID = "2026-12-05-hyc-club-racing"
+
+
+def _regatta_skips_club_score_edit(rid) -> bool:
+    """Published public sheets: do not load Cape Classic R+/R1 fleet-header chrome."""
+    s = str(rid or "").strip()
+    if _regatta_is_tsl_team_sheet(s):
+        return True
+    return s in (DASSEN_ISLAND_RID, HYC_DEC_CLUB_RID)
+
+
 def _catalogue_regatta_left_logo(
     regatta_id: str,
     regatta_name: Optional[str] = None,
@@ -32562,6 +32574,8 @@ def _session_can_edit_regatta_scores(request: Request, regatta_id) -> bool:
 
 def _staged_regatta_score_host(regatta_id):
     rid = str(regatta_id or "").strip()
+    if _regatta_skips_club_score_edit(rid):
+        return None
     if not re.fullmatch(r"[A-Za-z0-9_-]+", rid):
         return None
     try:
@@ -67928,7 +67942,8 @@ _RESULT_SHEET_CSS = (
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--edit{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--public{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{opacity:0.5}"
-    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race,.club-race-step){display:none!important}"
+    ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}"
+    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race){display:none!important}"
     ".regatta-page:not(.regatta-page--super-admin-edit) .tsc-py-edit-only{display:none!important}"
     ".regatta-sa-switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}"
     ".regatta-sa-switch input{opacity:0;width:0;height:0;position:absolute}"
@@ -80464,7 +80479,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             mm_card = _cape_classic_mm_reels_card_html(str(regatta_id))
             mm_card_script = '<script src="/js/mm-lipton-reels-card.js?v=mmr143" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script><script src="/js/regatta-slot-card.js?v=20260912wa10" defer></script>'
         elif str(regatta_id) == "2026-11-28-tsc-cape-classic":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v3" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v4" defer></script>'
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
@@ -80527,11 +80542,10 @@ def serve_regatta_standalone(slug: str, request: Request):
             score_host
             and "club-score-edit.js" not in mm_card_script
             and regatta_id != _HMYC_JOINT_NATS_RID
-            and str(regatta_id) != "2026-12-05-hyc-club-racing"
-            and not _regatta_is_tsl_team_sheet(regatta_id)
+            and not _regatta_skips_club_score_edit(regatta_id)
         ):
             mm_card_script += (
-                f'<script src="/js/club-score-edit.js?v=landing-score-v3" '
+                f'<script src="/js/club-score-edit.js?v=landing-score-v4" '
                 f'data-event-score-host="{score_host}" defer></script>'
             )
         banner_top = _wc_regatta_source_banner_html(str(regatta_id), position="top")

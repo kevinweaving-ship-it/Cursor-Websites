@@ -61,9 +61,22 @@ def test_mac_tsl_lite_reuses_team_column_not_live_page():
         assert "{m.group(1)}{img}{m.group(2)}{m.group(3)}" in src
         assert 'linked.replace(' in src
         assert "and not _regatta_is_tsl_team_sheet(regatta_id)" in src
-        assert src.count("and not _regatta_is_tsl_team_sheet(regatta_id)") >= 2
-        assert 'str(regatta_id) != "2026-12-05-hyc-club-racing"' in src
-        assert "landing-score-v3" in src
+        assert src.count("and not _regatta_is_tsl_team_sheet(regatta_id)") >= 1
+        assert "def _regatta_skips_club_score_edit" in src
+        assert 'DASSEN_ISLAND_RID = "2026-11-28-sssa-dassen-island-race"' in src
+        assert 'HYC_DEC_CLUB_RID = "2026-12-05-hyc-club-racing"' in src
+        assert "and not _regatta_skips_club_score_edit(regatta_id)" in src
+        assert "landing-score-v4" in src
+
+
+def test_club_score_edit_skips_dassen_and_public_rplus():
+    for rel in ("js/club-score-edit.js", "sailingsa/frontend/js/club-score-edit.js"):
+        src = (ROOT / rel).read_text()
+        assert "/regatta/2026-11-28-sssa-dassen-island-race" in src
+        assert "/regatta/2026-12-05-hyc-club-racing" in src
+        assert "if (!saEditOn()) return;" in src
+        assert "function removeRaceSteppers()" in src
+        assert ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}" in src
 
 
 def test_roundup_mac_tsl_uses_clickable_club_codes():
