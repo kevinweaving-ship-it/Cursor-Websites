@@ -158,23 +158,35 @@ def test_ilca_club_champs_parse():
     data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-ilca.json").read_text())
     assert data["fleet"]["sailed"] == 6
     assert data["fleet"]["entries"] == 10
-    assert data["fleet"]["discards"] == 0
+    assert data["fleet"]["discards"] == 1
     assert data["fleet"]["rating_system"] == "PY"
     assert data["py"]["ILCA 6"] == 1136 and data["py"]["ILCA 7"] == 1095
     assert data["py"]["ILCA 4 / 4.7"] == 1195
     by_sail = {r["sail"]: r for r in data["rows"]}
     assert [r["sail"] for r in data["rows"]] == ["25", "188083", "191080", "188049", "160028", "191053", "160042", "142919", "6916", "191120"]
-    assert by_sail["25"]["helm_id"] == 22714 and by_sail["25"]["nett"] == 8.0
+    assert by_sail["25"]["helm"] == "Sean Kavanagh" and by_sail["25"]["helm_id"] == 6804
+    assert by_sail["25"]["nett"] == 5.0 and by_sail["25"]["scores"]["R5"] == "(3.0)"
     assert by_sail["25"]["class_id"] == 45 and by_sail["25"]["handicap"] == "1136"
-    assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 22.0
+    assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 15.0
     assert by_sail["191080"]["class_id"] == 46 and by_sail["191080"]["handicap"] == "1095"
-    assert by_sail["188083"]["nett"] == 18.0
+    assert by_sail["188083"]["nett"] == 13.0
     assert by_sail["160028"]["class_id"] == 45
     assert by_sail["191120"]["scores"]["R1"] == "11.0 OCS"
-    assert by_sail["6916"]["scores"]["R3"] == "11.0 OCS"
+    assert by_sail["6916"]["scores"]["R3"] == "(11.0 OCS)"
+    assert {r["class_id"] for r in data["rows"]} == {45, 46}
     src = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
     assert '"rating_system": "PY"' in src
     assert "r.get(\"class_id\")" in src
+    assert "ILCA-Class-Logo.png" in src
+    api_src = (ROOT / "api.py").read_text()
+    assert 'GENERIC_ILCA_FLEET_LOGO = "/artwork/Class Logo/ILCA-Class-Logo.png"' in api_src
+    assert "def _is_mixed_ilca_fleet" in api_src
+    assert "if _is_mixed_ilca_fleet(fleet):" in api_src
+    assert '_title_cn = "ILCA"' in api_src
+    assert "if (not _regatta_is_lipton_challenge(_rid_ft)) and not standalone_class_page:" not in api_src
+    assert "Child fleet shells use the same marks as the parent sheet." in api_src
+    assert "and not standalone_class_page:" not in api_src.split("def _render_result_sheet_fleet")[1].split("if str(fleet.get(\"regatta_id\")")[0]
+    assert "Child fleet shells use the same marks as the parent sheet." in api_src
 
 
 def test_optimist_parse():
@@ -182,11 +194,13 @@ def test_optimist_parse():
     data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-optimist.json").read_text())
     assert data["fleet"]["sailed"] == 6
     assert data["fleet"]["entries"] == 9
+    assert data["fleet"]["discards"] == 1
     by_sail = {r["sail"]: r for r in data["rows"]}
-    assert by_sail["1431"]["helm"] == "Ben Madel" and by_sail["1431"]["nett"] == 12.0
+    assert by_sail["1431"]["helm"] == "Ben Madel" and by_sail["1431"]["nett"] == 6.0
     assert by_sail["1445"]["helm_id"] == 25653
-    assert by_sail["5"]["helm"] == "Eric Haering"
-    assert by_sail["1368"]["helm_id"] is None
+    assert by_sail["5"]["helm"] == "Eric Haering" and by_sail["5"]["nett"] == 21.0
+    assert by_sail["1425"]["helm"] == "Tim Weaving" and by_sail["1425"]["helm_id"] == 21172
+    assert by_sail["1368"]["helm"] == "Benjamin Hudson" and by_sail["1368"]["helm_id"] == 22171
 
 
 def test_sonnet_hobie_dabchick_sails_not_times():
@@ -202,3 +216,10 @@ def test_sonnet_hobie_dabchick_sails_not_times():
     assert dab["rows"][0]["sail"] == "3432" and dab["rows"][0]["helm_id"] == 24649
     src = (ROOT / "js/midmar-leaderboard.js").read_text()
     assert "hobie: 'Hobie 16'" in src
+    ingest = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
+    assert "Hobie-16-Class-Logo.png" in ingest
+    assert "Windsurfer-LT-Class-Logo.png" in ingest
+    assert "json_paths = upsert_header_json()" in ingest
+    lt = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-lt-windsurfer.json").read_text())
+    assert lt["rows"][0]["helm"] == "Birgitta Weaving" and lt["rows"][0]["helm_id"] == 27159
+    assert lt["rows"][0]["nett"] == 3.0 and lt["fleet"]["sailed"] == 3

@@ -6,9 +6,9 @@ Parent Event URL: /regatta/2026-12-05-hyc-club-racing
 
 Fleets:
   Carioca Schultz Single Handed  (class Carioca) — 6 races, 1 discard
-  Optimist — 6 races, 0 discards (race class Optimist A)
-  ILCA Club Champs — 6 races, 0 discards (PY vs ILCA 4.7 / 6 / 7; mixed 6+7 this weekend)
-  Sonnet / LT Windsurfer / Dabchick — placeholders (no usable sheets yet)
+  Optimist — 6 races, 1 discard from 5th race (race class Optimist A)
+  ILCA Club Champs — 6 races, 1 discard from 5th race (PY vs ILCA 4.7 / 6 / 7)
+  Sonnet / Hobie 16 / Dabchick / LT Windsurfer — 3 races, 0 discards
 
 Idempotent. Carioca: --carioca-only. Other parsed fleets: --fleets=ilca-club-champs,optimist.
 """
@@ -62,8 +62,8 @@ FLEETS = [
         "class_name": "Optimist A",
         "fleet_label": "Optimist",
         "races_sailed": 6,
-        "discard_count": 0,
-        "to_count": 6,
+        "discard_count": 1,
+        "to_count": 5,
         "entries_raced": 9,
         "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Optimist-Class-Logo.png",
@@ -75,9 +75,10 @@ FLEETS = [
         "class_id": 46,
         "class_name": "Ilca 7",
         "fleet_label": "ILCA Club Champs",
+        # Block class_id 46 is FK-only. Mixed 4.7/6/7 header uses generic ILCA logo.
         "races_sailed": 6,
-        "discard_count": 0,
-        "to_count": 6,
+        "discard_count": 1,
+        "to_count": 5,
         "entries_raced": 10,
         "scoring_system": "Appendix A",
         "rating_system": "PY",
@@ -118,13 +119,14 @@ FLEETS = [
         "class_id": 142,
         "class_name": "Windsurfer LT",
         "fleet_label": "LT Windsurfer",
-        "races_sailed": 0,
+        "races_sailed": 3,
         "discard_count": 0,
-        "to_count": 0,
-        "entries_raced": 0,
-        "scoring_system": None,
+        "to_count": 3,
+        "entries_raced": 1,
+        "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Windsurfer-LT-Class-Logo.png",
-        "has_results": False,
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-lt-windsurfer.json",
     },
     {
         "tail": "dabchick",
@@ -476,12 +478,14 @@ def main() -> int:
             tails = [t.strip() for t in fleet_arg.split(",") if t.strip()]
             as_at = datetime(2026, 12, 6, 13, 35, tzinfo=TZ)
             replace_named_fleets(cur, tails, as_at)
+            json_paths = upsert_header_json()
             if dry:
                 conn.rollback()
                 print("DRY RUN rolled back. Would replace fleets", tails)
                 return 0
             conn.commit()
             print("OK fleets", tails, RID)
+            print("header_json", json_paths)
             return 0
         if carioca_only:
             if not exists:
