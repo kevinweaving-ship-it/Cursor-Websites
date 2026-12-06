@@ -7,7 +7,7 @@ Parent Event URL: /regatta/2026-12-05-hyc-club-racing
 Fleets:
   Carioca Schultz Single Handed  (class Carioca) — 6 races, 1 discard
   Optimist — 6 races, 0 discards (race class Optimist A)
-  ILCA Club Champs — 6 races, 0 discards (mixed ILCA 6/7)
+  ILCA Club Champs — 6 races, 0 discards (PY vs ILCA 4.7 / 6 / 7; mixed 6+7 this weekend)
   Sonnet / LT Windsurfer / Dabchick — placeholders (no usable sheets yet)
 
 Idempotent. Carioca: --carioca-only. Other parsed fleets: --fleets=ilca-club-champs,optimist.
@@ -80,6 +80,7 @@ FLEETS = [
         "to_count": 6,
         "entries_raced": 10,
         "scoring_system": "Appendix A",
+        "rating_system": "PY",
         "logo": ILCA_FLEET_LOGO,
         "has_results": True,
         "parse_file": "parse_2026-12-05-hyc-club-racing-ilca.json",
@@ -206,6 +207,9 @@ def _load_parse_rows(path: Path):
                 "scores": scores,
                 "total": float(r["total"]),
                 "nett": float(r["nett"]),
+                "class_id": r.get("class_id"),
+                "class_name": r.get("class_name"),
+                "handicap": r.get("handicap"),
                 "identity_status": "matched" if helm_id else "unmatched",
                 "match_status_helm": "MATCH_CONFIRMED_EXACT" if helm_id else "unmatched",
             }
@@ -335,31 +339,33 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
         cur.execute(
             """
             INSERT INTO public.regatta_blocks (
-              block_id, regatta_id, class_original, class_canonical, fleet_label,
-              class_id, races_sailed, discard_count, to_count, scoring_system,
-              block_label_raw, entries_raced, entries_closed
-            ) VALUES (
-              %s,%s,%s,%s,%s,
-              %s,%s,%s,%s,%s,
-              %s,%s,false
-            )
-            ON CONFLICT (block_id) DO UPDATE SET
-              class_original=EXCLUDED.class_original,
-              class_canonical=EXCLUDED.class_canonical,
-              fleet_label=EXCLUDED.fleet_label,
-              class_id=EXCLUDED.class_id,
-              races_sailed=EXCLUDED.races_sailed,
-              discard_count=EXCLUDED.discard_count,
-              to_count=EXCLUDED.to_count,
-              scoring_system=EXCLUDED.scoring_system,
-              block_label_raw=EXCLUDED.block_label_raw,
-              entries_raced=EXCLUDED.entries_raced
-            """,
-            (
-                bid, RID, spec["class_name"], spec["class_name"], block_fleet_label,
-                spec["class_id"], spec["races_sailed"], spec["discard_count"], spec["to_count"],
-                spec["scoring_system"], spec["fleet_label"], spec["entries_raced"],
-            ),
+                  block_id, regatta_id, class_original, class_canonical, fleet_label,
+                  class_id, races_sailed, discard_count, to_count, scoring_system,
+                  rating_system, block_label_raw, entries_raced, entries_closed
+                ) VALUES (
+                  %s,%s,%s,%s,%s,
+                  %s,%s,%s,%s,%s,
+                  %s,%s,%s,false
+                )
+                ON CONFLICT (block_id) DO UPDATE SET
+                  class_original=EXCLUDED.class_original,
+                  class_canonical=EXCLUDED.class_canonical,
+                  fleet_label=EXCLUDED.fleet_label,
+                  class_id=EXCLUDED.class_id,
+                  races_sailed=EXCLUDED.races_sailed,
+                  discard_count=EXCLUDED.discard_count,
+                  to_count=EXCLUDED.to_count,
+                  scoring_system=EXCLUDED.scoring_system,
+                  rating_system=EXCLUDED.rating_system,
+                  block_label_raw=EXCLUDED.block_label_raw,
+                  entries_raced=EXCLUDED.entries_raced
+                """,
+                (
+                    bid, RID, spec["class_name"], spec["class_name"], block_fleet_label,
+                    spec["class_id"], spec["races_sailed"], spec["discard_count"], spec["to_count"],
+                    spec["scoring_system"], spec.get("rating_system"), spec["fleet_label"],
+                    spec["entries_raced"],
+                ),
         )
         ids = [str(r["helm_id"]) for r in rows if r["helm_id"]]
         names = {}
@@ -376,6 +382,8 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
         cur.execute("DELETE FROM public.results WHERE regatta_id=%s AND block_id=%s", (RID, bid))
         for r in rows:
             club = r.get("club") or HOST_CLUB_CODE
+            class_name = r.get("class_name") or spec["class_name"]
+            class_id = r.get("class_id") or spec["class_id"]
             cur.execute(
                 """
                 INSERT INTO public.results (
@@ -383,7 +391,7 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
                   class_id, sail_number, boat_name, club_raw, club_id,
                   helm_name, helm_sa_sailing_id, helm_temp_id, crew_name,
                   races_sailed, discard_count, ranks_sailed, raced,
-                  race_scores, total_points_raw, nett_points_raw,
+                  race_scores, total_points_raw, nett_points_raw, handicap,
                   identity_status, match_status_helm, result_status, as_at_time,
                   event_name, start_date, end_date, host_club_name, entry_source
                 ) VALUES (
@@ -391,19 +399,19 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
                   %s,%s,%s,%s,%s,
                   %s,%s,%s,%s,
                   %s,%s,%s,%s,
-                  %s::jsonb,%s,%s,
+                  %s::jsonb,%s,%s,%s,
                   %s,%s,%s,%s,
                   %s,%s,%s,%s,%s
                 )
                 """,
                 (
                     RID, bid, r["rank"], fleet_label,
-                    spec["class_name"], spec["class_name"], spec["class_id"],
+                    class_name, class_name, class_id,
                     r["sail_number"], r["boat_name"],
                     club, clubs.get(club.upper()),
                     r["helm_name"] or "", r["helm_id"], r["helm_temp_id"], "",
                     spec["races_sailed"], spec["discard_count"], spec["races_sailed"], True,
-                    json.dumps(r["scores"]), r["total"], r["nett"],
+                    json.dumps(r["scores"]), r["total"], r["nett"], r.get("handicap"),
                     r["identity_status"], r["match_status_helm"], "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
                 ),
@@ -434,7 +442,7 @@ def main() -> int:
     try:
         cur.execute(
             "SELECT class_id, class_name FROM public.classes WHERE class_id = ANY(%s)",
-            ([f["class_id"] for f in FLEETS],),
+            (sorted({f["class_id"] for f in FLEETS} | {8, 45, 46}),),
         )
         have = {int(r["class_id"]): r["class_name"] for r in cur.fetchall()}
         missing = [f for f in FLEETS if f["class_id"] not in have]

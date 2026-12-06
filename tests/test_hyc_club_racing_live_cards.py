@@ -159,12 +159,22 @@ def test_ilca_club_champs_parse():
     assert data["fleet"]["sailed"] == 6
     assert data["fleet"]["entries"] == 10
     assert data["fleet"]["discards"] == 0
+    assert data["fleet"]["rating_system"] == "PY"
+    assert data["py"]["ILCA 6"] == 1136 and data["py"]["ILCA 7"] == 1095
+    assert data["py"]["ILCA 4 / 4.7"] == 1195
     by_sail = {r["sail"]: r for r in data["rows"]}
-    assert [r["sail"] for r in data["rows"]] == ["25", "191080", "188083", "188049", "160028", "191053", "160042", "142919", "6916", "191120"]
-    assert by_sail["25"]["helm_id"] == 22714 and by_sail["25"]["nett"] == 11.0
-    assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 14.0
+    assert [r["sail"] for r in data["rows"]] == ["25", "188083", "191080", "188049", "160028", "191053", "160042", "142919", "6916", "191120"]
+    assert by_sail["25"]["helm_id"] == 22714 and by_sail["25"]["nett"] == 8.0
+    assert by_sail["25"]["class_id"] == 45 and by_sail["25"]["handicap"] == "1136"
+    assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 22.0
+    assert by_sail["191080"]["class_id"] == 46 and by_sail["191080"]["handicap"] == "1095"
+    assert by_sail["188083"]["nett"] == 18.0
+    assert by_sail["160028"]["class_id"] == 45
     assert by_sail["191120"]["scores"]["R1"] == "11.0 OCS"
     assert by_sail["6916"]["scores"]["R3"] == "11.0 OCS"
+    src = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
+    assert '"rating_system": "PY"' in src
+    assert "r.get(\"class_id\")" in src
 
 
 def test_optimist_parse():
