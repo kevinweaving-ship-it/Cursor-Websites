@@ -80443,7 +80443,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             mm_card = _cape_classic_mm_reels_card_html(str(regatta_id))
             mm_card_script = '<script src="/js/mm-lipton-reels-card.js?v=mmr143" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script><script src="/js/regatta-slot-card.js?v=20260912wa10" defer></script>'
         elif str(regatta_id) == "2026-11-28-tsc-cape-classic":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v2" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v3" defer></script>'
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
@@ -80493,14 +80493,24 @@ def serve_regatta_standalone(slug: str, request: Request):
         if str(_host_code_logo or "").upper() == "TSC":
             mm_card += '<div id="club-live-media" class="club-live-media" data-venue-club="tsc"></div>'
             mm_card_script += '<script src="/js/club-live-media.js?v=wxlive5" defer></script>'
-        if any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or []) and "midmar-leaderboard" not in mm_card + mm_card_script:
+        if (
+            any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or [])
+            and "midmar-leaderboard" not in mm_card + mm_card_script
+            and not _regatta_is_tsl_team_sheet(regatta_id)
+        ):
             mm_card += (f'<section id="midmar-leaderboard" class="card midmar-lb" data-regatta-id="{html_module.escape(str(regatta_id), quote=True)}">'
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
             mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
-        if score_host and "club-score-edit.js" not in mm_card_script and regatta_id != _HMYC_JOINT_NATS_RID:
+        if (
+            score_host
+            and "club-score-edit.js" not in mm_card_script
+            and regatta_id != _HMYC_JOINT_NATS_RID
+            and str(regatta_id) != "2026-12-05-hyc-club-racing"
+            and not _regatta_is_tsl_team_sheet(regatta_id)
+        ):
             mm_card_script += (
-                f'<script src="/js/club-score-edit.js?v=landing-score-v2" '
+                f'<script src="/js/club-score-edit.js?v=landing-score-v3" '
                 f'data-event-score-host="{score_host}" defer></script>'
             )
         banner_top = _wc_regatta_source_banner_html(str(regatta_id), position="top")
