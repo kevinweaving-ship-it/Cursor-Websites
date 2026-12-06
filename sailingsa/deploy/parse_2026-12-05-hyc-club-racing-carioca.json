@@ -74,13 +74,13 @@
       "club": "HYC",
       "helm_sheet": "Barry Jones",
       "helm": "Barry Jones",
-      "helm_id": null,
+      "helm_id": 5119,
       "crew": null,
       "crew_id": null,
       "scores": {"R1": "4.0", "R2": "1.0", "R3": "3.0"},
       "total": 8.0,
       "nett": 8.0,
-      "match": "NEW boat (no prior Carioca result for sail 14 / Synergy). Helm unmatched: Barry Jones 5119 and Barrie Jones 14570 both have empty results — keep sheet name, id null until confirmed."
+      "match": "NEW boat Synergy 14. Helm Barry Jones SAS 5119 (YoB 1958, age 68). Barrie Jones 14570 is YoB 1945 / age 80 — not this helm."
     },
     {
       "rank": 2,

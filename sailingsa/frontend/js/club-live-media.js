@@ -477,12 +477,20 @@
     if (host.getAttribute('data-club-live-ready') === '1') {
       return orderCards(host);
     }
-    host.appendChild(makeWx(club));
-    if (club.livePass) host.appendChild(makeHycCam(club));
-    else if (club.code === 'TSC' && club.hlsPlay) host.appendChild(makeTscCam(club));
-    else if (club.still) host.appendChild(makeHmycCam(club));
-    else if (club.hlsPlay) host.appendChild(makeZvycCam(club));
-    else host.appendChild(makeMmCam(club));
+    var eventWx = !!document.getElementById(WX_ID);
+    if (!eventWx) host.appendChild(makeWx(club));
+    else makeWx(club);
+    if (club.livePass) {
+      if (!document.getElementById(HYC_CAM_ID)) host.appendChild(makeHycCam(club));
+    } else if (club.code === 'TSC' && club.hlsPlay) {
+      if (!document.getElementById(TSC_CAM_ID)) host.appendChild(makeTscCam(club));
+    } else if (club.still) {
+      if (!document.getElementById(HMYC_CAM_ID)) host.appendChild(makeHmycCam(club));
+    } else if (club.hlsPlay) {
+      if (!document.getElementById(ZVYC_CAM_ID)) host.appendChild(makeZvycCam(club));
+    } else if (!eventWx) {
+      host.appendChild(makeMmCam(club));
+    }
     host.setAttribute('data-club-live-ready', '1');
     mountSaCamToggle(host, club);
     if (club.livePass) startHycGo2rtc();
@@ -496,6 +504,7 @@
   }
 
   function orderCards(host) {
+    if (host && host.querySelector('#midmar-mm-row, .midmar-mm-row')) return host;
     var wx = document.getElementById(WX_ID);
     var cam = camEl();
     if (host && wx && cam && wx.parentNode === host && cam.parentNode === host && wx.nextSibling !== cam) {
@@ -505,9 +514,9 @@
   }
 
   function placeHost(club) {
-    var existing = document.getElementById(HOST_ID) || document.getElementById('club-zvyc-live-media');
+    var existing = document.getElementById(HOST_ID) || document.getElementById('club-zvyc-live-media') || document.querySelector('.regatta-page .midmar-live-media[data-venue-club]');
     if (existing) {
-      existing.id = HOST_ID;
+      if (!existing.id) existing.id = HOST_ID;
       return fillHost(existing, club);
     }
 

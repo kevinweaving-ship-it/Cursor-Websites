@@ -443,7 +443,8 @@
       ".club-race-step button{box-sizing:border-box;min-width:44px;min-height:32px;padding:0 6px;border:1.5px solid #1a2750;border-radius:4px;background:#fff;color:#1a2750;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}" +
       ".club-race-step button:disabled{opacity:.45;cursor:not-allowed}" +
       ".class-header-club-logo-col .club-race-step{order:-1}" +
-      ".cape-crew .club-race-step{display:none!important}";
+      ".cape-crew .club-race-step{display:none!important}" +
+      ".regatta-page:not(.regatta-page--super-admin-edit) .club-race-step{display:none!important}";
     document.head.appendChild(st);
   }
 

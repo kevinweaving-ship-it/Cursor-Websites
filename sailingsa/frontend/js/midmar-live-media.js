@@ -1210,6 +1210,12 @@
     host.id = HOST_ID;
     host.className = "midmar-live-media club-live-media";
     host.setAttribute("aria-label", "Live weather and club camera");
+    if (isHycClubRacing()) {
+      host.setAttribute("data-venue-club", "hyc");
+      host.classList.remove("midmar-live-media--sa");
+      var leftoverSa = document.getElementById("midmar-mm-sa");
+      if (leftoverSa && leftoverSa.parentNode) leftoverSa.parentNode.removeChild(leftoverSa);
+    }
 
     removeAbandoned();
     var header = document.querySelector(".regatta-header-wrap");
@@ -1227,24 +1233,26 @@
 
     var row = makeMmRow();
     var mm = makeMmCard();
-    var sa = makeSaCard();
+    var sa = isHycClubRacing() ? null : makeSaCard();
     if (hasWxCam()) {
       var wx = makeWx();
-      var cam = makeCam();
       if (wx.parentNode !== host) host.appendChild(wx);
       if (row.parentNode !== host) host.appendChild(row);
       if (mm.parentNode !== row) row.appendChild(mm);
-      if (sa.parentNode !== row) row.appendChild(sa);
-      if (cam.parentNode !== host) host.appendChild(cam);
+      if (sa && sa.parentNode !== row) row.appendChild(sa);
       if (wx.nextSibling !== row) host.insertBefore(row, wx.nextSibling);
-      if (row.nextSibling !== cam) host.insertBefore(cam, row.nextSibling);
-      bindCam(cam);
+      if (!isHycClubRacing()) {
+        var cam = makeCam();
+        if (cam.parentNode !== host) host.appendChild(cam);
+        if (row.nextSibling !== cam) host.insertBefore(cam, row.nextSibling);
+        bindCam(cam);
+      }
     } else {
       host.setAttribute("aria-label", "Event media");
       if (mm.parentNode !== host) host.appendChild(mm);
-      if (sa.parentNode !== host) host.appendChild(sa);
+      if (sa && sa.parentNode !== host) host.appendChild(sa);
     }
-    mountSa(host, sa);
+    if (sa) mountSa(host, sa);
     return host;
   }
 

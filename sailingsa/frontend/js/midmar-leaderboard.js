@@ -748,17 +748,17 @@
       board = d.board;
       var dayN = eventDay(fleet.rows) || 0;
       if (d.through) note = 'after ' + d.through + (d.through === 1 ? ' race' : ' races');
-      if (dayN) note += (note ? ' · ' : '') + 'day ' + dayN;
+      if (dayN && !isHycClubRacing()) note += (note ? ' · ' : '') + 'day ' + dayN;
     } else {
       board = podiumRows(fleet.rows);
       var n = racesAfter(fleet.rows);
       var day = eventDay(fleet.rows);
       if (n >= 1) note = 'after ' + n + (n === 1 ? ' race' : ' races');
-      if (day >= 1) note += (note ? ' · ' : '') + 'day ' + day;
+      if (day >= 1 && !isHycClubRacing()) note += (note ? ' · ' : '') + 'day ' + day;
     }
     if (!board.length) note = '';
     if (many) setCardTitle(card, fleet.label, note);
-    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), eventDay(fleet.rows)), '');
+    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows)), '');
     card.setAttribute('data-mm-lb-fleet', fleet.key);
     if (!board.length) {
       list.innerHTML = '<p class="midmar-lb-empty">Waiting for race scores</p>';

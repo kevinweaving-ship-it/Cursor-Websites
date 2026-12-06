@@ -80470,9 +80470,10 @@ def serve_regatta_standalone(slug: str, request: Request):
         elif str(regatta_id) == "2026-12-05-hyc-club-racing":
             mm_card = ""
             mm_card_script = (
-                '<script src="/js/midmar-live-media.js?v=hycclub2" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=hycclub2" defer></script>'
-                '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=hycclub4" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive6" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycclub3" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
@@ -80494,7 +80495,12 @@ def serve_regatta_standalone(slug: str, request: Request):
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
             mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
-        if score_host and "club-score-edit.js" not in mm_card_script and regatta_id != _HMYC_JOINT_NATS_RID:
+        if (
+            score_host
+            and "club-score-edit.js" not in mm_card_script
+            and regatta_id != _HMYC_JOINT_NATS_RID
+            and str(regatta_id) != "2026-12-05-hyc-club-racing"
+        ):
             mm_card_script += (
                 f'<script src="/js/club-score-edit.js?v=landing-score-v2" '
                 f'data-event-score-host="{score_host}" defer></script>'
