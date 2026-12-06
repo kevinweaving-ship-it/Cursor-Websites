@@ -53,12 +53,13 @@
     return currentRid() === '2026-12-05-hyc-club-racing';
   }
 
-  var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'lt-windsurfer', 'dabchick'];
+  var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'hobie', 'lt-windsurfer', 'dabchick'];
   var HYC_CLUB_FLEET_TITLES = {
     carioca: 'Carioca Schultz Single Handed',
     optimist: 'Optimist',
     'ilca-club-champs': 'ILCA Club Champs',
     sonnet: 'Sonnet',
+    hobie: 'Hobie 16',
     'lt-windsurfer': 'LT Windsurfer',
     dabchick: 'Dabchick'
   };

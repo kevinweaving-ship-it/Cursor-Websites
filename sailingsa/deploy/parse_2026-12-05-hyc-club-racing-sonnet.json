@@ -1,0 +1,29 @@
+{
+  "pass": "HYC club racing — Sonnet",
+  "status": "3 handicap-sheet races on 5 Dec. Numbers in the FINISH TIME column are sail numbers. 0 discards.",
+  "fleet": {
+    "tail": "sonnet",
+    "class_equals_fleet": "Sonnet",
+    "trophy": "Sonnet",
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 4,
+    "penalty_points": 5.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 13:55:00+02"
+  },
+  "notes": [
+    "Recorder put SONNET in SAIL NO. and the sail number in FINISH TIME.",
+    "Race 1: 580, 5531, 587, 589. Race 2: 580, 587, 589, 5531. Race 3: 580, 589, 587, 5531.",
+    "5531 treated as local HYC 553 (James Rae) — extra digit, same as ILCA 69116→6916. Exact 5531 in SAS is Arin Long TSC 2024.",
+    "580 = Peter Du Preez 3484 HYC (2019 Sonnet Nationals). 587 = Andrew Low 6412. 589 Groovy = Gordon Guthrie 5820."
+  ],
+  "rows": [
+    {"rank": 1, "ordinal": "1st", "sail": "580", "boat": null, "club": "HYC", "helm": "Peter Du Preez", "helm_id": 3484, "scores": {"R1": "1.0", "R2": "1.0", "R3": "1.0"}, "total": 3.0, "nett": 3.0},
+    {"rank": 2, "ordinal": "2nd", "sail": "587", "boat": null, "club": "HYC", "helm": "Andrew Low", "helm_id": 6412, "scores": {"R1": "3.0", "R2": "2.0", "R3": "3.0"}, "total": 8.0, "nett": 8.0},
+    {"rank": 3, "ordinal": "3rd", "sail": "589", "boat": "Groovy", "club": "HYC", "helm": "Gordon Guthrie", "helm_id": 5820, "scores": {"R1": "4.0", "R2": "3.0", "R3": "2.0"}, "total": 9.0, "nett": 9.0},
+    {"rank": 4, "ordinal": "4th", "sail": "553", "boat": null, "club": "HYC", "helm": "James Rae", "helm_id": 15737, "scores": {"R1": "2.0", "R2": "4.0", "R3": "4.0"}, "total": 10.0, "nett": 10.0, "match": "Sheet 5531; local HYC Sonnet is 553 James Rae."}
+  ]
+}

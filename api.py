@@ -80473,7 +80473,7 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
                 '<script src="/js/midmar-live-media.js?v=hycclub7" defer></script>'
                 '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=hycclub4" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()

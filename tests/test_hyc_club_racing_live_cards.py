@@ -16,7 +16,7 @@ def test_api_injects_hyc_club_racing_std_cards():
     block = _club_racing_block()
     assert f'elif str(regatta_id) == "{RID}":' in src
     assert "midmar-live-media.js?v=hycclub7" in block
-    assert "midmar-leaderboard.js?v=hycclub4" in block
+    assert "midmar-leaderboard.js?v=hycclub5" in block
     assert "club-live-media.js?v=wxlive7" in block
     assert "live-cam-sources.js?v=clubwx23" in block
     assert "midmar-media-rotate.js" not in block
@@ -60,7 +60,7 @@ def test_leaderboard_keeps_all_club_racing_fleets():
     assert "HYC_CLUB_FLEET_TITLES" in src
     assert "optimist: 'Optimist'" in src
     assert "var groups = isHycClubRacing()" in src
-    for slug in ("carioca", "optimist", "ilca-club-champs", "sonnet", "lt-windsurfer", "dabchick"):
+    for slug in ("carioca", "optimist", "ilca-club-champs", "sonnet", "hobie", "lt-windsurfer", "dabchick"):
         assert slug in src
 
 
@@ -177,3 +177,18 @@ def test_optimist_parse():
     assert by_sail["1445"]["helm_id"] == 25653
     assert by_sail["5"]["helm"] == "Eric Haering"
     assert by_sail["1368"]["helm_id"] is None
+
+
+def test_sonnet_hobie_dabchick_sails_not_times():
+    import json
+    sonnet = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-sonnet.json").read_text())
+    hobie = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-hobie.json").read_text())
+    dab = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-dabchick.json").read_text())
+    assert [r["sail"] for r in sonnet["rows"]] == ["580", "587", "589", "553"]
+    assert sonnet["rows"][0]["helm_id"] == 3484 and sonnet["rows"][0]["nett"] == 3.0
+    assert sonnet["rows"][2]["helm"] == "Gordon Guthrie"
+    assert [r["sail"] for r in hobie["rows"]] == ["108604", "75148", "75831", "90050"]
+    assert hobie["rows"][0]["helm_id"] == 25451 and hobie["rows"][0]["nett"] == 4.0
+    assert dab["rows"][0]["sail"] == "3432" and dab["rows"][0]["helm_id"] == 24649
+    src = (ROOT / "js/midmar-leaderboard.js").read_text()
+    assert "hobie: 'Hobie 16'" in src

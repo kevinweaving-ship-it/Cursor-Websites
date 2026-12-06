@@ -89,13 +89,28 @@ FLEETS = [
         "class_id": 10,
         "class_name": "Sonnet",
         "fleet_label": "Sonnet",
-        "races_sailed": 0,
+        "races_sailed": 3,
         "discard_count": 0,
-        "to_count": 0,
-        "entries_raced": 0,
-        "scoring_system": None,
+        "to_count": 3,
+        "entries_raced": 4,
+        "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Sonnet-Class-Logo.png",
-        "has_results": False,
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-sonnet.json",
+    },
+    {
+        "tail": "hobie",
+        "class_id": 40,
+        "class_name": "Hobie 16",
+        "fleet_label": "Hobie 16",
+        "races_sailed": 3,
+        "discard_count": 0,
+        "to_count": 3,
+        "entries_raced": 4,
+        "scoring_system": "Appendix A",
+        "logo": "/artwork/Class Logo/Hobie-16-Class-Logo.png",
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-hobie.json",
     },
     {
         "tail": "lt-windsurfer",
@@ -115,13 +130,14 @@ FLEETS = [
         "class_id": 5,
         "class_name": "Dabchick",
         "fleet_label": "Dabchick",
-        "races_sailed": 0,
+        "races_sailed": 3,
         "discard_count": 0,
-        "to_count": 0,
-        "entries_raced": 0,
-        "scoring_system": None,
+        "to_count": 3,
+        "entries_raced": 1,
+        "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Dabchick-Class-Logo.png",
-        "has_results": False,
+        "has_results": True,
+        "parse_file": "parse_2026-12-05-hyc-club-racing-dabchick.json",
     },
 ]
 
@@ -316,6 +332,35 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
         )
         block_fleet_label = (fleet_label + "\u00a0") if cur.fetchone() else fleet_label
         bid = "%s:%s" % (RID, tail)
+        cur.execute(
+            """
+            INSERT INTO public.regatta_blocks (
+              block_id, regatta_id, class_original, class_canonical, fleet_label,
+              class_id, races_sailed, discard_count, to_count, scoring_system,
+              block_label_raw, entries_raced, entries_closed
+            ) VALUES (
+              %s,%s,%s,%s,%s,
+              %s,%s,%s,%s,%s,
+              %s,%s,false
+            )
+            ON CONFLICT (block_id) DO UPDATE SET
+              class_original=EXCLUDED.class_original,
+              class_canonical=EXCLUDED.class_canonical,
+              fleet_label=EXCLUDED.fleet_label,
+              class_id=EXCLUDED.class_id,
+              races_sailed=EXCLUDED.races_sailed,
+              discard_count=EXCLUDED.discard_count,
+              to_count=EXCLUDED.to_count,
+              scoring_system=EXCLUDED.scoring_system,
+              block_label_raw=EXCLUDED.block_label_raw,
+              entries_raced=EXCLUDED.entries_raced
+            """,
+            (
+                bid, RID, spec["class_name"], spec["class_name"], block_fleet_label,
+                spec["class_id"], spec["races_sailed"], spec["discard_count"], spec["to_count"],
+                spec["scoring_system"], spec["fleet_label"], spec["entries_raced"],
+            ),
+        )
         ids = [str(r["helm_id"]) for r in rows if r["helm_id"]]
         names = {}
         if ids:
@@ -328,23 +373,6 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
         for r in rows:
             if r["helm_id"] and names.get(str(r["helm_id"])):
                 r["helm_name"] = names[str(r["helm_id"])]
-        cur.execute(
-            """
-            UPDATE public.regatta_blocks SET
-              races_sailed=%s, discard_count=%s, to_count=%s,
-              scoring_system=%s, entries_raced=%s, fleet_label=%s,
-              class_original=%s, class_canonical=%s, class_id=%s
-            WHERE block_id=%s AND regatta_id=%s
-            """,
-            (
-                spec["races_sailed"], spec["discard_count"], spec["to_count"],
-                spec["scoring_system"], spec["entries_raced"], block_fleet_label,
-                spec["class_name"], spec["class_name"], spec["class_id"],
-                bid, RID,
-            ),
-        )
-        if cur.rowcount != 1:
-            raise SystemExit("block missing: %s" % bid)
         cur.execute("DELETE FROM public.results WHERE regatta_id=%s AND block_id=%s", (RID, bid))
         for r in rows:
             club = r.get("club") or HOST_CLUB_CODE
