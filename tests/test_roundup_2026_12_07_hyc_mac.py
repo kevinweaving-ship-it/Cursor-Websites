@@ -11,16 +11,22 @@ def test_weekend_roundup_covers_hyc_and_mac_with_wind():
     assert "Sean Kavanagh" in HTML
     assert "Martin Schultz" in HTML
     assert "Ben Madel" in HTML
-    assert "IOVERS2" in HTML
     assert "15:00" in HTML
     assert "10:15" in HTML
     assert "17:30" in HTML
     assert "13:00" in HTML
-    assert "Wind2Speed" in HTML
     assert "noon" in HTML
     assert "SU" in HTML and "MAC A" in HTML
     assert "Dassen Island" not in HTML
     assert "mac-tsl-live-cards" not in HTML
+    for banned in ("IOVERS2", "Wind2Speed", "W2SMAC01", "PWS", "SailingSA event media"):
+        assert banned not in HTML
+    assert HTML.count("Photo: Hermanus Yacht Club") >= 3
+    assert "six races" in HTML
+    assert "eight points" in HTML
+    assert "Arton Trophy" in HTML
+    assert "Cape Classic" in HTML
+    assert "RCYC Sailing Academy A" in HTML
     data = json.loads((ISSUE / "issue.json").read_text())
     assert data["issue_id"] == "2026-12-07"
     ids = [a["id"] for a in data["articles"]]
