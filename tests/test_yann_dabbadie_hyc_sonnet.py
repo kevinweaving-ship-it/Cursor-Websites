@@ -36,10 +36,15 @@ def test_roundup_named_sailors_boats_and_classes_are_linked():
         ("/class/sonnet", "Sonnet"),
         ("/club/hyc", "HYC"),
         ("/regatta/2026-11-22-hyc-carioca-arton-trophy", "Arton Trophy"),
+        ("/regatta/2026-02-16-hyc-cape-classic-optimist-a", "Optimist A"),
+        ("/class/ilca-6", "ILCA"),
+        ("/club/mac", "Milnerton"),
+        ("/regatta/2026-12-05-hyc-club-racing-ilca-club-champs", "laser"),
     ):
         assert f'href="{href}">{label}</a>' in html, (href, label)
-    # Gold roundup links stay on <a>; every sailor full name in copy is an <a>
+    # Gold roundup links stay on <a>, including sailor names in the h2
     assert ".weekly-roundup-edition a{color:#e5c394" in html
+    assert ".weekly-roundup-edition .story-heading h2 a,.weekly-roundup-edition .edition-headline a{color:#e5c394!important}" in html
 
 
 def test_roundup_sonnet_names_yann_dabbadie_not_james_rae():
