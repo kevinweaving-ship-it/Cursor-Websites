@@ -4348,6 +4348,7 @@
                         email: effectiveEmail,
                         full_name: (document.getElementById("regFullName")?.value || "").trim(),
                         password: password,
+                        returnTo: (typeof getAuthReturnToValue === 'function' ? getAuthReturnToValue() : '') || '',
                         whatsapp: whatsappDigits,
                         date_of_birth: dob,
                         proof: (googleSignup && googleSignup.proof) || (facebookSignup && facebookSignup.proof) || '',
@@ -4401,9 +4402,9 @@
                     if (data.via === 'link' || data.channel === 'email') {
                         try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'email_link' }); } catch (eVR) {}
                         window.__registrationCode = null;
-                        document.getElementById('regVerificationHint').textContent = 'Check your email. Click Confirm in the message we sent. No account is created until you do that.';
+                        document.getElementById('regVerificationHint').textContent = 'Check your email. Tap the link to finish signup and sign in. You are registered once that link is used.';
                         document.getElementById('regVerificationPin').hidden = true;
-                        document.getElementById('regSubmitBtn').textContent = 'Email sent — click the link';
+                        document.getElementById('regSubmitBtn').textContent = 'Email sent — tap the link to sign in';
                         document.getElementById('regSubmitBtn').disabled = true;
                         return;
                     }
