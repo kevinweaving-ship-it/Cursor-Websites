@@ -15,7 +15,7 @@ def test_api_injects_hyc_club_racing_std_cards():
     src = (ROOT / "api.py").read_text()
     block = _club_racing_block()
     assert f'elif str(regatta_id) == "{RID}":' in src
-    assert "midmar-live-media.js?v=hycclub4" in block
+    assert "midmar-live-media.js?v=hycclub5" in block
     assert "midmar-leaderboard.js?v=hycclub3" in block
     assert "club-live-media.js?v=wxlive6" in block
     assert "live-cam-sources.js?v=clubwx23" in block
@@ -44,6 +44,7 @@ def test_live_media_skips_invented_add_clip_form():
     assert "var sa = isHycClubRacing() ? null : makeSaCard();" in src
     assert "if (sa) mountSa(host, sa);" in src
     assert "leftoverSa" in src
+    assert "if (!isHycClubRacing()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
 
 
 def test_leaderboard_omits_day_on_fleet_cards():

@@ -80471,7 +80471,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             mm_card = ""
             mm_card_script = (
                 '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
-                '<script src="/js/midmar-live-media.js?v=hycclub4" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=hycclub5" defer></script>'
                 '<script src="/js/club-live-media.js?v=wxlive6" defer></script>'
                 '<script src="/js/midmar-leaderboard.js?v=hycclub3" defer></script>'
             )

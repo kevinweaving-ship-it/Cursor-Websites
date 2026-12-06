@@ -1433,7 +1433,7 @@
     // MIDMAR_LEADERBOARD_v1: compact 1st/2nd/3rd between header and weather.
     loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
     if (hasWxCam()) {
-    loadScript("/js/midmar-media-rotate.js?v=mmrot4");
+    if (!isHycClubRacing()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
     loadScript("/js/regatta-slot-card.js?v=" + JS_VER).then(function () {
       var wx = document.getElementById(WX_ID);
       if (wx && typeof window.ssaMountWeatherCard === "function") {
