@@ -69648,6 +69648,11 @@ def _render_result_sheet_fleet(
         except Exception:
             if _cc_logo and _cc_core.casefold() not in ("staff", "event staff", "crew"):
                 fleet_header_title = "Fleet"
+        # Trophy / named fleet (not the class name): keep the label even when a class logo is shown.
+        _fl_keep = re.sub(r"(?i)\s+fleet$", "", str(fleet_label or "").strip()).strip()
+        _cn_keep = re.sub(r"(?i)\s+fleet$", "", str(class_canonical or "").strip()).strip()
+        if _fl_keep and _cn_keep and _fl_keep.casefold() != _cn_keep.casefold():
+            fleet_header_title = _ensure_single_trailing_fleet(_fl_keep)
     if str(fleet.get("regatta_id") or "").startswith("2026-09-24-hmyc-dart-18-nationals"):
         fleet_header_title = "Fleet"
     if _rid_ft == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
@@ -72560,6 +72565,8 @@ def _club_page_top_class_logos(club_id: int, limit: int = 40, cur=None) -> list:
 
 _CLUB_EVENT_LOGO_RULES = (
     # --- Named championship / series Event Logos (host must match DB) ---
+    ("hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
+    ("2026 12 05 hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
     ("2026 10 17 mac tsl wc team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing league", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
