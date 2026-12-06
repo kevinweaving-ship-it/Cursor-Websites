@@ -1,0 +1,137 @@
+{
+  "pass": "SSSA Dassen Island Race 28 Nov 2026 — class overalls only",
+  "status": "Prizegiving published Class A and Class B overalls. No race-by-race sheet.",
+  "source": "SSSA inauguration / prizegiving (Dassen overalls only)",
+  "event_url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+  "notes": [
+    "User: they only have overall score.",
+    "Class B: Argyll, Malalijo (solo), Apple Pie.",
+    "Class A: Tenacity, Morgenster, Banjo.",
+    "Do not invent elapsed times or the rest of the 25-boat tracker list.",
+    "Helms from SSSA history + Routechoices tracker names, SAS-matched.",
+    "Banjo helm unpublished — leave unmatched.",
+    "Malalijo helm Douw De Jongh SAS 9581 (2023 Dassen Douw De Jong; prizegiving Douw de Jongh).",
+    "Argyll helm Hein Briegel SAS 20338 (tracker).",
+    "Apple Pie helm Christian Oloff SAS 9305 (SSSA history, Miura 909).",
+    "Tenacity helm Anthony Cassar SAS 3156 (SSSA history, SA4242 on tracker).",
+    "Morgenster helm Nico Van Wieringen SAS 9616 (tracker)."
+  ],
+  "fleets": [
+    {
+      "tail": "class-a",
+      "fleet_label": "Class A",
+      "class_canonical": "Class A",
+      "sailed": 1,
+      "discards": 0,
+      "to_count": 1,
+      "entries": 3,
+      "result_status": "Provisional",
+      "as_at_time": "2026-12-06 15:00:00+02",
+      "rows": [
+        {
+          "rank": 1,
+          "ordinal": "1st",
+          "sail": "4242",
+          "boat": "Tenacity",
+          "club": "SSSA",
+          "helm": "Anthony Cassar",
+          "helm_id": 3156,
+          "class_id": 170,
+          "class_name": "J-111",
+          "solo": false,
+          "scores": {"R1": "1"},
+          "total": 1.0,
+          "nett": 1.0
+        },
+        {
+          "rank": 2,
+          "ordinal": "2nd",
+          "sail": "941",
+          "boat": "Morgenster",
+          "club": "SSSA",
+          "helm": "Nico Van Wieringen",
+          "helm_id": 9616,
+          "class_id": 283,
+          "class_name": "L 34",
+          "solo": false,
+          "scores": {"R1": "2"},
+          "total": 2.0,
+          "nett": 2.0
+        },
+        {
+          "rank": 3,
+          "ordinal": "3rd",
+          "sail": "",
+          "boat": "Banjo",
+          "club": "SSSA",
+          "helm": "",
+          "helm_id": null,
+          "class_id": null,
+          "class_name": "",
+          "solo": false,
+          "scores": {"R1": "3"},
+          "total": 3.0,
+          "nett": 3.0
+        }
+      ]
+    },
+    {
+      "tail": "class-b",
+      "fleet_label": "Class B",
+      "class_canonical": "Class B",
+      "sailed": 1,
+      "discards": 0,
+      "to_count": 1,
+      "entries": 3,
+      "result_status": "Provisional",
+      "as_at_time": "2026-12-06 15:00:00+02",
+      "rows": [
+        {
+          "rank": 1,
+          "ordinal": "1st",
+          "sail": "1628",
+          "boat": "Argyll",
+          "club": "SSSA",
+          "helm": "Hein Briegel",
+          "helm_id": 20338,
+          "class_id": 195,
+          "class_name": "L36",
+          "solo": false,
+          "scores": {"R1": "1"},
+          "total": 1.0,
+          "nett": 1.0
+        },
+        {
+          "rank": 2,
+          "ordinal": "2nd",
+          "sail": "",
+          "boat": "Malalijo",
+          "club": "SSSA",
+          "helm": "Douw De Jongh",
+          "helm_id": 9581,
+          "class_id": null,
+          "class_name": "",
+          "solo": true,
+          "scores": {"R1": "2"},
+          "total": 2.0,
+          "nett": 2.0
+        },
+        {
+          "rank": 3,
+          "ordinal": "3rd",
+          "sail": "909",
+          "boat": "Apple Pie",
+          "club": "SSSA",
+          "helm": "Christian Oloff",
+          "helm_id": 9305,
+          "class_id": 118,
+          "class_name": "Miura",
+          "solo": false,
+          "scores": {"R1": "3"},
+          "total": 3.0,
+          "nett": 3.0
+        }
+      ]
+    }
+  ]
+}

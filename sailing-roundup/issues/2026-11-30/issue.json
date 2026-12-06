@@ -31,16 +31,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Other events in the past week were Dassen Island Race."
+          "text": "Across Table Bay, Shorthanded Sailing South Africa's Dassen Island Race came back with class overalls only: Argyll won Class B from a solo Malalijo, with Apple Pie third, while Tenacity headed Class A from Morgenster and Banjo."
         }
       ],
       "sources": [
-        "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic"
+        "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+        "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race"
       ],
       "review_status": "rewritten",
-      "unlisted_events": [
-        "Dassen Island Race"
-      ],
+      "unlisted_events": [],
       "weekend": [
         "2026-11-28",
         "2026-11-29"
@@ -125,6 +124,42 @@
               "fleet": "OptimistB",
               "entries": 4,
               "winner": "Jemima Smuts"
+            }
+          ]
+        },
+        {
+          "id": "2026-11-28-sssa-dassen-island-race",
+          "name": "Dassen Island Race",
+          "class_name": "",
+          "venue": "Table Bay",
+          "short_venue": "Table Bay",
+          "club": "SSSA",
+          "start": "2026-11-28",
+          "end": "2026-11-28",
+          "winner": "Tenacity / Argyll",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "Tenacity",
+          "second_boat": "Argyll",
+          "races": 1,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 6,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Class A",
+              "entries": 3,
+              "winner": "Tenacity"
+            },
+            {
+              "fleet": "Class B",
+              "entries": 3,
+              "winner": "Argyll"
             }
           ]
         }
@@ -787,14 +822,192 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-11-28-sssa-dassen-island-race",
+      "type": "regatta_report",
+      "headline": "Dassen Island Race: Argyll and Tenacity take the SSSA class overalls - SSSA",
+      "deck": "Shorthanded Sailing South Africa · Table Bay",
+      "event_title": "Dassen Island Race",
+      "byline": "SailingSA",
+      "kicker": "CLASS A / CLASS B  ·  SSSA",
+      "published_at": "2026-11-30",
+      "event_id": "2026-11-28-sssa-dassen-island-race",
+      "layout": "photo-led",
+      "entries": 6,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shorthanded Sailing South Africa sent the Dassen Island Race out of Table Bay on Saturday 28 November — the usual long beat to the island and home. They did not publish a race-by-race sheet. What landed, later confirmed at the SSSA prizegiving, were the two class overalls.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Class B · overall"
+        },
+        {
+          "type": "paragraph",
+          "text": "Class B belonged to Argyll, with Hein Briegel on the helm. Malalijo, sailed solo by Douw De Jongh, took second — a hard way to do that course — and Apple Pie, Christian Oloff's Miura, was third."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Crew",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Argyll",
+              "Hein Briegel",
+              "",
+              "1628",
+              "1"
+            ],
+            [
+              "2nd",
+              "Malalijo",
+              "Douw De Jongh",
+              "solo",
+              "",
+              "2"
+            ],
+            [
+              "3rd",
+              "Apple Pie",
+              "Christian Oloff",
+              "",
+              "909",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Class A · overall"
+        },
+        {
+          "type": "paragraph",
+          "text": "Class A went to Tenacity, Anthony Cassar's J-111, from Nico Van Wieringen on Morgenster and Banjo in third. Skipper for Banjo was not on the prizegiving list."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Crew",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Tenacity",
+              "Anthony Cassar",
+              "",
+              "4242",
+              "1"
+            ],
+            [
+              "2nd",
+              "Morgenster",
+              "Nico Van Wieringen",
+              "",
+              "941",
+              "2"
+            ],
+            [
+              "3rd",
+              "Banjo",
+              "",
+              "",
+              "",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+          "title": "Dassen Island Race",
+          "text": ""
+        }
+      ],
+      "review_status": "rewritten",
+      "third_party": true,
+      "needs_external": false,
+      "ai_writer": null,
+      "club": "SSSA",
+      "class_name": "",
+      "start_date": "2026-11-28",
+      "end_date": "2026-11-28",
+      "week_fact": {
+        "id": "2026-11-28-sssa-dassen-island-race",
+        "name": "Dassen Island Race",
+        "class_name": "",
+        "venue": "Table Bay",
+        "short_venue": "Table Bay",
+        "club": "SSSA",
+        "start": "2026-11-28",
+        "end": "2026-11-28",
+        "winner": "Tenacity / Argyll",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "Tenacity",
+        "second_boat": "Argyll",
+        "races": 1,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 6,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Class A",
+            "entries": 3,
+            "winner": "Tenacity"
+          },
+          {
+            "fleet": "Class B",
+            "entries": 3,
+            "winner": "Argyll"
+          }
+        ]
+      },
+      "report_scope": "brief",
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-11-28-sssa-dassen-island-race-hero.jpg",
+        "source_url": "https://sailingsa.co.za/regatta/2026-11-28-sssa-dassen-island-race",
+        "caption": "Atura (SA 3786) on the Dassen Island Race.",
+        "credit": "SSSA",
+        "verification": "user_supplied",
+        "event_id": "2026-11-28-sssa-dassen-island-race"
+      }
     }
   ],
-  "unlisted_events": [
-    "Dassen Island Race"
-  ],
+  "unlisted_events": [],
   "needs_external": [],
   "enrichment": {
-    "2026-11-28-tsc-cape-classic": "ok"
+    "2026-11-28-tsc-cape-classic": "ok",
+    "2026-11-28-sssa-dassen-island-race": "ok"
   },
   "ai_tools": {
     "writer": null,
@@ -821,5 +1034,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-01T04:02:58.333527+00:00"
+  "updated_at": "2026-12-06T12:35:50.029901+00:00"
 }
