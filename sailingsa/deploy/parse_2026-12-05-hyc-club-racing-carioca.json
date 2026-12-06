@@ -1,10 +1,12 @@
 {
   "pass": "HYC club racing (multi-class weekend) — Carioca fleet first",
-  "std": "docs/SAS_LOW_SCORE_RESULTS_PASS.md",
-  "status": "pre-staged 2026-12-05-hyc-club-racing as club origin (not SAS). Carioca results loaded; other fleets empty until sheets.",
+  "std": "docs/RESULTS_PASSING_WORKFLOW.md",
+  "status": "pre-staged 2026-12-05-hyc-club-racing as club origin (not SAS). Carioca results loaded through R6; other fleets empty until sheets.",
   "source_sheets": [
     "HYC calendar: Sat 5 All dinghy classes & multihulls / ILCA Club Champs / A&B Racing Fleet; Sun 6 Carioca Schultz Single Handed / Sonnet Westcott Trophy / A&B Racing Fleet",
-    "Hermanus Yacht Club FINISH SHEET: HANDICAP SERIES — EVENT Schultz S/Handed — AFTER 3 RACES"
+    "Hermanus Yacht Club FINISH SHEET: HANDICAP SERIES — EVENT Schultz S/Handed — AFTER 3 RACES",
+    "Hermanus Yacht Club FINISH SHEET: HANDICAP SERIES — DATE 6 DEC 2026 — RACE No. 4 (handwritten 4 reads as A) — Carioca C4, C10, C1, C17, C14, C9. Right column SONNET elapsed times only, no sail numbers — not loaded.",
+    "Hermanus Yacht Club FINISH SHEET: HANDICAP SERIES — DATE 6 DEC 2026 — RACE 5 (C4, C17, C14, C10, C1, C9) and RACE 6 (C1, C10, C4, C17, C14, C9). Pos 7 'C' blank ignored."
   ],
   "proposed_parent": {
     "event_name": "HYC Club Racing",
@@ -44,16 +46,21 @@
     "trophy": "Schultz Single Handed",
     "single_handed": true,
     "crew": null,
-    "sailed": 3,
+    "sailed": 6,
     "discards": 0,
-    "to_count": 3,
+    "to_count": 6,
     "entries": 6,
     "penalty_points": 7.0,
     "scoring_system": "Appendix A",
-    "scoring_note": "Form title is HANDICAP SERIES; race columns are finish places summed as Low Point. No discard. OCS = entries+1 = 7.",
+    "scoring_note": "Form title is HANDICAP SERIES; race columns are finish places summed as Low Point. No discard indicated on the sheets. OCS = entries+1 = 7. R4 is the 6 Dec sheet labelled Race No. A (read as 4; R5 and R6 follow on the next sheet).",
     "start_time_noted": "16:09",
     "result_status": "Provisional",
-    "as_at_time": "2026-12-06 17:05:00+02"
+    "as_at_time": "2026-12-06 13:16:00+02"
+  },
+  "races_added": {
+    "R4": {"date": "2026-12-06", "order": ["4", "10", "1", "17", "14", "9"]},
+    "R5": {"date": "2026-12-06", "order": ["4", "17", "14", "10", "1", "9"]},
+    "R6": {"date": "2026-12-06", "order": ["1", "10", "4", "17", "14", "9"]}
   },
   "known_carioca_boats": {
     "source": "Existing HYC Carioca Event URLs (Louw Cup, Vice Commodore, Arton Trophy)",
@@ -69,22 +76,6 @@
     {
       "rank": 1,
       "ordinal": "1st",
-      "sail": "14",
-      "boat": "Synergy",
-      "club": "HYC",
-      "helm_sheet": "Barry Jones",
-      "helm": "Barry Jones",
-      "helm_id": 5119,
-      "crew": null,
-      "crew_id": null,
-      "scores": {"R1": "4.0", "R2": "1.0", "R3": "3.0"},
-      "total": 8.0,
-      "nett": 8.0,
-      "match": "NEW boat Synergy 14. Helm Barry Jones SAS 5119 (YoB 1958, age 68). Barrie Jones 14570 is YoB 1945 / age 80 — not this helm."
-    },
-    {
-      "rank": 2,
-      "ordinal": "2nd",
       "sail": "4",
       "boat": "Libra",
       "club": "HYC",
@@ -93,11 +84,27 @@
       "helm_id": 1122,
       "crew": null,
       "crew_id": null,
-      "scores": {"R1": "1.0", "R2": "7.0 OCS", "R3": "1.0"},
+      "scores": {"R1": "1.0", "R2": "7.0 OCS", "R3": "1.0", "R4": "1.0", "R5": "1.0", "R6": "3.0"},
       "score_notes": "R2 sheet 7(OCS). Penalty = entries+1 = 7. Discards 0 so it stays in nett.",
-      "total": 9.0,
-      "nett": 9.0,
+      "total": 14.0,
+      "nett": 14.0,
       "match": "KNOWN: Libra 4 = Martin Schultz 1122 (Arton Trophy 1st with crew Gordon Guthrie). This event is single-handed — no crew."
+    },
+    {
+      "rank": 2,
+      "ordinal": "2nd",
+      "sail": "10",
+      "boat": "Flamingo",
+      "club": "HYC",
+      "helm_sheet": "Ralph Walton",
+      "helm": "Ralph Walton",
+      "helm_id": 22714,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "3.0", "R2": "3.0", "R3": "5.0", "R4": "2.0", "R5": "4.0", "R6": "2.0"},
+      "total": 19.0,
+      "nett": 19.0,
+      "match": "KNOWN: Flamingo 10 = Ralph Walton 22714. Single-handed (no Ross Walton crew)."
     },
     {
       "rank": 3,
@@ -110,14 +117,30 @@
       "helm_id": 6148,
       "crew": null,
       "crew_id": null,
-      "scores": {"R1": "5.0", "R2": "4.0", "R3": "2.0"},
-      "total": 11.0,
-      "nett": 11.0,
+      "scores": {"R1": "5.0", "R2": "4.0", "R3": "2.0", "R4": "3.0", "R5": "5.0", "R6": "1.0"},
+      "total": 20.0,
+      "nett": 20.0,
       "match": "KNOWN boat Hazy Babe 1. Sheet helm TIM DOBSON; catalogue helm is Tim Deversen 6148 (Arton 4th, Vice Commodore 2nd). Recommend SAS spelling Deversen unless user says Dobson is a different person."
     },
     {
       "rank": 4,
       "ordinal": "4th",
+      "sail": "14",
+      "boat": "Synergy",
+      "club": "HYC",
+      "helm_sheet": "Barry Jones",
+      "helm": "Barry Jones",
+      "helm_id": 5119,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "4.0", "R2": "1.0", "R3": "3.0", "R4": "5.0", "R5": "3.0", "R6": "5.0"},
+      "total": 21.0,
+      "nett": 21.0,
+      "match": "NEW boat Synergy 14. Helm Barry Jones SAS 5119 (YoB 1958, age 68). Barrie Jones 14570 is YoB 1945 / age 80 — not this helm."
+    },
+    {
+      "rank": 5,
+      "ordinal": "5th",
       "sail": "17",
       "boat": "Wind Whistle",
       "club": "HYC",
@@ -126,26 +149,10 @@
       "helm_id": 5730,
       "crew": null,
       "crew_id": null,
-      "scores": {"R1": "2.0", "R2": "5.0", "R3": "4.0"},
-      "total": 11.0,
-      "nett": 11.0,
+      "scores": {"R1": "2.0", "R2": "5.0", "R3": "4.0", "R4": "4.0", "R5": "2.0", "R6": "4.0"},
+      "total": 21.0,
+      "nett": 21.0,
       "match": "KNOWN: Wind Whistle 17 = Robin Schultz 5730."
-    },
-    {
-      "rank": 5,
-      "ordinal": "5th",
-      "sail": "10",
-      "boat": "Flamingo",
-      "club": "HYC",
-      "helm_sheet": "Ralph Walton",
-      "helm": "Ralph Walton",
-      "helm_id": 22714,
-      "crew": null,
-      "crew_id": null,
-      "scores": {"R1": "3.0", "R2": "3.0", "R3": "5.0"},
-      "total": 11.0,
-      "nett": 11.0,
-      "match": "KNOWN: Flamingo 10 = Ralph Walton 22714. Single-handed (no Ross Walton crew)."
     },
     {
       "rank": 6,
@@ -158,17 +165,24 @@
       "helm_id": 10397,
       "crew": null,
       "crew_id": null,
-      "scores": {"R1": "6.0", "R2": "6.0", "R3": "6.0"},
-      "total": 18.0,
-      "nett": 18.0,
+      "scores": {"R1": "6.0", "R2": "6.0", "R3": "6.0", "R4": "6.0", "R5": "6.0", "R6": "6.0"},
+      "total": 36.0,
+      "nett": 36.0,
       "match": "Sheet helm is Jacques Franck (not Francis). SAS 10397, YoB 1968, HYC. Mardi Gras sail 9."
     }
   ],
-  "tiebreak_11pts": "Hazy Babe / Wind Whistle / Flamingo all 11. Last-race order 2, 4, 5 → 3rd / 4th / 5th. Matches the circled series places on the sheet.",
+  "tiebreak_21pts": "Synergy and Wind Whistle both 21. Appendix A8.1: Synergy has one first (R2); Wind Whistle has none. Synergy 4th, Wind Whistle 5th.",
   "checksums": {
     "entries": 6,
     "ocs_penalty": 7,
     "discards": 0,
-    "place_sum_equals_pts": true
+    "races": 6,
+    "place_sum_r1": 21,
+    "place_sum_r2_with_ocs": 26,
+    "place_sum_r3": 21,
+    "place_sum_r4": 21,
+    "place_sum_r5": 21,
+    "place_sum_r6": 21,
+    "totals": {"4": 14.0, "10": 19.0, "1": 20.0, "14": 21.0, "17": 21.0, "9": 36.0}
   }
 }

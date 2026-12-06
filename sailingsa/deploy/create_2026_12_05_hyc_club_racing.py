@@ -51,9 +51,9 @@ FLEETS = [
         "class_id": 295,
         "class_name": "Carioca",
         "fleet_label": "Carioca Schultz Single Handed",
-        "races_sailed": 3,
+        "races_sailed": 6,
         "discard_count": 0,
-        "to_count": 3,
+        "to_count": 6,
         "entries_raced": 6,
         "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Carioca-Class-Logo.png",
@@ -138,6 +138,16 @@ def _as_at():
     return datetime.now(TZ).replace(microsecond=0)
 
 
+def _parse_as_at(parse):
+    raw = str((parse.get("fleet") or {}).get("as_at_time") or "").strip()
+    if not raw:
+        return _as_at()
+    raw = raw.replace(" ", "T", 1)
+    if raw.endswith("+02") and not raw.endswith("+02:00"):
+        raw = raw + ":00"
+    return datetime.fromisoformat(raw).astimezone(TZ).replace(microsecond=0)
+
+
 def _score_map(scores: dict) -> dict:
     out = {}
     for k, v in scores.items():
@@ -214,10 +224,66 @@ def upsert_header_json():
     return updated
 
 
+def update_carioca_only(cur, rows, parse, as_at) -> None:
+    """Replace Carioca scores/ranks only. Do not touch other fleets."""
+    carioca = next(f for f in FLEETS if f["tail"] == "carioca")
+    bid = "%s:carioca" % RID
+    cur.execute(
+        """
+        UPDATE public.regatta_blocks SET
+          races_sailed=%s, discard_count=%s, to_count=%s,
+          scoring_system=%s, entries_raced=%s, fleet_label=%s
+        WHERE block_id=%s AND regatta_id=%s
+        """,
+        (
+            carioca["races_sailed"], carioca["discard_count"], carioca["to_count"],
+            carioca["scoring_system"], carioca["entries_raced"], carioca["fleet_label"],
+            bid, RID,
+        ),
+    )
+    if cur.rowcount != 1:
+        raise SystemExit("carioca block missing: %s" % bid)
+    cur.execute(
+        """
+        UPDATE public.regattas SET
+          result_status=%s, as_at_time=%s, scoring_system=%s, updated_at=NOW()
+        WHERE regatta_id=%s
+        """,
+        ("Provisional", as_at, "Appendix A", RID),
+    )
+    updated = 0
+    for r in rows:
+        cur.execute(
+            """
+            UPDATE public.results SET
+              rank=%s, race_scores=%s::jsonb,
+              total_points_raw=%s, nett_points_raw=%s,
+              races_sailed=%s, discard_count=%s,
+              result_status=%s, as_at_time=%s,
+              fleet_label=%s
+            WHERE regatta_id=%s AND block_id=%s AND sail_number=%s
+            """,
+            (
+                r["rank"], json.dumps(r["scores"]),
+                r["total"], r["nett"],
+                carioca["races_sailed"], carioca["discard_count"],
+                "Provisional", as_at,
+                carioca["fleet_label"],
+                RID, bid, r["sail_number"],
+            ),
+        )
+        if cur.rowcount != 1:
+            raise SystemExit("carioca row missing sail %s" % r["sail_number"])
+        updated += 1
+    if updated != 6:
+        raise SystemExit("expected 6 carioca rows, updated %s" % updated)
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv
+    carioca_only = "--carioca-only" in sys.argv
     rows, parse = _load_carioca_rows()
-    as_at = _as_at()
+    as_at = _parse_as_at(parse) if carioca_only else _as_at()
     conn = psycopg2.connect(_db_url())
     conn.autocommit = False
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -252,6 +318,19 @@ def main() -> int:
 
         cur.execute("SELECT 1 FROM public.regattas WHERE regatta_id=%s", (RID,))
         exists = bool(cur.fetchone())
+        if carioca_only:
+            if not exists:
+                raise SystemExit("regatta missing; cannot --carioca-only")
+            update_carioca_only(cur, rows, parse, as_at)
+            if dry:
+                conn.rollback()
+                print("DRY RUN rolled back. Would update carioca only", RID, "rows", len(rows))
+                return 0
+            conn.commit()
+            print("OK carioca-only", RID)
+            print("carioca_rows", len(rows))
+            print("parse_checksums", parse.get("checksums"))
+            return 0
         if exists:
             cur.execute(
                 """
@@ -407,7 +486,7 @@ def main() -> int:
                     "Carioca", "Carioca", 295, r["sail_number"], r["boat_name"],
                     HOST_CLUB_CODE, HOST_CLUB_ID,
                     r["helm_name"], r["helm_id"], r["helm_temp_id"], "",
-                    3, 0, 6, True,
+                    6, 0, 6, True,
                     json.dumps(r["scores"]), r["total"], r["nett"],
                     r["identity_status"], r["match_status_helm"], "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,

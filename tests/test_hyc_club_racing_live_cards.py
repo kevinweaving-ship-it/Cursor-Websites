@@ -119,3 +119,27 @@ def test_jacques_franck_matched_sas_id():
     assert mardi["helm"] == "Jacques Franck"
     assert mardi["helm_id"] == 10397
     assert mardi["boat"] == "Mardi Gras"
+
+
+def test_carioca_races_4_5_6_low_point():
+    import json
+    data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-carioca.json").read_text())
+    assert data["fleet"]["sailed"] == 6
+    assert data["fleet"]["discards"] == 0
+    assert data["races_added"]["R4"]["order"] == ["4", "10", "1", "17", "14", "9"]
+    assert data["races_added"]["R5"]["order"] == ["4", "17", "14", "10", "1", "9"]
+    assert data["races_added"]["R6"]["order"] == ["1", "10", "4", "17", "14", "9"]
+    by_sail = {r["sail"]: r for r in data["rows"]}
+    assert [r["sail"] for r in data["rows"]] == ["4", "10", "1", "14", "17", "9"]
+    assert by_sail["4"]["nett"] == 14.0
+    assert by_sail["10"]["nett"] == 19.0
+    assert by_sail["1"]["nett"] == 20.0
+    assert by_sail["14"]["nett"] == 21.0
+    assert by_sail["17"]["nett"] == 21.0
+    assert by_sail["9"]["nett"] == 36.0
+    assert by_sail["14"]["scores"]["R2"] == "1.0"
+    assert by_sail["4"]["scores"]["R2"] == "7.0 OCS"
+    src = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
+    assert '"races_sailed": 6' in src
+    assert "def update_carioca_only" in src
+    assert "--carioca-only" in src
