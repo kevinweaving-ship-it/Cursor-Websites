@@ -48536,6 +48536,33 @@ def _regatta_show_fleet_header_logos_for_page(regatta_id: Optional[str], *, use_
 
 
 GENERIC_HOBIE_FLEET_LOGO = "/artwork/Event Logo/Hobie-Cat-Logo.png"
+GENERIC_ILCA_FLEET_LOGO = "/artwork/Class Logo/ILCA-Class-Logo.png"
+
+
+def _ilca_rig_key(name: Optional[str]) -> Optional[str]:
+    """Map ILCA 4.7 / 6 / 7 (and Laser aliases) to a rig token, else None."""
+    compact = re.sub(r"[^a-z0-9.]", "", str(name or "").lower())
+    if compact in ("ilca4", "ilca47", "ilca4.7", "laser4.7", "laser47", "laser4"):
+        return "4"
+    if compact in ("ilca6", "laserradial"):
+        return "6"
+    if compact in ("ilca7", "laserstandard"):
+        return "7"
+    return None
+
+
+def _is_mixed_ilca_fleet(fleet: dict) -> bool:
+    """True when 4.7 / 6 / 7 share one fleet — header uses generic ILCA, not ILCA 7."""
+    keys = set()
+    for r in (fleet or {}).get("rows") or []:
+        if not isinstance(r, dict):
+            continue
+        k = _ilca_rig_key(r.get("class_name")) or _ilca_rig_key(r.get("class_canonical"))
+        if k:
+            keys.add(k)
+        if len(keys) >= 2:
+            return True
+    return False
 
 
 def _is_generic_hobie_fleet(fleet: dict) -> bool:
@@ -69130,6 +69157,8 @@ def _fleet_class_header_logo_columns_html(
         (fleet.get("class_canonical") or fleet.get("fleet_label") or fleet.get("name") or "").strip()
     )
     _fleet_cn = _class_name_core_without_fleet_suffix(_fleet_cn_raw) or _fleet_cn_raw
+    if _is_mixed_ilca_fleet(fleet):
+        _fleet_cn = "ILCA"
     _fleet_cls_lp = _catalogue_logo_path_for_class_name(_fleet_cn) if _fleet_cn else None
     if not _fleet_cls_lp and _fleet_cn_raw and _fleet_cn_raw.casefold() != (_fleet_cn or "").casefold():
         _fleet_cls_lp = _catalogue_logo_path_for_class_name(_fleet_cn_raw)
@@ -69602,7 +69631,7 @@ def _render_result_sheet_fleet(
         elif class_canonical and class_canonical.casefold() not in ("overall", "all", "mixed", ""):
             fleet_header_title = _ensure_single_trailing_fleet(class_canonical)
     _cc_logo = ""
-    if (not _regatta_is_lipton_challenge(_rid_ft)) and not standalone_class_page:
+    if not _regatta_is_lipton_challenge(_rid_ft):
         _cc_names = {
             str(r.get("class_name") or r.get("class_canonical") or "").strip()
             for r in (fleet.get("rows") or [])
@@ -69612,13 +69641,18 @@ def _render_result_sheet_fleet(
         try:
             # GOLD: logo is the name. Prefer fleet/title identity (Open mark, Hunter 19).
             # Mixed fleets must not pick a random row class.
-            for _cand in (_cc_core, class_canonical, fleet_label, fleet.get("name")):
-                _cand_s = re.sub(r"(?i)\s+fleet$", "", str(_cand or "").strip()).strip()
-                if not _cand_s:
-                    continue
-                _cc_logo = (_catalogue_logo_path_for_class_name(_cand_s) or "").strip()
-                if _cc_logo:
-                    break
+            # Mixed ILCA 4.7/6/7 in one fleet → generic ILCA, not ILCA 7.
+            # Child fleet shells use the same marks as the parent sheet.
+            if _is_mixed_ilca_fleet(fleet):
+                _cc_logo = (GENERIC_ILCA_FLEET_LOGO or "").strip()
+            else:
+                for _cand in (_cc_core, class_canonical, fleet_label, fleet.get("name")):
+                    _cand_s = re.sub(r"(?i)\s+fleet$", "", str(_cand or "").strip()).strip()
+                    if not _cand_s:
+                        continue
+                    _cc_logo = (_catalogue_logo_path_for_class_name(_cand_s) or "").strip()
+                    if _cc_logo:
+                        break
             if not _cc_logo:
                 _row_cores = []
                 for _n in _cc_names:
@@ -69636,18 +69670,24 @@ def _render_result_sheet_fleet(
                 _cc_logo = (GENERIC_HOBIE_FLEET_LOGO or "").strip()
         except Exception:
             _cc_logo = ""
-        try:
-            from sailingsa.backend.cape_classic_fleet_sheet import (
-                fleet_header_title_without_class_dup,
-            )
-            fleet_header_title = fleet_header_title_without_class_dup(
-                fleet_header_title,
-                unique_classes=_cc_names,
-                has_class_logo=bool(_cc_logo),
-            )
-        except Exception:
-            if _cc_logo and _cc_core.casefold() not in ("staff", "event staff", "crew"):
-                fleet_header_title = "Fleet"
+        if not standalone_class_page:
+            try:
+                from sailingsa.backend.cape_classic_fleet_sheet import (
+                    fleet_header_title_without_class_dup,
+                )
+                fleet_header_title = fleet_header_title_without_class_dup(
+                    fleet_header_title,
+                    unique_classes=_cc_names,
+                    has_class_logo=bool(_cc_logo),
+                )
+            except Exception:
+                if _cc_logo and _cc_core.casefold() not in ("staff", "event staff", "crew"):
+                    fleet_header_title = "Fleet"
+            # Trophy / named fleet (not the class name): keep the label even when a class logo is shown.
+            _fl_keep = re.sub(r"(?i)\s+fleet$", "", str(fleet_label or "").strip()).strip()
+            _cn_keep = re.sub(r"(?i)\s+fleet$", "", str(class_canonical or "").strip()).strip()
+            if _fl_keep and _cn_keep and _fl_keep.casefold() != _cn_keep.casefold():
+                fleet_header_title = _ensure_single_trailing_fleet(_fl_keep)
     if str(fleet.get("regatta_id") or "").startswith("2026-09-24-hmyc-dart-18-nationals"):
         fleet_header_title = "Fleet"
     if _rid_ft == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
@@ -69691,6 +69731,8 @@ def _render_result_sheet_fleet(
         # GOLD: class logo + the word Fleet (not "Hunter 19 Fleet").
         _title_cn = (tsc_class_label.replace("-", " ") or class_canonical or fleet_label or "").strip()
         _title_cn = re.sub(r"(?i)\s+fleet$", "", _title_cn).strip() or _title_cn
+        if _is_mixed_ilca_fleet(fleet):
+            _title_cn = "ILCA"
         if _title_cn.casefold() not in ("staff", "event staff", "crew", ""):
             _timg = _fleet_sheet_artwork_img(
                 _cc_logo, _title_cn, "rs-fleet-title-logo"
@@ -72560,6 +72602,8 @@ def _club_page_top_class_logos(club_id: int, limit: int = 40, cur=None) -> list:
 
 _CLUB_EVENT_LOGO_RULES = (
     # --- Named championship / series Event Logos (host must match DB) ---
+    ("hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
+    ("2026 12 05 hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
     ("2026 10 17 mac tsl wc team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing league", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
@@ -80460,6 +80504,14 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
                 '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
             )
+        elif str(regatta_id) == "2026-12-05-hyc-club-racing":
+            mm_card = ""
+            mm_card_script = (
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=hycclub7" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
+            )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
             mm_card_script = '<script src="/js/zvyc-club-cam.js?v=zvycam1" defer></script>'
@@ -80480,7 +80532,12 @@ def serve_regatta_standalone(slug: str, request: Request):
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
             mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
-        if score_host and "club-score-edit.js" not in mm_card_script and regatta_id != _HMYC_JOINT_NATS_RID:
+        if (
+            score_host
+            and "club-score-edit.js" not in mm_card_script
+            and regatta_id != _HMYC_JOINT_NATS_RID
+            and str(regatta_id) != "2026-12-05-hyc-club-racing"
+        ):
             mm_card_script += (
                 f'<script src="/js/club-score-edit.js?v=landing-score-v2" '
                 f'data-event-score-host="{score_host}" defer></script>'

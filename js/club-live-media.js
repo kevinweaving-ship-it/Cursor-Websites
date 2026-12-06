@@ -120,7 +120,7 @@
       '.mm-lipton-reels[data-mm-live-pass] .mm-lipton-reels-play{display:none!important}' +
       '.club-live-media .club-cam-sa-toggle{display:none;margin:8px 0 0;min-height:44px;min-width:44px;padding:10px 14px;border:1.5px solid #1a2750;border-radius:8px;background:#fff;color:#1a2750;font:700 14px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;}' +
       '.club-live-media.club-live-media--sa .club-cam-sa-toggle{display:inline-flex;align-items:center;justify-content:center;}' +
-      '.club-live-media.club-live-media--cam-off:not(.club-live-media--sa) .mm-lipton-reels,' +
+      '.club-page .club-live-media.club-live-media--cam-off:not(.club-live-media--sa) .mm-lipton-reels,' +
       '.club-live-media.club-live-media--cam-off:not(.club-live-media--sa) .club-hyc-cam,' +
       '.club-live-media.club-live-media--cam-off:not(.club-live-media--sa) .club-live-cam{display:none!important}' +
       '.club-hyc-cam,.club-live-cam{width:100%;max-width:100%;margin-top:10px;padding:0;overflow:hidden}' +
@@ -477,12 +477,20 @@
     if (host.getAttribute('data-club-live-ready') === '1') {
       return orderCards(host);
     }
-    host.appendChild(makeWx(club));
-    if (club.livePass) host.appendChild(makeHycCam(club));
-    else if (club.code === 'TSC' && club.hlsPlay) host.appendChild(makeTscCam(club));
-    else if (club.still) host.appendChild(makeHmycCam(club));
-    else if (club.hlsPlay) host.appendChild(makeZvycCam(club));
-    else host.appendChild(makeMmCam(club));
+    var eventWx = !!document.getElementById(WX_ID);
+    if (!eventWx) host.appendChild(makeWx(club));
+    else makeWx(club);
+    if (club.livePass) {
+      if (!document.getElementById(HYC_CAM_ID)) host.appendChild(makeHycCam(club));
+    } else if (club.code === 'TSC' && club.hlsPlay) {
+      if (!document.getElementById(TSC_CAM_ID)) host.appendChild(makeTscCam(club));
+    } else if (club.still) {
+      if (!document.getElementById(HMYC_CAM_ID)) host.appendChild(makeHmycCam(club));
+    } else if (club.hlsPlay) {
+      if (!document.getElementById(ZVYC_CAM_ID)) host.appendChild(makeZvycCam(club));
+    } else if (!eventWx) {
+      host.appendChild(makeMmCam(club));
+    }
     host.setAttribute('data-club-live-ready', '1');
     mountSaCamToggle(host, club);
     if (club.livePass) startHycGo2rtc();
@@ -496,6 +504,7 @@
   }
 
   function orderCards(host) {
+    if (host && host.querySelector('#midmar-mm-row, .midmar-mm-row')) return host;
     var wx = document.getElementById(WX_ID);
     var cam = camEl();
     if (host && wx && cam && wx.parentNode === host && cam.parentNode === host && wx.nextSibling !== cam) {
@@ -505,9 +514,9 @@
   }
 
   function placeHost(club) {
-    var existing = document.getElementById(HOST_ID) || document.getElementById('club-zvyc-live-media');
+    var existing = document.getElementById(HOST_ID) || document.getElementById('club-zvyc-live-media') || document.querySelector('.regatta-page .midmar-live-media[data-venue-club]');
     if (existing) {
-      existing.id = HOST_ID;
+      if (!existing.id) existing.id = HOST_ID;
       return fillHost(existing, club);
     }
 

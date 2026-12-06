@@ -1,0 +1,28 @@
+{
+  "pass": "HYC club racing — Hobie 16",
+  "status": "3 handicap-sheet races on 5 Dec. FINISH TIME column holds Hobie sail numbers. 0 discards.",
+  "fleet": {
+    "tail": "hobie",
+    "class_equals_fleet": "Hobie 16",
+    "trophy": "Hobie 16",
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 4,
+    "penalty_points": 5.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 13:55:00+02"
+  },
+  "notes": [
+    "Race 1 order 75831, 108604, 90050, 75148. Duplicate 75831 at pos 20 skipped.",
+    "Race 2: 108604, 75748 (read as 75148). Race 3: 108604, 75148.",
+    "108604 = Neal Delport 25451 HYC (TSC Cape Classic 28 Nov Hobie16). Other three sails unmatched."
+  ],
+  "rows": [
+    {"rank": 1, "ordinal": "1st", "sail": "108604", "boat": null, "club": "HYC", "helm": "Neal Delport", "helm_id": 25451, "scores": {"R1": "2.0", "R2": "1.0", "R3": "1.0"}, "total": 4.0, "nett": 4.0},
+    {"rank": 2, "ordinal": "2nd", "sail": "75148", "boat": null, "club": "HYC", "helm": null, "helm_id": null, "scores": {"R1": "4.0", "R2": "2.0", "R3": "2.0"}, "total": 8.0, "nett": 8.0, "match": "Race 2 written 75748."},
+    {"rank": 3, "ordinal": "3rd", "sail": "75831", "boat": null, "club": "HYC", "helm": null, "helm_id": null, "scores": {"R1": "1.0", "R2": "5.0 DNC", "R3": "5.0 DNC"}, "total": 11.0, "nett": 11.0},
+    {"rank": 4, "ordinal": "4th", "sail": "90050", "boat": null, "club": "HYC", "helm": null, "helm_id": null, "scores": {"R1": "3.0", "R2": "5.0 DNC", "R3": "5.0 DNC"}, "total": 13.0, "nett": 13.0}
+  ]
+}

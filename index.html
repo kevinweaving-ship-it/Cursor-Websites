@@ -179,14 +179,32 @@ document.addEventListener('DOMContentLoaded', () => {
 <style id="landing-card-fit">
 #temp-landing-hero-image .landing-event-card{padding:7px 10px 6px !important}
 #temp-landing-hero-image .landing-events-fit{gap:8px !important}
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host{margin-top:2px !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-host{margin-top:2px !important}
 #temp-landing-hero-image .sa-home-regatta-btn{padding:6px 8px !important}
 
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-top{grid-template-areas:"logo main" "actions actions" "host host" !important}
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host{grid-area:host !important;grid-column:1 / -1 !important;width:100% !important;max-width:100% !important;min-width:0 !important;justify-self:stretch !important;display:flex !important;flex-direction:row !important;align-items:center !important}
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-text{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;display:flex !important;flex-direction:column !important}
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-code{white-space:nowrap !important;line-height:1.1 !important}
-#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-name{display:block !important;width:100% !important;max-width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;font-size:12px !important;line-height:1.15 !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-top,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-top,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-top,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-top{grid-template-areas:"logo main" "actions actions" "host host" !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-host,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-host{grid-area:host !important;grid-column:1 / -1 !important;width:100% !important;max-width:100% !important;min-width:0 !important;justify-self:stretch !important;display:flex !important;flex-direction:row !important;align-items:center !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-text,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-host-text,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-host-text,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-host-text{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;display:flex !important;flex-direction:column !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-code,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-host-code,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-host-code,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-host-code{white-space:nowrap !important;line-height:1.1 !important}
+#temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-name,
+#temp-landing-hero-image .landing-event-card--live .sa-home-regatta-host-name,
+#temp-landing-hero-image .landing-event-card--racing .sa-home-regatta-host-name,
+#temp-landing-hero-image .landing-event-card--postponed .sa-home-regatta-host-name{display:block !important;width:100% !important;max-width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;font-size:12px !important;line-height:1.15 !important}
 #temp-landing-hero-image .sa-home-regatta-days-pill{padding:3px 8px 3px 10px !important}
 </style>
 <section id="temp-landing-hero-image" class="temp-landing-hero-image" aria-label="Upcoming events" data-landing-event-card="1">
@@ -397,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <script src="/js/card-left-logo.js?v=cll3"></script>
 
     
-    <script src="/js/extracted/index-script-b6cfa28521.js?v=dev1embed20261201"></script>
+    <script src="/js/extracted/index-script-b6cfa28521.js?v=hyclive20261206b"></script>
 <script src="/js/signup-overlay.js?v=20261128claim5"></script>
     
 
