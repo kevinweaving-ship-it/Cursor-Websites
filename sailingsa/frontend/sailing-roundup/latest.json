@@ -1,25 +1,33 @@
 {
-  "issue_id": "2026-11-30",
+  "issue_id": "2026-12-07",
   "title": "Weekly Roundup",
-  "headline": "TSC Cape Classic and Dassen Island Race",
-  "edition_date": "2026-11-30",
-  "date_line": "28–29 November 2026",
+  "headline": "HYC Club Racing and MAC TSL",
+  "edition_date": "2026-12-07",
+  "date_line": "5–6 December 2026",
   "articles": 2,
-  "lead": "Jacques Dugas led the Ilca 6 fleet in the provisional TSC Cape Classic standings at Theewater, with 13 boats contesting the class title. Other events in the past week were Dassen Island Race.",
-  "html": "issues/2026-11-30/",
-  "pdf": "issues/2026-11-30/edition.pdf",
-  "json": "issues/2026-11-30/issue.json",
-  "hero": "https://sailingsa.co.za/sailing-roundup/issues/2026-11-30/media/2026-11-28-tsc-cape-classic-hero.jpg",
+  "lead": "Hermanus put 35 boats on the lagoon for club racing, and Milnerton’s four TSL teams opened a six-race round robin around noon.",
+  "html": "issues/2026-12-07/",
+  "pdf": "issues/2026-12-07/edition.pdf",
+  "json": "issues/2026-12-07/issue.json",
+  "hero": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/media/2026-12-05-hyc-club-racing-hero.jpg",
   "image_focus": "",
-  "image_caption": "Ranmore Cape Classic 2026 Photos & Videos - TSC.",
+  "image_caption": "HYC club racing on the Hermanus lagoon, 6 December 2026.",
   "cards": [
     {
-      "id": "2026-11-28-tsc-cape-classic",
-      "headline": "TSC Cape Classic 2026: provisional fleet leaders at Theewater - TSC",
-      "deck": "TSC Cape Classic @ Theewater Sports Club",
-      "kicker": "29ER / 420 / HOBIE 16 / ILCA 4 / ILCA 6 / ILCA 7 / MIRROR / 505 / TOPAZ / OPTIMIST / OPTIMIST B / DABCHICK / DART 18  ·  TSC",
-      "image": "https://sailingsa.co.za/sailing-roundup/issues/2026-11-30/media/2026-11-28-tsc-cape-classic-hero.jpg",
-      "url": "issues/2026-11-30/#2026-11-28-tsc-cape-classic"
+      "id": "2026-12-05-hyc-club-racing",
+      "headline": "HYC Club Racing 2026: Sean Kavanagh, Martin Schultz and Ben Madel lead fleets at Hermanus",
+      "deck": "HYC Club Racing @ Hermanus Yacht Club",
+      "kicker": "CARIOCA / ILCA / OPTIMIST / SONNET / HOBIE 16 / DABCHICK / LT  ·  HYC",
+      "image": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/media/2026-12-05-hyc-club-racing-hero.jpg",
+      "url": "issues/2026-12-07/#2026-12-05-hyc-club-racing"
+    },
+    {
+      "id": "2026-12-06-mac-tsl",
+      "headline": "MAC TSL 2026: SU take the first six-race round robin at Milnerton",
+      "deck": "MAC TSL @ Milnerton Aquatic Club",
+      "kicker": "TSL  ·  MAC",
+      "image": "https://sailingsa.co.za/artwork/Event%20Logo/TSL-Team-Sailing.png",
+      "url": "issues/2026-12-07/#2026-12-06-mac-tsl"
     }
   ]
 }
