@@ -1,6 +1,6 @@
 {
   "pass": "HYC club racing — ILCA Club Champs (PY 4.7 / 6 / 7)",
-  "status": "6 races 5–6 Dec. PY vs 4.7/6/7. 1 discard from 5th race. Sail 25 Sean Kavanagh on Walton laser.",
+  "status": "6 races 5–6 Dec. PY vs 4.7/6/7. 1 discard from 5th race. Sail 25 Sean Kavanagh. 6916 Harold Schultz ILCA 4 PY 1195.",
   "fleet": {
     "tail": "ilca-club-champs",
     "class_equals_fleet": "Ilca 7",
@@ -13,7 +13,7 @@
     "scoring_system": "Appendix A",
     "rating_system": "PY",
     "result_status": "Provisional",
-    "as_at_time": "2026-12-06 14:22:00+02"
+    "as_at_time": "2026-12-06 14:40:00+02"
   },
   "py": {
     "source": "TSC Cape Classic 2026-11-28 (same sailors, 8 days earlier)",
@@ -32,13 +32,13 @@
     "R6": "12:25:00"
   },
   "rigs": {
-    "note": "Class column blank on all 6 sheets. Rig from most recent SAS/TSC/HYC start. No ILCA 4.7 this weekend.",
+    "note": "Class column blank on all 6 sheets. Rig from most recent SAS/TSC/HYC start except Harold 6916 set to ILCA 4 (user).",
     "191080": "ILCA 7 (TSC Cape Classic 28 Nov ILCA7, PY 1095)",
     "25": "ILCA 6 (Walton laser; helm Sean Kavanagh 6804 this weekend)",
     "188083": "ILCA 6 (TSC ILCA6)",
     "191120": "ILCA 6 (TSC ILCA6)",
     "142919": "ILCA 6 (TSC ILCA6)",
-    "6916": "ILCA 6 (TSC ILCA6)",
+    "6916": "ILCA 4 (user: Harry / Harold Schultz on 6916, PY 1195)",
     "188049": "ILCA 6 (HYC Cape Classic 2025 ILCA 6)",
     "160042": "ILCA 6 (HYC Cape Classic Feb 2026 ILCA 6)",
     "191053": "ILCA 6 (HYC Cape Classic Feb 2026 ILCA 6)",
@@ -52,7 +52,7 @@
     "Race 3 margin 69116 OCS — sail is HYC 6916 Harold Schultz.",
     "Race 2 pos 5 written 188082; treated as 188083.",
     "Race 6 160042 DNS (scratched), 191120 RET.",
-    "No ILCA 4.7 this weekend; Alistair 191080 is the only ILCA 7."
+    "Harold Schultz 6916 is ILCA 4 PY 1195 (was scored as ILCA 6). Mixed 4 / 6 / 7 fleet."
   ],
   "clock": {
     "R1": {
@@ -167,13 +167,13 @@
       "handicap": "1136",
       "scores": {
         "R1": "2.0",
-        "R2": "(5.0)",
+        "R2": "(6.0)",
         "R3": "4.0",
         "R4": "3.0",
         "R5": "1.0",
         "R6": "3.0"
       },
-      "total": 18.0,
+      "total": 19.0,
       "nett": 13.0
     },
     {
@@ -193,10 +193,10 @@
         "R2": "2.0",
         "R3": "3.0",
         "R4": "2.0",
-        "R5": "(7.0)",
+        "R5": "(8.0)",
         "R6": "2.0"
       },
-      "total": 22.0,
+      "total": 23.0,
       "nett": 15.0
     },
     {
@@ -248,29 +248,6 @@
     {
       "rank": 6,
       "ordinal": "6th",
-      "sail": "191053",
-      "boat": null,
-      "club": "HYC",
-      "helm": "James Matchette",
-      "helm_id": 17394,
-      "rig": "6",
-      "class_id": 45,
-      "class_name": "Ilca 6",
-      "handicap": "1136",
-      "scores": {
-        "R1": "8.0",
-        "R2": "7.0",
-        "R3": "6.0",
-        "R4": "7.0",
-        "R5": "(8.0)",
-        "R6": "4.0"
-      },
-      "total": 40.0,
-      "nett": 32.0
-    },
-    {
-      "rank": 7,
-      "ordinal": "7th",
       "sail": "160042",
       "boat": null,
       "club": "HYC",
@@ -292,8 +269,8 @@
       "nett": 33.0
     },
     {
-      "rank": 8,
-      "ordinal": "8th",
+      "rank": 7,
+      "ordinal": "7th",
       "sail": "142919",
       "boat": null,
       "club": "ZVYC",
@@ -315,6 +292,29 @@
       "nett": 33.0
     },
     {
+      "rank": 8,
+      "ordinal": "8th",
+      "sail": "191053",
+      "boat": null,
+      "club": "HYC",
+      "helm": "James Matchette",
+      "helm_id": 17394,
+      "rig": "6",
+      "class_id": 45,
+      "class_name": "Ilca 6",
+      "handicap": "1136",
+      "scores": {
+        "R1": "8.0",
+        "R2": "8.0",
+        "R3": "6.0",
+        "R4": "7.0",
+        "R5": "(9.0)",
+        "R6": "4.0"
+      },
+      "total": 42.0,
+      "nett": 33.0
+    },
+    {
       "rank": 9,
       "ordinal": "9th",
       "sail": "6916",
@@ -322,21 +322,21 @@
       "club": "HYC",
       "helm": "Harold Schultz",
       "helm_id": 23152,
-      "rig": "6",
-      "class_id": 45,
-      "class_name": "Ilca 6",
-      "handicap": "1136",
+      "rig": "4",
+      "class_id": 8,
+      "class_name": "ILCA 4",
+      "handicap": "1195",
       "scores": {
         "R1": "9.0",
-        "R2": "8.0",
+        "R2": "5.0",
         "R3": "(11.0 OCS)",
         "R4": "8.0",
-        "R5": "9.0",
+        "R5": "7.0",
         "R6": "6.0"
       },
-      "total": 51.0,
-      "nett": 40.0,
-      "match": "Sheet sail 69116; TSC Cape Classic 6916 Laser Radial Harold Schultz."
+      "total": 46.0,
+      "nett": 35.0,
+      "match": "User: Harry / Harold Schultz 6916 is ILCA 4 PY 1195. Sheet sail 69116; TSC 6916 Harold Schultz."
     },
     {
       "rank": 10,
@@ -352,14 +352,14 @@
       "handicap": "1136",
       "scores": {
         "R1": "11.0 OCS",
-        "R2": "6.0",
+        "R2": "7.0",
         "R3": "7.0",
         "R4": "11.0 DNC",
         "R5": "6.0",
         "R6": "(11.0 RET)"
       },
-      "total": 52.0,
-      "nett": 41.0
+      "total": 53.0,
+      "nett": 42.0
     }
   ]
 }

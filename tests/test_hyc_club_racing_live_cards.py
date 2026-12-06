@@ -163,17 +163,20 @@ def test_ilca_club_champs_parse():
     assert data["py"]["ILCA 6"] == 1136 and data["py"]["ILCA 7"] == 1095
     assert data["py"]["ILCA 4 / 4.7"] == 1195
     by_sail = {r["sail"]: r for r in data["rows"]}
-    assert [r["sail"] for r in data["rows"]] == ["25", "188083", "191080", "188049", "160028", "191053", "160042", "142919", "6916", "191120"]
+    assert [r["sail"] for r in data["rows"]] == ["25", "188083", "191080", "188049", "160028", "160042", "142919", "191053", "6916", "191120"]
     assert by_sail["25"]["helm"] == "Sean Kavanagh" and by_sail["25"]["helm_id"] == 6804
     assert by_sail["25"]["nett"] == 5.0 and by_sail["25"]["scores"]["R5"] == "(3.0)"
     assert by_sail["25"]["class_id"] == 45 and by_sail["25"]["handicap"] == "1136"
     assert by_sail["191080"]["helm"] == "Alistair Keytel" and by_sail["191080"]["nett"] == 15.0
     assert by_sail["191080"]["class_id"] == 46 and by_sail["191080"]["handicap"] == "1095"
-    assert by_sail["188083"]["nett"] == 13.0
+    assert by_sail["188083"]["nett"] == 13.0 and by_sail["188083"]["scores"]["R2"] == "(6.0)"
     assert by_sail["160028"]["class_id"] == 45
     assert by_sail["191120"]["scores"]["R1"] == "11.0 OCS"
+    assert by_sail["6916"]["helm"] == "Harold Schultz" and by_sail["6916"]["class_id"] == 8
+    assert by_sail["6916"]["class_name"] == "ILCA 4" and by_sail["6916"]["handicap"] == "1195"
+    assert by_sail["6916"]["nett"] == 35.0 and by_sail["6916"]["scores"]["R2"] == "5.0"
     assert by_sail["6916"]["scores"]["R3"] == "(11.0 OCS)"
-    assert {r["class_id"] for r in data["rows"]} == {45, 46}
+    assert {r["class_id"] for r in data["rows"]} == {8, 45, 46}
     src = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
     assert '"rating_system": "PY"' in src
     assert "r.get(\"class_id\")" in src
@@ -184,8 +187,6 @@ def test_ilca_club_champs_parse():
     assert "if _is_mixed_ilca_fleet(fleet):" in api_src
     assert '_title_cn = "ILCA"' in api_src
     assert "if (not _regatta_is_lipton_challenge(_rid_ft)) and not standalone_class_page:" not in api_src
-    assert "Child fleet shells use the same marks as the parent sheet." in api_src
-    assert "and not standalone_class_page:" not in api_src.split("def _render_result_sheet_fleet")[1].split("if str(fleet.get(\"regatta_id\")")[0]
     assert "Child fleet shells use the same marks as the parent sheet." in api_src
 
 

@@ -476,7 +476,7 @@ def main() -> int:
             if not exists:
                 raise SystemExit("regatta missing; cannot --fleets")
             tails = [t.strip() for t in fleet_arg.split(",") if t.strip()]
-            as_at = datetime(2026, 12, 6, 13, 35, tzinfo=TZ)
+            as_at = _as_at()
             replace_named_fleets(cur, tails, as_at)
             json_paths = upsert_header_json()
             if dry:
