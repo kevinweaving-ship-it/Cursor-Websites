@@ -9374,6 +9374,9 @@ def _fleet_sheet_club_cell_with_logo_html(
             for code in codes
         )
         if logos:
+            m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+            if m:
+                return f'<span class="rs-club-with-logo">{m.group(1)}{logos}{m.group(2)}{m.group(3)}</span>'
             return f'<span class="rs-club-with-logo">{logos}{club_link_html}</span>'
     code = _fleet_sheet_club_logo_code(club_raw)
     if code == "IZIVUNGU":
@@ -9389,6 +9392,9 @@ def _fleet_sheet_club_cell_with_logo_html(
     img = _fleet_sheet_artwork_img(logo_u, code, css)
     if not img:
         return club_link_html
+    m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+    if m:
+        return f'<span class="rs-club-with-logo">{m.group(1)}{img}{m.group(2)}{m.group(3)}</span>'
     return f'<span class="rs-club-with-logo">{img}{club_link_html}</span>'
 
 
@@ -67867,7 +67873,7 @@ _RESULT_SHEET_CSS = (
     ".fleet-results-table td.boat-col .rs-boat-logo-right,.midmar-lb .rs-boat-logo-right{flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;object-fit:contain!important;box-sizing:content-box!important;padding-left:4px!important;margin-left:4px!important;padding-right:0!important;margin-right:0!important;border-right:0!important;border-left:1px solid rgba(26,39,80,0.22)!important}"  # MIDMAR_PUFFIN_H22_v1
     ".fleet-results-table td.club-col .rs-club-with-logo>a{margin-left:0!important;text-align:left!important}"
     ".fleet-results-table .rs-club-row-logo{display:block!important;height:32px!important;width:48px!important;max-height:32px!important;max-width:48px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle;flex:0 0 48px!important}"
-    ".fleet-results-table .rs-club-with-logo>a{display:inline-block!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
+    ".fleet-results-table .rs-club-with-logo>a{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
     ".fleet-results-table .rs-club-with-logo>span{display:inline-block!important;min-width:0;text-align:left;line-height:1.2}"
     ".fleet-results-table td.club-col{white-space:nowrap;overflow:visible}"
     ".fleet-results-table .rs-class-with-logo{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px;max-width:100%;white-space:nowrap!important;line-height:1.2;overflow:visible}"
@@ -70541,7 +70547,12 @@ def _render_result_sheet_fleet(
                     rest = label[len(code) :].strip()
                     linked = club_link_html or html_module.escape(code)
                     if rest:
-                        linked = f"{linked} {html_module.escape(rest)}"
+                        if "</a>" in linked:
+                            linked = linked.replace(
+                                "</a>", " " + html_module.escape(rest) + "</a>", 1
+                            )
+                        else:
+                            linked = f"{linked} {html_module.escape(rest)}"
                 else:
                     linked = html_module.escape(label)
                 bn_html = _fleet_sheet_club_cell_with_logo_html(

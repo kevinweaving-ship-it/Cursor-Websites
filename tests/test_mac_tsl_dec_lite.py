@@ -58,10 +58,26 @@ def test_mac_tsl_lite_reuses_team_column_not_live_page():
         assert "if _regatta_is_tsl_team_sheet(_rid_ft) and key in (\"sail_no\", \"helm\", \"crew\", \"class\"):" in src
         assert "if _fleet_has_race_scores or _tsl_standings:" in src
         assert "code and label.upper().startswith(code.upper())" in src
+        assert "{m.group(1)}{img}{m.group(2)}{m.group(3)}" in src
+        assert 'linked.replace(' in src
         assert "and not _regatta_is_tsl_team_sheet(regatta_id)" in src
         assert src.count("and not _regatta_is_tsl_team_sheet(regatta_id)") >= 2
         assert 'str(regatta_id) != "2026-12-05-hyc-club-racing"' in src
         assert "landing-score-v3" in src
+
+
+def test_roundup_mac_tsl_uses_clickable_club_codes():
+    html = (ROOT / "sailing-roundup/issues/2026-12-07/index.html").read_text()
+    assert 'href="/club/usyc">USYC</a>' in html
+    assert 'href="/club/mac">MAC A</a>' in html
+    assert 'href="/club/uct">UCT</a>' in html
+    assert "<td>SU</td>" not in html
+    assert "Stellenbosch (SU)" not in html
+    data = json.loads((ROOT / "sailing-roundup/issues/2026-12-07/issue.json").read_text())
+    mac = next(a for a in data["articles"] if a.get("id") == "2026-12-06-mac-tsl")
+    assert "USYC take" in mac["headline"]
+    assert "SU take" not in mac["headline"]
+    assert "SU take" not in html
 
 
 def test_club_score_edit_skips_tsl_and_keeps_official_standings():
