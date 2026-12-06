@@ -49880,6 +49880,37 @@ def _ensure_multi_class_result_chips(rows: list, cur) -> None:
         d["children"] = chips
 
 
+def _class_logo_for_fleet_chip(label: str, class_map=None) -> Optional[str]:
+    """Class logo for list chips. Event sub-names are not class names."""
+    raw = re.sub(r"\s+", " ", str(label or "").strip())
+    raw = re.sub(r"(?i)\s*\(child\)\s*$", "", raw).strip()
+    if not raw:
+        return None
+    cls_lp, _ = _catalogue_class_logo(raw, class_map=class_map)
+    if cls_lp:
+        return cls_lp
+    try:
+        core = _class_name_core_without_fleet_suffix(raw)
+    except Exception:
+        core = raw
+    if core and core.casefold() != raw.casefold():
+        cls_lp, _ = _catalogue_class_logo(core, class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    low = raw.lower()
+    if "windsurfer" in low and re.search(r"\blt\b", low):
+        cls_lp, _ = _catalogue_class_logo("Windsurfer LT", class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    words = raw.split()
+    for n in range(min(3, len(words) - 1), 0, -1):
+        cand = " ".join(words[:n])
+        cls_lp, _ = _catalogue_class_logo(cand, class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    return None
+
+
 def _attach_regatta_search_card_logos(rows: list, cur) -> None:
     """Parent + child logos for regatta list cards (Event else class; children = class by fleet)."""
     if not rows:
@@ -49974,16 +50005,12 @@ def _attach_regatta_search_card_logos(rows: list, cur) -> None:
                 or ""
             )
             label = str(label).strip()
-            if not label:
+            slug = str(ch.get("class_slug") or "").replace("-", " ").strip()
+            if not label and not slug:
                 continue
-            cls_lp, _ = _catalogue_class_logo(label, class_map=class_map)
-            if not cls_lp:
-                try:
-                    core = _class_name_core_without_fleet_suffix(label)
-                except Exception:
-                    core = label
-                if core and core.casefold() != label.casefold():
-                    cls_lp, _ = _catalogue_class_logo(core, class_map=class_map)
+            cls_lp = _class_logo_for_fleet_chip(label, class_map=class_map)
+            if not cls_lp and slug:
+                cls_lp = _class_logo_for_fleet_chip(slug, class_map=class_map)
             if cls_lp:
                 ch["logo_url"] = _public_artwork_url(cls_lp) or cls_lp
         # HARD LOCK: parent left slot — Event Logo else single-class logo (never blank when class exists).
