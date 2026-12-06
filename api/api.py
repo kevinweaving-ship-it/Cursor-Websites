@@ -9904,6 +9904,15 @@ def _catalogue_club_logo(club_code: str, club_slug: str = "") -> tuple[Optional[
     return lp, href
 
 
+MAC_TSL_LIVE_RID = "2026-10-17-mac-tsl-wc-team-sailing"
+MAC_TSL_LITE_RID = "2026-12-06-mac-tsl"
+
+
+def _regatta_is_tsl_team_sheet(rid) -> bool:
+    """TSL Event URLs that reuse the last TSL Team column / event logo, not the live-page extras."""
+    return str(rid or "").strip() in (MAC_TSL_LIVE_RID, MAC_TSL_LITE_RID)
+
+
 def _catalogue_regatta_left_logo(
     regatta_id: str,
     regatta_name: Optional[str] = None,
@@ -9918,7 +9927,7 @@ def _catalogue_regatta_left_logo(
     from events_logos_gallery import _canon_series_key, _series_key_from_regatta_name
 
     rid = str(regatta_id or "").strip()
-    if rid == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(rid):
         return "/artwork/Event Logo/TSL-Team-Sailing.png", "/events-logos"
     rname = str(regatta_name or "").strip()
     idx = event_idx if event_idx is not None else _catalogue_event_index()
@@ -48336,7 +48345,7 @@ def _render_event_info_strip_html(
 ) -> str:
     """Below main header / above first fleet — invite-style info + loud ENTER CTA."""
     # TSL Event URLs: no ENTER / event-info-strip (fleet-entry CTA is not used).
-    if str(regatta_id or "").strip() == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(regatta_id):
         return ""
     # Cape Classic Event Header is locked: Super Admin / Admin never get the editor shell.
     if str(regatta_id or "").strip() == "2026-09-13-zvyc-cape-classic":
@@ -69539,6 +69548,12 @@ def _render_result_sheet_fleet(
         return bool(has_data)
 
     _rid_ft = str((fleet.get("regatta_id") or "")).strip()
+    _pref_on_base = _pref_on
+
+    def _pref_on(key: str) -> bool:
+        if _regatta_is_tsl_team_sheet(_rid_ft) and key in ("sail_no", "helm", "crew", "class"):
+            return False
+        return _pref_on_base(key)
     fname = (fleet.get("name") or "Fleet").strip()
     _fl_raw_block = (fleet.get("fleet_label") or "").strip()
     fleet_label = _fl_raw_block
@@ -69989,7 +70004,7 @@ def _render_result_sheet_fleet(
     show_category = _optional_col_visible("category", has_age_category)
     show_gender = _optional_col_visible("gender", has_gender)
     show_club = _optional_col_visible("club", has_club)
-    if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(_rid_ft):
         show_club = False
         show_boat = True
 
@@ -70119,7 +70134,7 @@ def _render_result_sheet_fleet(
     if has_nat:
         thead += '<th class="nat-col">Nat</th>'
     if show_boat:
-        _boat_lab = "Team" if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing" else "Boat Name"
+        _boat_lab = "Team" if _regatta_is_tsl_team_sheet(_rid_ft) else "Boat Name"
         thead += f'<th class="wc-meta-col boat-col">{html_module.escape(_boat_lab)}</th>'
     if show_jib:
         thead += '<th class="wc-meta-col">Jib No</th>'
@@ -70226,14 +70241,15 @@ def _render_result_sheet_fleet(
             except (TypeError, ValueError):
                 rank_num = 0
             _rank_src = r.get("rank")
-        if _fleet_has_race_scores:
+        _tsl_standings = _regatta_is_tsl_team_sheet(_rid_ft)
+        if _fleet_has_race_scores or _tsl_standings:
             rank_str = _format_rank(_rank_src)
         else:
             # Entry list only — no race scores yet → Rank blank (fills after scoring / nett sort).
             rank_str = ""
             rank_num = 0
         medal_class = ""
-        if _fleet_has_race_scores:
+        if _fleet_has_race_scores or _tsl_standings:
             if rank_num == 1:
                 medal_class = "medal-gold"
             elif rank_num == 2:
@@ -70435,7 +70451,7 @@ def _render_result_sheet_fleet(
             if (
                 _orank is not None
                 and str(_orank).strip() != ""
-                and _fleet_has_race_scores
+                and (_fleet_has_race_scores or _regatta_is_tsl_team_sheet(_rid_ft))
             ):
                 _tr_extra += f' data-official-rank="{html_module.escape(str(int(float(_orank))), quote=True)}"'
         except (TypeError, ValueError):
@@ -70517,7 +70533,7 @@ def _render_result_sheet_fleet(
                 str(sail_raw or "").strip() == "174"
                 or "rcyc academy" in bn.casefold()
             ) else bn
-            if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing":
+            if _regatta_is_tsl_team_sheet(_rid_ft):
                 bn_html = _fleet_sheet_club_cell_with_logo_html(
                     html_module.escape(bn), club_raw, compact=True
                 )
@@ -72561,6 +72577,8 @@ def _club_page_top_class_logos(club_id: int, limit: int = 40, cur=None) -> list:
 _CLUB_EVENT_LOGO_RULES = (
     # --- Named championship / series Event Logos (host must match DB) ---
     ("2026 10 17 mac tsl wc team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
+    ("2026 12 06 mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
+    ("mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing league", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("ussa", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
