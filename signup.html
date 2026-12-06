@@ -4388,6 +4388,13 @@
                 console.log('[DEBUG] handleRegistrationData: Response status:', response.status);
                 const data = await response.json();
                 // Never log authentication response tokens.
+                if (data.use_google) {
+                    try { trackClaimFunnel('verification_failed', currentProfile.sas_id || claimSelectedSasId || '', false, 'gmail_use_google', {}); } catch (e6g) {}
+                    showSection('registrationDataForm');
+                    showError(plainSignupError(data.error || 'Gmail is blocking confirmation emails. Use Sign up with Google.'));
+                    try { loginWithGoogle(); } catch (eG) {}
+                    return;
+                }
                 if (data.verification_required) {
                     showSection('registrationDataForm');
                     document.getElementById('regVerificationGroup').hidden = false;
