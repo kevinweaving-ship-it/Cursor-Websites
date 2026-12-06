@@ -1,0 +1,161 @@
+{
+  "pass": "HYC club racing (multi-class weekend) — Carioca fleet first",
+  "std": "docs/SAS_LOW_SCORE_RESULTS_PASS.md",
+  "status": "parse only — no slug insert until other fleets/name confirmed",
+  "source_sheets": [
+    "HYC calendar: Sat 5 All dinghy classes & multihulls / ILCA Club Champs / A&B Racing Fleet; Sun 6 Carioca Schultz Single Handed / Sonnet Westcott Trophy / A&B Racing Fleet",
+    "Hermanus Yacht Club FINISH SHEET: HANDICAP SERIES — EVENT Schultz S/Handed — AFTER 3 RACES"
+  ],
+  "proposed_parent": {
+    "event_name": "HYC Club Racing",
+    "why": "One weekend, several class trophies. Do not name the parent after Carioca only. Fleet blocks hold the trophy names.",
+    "alt_names": [
+      "HYC December Club Racing",
+      "HYC Club Racing — 5–6 December"
+    ],
+    "candidate_regatta_id": "2026-12-05-hyc-club-racing",
+    "host_club_code": "HYC",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "sas_event": "none in public.events for 5–6 Dec 2026 at HYC (club racing, not a SAS listing)",
+    "fleets_pending": [
+      "Carioca — Schultz Single Handed (this parse)",
+      "Sonnet — Westcott Trophy (sheet not yet)",
+      "ILCA Club Champs (Sat 5, sheet not yet)",
+      "A&B Racing Fleet (Sat 5 + Sun 6, sheet not yet)",
+      "All dinghy classes & multihulls (Sat 5, sheet not yet)"
+    ]
+  },
+  "fleet": {
+    "class_equals_fleet": "Carioca",
+    "trophy": "Schultz Single Handed",
+    "single_handed": true,
+    "crew": null,
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 6,
+    "penalty_points": 7.0,
+    "scoring_system": "Appendix A",
+    "scoring_note": "Form title is HANDICAP SERIES; race columns are finish places summed as Low Point. No discard. OCS = entries+1 = 7.",
+    "start_time_noted": "16:09",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 17:05:00+02"
+  },
+  "known_carioca_boats": {
+    "source": "Existing HYC Carioca Event URLs (Louw Cup, Vice Commodore, Arton Trophy)",
+    "boats": [
+      {"sail": "4", "name": "Libra", "known_helm": "Martin Schultz", "helm_id": 1122},
+      {"sail": "17", "name": "Wind Whistle", "known_helm": "Robin Schultz", "helm_id": 5730},
+      {"sail": "10", "name": "Flamingo", "known_helm": "Ralph Walton", "helm_id": 22714},
+      {"sail": "1", "name": "Hazy Babe", "known_helm": "Tim Deversen", "helm_id": 6148},
+      {"sail": "15", "name": "Zamalekie", "known_helm": "Paul Collingridge", "helm_id": 2774, "sailed_this_event": false}
+    ]
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "ordinal": "1st",
+      "sail": "14",
+      "boat": "Synergy",
+      "club": "HYC",
+      "helm_sheet": "Barry Jones",
+      "helm": "Barry Jones",
+      "helm_id": null,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "4.0", "R2": "1.0", "R3": "3.0"},
+      "total": 8.0,
+      "nett": 8.0,
+      "match": "NEW boat (no prior Carioca result for sail 14 / Synergy). Helm unmatched: Barry Jones 5119 and Barrie Jones 14570 both have empty results — keep sheet name, id null until confirmed."
+    },
+    {
+      "rank": 2,
+      "ordinal": "2nd",
+      "sail": "4",
+      "boat": "Libra",
+      "club": "HYC",
+      "helm_sheet": "Martin Schultz",
+      "helm": "Martin Schultz",
+      "helm_id": 1122,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "1.0", "R2": "7.0 OCS", "R3": "1.0"},
+      "score_notes": "R2 sheet 7(OCS). Penalty = entries+1 = 7. Discards 0 so it stays in nett.",
+      "total": 9.0,
+      "nett": 9.0,
+      "match": "KNOWN: Libra 4 = Martin Schultz 1122 (Arton Trophy 1st with crew Gordon Guthrie). This event is single-handed — no crew."
+    },
+    {
+      "rank": 3,
+      "ordinal": "3rd",
+      "sail": "1",
+      "boat": "Hazy Babe",
+      "club": "HYC",
+      "helm_sheet": "Tim Dobson",
+      "helm": "Tim Deversen",
+      "helm_id": 6148,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "5.0", "R2": "4.0", "R3": "2.0"},
+      "total": 11.0,
+      "nett": 11.0,
+      "match": "KNOWN boat Hazy Babe 1. Sheet helm TIM DOBSON; catalogue helm is Tim Deversen 6148 (Arton 4th, Vice Commodore 2nd). Recommend SAS spelling Deversen unless user says Dobson is a different person."
+    },
+    {
+      "rank": 4,
+      "ordinal": "4th",
+      "sail": "17",
+      "boat": "Wind Whistle",
+      "club": "HYC",
+      "helm_sheet": "Robin Schultz",
+      "helm": "Robin Schultz",
+      "helm_id": 5730,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "2.0", "R2": "5.0", "R3": "4.0"},
+      "total": 11.0,
+      "nett": 11.0,
+      "match": "KNOWN: Wind Whistle 17 = Robin Schultz 5730."
+    },
+    {
+      "rank": 5,
+      "ordinal": "5th",
+      "sail": "10",
+      "boat": "Flamingo",
+      "club": "HYC",
+      "helm_sheet": "Ralph Walton",
+      "helm": "Ralph Walton",
+      "helm_id": 22714,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "3.0", "R2": "3.0", "R3": "5.0"},
+      "total": 11.0,
+      "nett": 11.0,
+      "match": "KNOWN: Flamingo 10 = Ralph Walton 22714. Single-handed (no Ross Walton crew)."
+    },
+    {
+      "rank": 6,
+      "ordinal": "6th",
+      "sail": "9",
+      "boat": "Mardi Gras",
+      "club": "HYC",
+      "helm_sheet": "Jacques Francis",
+      "helm": "Jacques Francis",
+      "helm_id": null,
+      "crew": null,
+      "crew_id": null,
+      "scores": {"R1": "6.0", "R2": "6.0", "R3": "6.0"},
+      "total": 18.0,
+      "nett": 18.0,
+      "match": "NEW boat (no prior Carioca result for sail 9 / Mardi Gras). Helm Jacques Francis — no SAS ID hit. Keep sheet name, id null."
+    }
+  ],
+  "tiebreak_11pts": "Hazy Babe / Wind Whistle / Flamingo all 11. Last-race order 2, 4, 5 → 3rd / 4th / 5th. Matches the circled series places on the sheet.",
+  "checksums": {
+    "entries": 6,
+    "ocs_penalty": 7,
+    "discards": 0,
+    "place_sum_equals_pts": true
+  }
+}
