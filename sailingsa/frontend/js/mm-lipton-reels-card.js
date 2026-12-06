@@ -43,7 +43,7 @@
   }
 
   function isMidmarTrophy(v) {
-    return !!(v && (v.id === 'midmar-cup-1' || v.pinned === true));
+    return !!(isMidmar() && v && (v.id === 'midmar-cup-1' || v.pinned === true));
   }
 
   function uniqueVideos(videos) {
@@ -95,6 +95,20 @@
       }
       rest.sort(byRecent);
       return pin.concat(rest);
+    }
+    if (isHycClubRacing()) {
+      list.sort(function (a, b) {
+        var ap = a && a.pinned ? 0 : 1;
+        var bp = b && b.pinned ? 0 : 1;
+        if (ap !== bp) return ap - bp;
+        var as = Number(a && a.seq);
+        var bs = Number(b && b.seq);
+        if (as !== as) as = 1000000;
+        if (bs !== bs) bs = 1000000;
+        if (as !== bs) return as - bs;
+        return byRecent(a, b);
+      });
+      return list;
     }
     if (!isCapeClassic()) {
       list.sort(byRecent);
@@ -1719,7 +1733,7 @@
 
   function latestThumbHtml(v, videos, skipHit) {
     var cam = isWebcam(v);
-    var ratio = isMidmar() ? midmarThumbAspect(v) : '16 / 9';
+    var ratio = isMidmar() || isHycClubRacing() ? midmarThumbAspect(v) : '16 / 9';
     var extra =
       isSnapshotCam(v) || isMidmar() || isMacTsl()
         ? ''
@@ -2822,7 +2836,7 @@
       tiles[i].style.width = thumbW + 'px';
       tiles[i].style.height = outerH + 'px';
     }
-    if (isMidmar()) {
+    if (isMidmar() || isHycClubRacing()) {
       var ri = 0;
       for (i = 0; i < tiles.length; i++) {
         if (tiles[i].classList.contains('mm-midmar-cup-thumb')) continue;

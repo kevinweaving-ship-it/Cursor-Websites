@@ -153,15 +153,15 @@
       "sail": "9",
       "boat": "Mardi Gras",
       "club": "HYC",
-      "helm_sheet": "Jacques Francis",
-      "helm": "Jacques Francis",
-      "helm_id": null,
+      "helm_sheet": "Jacques Franck",
+      "helm": "Jacques Franck",
+      "helm_id": 10397,
       "crew": null,
       "crew_id": null,
       "scores": {"R1": "6.0", "R2": "6.0", "R3": "6.0"},
       "total": 18.0,
       "nett": 18.0,
-      "match": "NEW boat (no prior Carioca result for sail 9 / Mardi Gras). Helm Jacques Francis — no SAS ID hit. Keep sheet name, id null."
+      "match": "Sheet helm is Jacques Franck (not Francis). SAS 10397, YoB 1968, HYC. Mardi Gras sail 9."
     }
   ],
   "tiebreak_11pts": "Hazy Babe / Wind Whistle / Flamingo all 11. Last-race order 2, 4, 5 → 3rd / 4th / 5th. Matches the circled series places on the sheet.",

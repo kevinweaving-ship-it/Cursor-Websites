@@ -15,9 +15,9 @@ def test_api_injects_hyc_club_racing_std_cards():
     src = (ROOT / "api.py").read_text()
     block = _club_racing_block()
     assert f'elif str(regatta_id) == "{RID}":' in src
-    assert "midmar-live-media.js?v=hycclub5" in block
+    assert "midmar-live-media.js?v=hycclub7" in block
     assert "midmar-leaderboard.js?v=hycclub3" in block
-    assert "club-live-media.js?v=wxlive6" in block
+    assert "club-live-media.js?v=wxlive7" in block
     assert "live-cam-sources.js?v=clubwx23" in block
     assert "midmar-media-rotate.js" not in block
     assert "club-score-edit.js" not in block
@@ -68,6 +68,23 @@ def test_club_live_media_attaches_hyc_cam_to_event_host():
     assert "data-club-cam-sa" in src
     assert "Show live cam to public" in src
     assert "/api/super-admin/club-cam/hyc" in src
+    assert ".club-page .club-live-media.club-live-media--cam-off:not(.club-live-media--sa) .mm-lipton-reels," in src
+
+
+def test_synergy_first_media_photo_is_staged():
+    photo = ROOT / "sailingsa/deploy/media/2026-12-05-hyc-club-racing-synergy.jpg"
+    assert photo.is_file()
+    assert photo.stat().st_size > 50000
+    assert photo.read_bytes()[:3] == b"\xff\xd8\xff"
+    reels = (ROOT / "js/mm-lipton-reels-card.js").read_text()
+    assert "return !!(isMidmar() && v && (v.id === 'midmar-cup-1' || v.pinned === true));" in reels
+    assert "if (isHycClubRacing()) {" in reels
+    mm = (ROOT / "js/midmar-live-media.js").read_text()
+    assert "mm-lipton-reels-card.js?v=sonnet5" in mm
+    assert 'data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb img' in mm
+    assert "object-fit:contain!important" in mm
+    reels2 = (ROOT / "js/mm-lipton-reels-card.js").read_text()
+    assert "isMidmar() || isHycClubRacing() ? midmarThumbAspect(v)" in reels2
 
 
 def test_public_view_hides_race_steppers():
@@ -93,3 +110,12 @@ def test_barry_jones_matched_by_yob():
     synergy = next(r for r in data["rows"] if r["sail"] == "14")
     assert synergy["helm"] == "Barry Jones"
     assert synergy["helm_id"] == 5119
+
+
+def test_jacques_franck_matched_sas_id():
+    import json
+    data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-carioca.json").read_text())
+    mardi = next(r for r in data["rows"] if r["sail"] == "9")
+    assert mardi["helm"] == "Jacques Franck"
+    assert mardi["helm_id"] == 10397
+    assert mardi["boat"] == "Mardi Gras"
