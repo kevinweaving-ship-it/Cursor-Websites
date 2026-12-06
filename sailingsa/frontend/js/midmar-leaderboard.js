@@ -46,8 +46,14 @@
   function onMidmar() {
     if (document.getElementById(CARD_ID)) return true;
     var rid = currentRid();
-    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
+    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
   }
+
+  function isHycClubRacing() {
+    return currentRid() === '2026-12-05-hyc-club-racing';
+  }
+
+  var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'lt-windsurfer', 'dabchick'];
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -584,6 +590,15 @@
       groups[key].rows.push(r);
     });
     order.sort(function (a, b) {
+      if (isHycClubRacing()) {
+        function idx(k) {
+          var tail = String(k).split(':').pop();
+          var i = HYC_CLUB_FLEET_ORDER.indexOf(tail);
+          return i < 0 ? 99 : i;
+        }
+        var d = idx(a) - idx(b);
+        if (d) return d;
+      }
       var al = groups[a].label.toLowerCase();
       var bl = groups[b].label.toLowerCase();
       return al < bl ? -1 : al > bl ? 1 : 0;
@@ -741,6 +756,7 @@
       if (n >= 1) note = 'after ' + n + (n === 1 ? ' race' : ' races');
       if (day >= 1) note += (note ? ' · ' : '') + 'day ' + day;
     }
+    if (!board.length) note = '';
     if (many) setCardTitle(card, fleet.label, note);
     else setCardTitle(card, titleAfter(racesAfter(fleet.rows), eventDay(fleet.rows)), '');
     card.setAttribute('data-mm-lb-fleet', fleet.key);
@@ -760,10 +776,12 @@
     var host = ensureHost(anchor);
     var dart = isDartLb();
     var all = groupFleets(rows);
-    var groups = all.filter(function (g) {
-      if (dart) return dartPodium(g.rows).board.length > 0;
-      return podiumRows(g.rows).length > 0;
-    });
+    var groups = isHycClubRacing()
+      ? all
+      : all.filter(function (g) {
+          if (dart) return dartPodium(g.rows).board.length > 0;
+          return podiumRows(g.rows).length > 0;
+        });
     var cards = hostCards(host);
     var i;
     for (i = groups.length; i < cards.length; i++) cards[i].remove();

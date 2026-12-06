@@ -215,6 +215,11 @@
     var id = (root && root.getAttribute('data-regatta-id')) || '';
     return id === '2026-12-30-hyc-sonnet-nationals';
   }
+  function isHycClubRacing() {
+    var root = cardEl();
+    var id = (root && root.getAttribute('data-regatta-id')) || '';
+    return id === '2026-12-05-hyc-club-racing';
+  }
   function isDamBottle() {
     var root = cardEl();
     var id = (root && root.getAttribute('data-regatta-id')) || '';
@@ -2634,7 +2639,7 @@
     var rid = root.getAttribute('data-regatta-id') || '';
     if (!rid) return;
     var jointNats = rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals';
-    var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals';
+    var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing';
     var tscCape = rid === '2026-11-28-tsc-cape-classic';
     var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape)
       ? '/api/regatta/' + encodeURIComponent(rid) + '/mm-clips'
@@ -2738,7 +2743,7 @@
     var tileCount = (reels.length || 1) + extra;
     var nFit = thumbsThatFit(avail, tileCount, liveN);
     if ((isCapeClassic() || isDamBottle()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
-    if (isSonnetNats() && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
+    if ((isSonnetNats() || isHycClubRacing()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
     if (isDamBottle()) nFit = 5;
     if (isMacTsl()) nFit = macMediaFitCount();
     if (isDartNats() && isMobilePortrait()) nFit = 1;
