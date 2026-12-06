@@ -52,8 +52,8 @@ FLEETS = [
         "class_name": "Carioca",
         "fleet_label": "Carioca Schultz Single Handed",
         "races_sailed": 6,
-        "discard_count": 0,
-        "to_count": 6,
+        "discard_count": 1,
+        "to_count": 5,
         "entries_raced": 6,
         "scoring_system": "Appendix A",
         "logo": "/artwork/Class Logo/Carioca-Class-Logo.png",
@@ -152,6 +152,9 @@ def _score_map(scores: dict) -> dict:
     out = {}
     for k, v in scores.items():
         s = str(v).strip()
+        if s.startswith("(") and s.endswith(")"):
+            out[k] = s
+            continue
         if s.endswith(" OCS") or " OCS" in s:
             num, _, code = s.partition(" ")
             if "." not in num:
@@ -486,7 +489,7 @@ def main() -> int:
                     "Carioca", "Carioca", 295, r["sail_number"], r["boat_name"],
                     HOST_CLUB_CODE, HOST_CLUB_ID,
                     r["helm_name"], r["helm_id"], r["helm_temp_id"], "",
-                    6, 0, 6, True,
+                    6, 1, 6, True,
                     json.dumps(r["scores"]), r["total"], r["nett"],
                     r["identity_status"], r["match_status_helm"], "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,

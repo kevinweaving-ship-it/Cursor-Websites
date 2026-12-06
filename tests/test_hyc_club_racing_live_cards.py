@@ -125,20 +125,23 @@ def test_carioca_races_4_5_6_low_point():
     import json
     data = json.loads((ROOT / "sailingsa/deploy/parse_2026-12-05-hyc-club-racing-carioca.json").read_text())
     assert data["fleet"]["sailed"] == 6
-    assert data["fleet"]["discards"] == 0
+    assert data["fleet"]["discards"] == 1
+    assert data["fleet"]["to_count"] == 5
     assert data["races_added"]["R4"]["order"] == ["4", "10", "1", "17", "14", "9"]
     assert data["races_added"]["R5"]["order"] == ["4", "17", "14", "10", "1", "9"]
     assert data["races_added"]["R6"]["order"] == ["1", "10", "4", "17", "14", "9"]
     by_sail = {r["sail"]: r for r in data["rows"]}
     assert [r["sail"] for r in data["rows"]] == ["4", "10", "1", "14", "17", "9"]
-    assert by_sail["4"]["nett"] == 14.0
-    assert by_sail["10"]["nett"] == 19.0
-    assert by_sail["1"]["nett"] == 20.0
-    assert by_sail["14"]["nett"] == 21.0
-    assert by_sail["17"]["nett"] == 21.0
-    assert by_sail["9"]["nett"] == 36.0
+    assert by_sail["4"]["total"] == 14.0 and by_sail["4"]["nett"] == 7.0
+    assert by_sail["10"]["total"] == 19.0 and by_sail["10"]["nett"] == 14.0
+    assert by_sail["1"]["total"] == 20.0 and by_sail["1"]["nett"] == 15.0
+    assert by_sail["14"]["total"] == 21.0 and by_sail["14"]["nett"] == 16.0
+    assert by_sail["17"]["total"] == 21.0 and by_sail["17"]["nett"] == 16.0
+    assert by_sail["9"]["total"] == 36.0 and by_sail["9"]["nett"] == 30.0
     assert by_sail["14"]["scores"]["R2"] == "1.0"
-    assert by_sail["4"]["scores"]["R2"] == "7.0 OCS"
+    assert by_sail["4"]["scores"]["R2"] == "(7.0 OCS)"
+    assert by_sail["10"]["scores"]["R3"] == "(5.0)"
+    assert sum(1 for v in by_sail["4"]["scores"].values() if str(v).startswith("(")) == 1
     src = (ROOT / "sailingsa/deploy/create_2026_12_05_hyc_club_racing.py").read_text()
     assert '"races_sailed": 6' in src
     assert "def update_carioca_only" in src
