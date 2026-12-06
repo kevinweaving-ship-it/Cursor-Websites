@@ -12,15 +12,22 @@ def test_mac_tsl_lite_parse_from_scoresheet():
     data = json.loads(PARSE.read_text())
     assert data["fleet"]["sailed"] == 6
     assert data["fleet"]["entries"] == 4
-    assert data["fleet"]["race_column_labels"] == []
+    assert data["fleet"]["race_column_labels"] is None
     assert data["fleet"]["scoring_system"] == "Team Racing"
     boats = [r["boat"] for r in data["rows"]]
-    assert boats == ["SU", "MAC A", "MAC B", "UCT"]
+    assert boats == ["USYC", "MAC A", "MAC B", "UCT"]
+    clubs = [r["club"] for r in data["rows"]]
+    assert clubs == ["USYC", "MAC", "MAC", "UCT"]
     wins = {r["boat"]: r["wins"] for r in data["rows"]}
-    assert wins == {"SU": 3, "MAC A": 2, "MAC B": 1, "UCT": 0}
+    assert wins == {"USYC": 3, "MAC A": 2, "MAC B": 1, "UCT": 0}
+    scores = {r["boat"]: r["race_scores"] for r in data["rows"]}
+    assert scores["USYC"] == {"R2": "W", "R3": "W", "R6": "W"}
+    assert scores["MAC A"] == {"R1": "W", "R3": "L", "R5": "W"}
+    assert scores["MAC B"] == {"R1": "L", "R4": "W", "R6": "L"}
+    assert scores["UCT"] == {"R2": "L", "R4": "L", "R5": "L"}
     assert [r["n"] for r in data["races"]] == [1, 2, 3, 4, 5, 6]
     assert data["races"][0]["winner"] == "MAC A"
-    assert data["races"][2]["winner"] == "SU"
+    assert data["races"][2]["winner"] == "USYC"
     src = INGEST.read_text()
     assert f'RID = "{RID}"' in src
     assert "mac-tsl-live-cards" not in src
@@ -28,6 +35,9 @@ def test_mac_tsl_lite_parse_from_scoresheet():
     assert "TSL-Team-Sailing.png" in src
     assert "TSL_CLASS_ID = 148" in src
     assert "origin" in src and '"club"' in src.replace(" ", "")
+    assert "def _row_race_scores" in src
+    assert "json.dumps(scores)" in src
+    assert "json.dumps([])" not in src
 
 
 def test_mac_tsl_lite_reuses_team_column_not_live_page():
@@ -47,3 +57,46 @@ def test_mac_tsl_lite_reuses_team_column_not_live_page():
         assert '("2026 12 06 mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png"' in src
         assert "if _regatta_is_tsl_team_sheet(_rid_ft) and key in (\"sail_no\", \"helm\", \"crew\", \"class\"):" in src
         assert "if _fleet_has_race_scores or _tsl_standings:" in src
+        assert "code and label.upper().startswith(code.upper())" in src
+        assert "{m.group(1)}{img}{m.group(2)}{m.group(3)}" in src
+        assert 'linked.replace(' in src
+        assert "and not _regatta_is_tsl_team_sheet(regatta_id)" in src
+        assert src.count("and not _regatta_is_tsl_team_sheet(regatta_id)") >= 1
+        assert "def _regatta_skips_club_score_edit" in src
+        assert 'DASSEN_ISLAND_RID = "2026-11-28-sssa-dassen-island-race"' in src
+        assert 'HYC_DEC_CLUB_RID = "2026-12-05-hyc-club-racing"' in src
+        assert "and not _regatta_skips_club_score_edit(regatta_id)" in src
+        assert "landing-score-v4" in src
+
+
+def test_club_score_edit_skips_dassen_and_public_rplus():
+    for rel in ("js/club-score-edit.js", "sailingsa/frontend/js/club-score-edit.js"):
+        src = (ROOT / rel).read_text()
+        assert "/regatta/2026-11-28-sssa-dassen-island-race" in src
+        assert "/regatta/2026-12-05-hyc-club-racing" in src
+        assert "if (!saEditOn()) return;" in src
+        assert "function removeRaceSteppers()" in src
+        assert ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}" in src
+
+
+def test_roundup_mac_tsl_uses_clickable_club_codes():
+    html = (ROOT / "sailing-roundup/issues/2026-12-07/index.html").read_text()
+    assert 'href="/club/usyc">USYC</a>' in html
+    assert 'href="/club/mac">MAC A</a>' in html
+    assert 'href="/club/uct">UCT</a>' in html
+    assert "<td>SU</td>" not in html
+    assert "Stellenbosch (SU)" not in html
+    data = json.loads((ROOT / "sailing-roundup/issues/2026-12-07/issue.json").read_text())
+    mac = next(a for a in data["articles"] if a.get("id") == "2026-12-06-mac-tsl")
+    assert "USYC take" in mac["headline"]
+    assert "SU take" not in mac["headline"]
+    assert "SU take" not in html
+
+
+def test_club_score_edit_skips_tsl_and_keeps_official_standings():
+    js = (ROOT / "js/club-score-edit.js").read_text()
+    front = (ROOT / "sailingsa/frontend/js/club-score-edit.js").read_text()
+    for src in (js, front):
+        assert "/regatta/2026-12-06-mac-tsl" in src
+        assert "fleetHasStandings" in src
+        assert "Server A8 / Team Racing wins" in src

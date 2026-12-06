@@ -9374,6 +9374,9 @@ def _fleet_sheet_club_cell_with_logo_html(
             for code in codes
         )
         if logos:
+            m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+            if m:
+                return f'<span class="rs-club-with-logo">{m.group(1)}{logos}{m.group(2)}{m.group(3)}</span>'
             return f'<span class="rs-club-with-logo">{logos}{club_link_html}</span>'
     code = _fleet_sheet_club_logo_code(club_raw)
     if code == "IZIVUNGU":
@@ -9389,6 +9392,9 @@ def _fleet_sheet_club_cell_with_logo_html(
     img = _fleet_sheet_artwork_img(logo_u, code, css)
     if not img:
         return club_link_html
+    m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+    if m:
+        return f'<span class="rs-club-with-logo">{m.group(1)}{img}{m.group(2)}{m.group(3)}</span>'
     return f'<span class="rs-club-with-logo">{img}{club_link_html}</span>'
 
 
@@ -9911,6 +9917,18 @@ MAC_TSL_LITE_RID = "2026-12-06-mac-tsl"
 def _regatta_is_tsl_team_sheet(rid) -> bool:
     """TSL Event URLs that reuse the last TSL Team column / event logo, not the live-page extras."""
     return str(rid or "").strip() in (MAC_TSL_LIVE_RID, MAC_TSL_LITE_RID)
+
+
+DASSEN_ISLAND_RID = "2026-11-28-sssa-dassen-island-race"
+HYC_DEC_CLUB_RID = "2026-12-05-hyc-club-racing"
+
+
+def _regatta_skips_club_score_edit(rid) -> bool:
+    """Published public sheets: do not load Cape Classic R+/R1 fleet-header chrome."""
+    s = str(rid or "").strip()
+    if _regatta_is_tsl_team_sheet(s):
+        return True
+    return s in (DASSEN_ISLAND_RID, HYC_DEC_CLUB_RID)
 
 
 def _catalogue_regatta_left_logo(
@@ -32556,6 +32574,8 @@ def _session_can_edit_regatta_scores(request: Request, regatta_id) -> bool:
 
 def _staged_regatta_score_host(regatta_id):
     rid = str(regatta_id or "").strip()
+    if _regatta_skips_club_score_edit(rid):
+        return None
     if not re.fullmatch(r"[A-Za-z0-9_-]+", rid):
         return None
     try:
@@ -67867,7 +67887,7 @@ _RESULT_SHEET_CSS = (
     ".fleet-results-table td.boat-col .rs-boat-logo-right,.midmar-lb .rs-boat-logo-right{flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;object-fit:contain!important;box-sizing:content-box!important;padding-left:4px!important;margin-left:4px!important;padding-right:0!important;margin-right:0!important;border-right:0!important;border-left:1px solid rgba(26,39,80,0.22)!important}"  # MIDMAR_PUFFIN_H22_v1
     ".fleet-results-table td.club-col .rs-club-with-logo>a{margin-left:0!important;text-align:left!important}"
     ".fleet-results-table .rs-club-row-logo{display:block!important;height:32px!important;width:48px!important;max-height:32px!important;max-width:48px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle;flex:0 0 48px!important}"
-    ".fleet-results-table .rs-club-with-logo>a{display:inline-block!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
+    ".fleet-results-table .rs-club-with-logo>a{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
     ".fleet-results-table .rs-club-with-logo>span{display:inline-block!important;min-width:0;text-align:left;line-height:1.2}"
     ".fleet-results-table td.club-col{white-space:nowrap;overflow:visible}"
     ".fleet-results-table .rs-class-with-logo{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px;max-width:100%;white-space:nowrap!important;line-height:1.2;overflow:visible}"
@@ -67922,7 +67942,8 @@ _RESULT_SHEET_CSS = (
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--edit{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--public{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{opacity:0.5}"
-    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race,.club-race-step){display:none!important}"
+    ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}"
+    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race){display:none!important}"
     ".regatta-page:not(.regatta-page--super-admin-edit) .tsc-py-edit-only{display:none!important}"
     ".regatta-sa-switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}"
     ".regatta-sa-switch input{opacity:0;width:0;height:0;position:absolute}"
@@ -70534,8 +70555,23 @@ def _render_result_sheet_fleet(
                 or "rcyc academy" in bn.casefold()
             ) else bn
             if _regatta_is_tsl_team_sheet(_rid_ft):
+                code = str(club_raw or "").strip()
+                label = bn.strip()
+                rest = ""
+                if code and label.upper().startswith(code.upper()):
+                    rest = label[len(code) :].strip()
+                    linked = club_link_html or html_module.escape(code)
+                    if rest:
+                        if "</a>" in linked:
+                            linked = linked.replace(
+                                "</a>", " " + html_module.escape(rest) + "</a>", 1
+                            )
+                        else:
+                            linked = f"{linked} {html_module.escape(rest)}"
+                else:
+                    linked = html_module.escape(label)
                 bn_html = _fleet_sheet_club_cell_with_logo_html(
-                    html_module.escape(bn), club_raw, compact=True
+                    linked, club_raw, compact=True
                 )
                 bn_edit = bn
             row_html += f'<td class="wc-meta-col boat-col">{_wc_cell(bn_html, bn_edit, "boat_name", None, 120)}</td>'
@@ -80443,7 +80479,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             mm_card = _cape_classic_mm_reels_card_html(str(regatta_id))
             mm_card_script = '<script src="/js/mm-lipton-reels-card.js?v=mmr143" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script><script src="/js/regatta-slot-card.js?v=20260912wa10" defer></script>'
         elif str(regatta_id) == "2026-11-28-tsc-cape-classic":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v2" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v4" defer></script>'
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
@@ -80493,14 +80529,23 @@ def serve_regatta_standalone(slug: str, request: Request):
         if str(_host_code_logo or "").upper() == "TSC":
             mm_card += '<div id="club-live-media" class="club-live-media" data-venue-club="tsc"></div>'
             mm_card_script += '<script src="/js/club-live-media.js?v=wxlive5" defer></script>'
-        if any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or []) and "midmar-leaderboard" not in mm_card + mm_card_script:
+        if (
+            any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or [])
+            and "midmar-leaderboard" not in mm_card + mm_card_script
+            and not _regatta_is_tsl_team_sheet(regatta_id)
+        ):
             mm_card += (f'<section id="midmar-leaderboard" class="card midmar-lb" data-regatta-id="{html_module.escape(str(regatta_id), quote=True)}">'
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
             mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
-        if score_host and "club-score-edit.js" not in mm_card_script and regatta_id != _HMYC_JOINT_NATS_RID:
+        if (
+            score_host
+            and "club-score-edit.js" not in mm_card_script
+            and regatta_id != _HMYC_JOINT_NATS_RID
+            and not _regatta_skips_club_score_edit(regatta_id)
+        ):
             mm_card_script += (
-                f'<script src="/js/club-score-edit.js?v=landing-score-v2" '
+                f'<script src="/js/club-score-edit.js?v=landing-score-v4" '
                 f'data-event-score-host="{score_host}" defer></script>'
             )
         banner_top = _wc_regatta_source_banner_html(str(regatta_id), position="top")
