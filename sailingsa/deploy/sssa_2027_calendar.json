@@ -1,0 +1,88 @@
+{
+  "source": "SSSA",
+  "source_url": "https://www.sssa.africa",
+  "host_club_id": 168,
+  "host_club_code": "SSSA",
+  "host_club_name": "Shorthanded Sailing South Africa",
+  "venue": "Table Bay",
+  "contact": "sssa.matthys@gmail.com",
+  "events": [
+    {
+      "date": "2027-01-16",
+      "backup": "2027-01-17",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-01-16-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-02-06",
+      "backup": "2027-02-07",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-02-06-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-03-06",
+      "backup": "2027-03-07",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-03-06-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-04-10",
+      "backup": null,
+      "kind": "canyon-cup",
+      "event_name": "Canyon Cup 100",
+      "regatta_id": "2027-04-10-sssa-canyon-cup"
+    },
+    {
+      "date": "2027-05-29",
+      "backup": "2027-05-30",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-05-29-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-06-26",
+      "backup": "2027-06-27",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-06-26-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-07-17",
+      "backup": "2027-07-18",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-07-17-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-08-21",
+      "backup": "2027-08-22",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-08-21-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-09-18",
+      "backup": "2027-09-19",
+      "kind": "magellan-cup",
+      "event_name": "Magellan Cup",
+      "regatta_id": "2027-09-18-sssa-magellan-cup"
+    },
+    {
+      "date": "2027-10-16",
+      "backup": "2027-10-17",
+      "kind": "grand-prix",
+      "event_name": "SSSA Grand Prix Meet-up",
+      "regatta_id": "2027-10-16-sssa-grand-prix-meet-up"
+    },
+    {
+      "date": "2027-11-20",
+      "backup": null,
+      "kind": "dassen-island",
+      "event_name": "Dassen Island Race",
+      "regatta_id": "2027-11-20-sssa-dassen-island-race"
+    }
+  ]
+}
