@@ -80514,6 +80514,19 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
                 '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
             )
+        elif str(regatta_id) == "2026-12-06-mac-tsl":
+            mm_card = ""
+            mm_card_script = (
+                '<script src="/js/mac-tsl-20261206-live.js?v=20261207a" defer></script>'
+            )
+        elif str(regatta_id) == "2026-12-05-hyc-club-racing":
+            mm_card = ""
+            mm_card_script = (
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=hycclub7" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
+            )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
             mm_card_script = '<script src="/js/zvyc-club-cam.js?v=zvycam1" defer></script>'
