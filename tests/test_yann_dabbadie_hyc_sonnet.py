@@ -54,8 +54,14 @@ def test_roundup_sonnet_names_yann_dabbadie_not_james_rae():
     assert 'href="/sailor/gordon-guthrie">Gordon Guthrie</a>' in html
     assert "10 a point either side" in html
     data = json.loads(ISSUE.read_text())
+    assert data.get("status") == "published"
     hyc = next(a for a in data["articles"] if a.get("id") == "2026-12-05-hyc-club-racing")
+    tsl = next(a for a in data["articles"] if a.get("id") == "2026-12-06-mac-tsl")
     sonnet = " ".join(b.get("text", "") for b in hyc.get("blocks") or [])
     assert "Yann Dabbadie" in sonnet
     assert "James Rae" not in sonnet
     assert "Gordon Guthrie 9" in sonnet
+    assert hyc.get("review_status") == "rewritten"
+    assert tsl.get("review_status") == "rewritten"
+    assert hyc.get("ai_writer") == "desk"
+    assert tsl.get("ai_writer") == "desk"

@@ -160,7 +160,9 @@
       ],
       "club": "HYC",
       "start_date": "2026-12-05",
-      "end_date": "2026-12-06"
+      "end_date": "2026-12-06",
+      "review_status": "rewritten",
+      "ai_writer": "desk"
     },
     {
       "id": "2026-12-06-mac-tsl",
@@ -190,7 +192,9 @@
       "club": "MAC",
       "class_name": "TSL",
       "start_date": "2026-12-06",
-      "end_date": "2026-12-06"
+      "end_date": "2026-12-06",
+      "review_status": "rewritten",
+      "ai_writer": "desk"
     }
   ]
 }
