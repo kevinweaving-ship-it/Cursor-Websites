@@ -206,7 +206,7 @@ def _db_media_paths() -> list[str]:
     )
     try:
         cols = subprocess.check_output(
-            ["sudo", "-u", "postgres", "psql", "-d", "sailingsa", "-At", "-c", sql],
+            ["sudo", "-u", "postgres", "psql", "-d", "sailors_master", "-At", "-c", sql],
             text=True,
             stderr=subprocess.DEVNULL,
         ).split()
@@ -223,7 +223,7 @@ def _db_media_paths() -> list[str]:
     )
     try:
         raw = subprocess.check_output(
-            ["sudo", "-u", "postgres", "psql", "-d", "sailingsa", "-At", "-F", "\t", "-c", q],
+            ["sudo", "-u", "postgres", "psql", "-d", "sailors_master", "-At", "-F", "\t", "-c", q],
             text=True,
             stderr=subprocess.STDOUT,
         )
