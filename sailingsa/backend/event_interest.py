@@ -490,9 +490,28 @@ def list_active_interest(conn) -> list[dict]:
             """
             SELECT DISTINCT ON (i.interest_id)
               i.interest_id,
-              i.updated_at,
+              i.class_id,
               i.class_identifier,
+              i.created_at AS interest_created_at,
+              COALESCE(tap.created_at, i.created_at) AS tapped_at,
+              to_char(
+                COALESCE(tap.created_at, i.created_at) AT TIME ZONE 'Africa/Johannesburg',
+                'FMDD Mon YYYY, HH24:MI'
+              ) AS tapped_label,
+              to_char(
+                first_tap.created_at AT TIME ZONE 'Africa/Johannesburg',
+                'FMDD Mon YYYY, HH24:MI'
+              ) AS first_label,
+              tap.action AS tap_action,
               COALESCE(NULLIF(btrim(eec.class_display_name), ''), i.class_identifier) AS class_name,
+              CASE
+                WHEN tap.action = 'class_changed'
+                 AND tap.from_class_identifier IS DISTINCT FROM i.class_identifier
+                THEN COALESCE(
+                  NULLIF(btrim(eec_from.class_display_name), ''),
+                  NULLIF(btrim(tap.from_class_identifier), '')
+                )
+              END AS from_class_name,
               e.event_name,
               NULLIF(btrim(e.regatta_id), '') AS regatta_slug,
               COALESCE(
@@ -501,6 +520,13 @@ def list_active_interest(conn) -> list[dict]:
                 NULLIF(btrim(concat_ws(' ', ua.first_name, ua.last_name)), '')
               ) AS person_name,
               NULLIF(btrim(p.full_name), '') AS catalogue_name,
+              NULLIF(btrim(ua.first_name), '') AS first_name,
+              NULLIF(btrim(ua.last_name), '') AS last_name,
+              NULLIF(btrim(ua.sas_id::text), '') AS sas_id,
+              NULLIF(btrim(ua.login_method), '') AS login_method,
+              NULLIF(btrim(ua.provider_data->>'name'), '') AS provider_name,
+              NULLIF(btrim(ua.provider_data->>'id'), '') AS provider_id,
+              NULLIF(btrim(ua.provider_data #>> '{picture,data,url}'), '') AS photo_url,
               (ua.account_id IS NOT NULL) AS has_account
             FROM public.event_class_interest i
             JOIN public.events e ON e.event_id = i.event_id
@@ -511,14 +537,33 @@ def list_active_interest(conn) -> list[dict]:
             LEFT JOIN public.event_edition_classes eec
               ON eec.event_id = i.event_id
              AND eec.class_identifier = i.class_identifier
+            LEFT JOIN LATERAL (
+              SELECT h.action, h.created_at, h.from_class_identifier
+              FROM public.event_class_interest_history h
+              WHERE h.interest_id = i.interest_id
+                AND h.action IN ('created', 'class_changed', 'reactivated')
+              ORDER BY h.created_at DESC
+              LIMIT 1
+            ) tap ON TRUE
+            LEFT JOIN LATERAL (
+              SELECT h.created_at
+              FROM public.event_class_interest_history h
+              WHERE h.interest_id = i.interest_id
+                AND h.action = 'created'
+              ORDER BY h.created_at ASC
+              LIMIT 1
+            ) first_tap ON TRUE
+            LEFT JOIN public.event_edition_classes eec_from
+              ON eec_from.event_id = i.event_id
+             AND eec_from.class_identifier = tap.from_class_identifier
             WHERE i.status = 'active'
-            ORDER BY i.interest_id
+            ORDER BY i.interest_id, p.sa_sailing_id NULLS LAST
             """
         )
         rows = list(cur.fetchall() or [])
     finally:
         cur.close()
-    rows.sort(key=lambda row: (row.get("updated_at") is not None, row.get("updated_at")), reverse=True)
+    rows.sort(key=lambda row: (row.get("tapped_at") is not None, row.get("tapped_at")), reverse=True)
     return rows
 
 
@@ -545,6 +590,12 @@ table{width:100%;border-collapse:collapse;font-size:12px;min-width:280px}
 th,td{text-align:left;padding:0 6px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--navy)}
 th{font-size:11px;text-transform:uppercase;color:var(--muted);background:#f8fafc;cursor:pointer;padding:8px 6px;font-weight:800}
 td a,td span.cell{display:flex;align-items:center;min-height:44px}
+td.when .cell{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+td.when small{font-size:11px;font-weight:600;color:var(--muted);line-height:1.25}
+.fields{margin:0;padding:6px 0;min-width:200px}
+.fields div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 8px;padding:3px 0;font-size:12px;line-height:1.3;font-weight:600}
+.fields b{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.02em}
+th.nosort{cursor:default}
 tr.row{cursor:pointer}
 .err{color:#b91c1c;font-weight:700;font-size:13px}
 @media (max-width:1023px){
@@ -583,6 +634,59 @@ _ROSTER_ERROR = f"""<!DOCTYPE html>
 </section></main></body></html>"""
 
 
+_TAP_LABEL = {
+    "created": "New + Interested",
+    "class_changed": "Changed class",
+    "reactivated": "Interested again",
+}
+
+
+def _login_label(method: str) -> str:
+    key = (method or "").strip().lower()
+    return {"facebook": "Facebook", "google": "Google", "email": "Email", "whatsapp": "WhatsApp"}.get(key, method or "")
+
+
+def _submitted_html(row: dict, class_ident: str, class_name: str) -> str:
+    """Every field stored with the tap. The button posts class_identifier; the account fields are the sign-in record."""
+    bits = []
+
+    def add(label: str, value: Any, href: str = "") -> None:
+        text = "" if value is None else str(value).strip()
+        if not text:
+            return
+        shown = f'<a href="{_esc(href)}">{_esc(text)}</a>' if href else _esc(text)
+        bits.append(f"<div><b>{_esc(label)}</b><span>{shown}</span></div>")
+
+    add("Class code", class_ident, f"/class/{class_ident}" if _IDENT_RE.fullmatch(class_ident) else "")
+    if class_name and class_name != class_ident:
+        add("Class name", class_name)
+    if row.get("class_id") is not None:
+        add("Class id", row.get("class_id"))
+    add("First name", row.get("first_name"))
+    add("Last name", row.get("last_name"))
+    add("SAS", row.get("sas_id"))
+    add("Signed in", _login_label(row.get("login_method") or ""))
+    provider_name = (row.get("provider_name") or "").strip()
+    person = (row.get("person_name") or "").strip()
+    if provider_name and provider_name != person:
+        add("Account name", provider_name)
+    login = (row.get("login_method") or "").strip().lower()
+    if login == "facebook":
+        add("Facebook id", row.get("provider_id"))
+        photo = (row.get("photo_url") or "").strip()
+        if photo.startswith("https://"):
+            add("Photo", "Open", photo)
+    elif row.get("provider_id"):
+        add("Provider id", row.get("provider_id"))
+    action = (row.get("tap_action") or "").strip()
+    add("Action", _TAP_LABEL.get(action, action))
+    if action == "class_changed":
+        add("Previous class", row.get("from_class_name"))
+    if not bits:
+        return '<span class="cell">—</span>'
+    return '<div class="fields">' + "".join(bits) + "</div>"
+
+
 def _roster_html(rows: list[dict]) -> str:
     body_rows = []
     for row in rows:
@@ -598,8 +702,13 @@ def _roster_html(rows: list[dict]) -> str:
         class_href = f"/class/{class_ident}" if _IDENT_RE.fullmatch(class_ident) else ""
         class_name = (row.get("class_name") or class_ident or "").strip() or class_ident
         event_name = (row.get("event_name") or "").strip() or "Event"
-        when = row.get("updated_at")
+        when = row.get("tapped_at") or row.get("interest_created_at")
         when_key = when.isoformat() if hasattr(when, "isoformat") else ""
+        tapped_label = (row.get("tapped_label") or "").strip() or "—"
+        first_label = (row.get("first_label") or "").strip()
+        when_html = _esc(tapped_label)
+        if first_label and first_label != tapped_label:
+            when_html += "<small>First tap " + _esc(first_label) + "</small>"
         person_html = (
             f'<a href="/sailor/{_esc(sailor_slug)}">{_esc(person)}</a>'
             if sailor_slug
@@ -615,7 +724,23 @@ def _roster_html(rows: list[dict]) -> str:
             if class_href
             else f'<span class="cell">{_esc(class_name)}</span>'
         )
-        search = " ".join([person, event_name, class_name, class_ident]).lower()
+        submitted = _submitted_html(row, class_ident, class_name)
+        search = " ".join(
+            [
+                person,
+                event_name,
+                class_name,
+                class_ident,
+                tapped_label,
+                first_label,
+                str(row.get("first_name") or ""),
+                str(row.get("last_name") or ""),
+                str(row.get("sas_id") or ""),
+                str(row.get("login_method") or ""),
+                str(row.get("tap_action") or ""),
+                str(row.get("from_class_name") or ""),
+            ]
+        ).lower()
         body_rows.append(
             "<tr class=\"row\" data-href=\""
             + _esc(event_href)
@@ -629,19 +754,25 @@ def _roster_html(rows: list[dict]) -> str:
             + _esc(when_key)
             + "\" data-search=\""
             + _esc(search)
-            + "\"><td>"
+            + "\"><td class=\"when\"><span class=\"cell\">"
+            + when_html
+            + "</span></td><td>"
             + person_html
             + "</td><td>"
             + event_html
             + "</td><td>"
             + class_html
+            + "</td><td>"
+            + submitted
             + "</td></tr>"
         )
     count = len(rows)
     noun = "person" if count == 1 else "people"
     table = (
         "<div class=\"table-scroll\"><table id=\"roster\"><thead><tr>"
-        "<th data-sort=\"name\">Name</th><th data-sort=\"event\">Event</th><th data-sort=\"class\">Class</th>"
+        "<th data-sort=\"when\">When</th><th data-sort=\"name\">Name</th>"
+        "<th data-sort=\"event\">Event</th><th data-sort=\"class\">Class</th>"
+        "<th class=\"nosort\">Submitted</th>"
         "</tr></thead><tbody>"
         + ("".join(body_rows) or "")
         + "</tbody></table></div>"
@@ -653,8 +784,8 @@ def _roster_html(rows: list[dict]) -> str:
 <body>{_ROSTER_NAV}
 <main class="wrap"><section class="card">
   <h2>Who tapped + Interested</h2>
-  <p class="note" id="count">{count} {noun}. Active interest only.</p>
-  <div class="tools"><input type="search" id="q" placeholder="Search name, event, class" aria-label="Search interest" autocomplete="off"></div>
+  <p class="note" id="count">{count} {noun}. Active interest. Times are Africa/Johannesburg. Submitted is the class they posted and the account fields stored with that tap.</p>
+  <div class="tools"><input type="search" id="q" placeholder="Search name, event, class, SAS" aria-label="Search interest" autocomplete="off"></div>
   {table}
   <p class="note" id="empty" hidden>No matching interest.</p>
 </section></main>
