@@ -22,10 +22,11 @@ def test_stamp_snapshot_rewrites_november_banner():
         "256 listings collected; probable duplicates are hidden unless you choose to show them. "
         "Built 2026-11-17T13:19:56+02:00.</p>"
     )
-    start = SRC.index("SNAPSHOT_META =")
+    meta = next(line for line in SRC.splitlines() if line.startswith("SNAPSHOT_META"))
+    start = SRC.index("def stamp_snapshot")
     end = SRC.index("\ndef unwanted(")
     ns = {"re": re, "ZoneInfo": ZoneInfo, "dt": dt}
-    exec(SRC[start:end], ns)
+    exec(meta + "\n" + SRC[start:end], ns)
     out = ns["stamp_snapshot"](
         html,
         [{"id": i} for i in range(268)],
