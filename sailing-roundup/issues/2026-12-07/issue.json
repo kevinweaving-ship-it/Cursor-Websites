@@ -152,7 +152,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Peter Du Preez swept the Sonnets 1-1-1; Roger Hudson won that class at the 2025 and 2026 Cape Classics, so this is a new club winner. Neal Delport won Hobie 16 after taking it at the 2026 Cape Classic."
+          "text": "Peter Du Preez swept the four Sonnets 1-1-1, five points clear of Andrew Low (8), with Gordon Guthrie 9 and Yann Dabbadie 10 a point either side. Roger Hudson won Sonnet at the 2025 and 2026 Cape Classics — Du Preez is the new club winner. Neal Delport won Hobie 16 on 4 after taking it at the 2026 Cape Classic."
         }
       ],
       "sources": [
@@ -160,7 +160,9 @@
       ],
       "club": "HYC",
       "start_date": "2026-12-05",
-      "end_date": "2026-12-06"
+      "end_date": "2026-12-06",
+      "review_status": "rewritten",
+      "ai_writer": "desk"
     },
     {
       "id": "2026-12-06-mac-tsl",
@@ -190,7 +192,9 @@
       "club": "MAC",
       "class_name": "TSL",
       "start_date": "2026-12-06",
-      "end_date": "2026-12-06"
+      "end_date": "2026-12-06",
+      "review_status": "rewritten",
+      "ai_writer": "desk"
     }
   ]
 }
