@@ -37,6 +37,10 @@ EMBEDDED = re.compile(r'(<script type="application/json" id="listings-data">).*?
 SNAPSHOT_META = re.compile(r'(<p class="mp-meta">)Snapshot as of .*?</p>', re.S)
 LIMIT = 120
 PHOTO_LIMIT = 30
+JUNKMAIL_BLOB_IMG = re.compile(
+    r"https://junkmailimages\.blob\.core\.windows\.net/(?:thumb|large)/([a-f0-9]{32}\.jpe?g)",
+    re.I,
+)
 PHOTO_HOSTS = {
     "Gumtree": {"media.gumtree.co.za", "www.gumtree.co.za"},
     "Bob Shop": {"img.bobshop.co.za"},
@@ -317,6 +321,8 @@ def collect_photos(r):
             # Same large-photo variant used by the public listing gallery.
             query = {**dict(parse_qsl(parsed.query)),"size":"l"}
             variants.insert(0,parsed._replace(query=urlencode(query)).geturl())
+        if parsed.hostname == "junkmailimages.blob.core.windows.net" and parsed.path.startswith("/thumb/"):
+            variants.insert(0, parsed._replace(path="/large/" + parsed.path[len("/thumb/"):]).geturl())
         for variant in dict.fromkeys(variants):
             try:
                 full, thumb = fetch_photo(variant)
@@ -514,6 +520,88 @@ class JunkBrowser:
             os.killpg(self.proc.pid, signal.SIGKILL)
 
 
+def junkmail_posted(soup):
+    """Junk Mail shows 'Posted: > 1 month ago' instead of an ISO date."""
+    text = soup.get_text(" ", strip=True) if hasattr(soup, "get_text") else str(soup)
+    zone = ZoneInfo("Africa/Johannesburg")
+    now = dt.datetime.now(zone)
+    if re.search(r"Posted:\s*today\b", text, re.I):
+        return now.date().isoformat()
+    if re.search(r"Posted:\s*yesterday\b", text, re.I):
+        return (now.date() - dt.timedelta(days=1)).isoformat()
+    m = re.search(
+        r"Posted:\s*(?:>\s*)?(\d+)\s+(hour|hours|hr|hrs|day|days|month|months|year|years)\s+ago",
+        text, re.I,
+    )
+    if not m:
+        return None
+    n = int(m.group(1))
+    unit = m.group(2).lower()
+    if unit.startswith("hour") or unit.startswith("hr"):
+        delta = dt.timedelta(hours=n)
+    elif unit.startswith("day"):
+        delta = dt.timedelta(days=n)
+    elif unit.startswith("month"):
+        delta = dt.timedelta(days=30 * n)
+    else:
+        delta = dt.timedelta(days=365 * n)
+    return (now - delta).date().isoformat()
+
+
+def junkmail_listing_fields(soup, url):
+    """JSON-LD Product is often missing; fall back to the visible listing and Open Graph tags."""
+    p = next((n for n in structured(soup) if n.get("@type") == "Product"), {})
+    o = p.get("offers") if isinstance(p.get("offers"), dict) else {}
+    title = clean(p.get("name") or "")
+    if not title:
+        h1 = soup.select_one("h1") if hasattr(soup, "select_one") else None
+        title = clean(h1.get_text(" ", strip=True) if h1 else "")
+    if not title:
+        og = soup.find("meta", property="og:title") if hasattr(soup, "find") else None
+        title = clean((og.get("content") if og else "") or "")
+    title = re.sub(r"\s*\|\s*Junk Mail.*$", "", title, flags=re.I).strip()
+    desc = p.get("description") or ""
+    if not desc:
+        ogd = None
+        if hasattr(soup, "find"):
+            ogd = soup.find("meta", property="og:description") or soup.find("meta", attrs={"name": "description"})
+        desc = (ogd.get("content") if ogd else "") or ""
+    if not desc and hasattr(soup, "find"):
+        ip = soup.find(attrs={"itemprop": "description"})
+        desc = (ip.get("content") if ip else "") or (ip.get_text(" ", strip=True) if ip else "")
+    price = o.get("price")
+    if price in (None, "", []):
+        ip = soup.find(attrs={"itemprop": "price"}) if hasattr(soup, "find") else None
+        price = (ip.get("content") if ip else None) or (ip.get_text(" ", strip=True) if ip else None)
+    photos = photo_candidates("Junk Mail", url, p.get("image")) or junkmail_photo_urls(soup)
+    posted = junkmail_posted(soup)
+    return title, price, desc, photos, o, posted
+
+
+def junkmail_photo_urls(soup):
+    """JSON-LD Product.image is often empty; listing photos still sit on the blob CDN."""
+    chunks = [soup if isinstance(soup, str) else str(soup)]
+    if not isinstance(soup, str) and hasattr(soup, "select"):
+        for img in soup.select("img"):
+            for attr in ("src", "data-src", "data-lazy", "data-original"):
+                val = img.get(attr)
+                if val:
+                    chunks.append(val)
+        for meta in soup.select('meta[property="og:image"], meta[name="og:image"]'):
+            val = meta.get("content")
+            if val:
+                chunks.append(val)
+    found, seen = [], set()
+    for name in JUNKMAIL_BLOB_IMG.findall("\n".join(chunks)):
+        url = f"https://junkmailimages.blob.core.windows.net/large/{name}"
+        if url not in seen:
+            seen.add(url)
+            found.append(url)
+        if len(found) >= PHOTO_LIMIT:
+            break
+    return found
+
+
 def junk_place(url, offer):
     loc = offer.get("areaServed") if isinstance(offer, dict) else None
     if isinstance(loc, dict):
@@ -544,23 +632,29 @@ def junkmail(known):
                 seen_adverts.add(identity)
                 try:
                     d, _ = browser.fetch(v)
-                except ValueError as exc:
-                    if "did not finish" in str(exc):
+                except (ValueError, TimeoutError) as exc:
+                    if "did not finish" not in str(exc) and "timed out" not in str(exc):
+                        raise
+                    browser.close()
+                    browser = JunkBrowser()
+                    try:
+                        d, _ = browser.fetch(v)
+                    except (ValueError, TimeoutError) as exc2:
+                        print("junkmail skip", v, str(exc2)[:120], flush=True)
                         continue
-                    raise
-                p = next((n for n in structured(d) if n.get("@type") == "Product"), {})
-                o = p.get("offers") or {}
-                if isinstance(o, dict) and p.get("name"):
-                    title = p["name"]
-                    blob = f"{title}\n{p.get('description') or ''}"
-                    sail = bool(re.search(r"sail|hobie|catamaran|dingh|yacht|optimist|laser|\bdart\b|windsurf|keel|ketch|sloop|trapper|enterprise|mirror|soling|sonnet|flying fifteen", title, re.I))
-                    if re.search(r"\bgemini\b", title, re.I) and re.search(r"catamaran|\bsail|105|legacy", title, re.I):
-                        sail = True
-                    motor = bool(re.search(r"bowrider|cabin cruiser|outboard|speedboat|jet ski|seadoo|ski boat|mercury|yamaha|t-?top|fish hatch|power ?boat|\brib\b", blob, re.I))
-                    if motor and not re.search(r"sail|hobie|catamaran|dingh|yacht", title, re.I):
-                        sail = False
-                    yield advert("Junk Mail", v, title, o.get("price"), junk_place(v, o), boat=sail,
-                                 photos=p.get("image") or [], description=p.get("description"))
+                title, price, desc, photos, o, posted = junkmail_listing_fields(d, v)
+                if not title:
+                    print("junkmail skip markup", v, flush=True)
+                    continue
+                blob = f"{title}\n{desc or ''}"
+                sail = bool(re.search(r"sail|hobie|catamaran|dingh|yacht|optimist|laser|\bdart\b|windsurf|keel|ketch|sloop|trapper|enterprise|mirror|soling|sonnet|flying fifteen", title, re.I))
+                if re.search(r"\bgemini\b", title, re.I) and re.search(r"catamaran|\bsail|105|legacy", title, re.I):
+                    sail = True
+                motor = bool(re.search(r"bowrider|cabin cruiser|outboard|speedboat|jet ski|seadoo|ski boat|mercury|yamaha|t-?top|fish hatch|power ?boat|\brib\b", blob, re.I))
+                if motor and not re.search(r"sail|hobie|catamaran|dingh|yacht", title, re.I):
+                    sail = False
+                yield advert("Junk Mail", v, title, price, junk_place(v, o), date=posted, boat=sail,
+                             photos=photos, description=desc)
             next_path = urlsplit(JUNK).path + f"/page{page+1}"
             nxt = next(links(s, u, r"^" + re.escape(next_path) + r"/?$"), None)
             if not nxt or nxt in visited_pages:
@@ -1101,7 +1195,7 @@ def render_detail(r, template):
     });</script>""" + AGE_JS + """</body></html>\n"""
 
 
-def run(root, state, publish, photos_only=False, facebook_media=False, web_only=False, dedupe_only=False):
+def run(root, state, publish, photos_only=False, facebook_media=False, web_only=False, dedupe_only=False, only=()):
     path = root / "listings.json"
     index = root / "index.html"
     rows = json.loads(path.read_text())
@@ -1130,7 +1224,7 @@ def run(root, state, publish, photos_only=False, facebook_media=False, web_only=
             priced.append(r)
     new, report = [], {}
     restored, held_existing = {}, []
-    repair = [] if dedupe_only else [r for r in rows if r.get("image_status") in ("see original advert","cached source photos")
+    repair = [] if dedupe_only or (only and "Gumtree" not in only) else [r for r in rows if r.get("image_status") in ("see original advert","cached source photos")
               and r.get("import_schema",0)<2 and r.get("source")=="Gumtree"]
     def hydrate(r):
         source = r["source"]
@@ -1163,7 +1257,7 @@ def run(root, state, publish, photos_only=False, facebook_media=False, web_only=
                 restored[r["id"]] = with_photos(r,images,root,publish)
             else:
                 held_existing.append(r["id"])
-    pending = [] if dedupe_only else [r for r in rows if r.get("source")=="Facebook Marketplace" and r.get("import_schema") != 3 and not r.get("gone")]
+    pending = [] if dedupe_only or (only and "Facebook Marketplace" not in only) else [r for r in rows if r.get("source")=="Facebook Marketplace" and r.get("import_schema") != 3 and not r.get("gone")]
     if not facebook_media:
         pending = pending[:20]
     for r in pending:
@@ -1194,7 +1288,8 @@ def run(root, state, publish, photos_only=False, facebook_media=False, web_only=
         refreshed.pop("_photos", None)
         restored[r["id"]] = refreshed
         print("facebook media", refreshed.get("image_count"), refreshed.get("title","")[:70], flush=True)
-    sources = () if dedupe_only else (("Web", google),) if web_only else (() if photos_only or facebook_media else SOURCES.items())
+    source_items = [(name, fn) for name, fn in SOURCES.items() if not only or name in only]
+    sources = () if dedupe_only else (("Web", google),) if web_only else (() if photos_only or facebook_media else source_items)
     for name, adapter in sources:
         if name in PAUSED_SOURCES:
             report[name] = {"status":"paused_pending_permission","added":0}
@@ -1211,18 +1306,22 @@ def run(root, state, publish, photos_only=False, facebook_media=False, web_only=
                 continue
             if any(same_listing(r, old) for old in list(rows) + new):
                 report[name]["held_duplicate"] = report[name].get("held_duplicate", 0) + 1
+                report[name].setdefault("duplicate_titles", []).append(r.get("title", "")[:90])
                 continue
             if r.get("posted_on") and r["posted_on"] < baseline:
                 continue
             if unwanted(r):
                 report[name]["held_filtered"] = report[name].get("held_filtered", 0) + 1
+                report[name].setdefault("filtered", []).append({"title": r.get("title", "")[:90], "url": r.get("url", "")})
                 continue
             bk, tx = bucket(r), comparable_title(r)
             if len(tx) >= 8 and any(SequenceMatcher(None, tx, old).ratio() >= .88 for old in similar.get(bk,[])):
                 report[name]["held_duplicate"] = report[name].get("held_duplicate", 0) + 1
+                report[name].setdefault("duplicate_titles", []).append(r.get("title", "")[:90])
                 continue
             if any(is_duplicate(r, old) for old in priced):
                 report[name]["held_duplicate"] = report[name].get("held_duplicate", 0) + 1
+                report[name].setdefault("duplicate_titles", []).append(r.get("title", "")[:90])
                 continue
             if not r.get("description") and name=="Bob Shop":
                 try:
@@ -1298,11 +1397,12 @@ def main():
     p.add_argument("--facebook-media",action="store_true")
     p.add_argument("--web-only",action="store_true")
     p.add_argument("--dedupe-only",action="store_true")
+    p.add_argument("--only",action="append",default=[])
     args = p.parse_args()
     args.state.mkdir(parents=True,exist_ok=True)
     with (args.state/"refresh.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run(args.root,args.state,args.publish,args.photos_only,args.facebook_media,args.web_only,args.dedupe_only)
+        run(args.root,args.state,args.publish,args.photos_only,args.facebook_media,args.web_only,args.dedupe_only,args.only)
 
 
 if __name__ == "__main__":
