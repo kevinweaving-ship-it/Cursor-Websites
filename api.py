@@ -58153,7 +58153,7 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         + '<span class="sa-avatar-bell-badge" aria-hidden="true" style="position:absolute;top:-3px;right:-3px;display:none;min-width:12px;height:12px;padding:0 3px;border-radius:999px;'
         + 'background:#e11d48;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:7px;font-weight:800;line-height:12px;text-align:center;box-sizing:border-box;">0</span>'
         + '</button>'
-        + '<script src="/js/dockside-chat.js?v=dockside1" defer></script>'
+        + '<script src="/js/dockside-chat.js?v=dockside26" defer></script>'
     )
     _dev1_avatar_msg_html = (
         '<button type="button" class="sa-avatar-msg-btn" id="dev1-avatar-msg-btn" aria-label="Messages" title="Messages" '
