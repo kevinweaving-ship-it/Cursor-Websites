@@ -1742,15 +1742,56 @@
         loadNotes();
     }
 
+    function onDocksidePage() {
+        if (document.getElementById("dockside-page")) return true;
+        var path = "";
+        try { path = String(location.pathname || "").replace(/\/+$/, ""); } catch (err) { path = ""; }
+        return path === "/dockside.html" || path === "/dockside";
+    }
+
     function bootBell() {
         var bell = document.getElementById("dev1-avatar-bell-btn");
         if (!bell || bell.dataset.docksideBound) return;
         bell.dataset.docksideBound = "1";
+        var badge = bell.querySelector(".sa-avatar-bell-badge");
+        // Sailor and other pages include this script for the bell badge only.
+        // Notification text stays on Dockside (#dockside-notes), never in the page flow.
+        if (!onDocksidePage()) {
+            bell.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                window.location.href = "/dockside.html";
+            });
+            function refreshBadge() {
+                if (!me.signed_in) return;
+                api("/api/dockside/notifications").then(function (data) {
+                    if (!data || data._status !== 200) return;
+                    var unread = data.unread ? data.unread : 0;
+                    if (!badge) return;
+                    badge.textContent = unread > 9 ? "9+" : String(unread);
+                    badge.style.display = unread ? "block" : "none";
+                });
+            }
+            refreshBadge();
+            window.setInterval(refreshBadge, 60000);
+            return;
+        }
         var panel = document.createElement("div");
         panel.id = "dockside-notify-panel";
         panel.hidden = true;
+        panel.style.position = "fixed";
+        panel.style.top = "72px";
+        panel.style.right = "8px";
+        panel.style.zIndex = "100001";
+        panel.style.width = "min(320px, calc(100vw - 16px))";
+        panel.style.maxHeight = "50vh";
+        panel.style.overflow = "auto";
+        panel.style.boxSizing = "border-box";
+        panel.style.padding = "8px";
+        panel.style.background = "#fff";
+        panel.style.border = "2px solid #8aa2c6";
+        panel.style.borderRadius = "6px";
         document.body.appendChild(panel);
-        var badge = bell.querySelector(".sa-avatar-bell-badge");
 
         function paint(data) {
             var unread = data && data.unread ? data.unread : 0;
@@ -1770,6 +1811,7 @@
             items.forEach(function (item) {
                 var link = document.createElement("a");
                 link.className = "dockside-note";
+                link.style.display = "block";
                 link.href = "/dockside.html?topic=" + encodeURIComponent(item.topic_id);
                 link.textContent = (item.actor_name || "A sailor") + " added a " + item.kind + " on " + (item.subject || "a topic");
                 panel.appendChild(link);
