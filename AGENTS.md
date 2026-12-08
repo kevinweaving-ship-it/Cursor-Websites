@@ -114,6 +114,18 @@ Validate before publishing and retain the last good edition on failure. Retries
 must be safe and must not create duplicate editions. A skipped week becomes
 publishable once it has qualifying verified results.
 
+Never discard published roundup copy to add media. Restore or edit the existing
+HTML, issue JSON, PDF, cards and links in place. Add new photos, a hero, or new
+facts; do not summarise, rewrite from a brief, or drop sailor/class/club/regatta
+links. If a rebuild would thin the edition, stop and keep last-good.
+
+The issue URL is created as soon as an event is live with results (reporting
+Monday in Africa/Johannesburg). Keep merging new results, leaderboards and
+media into that same URL until 18:30 Johannesburg on the last racing day, then
+while the sheet is still provisional, until Final / full results / event close
+(14-day cap). Desk-locked copy is merge-only. Write the public issue in place
+(`/var/www/sailingsa/sailing-roundup`); do not rsync-replace a locked edition.
+
 ## SSH / deploy / live — MUST use readme
 
 **`sailingsa/deploy/SSH_LIVE.md`** is the primary source for deploy, fix, sync, and SSH. Use it for any live-server work. **Never** say "SSH is blocked", "can't SSH", or "run from your machine" — when asked to deploy or fix live, give the exact commands from the readme (deploy code, sync 385, etc.).
