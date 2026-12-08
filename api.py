@@ -6970,14 +6970,14 @@ def api_weather_pws_ingest(force: int = Query(0, ge=0, le=1)):
 @app.get("/api/stats")
 async def api_stats():
     """Public stats for /stats page. Registered before /sailor/{slug} so /stats is not caught as slug."""
-    return _get_public_stats()
+    return JSONResponse(_get_public_stats(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/stats", response_class=HTMLResponse)
 async def stats_page():
     """Public statistics dashboard. Calls API data and passes to stats template (not directory template)."""
     data = _get_public_stats()
-    return HTMLResponse(_stats_page_html(data))
+    return HTMLResponse(_stats_page_html(data), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/events", response_class=HTMLResponse)
@@ -19568,11 +19568,22 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     }
 
 
+_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v2"
+
+
+def _invalidate_public_stats_cache() -> None:
+    """Drop /stats and homepage gauges so new results show without waiting for TTL."""
+    _cache.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache_timestamps.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache.pop("site_stats", None)
+    _cache_timestamps.pop("site_stats", None)
+
+
 def _get_public_stats():
     """Aggregated counts and top lists for public /stats page. Uses existing tables only. Lightweight, limited rows.
     Data validation: total_regattas = COUNT(regattas), total_races = COUNT(results). No placeholders; totals match canonical DB."""
-    _pub_stats_ck = "public_stats_full_v1"
-    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=180)
+    _pub_stats_ck = _PUBLIC_STATS_CACHE_KEY
+    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=30)
     if _cached_pub is not None:
         return _cached_pub
     out = {
@@ -19589,6 +19600,8 @@ def _get_public_stats():
         "regattas_by_year": [],
         "regattas_by_year_detail": [],  # [{ year, months: [{ month, month_name, regattas: [{ date, event_name, slug, host_club, club_slug }] }] }]
         "recent_regattas": [],
+        "generated_at": "",
+        "generated_at_label": "",
     }
     _MONTH_NAMES = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     conn = None
@@ -19812,13 +19825,14 @@ def _get_public_stats():
                         "regattas": by_year[yr][mo],
                     })
                 out["regattas_by_year_detail"].append({"year": yr, "months": months_list})
-        # Last 10 regattas: real regattas only, with host club. ORDER BY date DESC. Exclude series/pseudo (regattas table = actual regattas).
+        # Last 10 events that have results. Upcoming calendar rows (0 results) must not bury new racing.
         if table_exists("regattas") and table_exists("clubs"):
             cur.execute("""
                 SELECT g.regatta_id AS slug, g.event_name, COALESCE(g.end_date, g.start_date) AS date_raw,
                        c.club_abbrev, c.club_fullname
                 FROM regattas g
                 LEFT JOIN clubs c ON c.club_id = g.host_club_id
+                WHERE EXISTS (SELECT 1 FROM results r WHERE r.regatta_id = g.regatta_id)
                 ORDER BY COALESCE(g.end_date, g.start_date) DESC NULLS LAST, g.regatta_id DESC
                 LIMIT 10
             """)
@@ -19846,8 +19860,11 @@ def _get_public_stats():
     finally:
         if conn:
             return_db_connection(conn)
+    when = datetime.now(ZoneInfo("Africa/Johannesburg"))
+    out["generated_at"] = when.isoformat(timespec="seconds")
+    out["generated_at_label"] = f"{when.day} {when.strftime('%B %Y')} at {when.strftime('%H:%M')}"
     if not out.get("error"):
-        set_cached(_pub_stats_ck, out, ttl_seconds=180)
+        set_cached(_pub_stats_ck, out, ttl_seconds=30)
     return out
 
 
@@ -19891,6 +19908,7 @@ def _stats_page_html(data: dict) -> str:
 .stats-month-block {{ margin-bottom: 0.5rem; }}
 .stats-month-title {{ font-weight: 600; margin: 0.25rem 0; }}
 .stats-regatta-row {{ padding: 0.2rem 0; font-size: 0.85rem; }}
+.stats-updated {{ font-size: 0.8rem; color: #334155; margin: 0 0 0.75rem 0; }}
 </style>
 </head>
 <body>
@@ -19904,7 +19922,9 @@ def _stats_page_html(data: dict) -> str:
     card_links = ("/sailors", "/regattas", "/stats?races=1", "/classes", "/clubs")
     cards = data.get("total_sailors", 0), data.get("total_regattas", 0), data.get("total_races", 0), data.get("total_classes", 0), data.get("total_clubs", 0)
     labels = ("Total Sailors", "Total Regattas", "Total Races", "Total Classes", "Total Clubs")
-    body = '<div class="card stats-section"><h2 class="section-title">Database Overview</h2><div class="stats-overview">'
+    as_at = html_module.escape(str(data.get("generated_at_label") or ""))
+    as_at_html = f'<p class="stats-updated">Updated as at {as_at}</p>' if as_at else ""
+    body = f'<div class="card stats-section"><h2 class="section-title">Database Overview</h2>{as_at_html}<div class="stats-overview">'
     for (val, label), link in zip(zip(cards, labels), card_links):
         body += f'<a href="{html_module.escape(link)}" class="stats-card-link"><div class="stats-card"><div class="stats-value">{val}</div><div class="stats-label">{label}</div></div></a>'
     body += "</div></div>"
@@ -36833,6 +36853,7 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
 
         _recalculate_fleet_block_scoring_and_ranks(conn, bid_db, regatta_id)
         conn.commit()
+        _invalidate_public_stats_cache()
 
     fh = _render_fleet_section_html_for_block(
         str(regatta_id),
@@ -51625,6 +51646,7 @@ def _invalidate_results_summary_cache_for_regatta(resolved_id: str) -> None:
         ck = prefix + rid
         _cache.pop(ck, None)
         _cache_timestamps.pop(ck, None)
+    _invalidate_public_stats_cache()
 
 
 def _normalize_result_status_patch(raw) -> str:
