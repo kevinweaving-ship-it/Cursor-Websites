@@ -3208,6 +3208,30 @@
         }
 
         // Login functions
+        function ssaOAuthGo(oauthUrl) {
+            var go = oauthUrl.toString();
+            try {
+                if (window.top && window.top !== window.self) {
+                    window.top.location.href = go;
+                    return;
+                }
+            } catch (eTop) {}
+            window.location.href = go;
+        }
+        function ssaOAuthSailorId() {
+            try {
+                if (typeof currentProfile !== 'undefined' && currentProfile && (currentProfile.sas_id || currentProfile.sasId)) {
+                    return String(currentProfile.sas_id || currentProfile.sasId);
+                }
+            } catch (e1) {}
+            try {
+                if (typeof claimSelectedSasId !== 'undefined' && claimSelectedSasId) return String(claimSelectedSasId);
+            } catch (e2) {}
+            try {
+                return new URLSearchParams(window.location.search).get('sas_id') || '';
+            } catch (e3) {}
+            return '';
+        }
         function loginWithGoogle() {
             try {
                 rememberClaimProfile();
@@ -3217,7 +3241,9 @@
                 if (returnTo) {
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
-                window.location.href = oauthUrl.toString();
+                var sas = ssaOAuthSailorId();
+                if (sas) oauthUrl.searchParams.set('sas_id', sas);
+                ssaOAuthGo(oauthUrl);
             } catch (error) {
                 console.error('[ERROR] Failed to start Google sign up:', error);
                 showError('Failed to start Google sign up. Please try again.');
@@ -3234,8 +3260,10 @@
                 if (returnTo) {
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
+                var sasFb = ssaOAuthSailorId();
+                if (sasFb) oauthUrl.searchParams.set('sas_id', sasFb);
                 console.log('[DEBUG] Redirecting to:', oauthUrl.toString());
-                window.location.href = oauthUrl.toString();
+                ssaOAuthGo(oauthUrl);
             } catch (error) {
                 console.error('[ERROR] Failed to redirect:', error);
                 showError('Failed to start Facebook login. Please try again.');
@@ -4390,9 +4418,7 @@
                 const data = await response.json();
                 // Never log authentication response tokens.
                 if (data.use_google) {
-                    try { trackClaimFunnel('verification_failed', currentProfile.sas_id || claimSelectedSasId || '', false, 'gmail_use_google', {}); } catch (e6g) {}
-                    showSection('registrationDataForm');
-                    showError(plainSignupError(data.error || 'Gmail is blocking confirmation emails. Use Sign up with Google.'));
+                    try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'google' }); } catch (e6g) {}
                     try { loginWithGoogle(); } catch (eG) {}
                     return;
                 }
