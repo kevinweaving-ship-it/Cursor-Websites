@@ -19570,7 +19570,7 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     }
 
 
-_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v2"
+_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v3"
 
 
 def _invalidate_public_stats_cache() -> None:
@@ -19726,21 +19726,35 @@ def _get_public_stats():
                 out["total_distinct_boats"] = int(row["n"]) if row and row.get("n") is not None else 0
             except Exception:
                 out["total_distinct_boats"] = 0
-        # Top 10 classes by race count: class_id, class_name, slug, total_races, total_sailors
+        # Top 10 classes — same race/sailor totals as /class/{slug} (api_class_by_id).
         if table_exists("results") and table_exists("classes"):
+          try:
             cur.execute("""
                 WITH class_races AS (
-                    SELECT r.class_id, COUNT(*)::int AS total_races
-                    FROM results r
-                    WHERE r.class_id IS NOT NULL
-                    GROUP BY r.class_id
+                    SELECT res.class_id,
+                           COALESCE(SUM(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
+                                   ELSE 0
+                               END
+                           ), 0)::int AS total_races
+                    FROM results res
+                    WHERE res.class_id IS NOT NULL AND res.raced = TRUE
+                    GROUP BY res.class_id
                 ),
                 class_sailors AS (
-                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors FROM (
-                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND helm_sa_sailing_id IS NOT NULL
-                        UNION ALL
-                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND crew_sa_sailing_id IS NOT NULL
-                    ) t GROUP BY class_id
+                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors
+                    FROM (
+                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND helm_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND crew_sa_sailing_id IS NOT NULL
+                    ) t
+                    GROUP BY class_id
                 )
                 SELECT c.class_id, c.class_name, cr.total_races, COALESCE(cs.total_sailors, 0) AS total_sailors
                 FROM class_races cr
@@ -19759,6 +19773,8 @@ def _get_public_stats():
                     "total_races": int(r.get("total_races") or 0),
                     "total_sailors": int(r.get("total_sailors") or 0),
                 })
+          except Exception as e:
+            print(f"[stats] top_classes: {e}", flush=True)
         # Top 10 clubs by regattas hosted and total races
         if table_exists("regattas") and table_exists("clubs"):
             cur.execute("""
