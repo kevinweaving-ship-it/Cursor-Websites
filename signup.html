@@ -2503,10 +2503,13 @@
             if (e) e.preventDefault();
             try {
                 var oauthUrl = new URL((window.location.origin || '') + '/auth/' + provider);
-                oauthUrl.searchParams.set('flow', 'login');
+                oauthUrl.searchParams.set('flow', 'signup');
                 var returnTo = getAuthReturnToValue();
                 if (returnTo) oauthUrl.searchParams.set('returnTo', returnTo);
-                window.location.href = oauthUrl.toString();
+                var sas = (typeof ssaOAuthSailorId === 'function') ? ssaOAuthSailorId() : '';
+                if (sas) oauthUrl.searchParams.set('sas_id', sas);
+                if (typeof ssaOAuthGo === 'function') ssaOAuthGo(oauthUrl);
+                else window.location.href = oauthUrl.toString();
             } catch (err) {
                 showError('Failed to start ' + provider + ' login. Please try again.');
             }
@@ -3964,10 +3967,19 @@
 
             if (!socialSignup) {
                 var phoneOk = wa.length === 10 && wa.charAt(0) === '0';
+                var method = '';
+                try { method = sessionStorage.getItem('signup_method') || ''; } catch (eM) {}
+                var gmail = /@(gmail|googlemail)\.com$/i.test(effectiveEmail);
+                if (gmail) {
+                    return issues;
+                }
+                if (method === 'whatsapp' && phoneOk) {
+                    return issues;
+                }
                 if (!isValidEmail(effectiveEmail) && !phoneOk) {
                     issues.push({ id: 'regEmail', msg: 'Enter an email or a 10-digit phone number' });
                 }
-                if (password.length < 7) {
+                if (password.length < 7 && !(method === 'whatsapp' && phoneOk)) {
                     issues.push({ id: 'regPassword', msg: 'Password needs at least 7 characters' });
                 }
                 if (password.length >= 7 && password !== confirm) {
@@ -4286,6 +4298,13 @@
             if (!currentProfile) currentProfile = {};
             var explicitClaim = !!(currentProfile.confirmed && (currentProfile.sas_id || currentProfile.sasId));
             try { wireRegFormFieldFlow(); } catch (eWire) {}
+            var _emailEarly = '';
+            try { _emailEarly = (document.getElementById('regEmail')?.value || '').trim().toLowerCase(); } catch (eEm0) {}
+            if (_emailEarly.endsWith('@gmail.com') || _emailEarly.endsWith('@googlemail.com')) {
+                try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'google' }); } catch (eG0) {}
+                loginWithGoogle();
+                return;
+            }
             var _issuesEarly = collectRegFormIssues();
             if (_issuesEarly.length) {
                 try { trackClaimFunnel('validation_error', currentProfile.sas_id || claimSelectedSasId || '', false, 'form_incomplete', { count: _issuesEarly.length }); } catch (eIss) {}
@@ -4322,7 +4341,10 @@
             });
             
             // Validate (easy rules — length + match; strength tips are optional)
-            if (!socialSignup && password.length < 7) {
+            var signupMethod = '';
+            try { signupMethod = sessionStorage.getItem('signup_method') || ''; } catch (eSm) {}
+            var whatsappOnly = signupMethod === 'whatsapp' && whatsappDigits.length === 10 && whatsappDigits.charAt(0) === '0';
+            if (!socialSignup && password.length < 7 && !whatsappOnly) {
                 try { trackClaimFunnel('validation_error', currentProfile.sas_id || claimSelectedSasId || '', false, 'password_requirements', {}); } catch (e1) {}
                 showRegIssuesAndFocus(collectRegFormIssues());
                 return;
@@ -4420,6 +4442,12 @@
                 if (data.use_google) {
                     try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'google' }); } catch (e6g) {}
                     try { loginWithGoogle(); } catch (eG) {}
+                    return;
+                }
+                if (data.success && data.existing_account && data.session_token) {
+                    try { trackClaimFunnel('account_created', currentProfile.sas_id || claimSelectedSasId || '', true, '', { existing: true }); } catch (eOk) {}
+                    try { if (window.__ssaAuthDone) window.__ssaAuthDone(data.return_to || '/?signup=verified'); } catch (eDone) {}
+                    window.location.replace((data.return_to && String(data.return_to).charAt(0) === '/') ? data.return_to : '/?signup=verified');
                     return;
                 }
                 if (data.verification_required) {
