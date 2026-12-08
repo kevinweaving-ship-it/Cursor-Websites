@@ -57,17 +57,19 @@ def test_sailor_seo_leads_with_exact_career_counts():
     assert extra["n_regattas"] == 42
 
 
-def test_stats_class_totals_match_class_url_metric():
+def test_stats_class_totals_count_races_per_event_not_per_boat():
     start = SRC.index("# Top 10 classes")
-    chunk = SRC[start : start + 2200]
-    assert "json_object_keys(res.race_scores::json)" in chunk
-    assert "helm_sa_sailing_id::text AS sailor_id" in chunk
-    assert "AND raced = TRUE" in chunk
-    assert "res.raced = TRUE" in chunk
+    chunk = SRC[start : start + 2800]
+    assert "GROUP BY res.class_id, res.regatta_id" in chunk
+    assert "races_this_event" in chunk
+    assert "k ~ '^R[0-9]'" in chunk
+    class_api = SRC[SRC.index("def api_class_by_id") : SRC.index("def api_class_by_id") + 9000]
+    assert "GROUP BY res.regatta_id" in class_api
+    assert "races_this_event" in class_api
 
 
 def test_public_stats_cache_busts_when_results_change():
-    assert '_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v3"' in SRC
+    assert '_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v4"' in SRC
     assert "def _invalidate_public_stats_cache" in SRC
     assert "Updated as at" in SRC
     inv = SRC[SRC.index("def _invalidate_results_summary_cache_for_regatta") :]
