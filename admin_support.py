@@ -259,7 +259,28 @@ def _get_site_stats():
         row3 = cur.fetchone()
         val3 = row3.get("regattas_sailed") if row3 else None
         regattas_sailed = int(val3) if val3 is not None else 0
-        cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+        cur.execute("""
+            SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+            FROM (
+                SELECT res.regatta_id,
+                       COALESCE(
+                           NULLIF(MAX(rb.races_sailed), 0),
+                           MAX(NULLIF(res.races_sailed, 0)),
+                           MAX(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM jsonb_object_keys(res.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                   ELSE 0
+                               END
+                           ),
+                           0
+                       )::int AS races_at_event
+                FROM results res
+                LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                WHERE res.raced IS TRUE
+                GROUP BY res.regatta_id
+            ) per_event
+        """)
         row4 = cur.fetchone()
         val4 = row4.get("races_raced") if row4 else None
         races_raced = int(val4) if val4 is not None else 0

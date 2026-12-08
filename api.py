@@ -6970,14 +6970,14 @@ def api_weather_pws_ingest(force: int = Query(0, ge=0, le=1)):
 @app.get("/api/stats")
 async def api_stats():
     """Public stats for /stats page. Registered before /sailor/{slug} so /stats is not caught as slug."""
-    return _get_public_stats()
+    return JSONResponse(_get_public_stats(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/stats", response_class=HTMLResponse)
 async def stats_page():
     """Public statistics dashboard. Calls API data and passes to stats template (not directory template)."""
     data = _get_public_stats()
-    return HTMLResponse(_stats_page_html(data))
+    return HTMLResponse(_stats_page_html(data), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/events", response_class=HTMLResponse)
@@ -9181,11 +9181,13 @@ def _directory_classes_page(request: Request):
             return HTMLResponse(ent["html"])
     try:
         if os.path.isfile(disk) and os.path.getsize(disk) > 1000:
-            html = open(disk, encoding="utf-8", errors="replace").read()
-            if html and 'og:image' in html:
-                _CLASSES_PAGE_HTML_CACHE["html"] = html
-                _CLASSES_PAGE_HTML_CACHE["ts"] = now
-                return HTMLResponse(html)
+            disk_age = now - os.path.getmtime(disk)
+            if disk_age < _CLASSES_PAGE_HTML_TTL_SEC:
+                html = open(disk, encoding="utf-8", errors="replace").read()
+                if html and 'og:image' in html:
+                    _CLASSES_PAGE_HTML_CACHE["html"] = html
+                    _CLASSES_PAGE_HTML_CACHE["ts"] = now
+                    return HTMLResponse(html)
     except Exception:
         pass
     with _CLASSES_PAGE_HTML_LOCK:
@@ -19568,11 +19570,106 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     }
 
 
+_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v5"
+
+# One race per event, not one per boat. Used by /stats and /class totals.
+_RACES_HELD_PER_EVENT = """
+COALESCE(
+    NULLIF(MAX(rb.races_sailed), 0),
+    MAX(NULLIF(res.races_sailed, 0)),
+    MAX(
+        CASE
+            WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+            THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+            ELSE 0
+        END
+    ),
+    0
+)::int
+"""
+
+
+def _invalidate_public_stats_cache() -> None:
+    """Drop /stats, directory HTML snapshots, and homepage gauges when results change."""
+    _cache.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache_timestamps.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache.pop("site_stats", None)
+    _cache_timestamps.pop("site_stats", None)
+    classes_html = globals().get("_CLASSES_PAGE_HTML_CACHE")
+    if isinstance(classes_html, dict):
+        classes_html["html"] = None
+        classes_html["ts"] = 0.0
+    club_html = globals().get("_CLUB_PAGE_HTML_CACHE")
+    if isinstance(club_html, dict):
+        club_html.clear()
+    for path in (
+        "/var/tmp/sailingsa_classes_page.html",
+        "/var/tmp/sailingsa_events_page.html",
+    ):
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            pass
+    events_html = globals().get("_EVENTS_PAGE_HTML_CACHE")
+    if isinstance(events_html, dict):
+        events_html["html"] = None
+        events_html["ts"] = 0.0
+    counts = globals().get("_REGATTA_WITH_COUNTS_CACHE")
+    if isinstance(counts, dict):
+        counts["ts"] = 0.0
+        counts["data"] = None
+    try:
+        os.remove("/var/tmp/sailingsa_regatta_with_counts.json")
+    except FileNotFoundError:
+        pass
+    except OSError:
+        pass
+    club_dir = globals().get("_CLUB_PAGE_DISK_DIR") or "/var/tmp/sailingsa_club_pages"
+    try:
+        if os.path.isdir(club_dir):
+            for fn in os.listdir(club_dir):
+                if fn.endswith(".html"):
+                    try:
+                        os.remove(os.path.join(club_dir, fn))
+                    except OSError:
+                        pass
+    except OSError:
+        pass
+
+
+def _sailor_career_totals(cur, sas_id: str) -> tuple[int, int]:
+    """Same race/regatta totals as /stats Most Active Sailors. Full results, not a truncated list."""
+    sid = str(sas_id or "").strip()
+    if not sid:
+        return 0, 0
+    cur.execute(
+        """
+        SELECT COALESCE(SUM(race_entries), 0)::int AS total_races,
+               COUNT(DISTINCT regatta_id)::int AS total_regattas
+        FROM (
+            SELECT r.helm_sa_sailing_id AS sailor_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int AS race_entries
+            FROM results r WHERE r.raced IS TRUE AND r.helm_sa_sailing_id IS NOT NULL
+            UNION ALL
+            SELECT r.crew_sa_sailing_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
+            FROM results r WHERE r.raced IS TRUE AND r.crew_sa_sailing_id IS NOT NULL
+        ) t
+        WHERE sailor_id::text = %s
+        """,
+        (sid,),
+    )
+    row = cur.fetchone() or {}
+    return int(row.get("total_races") or 0), int(row.get("total_regattas") or 0)
+
+
 def _get_public_stats():
     """Aggregated counts and top lists for public /stats page. Uses existing tables only. Lightweight, limited rows.
-    Data validation: total_regattas = COUNT(regattas), total_races = COUNT(results). No placeholders; totals match canonical DB."""
-    _pub_stats_ck = "public_stats_full_v1"
-    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=180)
+    Data validation: total_regattas = COUNT(regattas), total_races = races held per event (not result rows or score cells)."""
+    _pub_stats_ck = _PUBLIC_STATS_CACHE_KEY
+    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=30)
     if _cached_pub is not None:
         return _cached_pub
     out = {
@@ -19589,6 +19686,8 @@ def _get_public_stats():
         "regattas_by_year": [],
         "regattas_by_year_detail": [],  # [{ year, months: [{ month, month_name, regattas: [{ date, event_name, slug, host_club, club_slug }] }] }]
         "recent_regattas": [],
+        "generated_at": "",
+        "generated_at_label": "",
     }
     _MONTH_NAMES = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     conn = None
@@ -19611,7 +19710,16 @@ def _get_public_stats():
             row = cur.fetchone()
             out["total_regattas"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("results"):
-            cur.execute("SELECT COUNT(*) AS n FROM results")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS n
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             row = cur.fetchone()
             out["total_races"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("classes"):
@@ -19643,21 +19751,45 @@ def _get_public_stats():
                 out["total_distinct_boats"] = int(row["n"]) if row and row.get("n") is not None else 0
             except Exception:
                 out["total_distinct_boats"] = 0
-        # Top 10 classes by race count: class_id, class_name, slug, total_races, total_sailors
+        # Top 10 classes — same race/sailor totals as /class/{slug} (api_class_by_id).
         if table_exists("results") and table_exists("classes"):
+          try:
             cur.execute("""
                 WITH class_races AS (
-                    SELECT r.class_id, COUNT(*)::int AS total_races
-                    FROM results r
-                    WHERE r.class_id IS NOT NULL
-                    GROUP BY r.class_id
+                    SELECT class_id, COALESCE(SUM(races_this_event), 0)::int AS total_races
+                    FROM (
+                        SELECT res.class_id, res.regatta_id,
+                               COALESCE(
+                                   NULLIF(MAX(rb.races_sailed), 0),
+                                   MAX(NULLIF(res.races_sailed, 0)),
+                                   MAX(
+                                       CASE
+                                           WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                           THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+                                           ELSE 0
+                                       END
+                                   ),
+                                   0
+                               )::int AS races_this_event
+                        FROM results res
+                        LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                        WHERE res.class_id IS NOT NULL AND res.raced IS TRUE
+                        GROUP BY res.class_id, res.regatta_id
+                    ) per_event
+                    GROUP BY class_id
                 ),
                 class_sailors AS (
-                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors FROM (
-                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND helm_sa_sailing_id IS NOT NULL
-                        UNION ALL
-                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND crew_sa_sailing_id IS NOT NULL
-                    ) t GROUP BY class_id
+                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors
+                    FROM (
+                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND helm_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND crew_sa_sailing_id IS NOT NULL
+                    ) t
+                    GROUP BY class_id
                 )
                 SELECT c.class_id, c.class_name, cr.total_races, COALESCE(cs.total_sailors, 0) AS total_sailors
                 FROM class_races cr
@@ -19676,15 +19808,34 @@ def _get_public_stats():
                     "total_races": int(r.get("total_races") or 0),
                     "total_sailors": int(r.get("total_sailors") or 0),
                 })
+          except Exception as e:
+            print(f"[stats] top_classes: {e}", flush=True)
         # Top 10 clubs by regattas hosted and total races
         if table_exists("regattas") and table_exists("clubs"):
-            cur.execute("""
-                WITH club_agg AS (
-                    SELECT g.host_club_id, COUNT(DISTINCT g.regatta_id)::int AS regattas_hosted,
-                           (SELECT COUNT(*)::int FROM results r WHERE r.regatta_id IN (SELECT regatta_id FROM regattas r2 WHERE r2.host_club_id = g.host_club_id)) AS total_races
-                    FROM regattas g
-                    WHERE g.host_club_id IS NOT NULL
-                    GROUP BY g.host_club_id
+          try:
+            cur.execute(f"""
+                WITH hosted AS (
+                    SELECT host_club_id, COUNT(DISTINCT regatta_id)::int AS regattas_hosted
+                    FROM regattas
+                    WHERE host_club_id IS NOT NULL
+                    GROUP BY host_club_id
+                ),
+                club_races AS (
+                    SELECT host_club_id, COALESCE(SUM(races_at_event), 0)::int AS total_races
+                    FROM (
+                        SELECT g.host_club_id, g.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                        FROM regattas g
+                        JOIN results res ON res.regatta_id = g.regatta_id AND res.raced IS TRUE
+                        LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                        WHERE g.host_club_id IS NOT NULL
+                        GROUP BY g.host_club_id, g.regatta_id
+                    ) per_event
+                    GROUP BY host_club_id
+                ),
+                club_agg AS (
+                    SELECT h.host_club_id, h.regattas_hosted, COALESCE(cr.total_races, 0)::int AS total_races
+                    FROM hosted h
+                    LEFT JOIN club_races cr ON cr.host_club_id = h.host_club_id
                 )
                 SELECT c.club_id, c.club_fullname, c.club_abbrev, ca.regattas_hosted, ca.total_races
                 FROM club_agg ca
@@ -19703,6 +19854,8 @@ def _get_public_stats():
                     "regattas_hosted": int(r.get("regattas_hosted") or 0),
                     "total_races": int(r.get("total_races") or 0),
                 })
+          except Exception as e:
+            print(f"[stats] top_clubs: {e}", flush=True)
         # Top 20 sailors by races sailed (helm + crew, same metric as active sailors)
         if table_exists("results") and table_exists("sas_id_personal"):
             cur.execute("""
@@ -19812,13 +19965,14 @@ def _get_public_stats():
                         "regattas": by_year[yr][mo],
                     })
                 out["regattas_by_year_detail"].append({"year": yr, "months": months_list})
-        # Last 10 regattas: real regattas only, with host club. ORDER BY date DESC. Exclude series/pseudo (regattas table = actual regattas).
+        # Last 10 events that have results. Upcoming calendar rows (0 results) must not bury new racing.
         if table_exists("regattas") and table_exists("clubs"):
             cur.execute("""
                 SELECT g.regatta_id AS slug, g.event_name, COALESCE(g.end_date, g.start_date) AS date_raw,
                        c.club_abbrev, c.club_fullname
                 FROM regattas g
                 LEFT JOIN clubs c ON c.club_id = g.host_club_id
+                WHERE EXISTS (SELECT 1 FROM results r WHERE r.regatta_id = g.regatta_id)
                 ORDER BY COALESCE(g.end_date, g.start_date) DESC NULLS LAST, g.regatta_id DESC
                 LIMIT 10
             """)
@@ -19846,8 +20000,11 @@ def _get_public_stats():
     finally:
         if conn:
             return_db_connection(conn)
+    when = datetime.now(ZoneInfo("Africa/Johannesburg"))
+    out["generated_at"] = when.isoformat(timespec="seconds")
+    out["generated_at_label"] = f"{when.day} {when.strftime('%B %Y')} at {when.strftime('%H:%M')}"
     if not out.get("error"):
-        set_cached(_pub_stats_ck, out, ttl_seconds=180)
+        set_cached(_pub_stats_ck, out, ttl_seconds=30)
     return out
 
 
@@ -19891,6 +20048,7 @@ def _stats_page_html(data: dict) -> str:
 .stats-month-block {{ margin-bottom: 0.5rem; }}
 .stats-month-title {{ font-weight: 600; margin: 0.25rem 0; }}
 .stats-regatta-row {{ padding: 0.2rem 0; font-size: 0.85rem; }}
+.stats-updated {{ font-size: 0.8rem; color: #334155; margin: 0 0 0.75rem 0; }}
 </style>
 </head>
 <body>
@@ -19904,7 +20062,9 @@ def _stats_page_html(data: dict) -> str:
     card_links = ("/sailors", "/regattas", "/stats?races=1", "/classes", "/clubs")
     cards = data.get("total_sailors", 0), data.get("total_regattas", 0), data.get("total_races", 0), data.get("total_classes", 0), data.get("total_clubs", 0)
     labels = ("Total Sailors", "Total Regattas", "Total Races", "Total Classes", "Total Clubs")
-    body = '<div class="card stats-section"><h2 class="section-title">Database Overview</h2><div class="stats-overview">'
+    as_at = html_module.escape(str(data.get("generated_at_label") or ""))
+    as_at_html = f'<p class="stats-updated">Updated as at {as_at}</p>' if as_at else ""
+    body = f'<div class="card stats-section"><h2 class="section-title">Database Overview</h2>{as_at_html}<div class="stats-overview">'
     for (val, label), link in zip(zip(cards, labels), card_links):
         body += f'<a href="{html_module.escape(link)}" class="stats-card-link"><div class="stats-card"><div class="stats-value">{val}</div><div class="stats-label">{label}</div></div></a>'
     body += "</div></div>"
@@ -25538,10 +25698,29 @@ def _admin_list_classes(cur) -> list:
             GROUP BY t.class_id
         ),
         class_extra AS (
-            SELECT r.class_id, COUNT(*)::int AS total_races, COUNT(DISTINCT r.regatta_id)::int AS regattas_count
-            FROM results r
-            WHERE r.raced = TRUE
-            GROUP BY r.class_id
+            SELECT class_id,
+                   COALESCE(SUM(races_this_event), 0)::int AS total_races,
+                   COUNT(*)::int AS regattas_count
+            FROM (
+                SELECT res.class_id, res.regatta_id,
+                       COALESCE(
+                           NULLIF(MAX(rb.races_sailed), 0),
+                           MAX(NULLIF(res.races_sailed, 0)),
+                           MAX(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM jsonb_object_keys(res.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                   ELSE 0
+                               END
+                           ),
+                           0
+                       )::int AS races_this_event
+                FROM results res
+                LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                WHERE res.raced = TRUE
+                GROUP BY res.class_id, res.regatta_id
+            ) per_event
+            GROUP BY class_id
         ),
         last_regatta AS (
             SELECT DISTINCT ON (r.class_id) r.class_id,
@@ -29493,7 +29672,16 @@ def _get_site_stats():
             row3 = cur.fetchone()
             val3 = row3.get("regattas_sailed") if row3 else None
             regattas_sailed = int(val3) if val3 is not None else 0
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             row4 = cur.fetchone()
             val4 = row4.get("races_raced") if row4 else None
             races_raced = int(val4) if val4 is not None else 0
@@ -30280,7 +30468,16 @@ def _warm_site_stats_cache():
             b = int((cur.fetchone() or {}).get("n") or 0)
             cur.execute("SELECT COUNT(DISTINCT r.regatta_id) AS regattas_sailed FROM regattas r JOIN results res ON res.regatta_id = r.regatta_id WHERE res.raced = TRUE")
             c = int(cur.fetchone().get("regattas_sailed") or 0)
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             d = int(cur.fetchone().get("races_raced") or 0)
             cur.close()
             return_db_connection(conn)
@@ -33811,6 +34008,7 @@ def api_member_results(sa_id: str, request: Request = None):
                         r.total_points_raw,
                         r.nett_points_raw,
                         r.raced,
+                        r.races_sailed,
                         reg.event_name,
                         reg.regatta_number,
                         COALESCE(ev.start_date, reg.start_date) as start_date,
@@ -33884,7 +34082,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -33950,7 +34148,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -33991,7 +34189,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -34393,8 +34591,17 @@ def api_member_results(sa_id: str, request: Request = None):
                 pass
             t1 = time.time()
             duration = t1 - start_time
+            tot_races, tot_regs = 0, 0
+            try:
+                tot_races, tot_regs = _sailor_career_totals(cur, sa_id)
+            except Exception as _tot_err:
+                print(f"[member-results] career totals {sa_id}: {_tot_err}", flush=True)
             print(f"[TRACE] [{request_id}] getMemberResults({sa_id}) took {duration:.3f}s ({len(rows)} results)")
-            return {"results": (rows if rows is not None else [])}
+            return {
+                "results": (rows if rows is not None else []),
+                "total_races": tot_races,
+                "total_regattas": tot_regs,
+            }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     finally:
@@ -36833,6 +37040,7 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
 
         _recalculate_fleet_block_scoring_and_ranks(conn, bid_db, regatta_id)
         conn.commit()
+        _invalidate_public_stats_cache()
 
     fh = _render_fleet_section_html_for_block(
         str(regatta_id),
@@ -37246,15 +37454,26 @@ def api_class_by_id(class_ref: str):
         """, (class_id,))
         total_regattas = int((cur.fetchone() or {}).get("total_regattas") or 0)
         cur.execute("""
-            SELECT COALESCE(SUM(
-                CASE
-                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                    ELSE 0
-                END
-            ), 0)::bigint AS total_races
-            FROM results res
-            WHERE res.class_id = %s AND res.raced = TRUE
+            SELECT COALESCE(SUM(races_this_event), 0)::int AS total_races
+            FROM (
+                SELECT res.regatta_id,
+                       COALESCE(
+                           NULLIF(MAX(rb.races_sailed), 0),
+                           MAX(NULLIF(res.races_sailed, 0)),
+                           MAX(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+                                   ELSE 0
+                               END
+                           ),
+                           0
+                       )::int AS races_this_event
+                FROM results res
+                LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                WHERE res.class_id = %s AND res.raced IS TRUE
+                GROUP BY res.regatta_id
+            ) per_event
         """, (class_id,))
         total_races = int((cur.fetchone() or {}).get("total_races") or 0)
 
@@ -37468,13 +37687,30 @@ def api_class_by_id(class_ref: str):
                             c.club_abbrev,
                             c.club_fullname,
                             COUNT(DISTINCT rc.sas_id) AS sailors,
-                            COALESCE(SUM(
-                                CASE
-                                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                                    ELSE 0
-                                END
-                            ), 0)::bigint AS races,
+                            COALESCE((
+                                SELECT SUM(ev.races_this_event)
+                                FROM (
+                                    SELECT res2.regatta_id,
+                                           COALESCE(
+                                               NULLIF(MAX(rb.races_sailed), 0),
+                                               MAX(NULLIF(res2.races_sailed, 0)),
+                                               MAX(
+                                                   CASE
+                                                       WHEN res2.race_scores IS NOT NULL AND res2.race_scores::text <> ''
+                                                       THEN (SELECT COUNT(*) FROM jsonb_object_keys(res2.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                                       ELSE 0
+                                                   END
+                                               ),
+                                               0
+                                           )::int AS races_this_event
+                                    FROM results res2
+                                    LEFT JOIN regatta_blocks rb ON rb.block_id = res2.block_id
+                                    WHERE res2.class_id = %s
+                                      AND res2.club_id = c.club_id
+                                      AND res2.raced IS TRUE
+                                    GROUP BY res2.regatta_id
+                                ) ev
+                            ), 0)::int AS races,
                             MAX(reg.start_date) AS last_regatta_date,
                             (array_agg(reg.event_name ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_name,
                             (array_agg(reg.regatta_id ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_slug
@@ -37485,21 +37721,46 @@ def api_class_by_id(class_ref: str):
                         WHERE res.class_id = %s
                         GROUP BY c.club_id, c.club_abbrev, c.club_fullname
                         ORDER BY COALESCE(c.club_abbrev, c.club_fullname) ASC
-                    """, (class_id,))
+                    """, (class_id, class_id))
                 else:
                     cur.execute("""
                         SELECT
                             c.club_id,
                             c.club_abbrev,
                             c.club_fullname,
-                            COUNT(DISTINCT COALESCE(res.helm_sa_sailing_id::text, res.crew_sa_sailing_id::text)) AS sailors,
-                            COALESCE(SUM(
-                                CASE
-                                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                                    ELSE 0
-                                END
-                            ), 0)::bigint AS races,
+                            (
+                            SELECT COUNT(DISTINCT sid)::int
+                            FROM (
+                                SELECT unnest(ARRAY[r2.helm_sa_sailing_id::text, r2.crew_sa_sailing_id::text]) AS sid
+                                FROM results r2
+                                WHERE r2.class_id = %s AND r2.club_id = c.club_id
+                            ) u
+                            WHERE sid IS NOT NULL AND btrim(sid) <> ''
+                        ) AS sailors,
+                            COALESCE((
+                                SELECT SUM(ev.races_this_event)
+                                FROM (
+                                    SELECT res2.regatta_id,
+                                           COALESCE(
+                                               NULLIF(MAX(rb.races_sailed), 0),
+                                               MAX(NULLIF(res2.races_sailed, 0)),
+                                               MAX(
+                                                   CASE
+                                                       WHEN res2.race_scores IS NOT NULL AND res2.race_scores::text <> ''
+                                                       THEN (SELECT COUNT(*) FROM jsonb_object_keys(res2.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                                       ELSE 0
+                                                   END
+                                               ),
+                                               0
+                                           )::int AS races_this_event
+                                    FROM results res2
+                                    LEFT JOIN regatta_blocks rb ON rb.block_id = res2.block_id
+                                    WHERE res2.class_id = %s
+                                      AND res2.club_id = c.club_id
+                                      AND res2.raced IS TRUE
+                                    GROUP BY res2.regatta_id
+                                ) ev
+                            ), 0)::int AS races,
                             MAX(reg.start_date) AS last_regatta_date,
                             (array_agg(reg.event_name ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_name,
                             (array_agg(reg.regatta_id ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_slug
@@ -37509,7 +37770,7 @@ def api_class_by_id(class_ref: str):
                         WHERE res.class_id = %s
                         GROUP BY c.club_id, c.club_abbrev, c.club_fullname
                         ORDER BY COALESCE(c.club_abbrev, c.club_fullname) ASC
-                    """, (class_id,))
+                    """, (class_id, class_id, class_id))
                 club_rows = cur.fetchall() or []
                 for r in club_rows:
                     name = (r.get("club_abbrev") or r.get("club_fullname") or "").strip()
@@ -51625,6 +51886,7 @@ def _invalidate_results_summary_cache_for_regatta(resolved_id: str) -> None:
         ck = prefix + rid
         _cache.pop(ck, None)
         _cache_timestamps.pop(ck, None)
+    _invalidate_public_stats_cache()
 
 
 def _normalize_result_status_patch(raw) -> str:
@@ -58694,11 +58956,13 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         return "".join(items)
 
     _ssr_rows = []
+    _ssr_career = {}
     if final_sas:
         try:
             _mr = api_member_results(str(final_sas).strip(), request)
             if isinstance(_mr, dict):
                 _ssr_rows = list(_mr.get("results") or [])
+                _ssr_career = _mr
         except Exception as _mr_err:
             print(f"[sailor SSR results] {type(_mr_err).__name__}: {_mr_err}", flush=True)
     _dev1_er_ssr_inner = _ssr_sailor_recent_results_html(_ssr_rows)
@@ -58710,7 +58974,12 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         _mod_html = ssr_sailor_results_list(_ssr_rows)
         if _mod_html and "Loading" not in str(_mod_html):
             _dev1_er_ssr_inner = _mod_html
-        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta((sailor_name or "Sailor").strip(), _ssr_rows)
+        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta(
+            (sailor_name or "Sailor").strip(),
+            _ssr_rows,
+            total_races=_ssr_career.get("total_races"),
+            total_regattas=_ssr_career.get("total_regattas"),
+        )
         _sailor_seo_club = str((_sailor_seo_extra or {}).get("club") or "")
     except Exception as _ssr_err:
         print(f"[sailor SSR] {type(_ssr_err).__name__}: {_ssr_err}", flush=True)
@@ -60763,7 +61032,7 @@ def serve_class_spa(class_slug: str):
             _ssr_parts.append(
                 "<p>" + str(int(_class_data.get("total_regattas") or 0))
                 + " regattas with recorded results; " + str(int(_class_data.get("total_races") or 0))
-                + " recorded race scores; " + str(len(_class_data.get("sailors") or []))
+                + " races; " + str(len(_class_data.get("sailors") or []))
                 + " sailors with results.</p>"
             )
             _seen_events = set()
@@ -60800,7 +61069,7 @@ def serve_class_spa(class_slug: str):
                 if _latest:
                     break
             seo_desc = (
-                f"{class_name} class results on SailingSA: {_nreg} regattas, {_nrace} race scores, "
+                f"{class_name} class results on SailingSA: {_nreg} regattas, {_nrace} races, "
                 f"and {_nsail} sailors with recorded results."
             )
             if _latest:

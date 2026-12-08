@@ -259,7 +259,28 @@ def _get_site_stats():
         row3 = cur.fetchone()
         val3 = row3.get("regattas_sailed") if row3 else None
         regattas_sailed = int(val3) if val3 is not None else 0
-        cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+        cur.execute("""
+            SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+            FROM (
+                SELECT res.regatta_id,
+                       COALESCE(
+                           NULLIF(MAX(rb.races_sailed), 0),
+                           MAX(NULLIF(res.races_sailed, 0)),
+                           MAX(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM jsonb_object_keys(res.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                   ELSE 0
+                               END
+                           ),
+                           0
+                       )::int AS races_at_event
+                FROM results res
+                LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                WHERE res.raced IS TRUE
+                GROUP BY res.regatta_id
+            ) per_event
+        """)
         row4 = cur.fetchone()
         val4 = row4.get("races_raced") if row4 else None
         races_raced = int(val4) if val4 is not None else 0
@@ -841,7 +862,6 @@ def _batch_sailor_slugs_for_sas_ids(sas_ids: list):
 
 
 def _get_session_role(request: Request) -> Optional[str]:
-    """Best admin role for session sas_id across linked login methods (see api.py)."""
     try:
         if not table_exists("user_accounts") or not column_exists("user_accounts", "role"):
             return None
@@ -853,20 +873,7 @@ def _get_session_role(request: Request) -> Optional[str]:
         try:
             where_extra = " AND s.logout_time IS NULL" if column_exists("user_sessions", "logout_time") else ""
             cur.execute("""
-                SELECT COALESCE(
-                    (
-                        SELECT ua2.role FROM public.user_accounts ua2
-                        WHERE ua2.sas_id::text = s.sas_id::text
-                          AND LOWER(TRIM(COALESCE(ua2.role, ''))) IN ('super_admin', 'admin')
-                        ORDER BY CASE LOWER(TRIM(ua2.role))
-                            WHEN 'super_admin' THEN 0
-                            ELSE 1
-                        END
-                        LIMIT 1
-                    ),
-                    ua.role
-                ) AS role
-                FROM public.user_sessions s
+                SELECT ua.role FROM public.user_sessions s
                 JOIN public.user_accounts ua ON ua.account_id = s.account_id
                 WHERE s.session_id = %s AND s.expires_at > NOW()
             """ + where_extra, (token,))
