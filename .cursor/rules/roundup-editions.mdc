@@ -1,0 +1,17 @@
+---
+description: Weekly roundup editions — keep published copy, add media
+globs:
+  - sailing-roundup/**
+  - sailingsa/frontend/sailing-roundup/**
+  - **/roundup*
+alwaysApply: true
+---
+
+# Weekly roundup editions
+
+Never discard published roundup content to add a hero, photo, or new result.
+
+- Restore or edit the existing issue in place (`index.html`, `issue.json`, `edition.pdf`, `cards.json`, `media/`).
+- Keep every sailor, class, club, and regatta link already in the edition.
+- Add new images and any genuinely new facts. Do not summarise, brief-rewrite, or replace a fat edition with a short one.
+- On failure, keep `.last-good`. If a rebuild would drop copy or links, stop and restore last-good.
