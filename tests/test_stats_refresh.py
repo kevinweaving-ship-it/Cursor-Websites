@@ -57,6 +57,24 @@ def test_sailor_seo_leads_with_exact_career_counts():
     assert extra["n_regattas"] == 42
 
 
+def test_stats_overview_and_clubs_count_races_held_not_result_rows():
+    stats = SRC[SRC.index("def _get_public_stats") : SRC.index("def _stats_page_html")]
+    assert "SELECT COUNT(*) AS n FROM results" not in stats
+    assert "GROUP BY res.regatta_id" in stats
+    assert "club_races AS (" in stats
+    assert "_RACES_HELD_PER_EVENT" in stats
+    clubs = SRC[SRC.index("# 4) Clubs sailing this class") : SRC.index("# 5) Sailors list")]
+    assert "res2.club_id = c.club_id" in clubs
+    assert "json_object_keys(res.race_scores::json)" not in clubs
+    assert "(class_id, class_id, class_id)" in clubs
+    site = SRC[SRC.index("def _get_site_stats") : SRC.index("@app.get(\"/api/site-stats\")")]
+    assert "SELECT COUNT(*) AS races_raced FROM results" not in site
+    assert "_RACES_HELD_PER_EVENT" in site
+    admin_classes = SRC[SRC.index("def _admin_list_classes") : SRC.index("def _admin_list_regattas")]
+    assert "COUNT(*)::int AS total_races" not in admin_classes
+    assert "GROUP BY res.class_id, res.regatta_id" in admin_classes
+
+
 def test_stats_class_totals_count_races_per_event_not_per_boat():
     start = SRC.index("# Top 10 classes")
     chunk = SRC[start : start + 2800]
@@ -69,7 +87,7 @@ def test_stats_class_totals_count_races_per_event_not_per_boat():
 
 
 def test_public_stats_cache_busts_when_results_change():
-    assert '_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v4"' in SRC
+    assert '_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v5"' in SRC
     assert "def _invalidate_public_stats_cache" in SRC
     assert "Updated as at" in SRC
     inv = SRC[SRC.index("def _invalidate_results_summary_cache_for_regatta") :]
