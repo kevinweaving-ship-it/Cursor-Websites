@@ -9181,11 +9181,13 @@ def _directory_classes_page(request: Request):
             return HTMLResponse(ent["html"])
     try:
         if os.path.isfile(disk) and os.path.getsize(disk) > 1000:
-            html = open(disk, encoding="utf-8", errors="replace").read()
-            if html and 'og:image' in html:
-                _CLASSES_PAGE_HTML_CACHE["html"] = html
-                _CLASSES_PAGE_HTML_CACHE["ts"] = now
-                return HTMLResponse(html)
+            disk_age = now - os.path.getmtime(disk)
+            if disk_age < _CLASSES_PAGE_HTML_TTL_SEC:
+                html = open(disk, encoding="utf-8", errors="replace").read()
+                if html and 'og:image' in html:
+                    _CLASSES_PAGE_HTML_CACHE["html"] = html
+                    _CLASSES_PAGE_HTML_CACHE["ts"] = now
+                    return HTMLResponse(html)
     except Exception:
         pass
     with _CLASSES_PAGE_HTML_LOCK:
@@ -19572,11 +19574,79 @@ _PUBLIC_STATS_CACHE_KEY = "public_stats_full_v2"
 
 
 def _invalidate_public_stats_cache() -> None:
-    """Drop /stats and homepage gauges so new results show without waiting for TTL."""
+    """Drop /stats, directory HTML snapshots, and homepage gauges when results change."""
     _cache.pop(_PUBLIC_STATS_CACHE_KEY, None)
     _cache_timestamps.pop(_PUBLIC_STATS_CACHE_KEY, None)
     _cache.pop("site_stats", None)
     _cache_timestamps.pop("site_stats", None)
+    classes_html = globals().get("_CLASSES_PAGE_HTML_CACHE")
+    if isinstance(classes_html, dict):
+        classes_html["html"] = None
+        classes_html["ts"] = 0.0
+    club_html = globals().get("_CLUB_PAGE_HTML_CACHE")
+    if isinstance(club_html, dict):
+        club_html.clear()
+    for path in (
+        "/var/tmp/sailingsa_classes_page.html",
+        "/var/tmp/sailingsa_events_page.html",
+    ):
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            pass
+    events_html = globals().get("_EVENTS_PAGE_HTML_CACHE")
+    if isinstance(events_html, dict):
+        events_html["html"] = None
+        events_html["ts"] = 0.0
+    counts = globals().get("_REGATTA_WITH_COUNTS_CACHE")
+    if isinstance(counts, dict):
+        counts["ts"] = 0.0
+        counts["data"] = None
+    try:
+        os.remove("/var/tmp/sailingsa_regatta_with_counts.json")
+    except FileNotFoundError:
+        pass
+    except OSError:
+        pass
+    club_dir = globals().get("_CLUB_PAGE_DISK_DIR") or "/var/tmp/sailingsa_club_pages"
+    try:
+        if os.path.isdir(club_dir):
+            for fn in os.listdir(club_dir):
+                if fn.endswith(".html"):
+                    try:
+                        os.remove(os.path.join(club_dir, fn))
+                    except OSError:
+                        pass
+    except OSError:
+        pass
+
+
+def _sailor_career_totals(cur, sas_id: str) -> tuple[int, int]:
+    """Same race/regatta totals as /stats Most Active Sailors. Full results, not a truncated list."""
+    sid = str(sas_id or "").strip()
+    if not sid:
+        return 0, 0
+    cur.execute(
+        """
+        SELECT COALESCE(SUM(race_entries), 0)::int AS total_races,
+               COUNT(DISTINCT regatta_id)::int AS total_regattas
+        FROM (
+            SELECT r.helm_sa_sailing_id AS sailor_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int AS race_entries
+            FROM results r WHERE r.raced IS TRUE AND r.helm_sa_sailing_id IS NOT NULL
+            UNION ALL
+            SELECT r.crew_sa_sailing_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
+            FROM results r WHERE r.raced IS TRUE AND r.crew_sa_sailing_id IS NOT NULL
+        ) t
+        WHERE sailor_id::text = %s
+        """,
+        (sid,),
+    )
+    row = cur.fetchone() or {}
+    return int(row.get("total_races") or 0), int(row.get("total_regattas") or 0)
 
 
 def _get_public_stats():
@@ -33831,6 +33901,7 @@ def api_member_results(sa_id: str, request: Request = None):
                         r.total_points_raw,
                         r.nett_points_raw,
                         r.raced,
+                        r.races_sailed,
                         reg.event_name,
                         reg.regatta_number,
                         COALESCE(ev.start_date, reg.start_date) as start_date,
@@ -33904,7 +33975,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -33970,7 +34041,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -34011,7 +34082,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -34413,8 +34484,17 @@ def api_member_results(sa_id: str, request: Request = None):
                 pass
             t1 = time.time()
             duration = t1 - start_time
+            tot_races, tot_regs = 0, 0
+            try:
+                tot_races, tot_regs = _sailor_career_totals(cur, sa_id)
+            except Exception as _tot_err:
+                print(f"[member-results] career totals {sa_id}: {_tot_err}", flush=True)
             print(f"[TRACE] [{request_id}] getMemberResults({sa_id}) took {duration:.3f}s ({len(rows)} results)")
-            return {"results": (rows if rows is not None else [])}
+            return {
+                "results": (rows if rows is not None else []),
+                "total_races": tot_races,
+                "total_regattas": tot_regs,
+            }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     finally:
@@ -58716,11 +58796,13 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         return "".join(items)
 
     _ssr_rows = []
+    _ssr_career = {}
     if final_sas:
         try:
             _mr = api_member_results(str(final_sas).strip(), request)
             if isinstance(_mr, dict):
                 _ssr_rows = list(_mr.get("results") or [])
+                _ssr_career = _mr
         except Exception as _mr_err:
             print(f"[sailor SSR results] {type(_mr_err).__name__}: {_mr_err}", flush=True)
     _dev1_er_ssr_inner = _ssr_sailor_recent_results_html(_ssr_rows)
@@ -58732,7 +58814,12 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         _mod_html = ssr_sailor_results_list(_ssr_rows)
         if _mod_html and "Loading" not in str(_mod_html):
             _dev1_er_ssr_inner = _mod_html
-        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta((sailor_name or "Sailor").strip(), _ssr_rows)
+        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta(
+            (sailor_name or "Sailor").strip(),
+            _ssr_rows,
+            total_races=_ssr_career.get("total_races"),
+            total_regattas=_ssr_career.get("total_regattas"),
+        )
         _sailor_seo_club = str((_sailor_seo_extra or {}).get("club") or "")
     except Exception as _ssr_err:
         print(f"[sailor SSR] {type(_ssr_err).__name__}: {_ssr_err}", flush=True)

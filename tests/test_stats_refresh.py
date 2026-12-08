@@ -16,6 +16,47 @@ def test_public_stats_recent_requires_result_rows():
     assert "ORDER BY COALESCE(g.end_date, g.start_date) DESC" in chunk
 
 
+def test_directory_html_snapshots_drop_when_results_change():
+    inv = SRC[SRC.index("def _invalidate_public_stats_cache") : SRC.index("def _sailor_career_totals")]
+    assert "sailingsa_classes_page.html" in inv
+    assert "_CLASSES_PAGE_HTML_CACHE" in inv
+    assert "_CLUB_PAGE_HTML_CACHE" in inv
+    assert "_EVENTS_PAGE_HTML_CACHE" in inv
+    assert "_REGATTA_WITH_COUNTS_CACHE" in inv
+    classes = SRC[SRC.index("def _directory_classes_page") : SRC.index("def _directory_classes_page") + 1800]
+    assert "disk_age" in classes
+
+
+def test_member_results_expose_full_career_totals():
+    assert "def _sailor_career_totals" in SRC
+    assert '"total_races": tot_races' in SRC
+    assert "r.raced, r.races_sailed" in SRC
+    assert "total_races=_ssr_career.get(\"total_races\")" in SRC
+
+
+def test_sailor_seo_leads_with_exact_career_counts():
+    import seo_public_enhancements as seo
+
+    _title, desc, extra = seo.sailor_seo_meta(
+        "Sean Kavanagh",
+        [
+            {
+                "regatta_id": "2026-12-05-hyc-club-racing",
+                "event_name": "HYC Club Racing",
+                "start_date": "2026-12-06",
+                "club": "HYC",
+                "class_canonical": "Ilca 6",
+            }
+        ],
+        total_races=418,
+        total_regattas=42,
+    )
+    assert desc.startswith("Sean Kavanagh: 418 races, 42 regattas")
+    assert "400 races" not in desc
+    assert extra["n_races"] == 418
+    assert extra["n_regattas"] == 42
+
+
 def test_public_stats_cache_busts_when_results_change():
     assert '_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v2"' in SRC
     assert "def _invalidate_public_stats_cache" in SRC

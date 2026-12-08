@@ -1217,6 +1217,8 @@
                             var resultsData = { results: [] };
                             try { resultsData = (resultsRes && resultsRes.ok) ? await resultsRes.json() : { results: [] }; } catch (_) {}
                             var results = (resultsData && Array.isArray(resultsData.results)) ? resultsData.results : (Array.isArray(resultsData) ? resultsData : []);
+                            var apiCareerRaces = Number(resultsData && resultsData.total_races);
+                            var apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                             var m = (members.length && members[0]) ? members[0] : {};
                             var clubsList = [];
                             try { clubsList = (clubsRes && clubsRes.ok) ? await clubsRes.json() : []; } catch (_) {}
@@ -1263,6 +1265,8 @@
                                 }
                             });
                             var regattaCount = Object.keys(regattaEventKeys).length;
+                            if (apiCareerRaces > 0) raceCount = apiCareerRaces;
+                            if (apiCareerRegattas > 0) regattaCount = apiCareerRegattas;
                             var normalizeClassName = function(n) {
                                 if (!n) return '';
                                 var norm = n.trim();
@@ -4410,6 +4414,8 @@
                 
                 const resultsData = await resultsResponse.json();
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (!results || results.length === 0) {
                     congratsSection.style.display = 'none';
@@ -4583,6 +4589,8 @@
                 
                 const member = Array.isArray(members) ? members[0] : members;
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (!member) {
                     profileBoxes.innerHTML = '<div style="grid-column: 1 / -1; padding: 1rem; text-align: center; color: #666;">Profile not found.</div>';
@@ -4658,7 +4666,9 @@
                     }
 
                     if (shouldCountMemberResultRaces(r, regattaRaceSeen)) {
-                        if (r.race_scores && typeof r.race_scores === 'object') {
+                        if (r.races_sailed && typeof r.races_sailed === 'number') {
+                            totalRaces += r.races_sailed;
+                        } else if (r.race_scores && typeof r.race_scores === 'object') {
                             Object.keys(r.race_scores).forEach(k => {
                                 if (/^R\d+$/i.test(k)) {
                                     const score = r.race_scores[k];
@@ -4667,8 +4677,6 @@
                                     }
                                 }
                             });
-                        } else if (r.races_sailed && typeof r.races_sailed === 'number') {
-                            totalRaces += r.races_sailed;
                         }
                     }
 
@@ -4684,7 +4692,9 @@
                     }
                 });
 
-                const totalRegattas = regattaEventKeys.size;
+                let totalRegattas = regattaEventKeys.size;
+                if (apiCareerRaces > 0) totalRaces = apiCareerRaces;
+                if (apiCareerRegattas > 0) totalRegattas = apiCareerRegattas;
                 
                 // Sort classes by regatta count (descending)
                 const sortedClasses = Array.from(classesSailed).sort((a, b) => {
@@ -4808,6 +4818,8 @@
                 
                 const resultsData = await resultsResponse.json();
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (results.length === 0) {
                     container.style.display = 'none';
@@ -7978,6 +7990,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 
                 const m = (Array.isArray(members) ? members[0] : null) || {};
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 // Calculate sailing duration
                 let sailingDuration = '0 years & 0 months';
@@ -8026,7 +8040,9 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         }
                     }
                 });
-                const regattaCount = regattaEventKeys.size;
+                let regattaCount = regattaEventKeys.size;
+                if (apiCareerRaces > 0) raceCount = apiCareerRaces;
+                if (apiCareerRegattas > 0) regattaCount = apiCareerRegattas;
                 
                 // Calculate class stats and medals
                 const classStats = {};
@@ -8406,6 +8422,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 .then(r => r.json())
                 .then(resultsData => {
                     const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                     const classResults = results.filter(r => {
                         const rClass = (r.class_canonical || r.class_original || '').trim();
                         return rClass === className;
