@@ -658,8 +658,7 @@
     Array.prototype.forEach.call(track.children, function (slide, index) {
       var url = slide.getAttribute("data-issue-url") || "";
       var match = url.match(/(\d{4}-\d{2}-\d{2})/);
-      var latest = index === 0;
-      var counts = latest ? roundupOpenCounts.by_date : roundupOpenCounts.recorded_by_date;
+      var counts = roundupOpenCounts.recorded_by_date || roundupOpenCounts.by_date;
       var reads = match ? (counts[match[1]] || 0) : null;
       var node = slide.querySelector(".landing-roundup-reads");
       if (!node) {
@@ -671,7 +670,7 @@
         node.hidden = true;
         return;
       }
-      var label = reads + (latest ? " opens today" : " recorded edition opens");
+      var label = reads + " recorded edition opens";
       node.hidden = false;
       node.textContent = String(reads);
       node.title = label;
