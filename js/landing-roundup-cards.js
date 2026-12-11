@@ -165,6 +165,7 @@
     "#landing-top-card .landing-top-card-caption{margin:6px 0 0!important;padding:0!important;font:10px/1.4 system-ui,sans-serif!important}",
     "#landing-top-card .landing-top-card-caption:empty{display:none!important}",
     "#landing-top-card .landing-roundup-more{margin:12px 0 0!important;padding:0!important;line-height:1.4}",
+    "#landing-top-card .landing-roundup-more a{color:inherit;text-decoration:none}",
     "#landing-top-card .landing-roundup-more span{display:inline-block;margin:0!important;padding:0 0 4px!important;font-size:11px!important}",
     "#landing-top-card .landing-roundup-dots{margin:8px 0 0!important;padding:0!important}",
     "#temp-landing-hero-image .landing-events-fit{transform:none!important;width:100%!important;display:flex!important;flex-direction:column!important;gap:12px!important}",
@@ -356,7 +357,9 @@
       '<p class="landing-roundup-date"></p>' +
       (hero.html ? '<div class="landing-roundup-hero">' + hero.html + '</div>' : '') +
       (hero.caption ? '<p class="landing-top-card-caption"></p>' : '') +
-      '<p class="landing-roundup-more"><span>Read the full roundup \u2192</span></p>';
+      '<p class="landing-roundup-more"><a class="landing-roundup-open" href="' +
+      htmlEscape(hero.pageUrl) +
+      '"><span>Read the full roundup \u2192</span></a></p>';
     root.querySelector(".landing-roundup-title").innerHTML = headlineHtml(hero.title);
     root.querySelector(".landing-roundup-date").textContent = hero.date;
     var captionNode = root.querySelector(".landing-top-card-caption");
@@ -551,13 +554,24 @@
       "click",
       function (e) {
         if (e.target.closest && e.target.closest(".landing-roundup-dot, .landing-roundup-arrow, button")) return;
+        var slide = track.children[index];
+        var open = slide && slide.querySelector("a.landing-roundup-open");
+        var url = (open && open.getAttribute("href")) || currentUrl();
+        if (e.target.closest && e.target.closest("a.landing-roundup-open")) {
+          if (ignoreClick) {
+            e.preventDefault();
+            ignoreClick = false;
+            return;
+          }
+          return;
+        }
         e.preventDefault();
         e.stopImmediatePropagation();
         if (ignoreClick) {
           ignoreClick = false;
           return;
         }
-        openIssue(currentUrl());
+        openIssue(url);
       },
       true
     );
@@ -688,7 +702,7 @@
     })
     .catch(function () {});
 
-  fetch("/sailing-roundup/feed.json", { cache: "no-cache" })
+  fetch("/sailing-roundup/feed.json?v=" + Date.now(), { cache: "no-store" })
     .then(function (r) {
       return r.json();
     })

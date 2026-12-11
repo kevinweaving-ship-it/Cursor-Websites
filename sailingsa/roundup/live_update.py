@@ -458,7 +458,7 @@ def edition_ready_for_landing(data: dict, issue_dir: Path | None = None) -> bool
 
 
 def landing_issue_id(today: dt.date | None = None, www: Path | None = None) -> str | None:
-    """Landing shows the newest edition that actually has results or that event's photo."""
+    """Landing shows the newest edition that actually has named results."""
     www = www or default_www_root()
     for monday in reversed(issue_mondays_now(today)):
         folder = www / "issues" / monday.isoformat()
@@ -472,6 +472,36 @@ def landing_issue_id(today: dt.date | None = None, www: Path | None = None) -> s
         if edition_ready_for_landing(data, folder):
             return monday.isoformat()
     return None
+
+
+def media_file_exists(issue_dir: Path | None, url: str) -> bool:
+    """True when the hero/media file is actually on disk next to the issue."""
+    url = (url or "").strip()
+    if not url or issue_dir is None:
+        return False
+    rel = url
+    marker = "/sailing-roundup/issues/"
+    if marker in url:
+        rest = url.split(marker, 1)[1]
+        parts = rest.split("/", 1)
+        rel = parts[1] if len(parts) > 1 else rest
+    elif url.startswith("http"):
+        rel = url.rsplit("/", 1)[-1]
+    path = Path(rel)
+    if path.is_absolute():
+        return path.exists()
+    return (issue_dir / rel).exists()
+
+
+def point_latest_dir(www: Path, issue: str) -> None:
+    """Make /sailing-roundup/latest/ the landing edition, not the coming Monday stub."""
+    src = www / "issues" / issue
+    dest = www / "latest"
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "edition.pdf"):
+        file = src / name
+        if file.exists():
+            shutil.copy2(file, dest / name)
 
 
 def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
@@ -491,16 +521,19 @@ def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
     excerpt = _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
     hero = ""
     caption = ""
+    issue_dir = www / "issues" / issue
     for article in reports + [lead]:
         img = (article.get("hero_image") or {}) or {}
         url = img.get("url") or ""
-        if url:
+        if url and media_file_exists(issue_dir, url):
             hero = url if url.startswith("http") else f"{PUBLIC_BASE}/issues/{issue}/{url}"
             caption = img.get("caption") or ""
             break
         for block in article.get("blocks") or []:
             if block.get("type") == "image" and block.get("url"):
                 url = block["url"]
+                if not media_file_exists(issue_dir, url):
+                    continue
                 hero = url if url.startswith("http") else f"{PUBLIC_BASE}/issues/{issue}/{url}"
                 caption = block.get("caption") or ""
                 break
@@ -523,11 +556,14 @@ def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
 def latest_payload(issue: str, data: dict, www: Path) -> dict:
     feed = _feed_item_from_issue(issue, data, www)
     articles = data.get("articles") or []
+    issue_dir = www / "issues" / issue
     cards = []
     for article in articles:
         if article.get("type") != "regatta_report":
             continue
         hero = ((article.get("hero_image") or {}) or {}).get("url") or ""
+        if hero and not media_file_exists(issue_dir, hero):
+            hero = ""
         if hero and not hero.startswith("http"):
             hero = f"{PUBLIC_BASE}/issues/{issue}/{hero}"
         cards.append(
@@ -571,6 +607,7 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
     data = json.loads((www / "issues" / issue / "issue.json").read_text())
     latest = latest_payload(issue, data, www)
     (www / "latest.json").write_text(json.dumps(latest, indent=2, ensure_ascii=False))
+    point_latest_dir(www, issue)
     feed_path = www / "feed.json"
     try:
         feed = json.loads(feed_path.read_text()) if feed_path.exists() else []
@@ -589,6 +626,22 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
     feed = [row for row in feed if (row or {}).get("url") not in drop]
     feed.insert(0, item)
     feed_path.write_text(json.dumps(feed, indent=2, ensure_ascii=False))
+    cards_path = www / "cards.json"
+    try:
+        cards = json.loads(cards_path.read_text()) if cards_path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        cards = {}
+    if isinstance(cards, dict) and isinstance(cards.get("issues"), list):
+        drop_ids = set()
+        if len(mondays) > 1:
+            coming = mondays[-1].isoformat()
+            if coming != issue:
+                drop_ids.add(coming)
+        cards["issues"] = [
+            row for row in cards["issues"]
+            if (row or {}).get("issue_id") not in drop_ids
+        ]
+        cards_path.write_text(json.dumps(cards, indent=2, ensure_ascii=False))
     return latest
 
 
@@ -611,14 +664,18 @@ def events_for_live_issue(monday: dt.date, events: list[dict]) -> list[dict]:
     return out
 
 
-def copy_score(data: dict) -> int:
+def copy_score(data: dict, issue_dir: Path | None = None) -> int:
     articles = data.get("articles") or []
     text = 0
     imgs = 0
     for article in articles:
         text += len(_paragraph_text(article))
-        imgs += sum(1 for b in (article.get("blocks") or []) if b.get("type") == "image")
-        if (article.get("hero_image") or {}).get("url"):
+        for block in article.get("blocks") or []:
+            if block.get("type") == "image" and block.get("url"):
+                if issue_dir is None or media_file_exists(issue_dir, block.get("url") or ""):
+                    imgs += 1
+        hero_url = ((article.get("hero_image") or {}) or {}).get("url") or ""
+        if hero_url and (issue_dir is None or media_file_exists(issue_dir, hero_url)):
             imgs += 1
     return text + imgs * 400
 
@@ -634,7 +691,7 @@ def fattest_issue(paths: list[Path]) -> tuple[dict | None, Path | None]:
             data = json.loads(path.read_text())
         except (OSError, json.JSONDecodeError):
             continue
-        score = copy_score(data)
+        score = copy_score(data, path.parent)
         if score > best_score:
             best, best_path, best_score = data, path, score
     return best, best_path

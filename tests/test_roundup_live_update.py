@@ -288,6 +288,16 @@ def test_landing_keeps_last_week_until_this_week_has_photo_or_results(tmp_path: 
     feed = json.loads((www / "feed.json").read_text())
     assert feed[0]["url"].endswith("/issues/2026-12-07/")
     assert not any((row.get("url") or "").endswith("/issues/2026-12-14/") for row in feed)
+    latest_html = (www / "latest" / "index.html").read_text()
+    assert "hyc-hero.jpg" in latest_html
+    assert latest_html == (last / "index.html").read_text()
+    (www / "cards.json").write_text(
+        '{"issues":[{"issue_id":"2026-12-14","html":"issues/2026-12-14/"},'
+        '{"issue_id":"2026-12-07","html":"issues/2026-12-07/"}]}'
+    )
+    promote_current_roundup(www, today=date(2026, 12, 11))
+    cards = json.loads((www / "cards.json").read_text())
+    assert [row["issue_id"] for row in cards["issues"]] == ["2026-12-07"]
 
 
 def test_no_hero_when_event_has_no_photo(tmp_path: Path):
@@ -305,3 +315,44 @@ def test_no_hero_when_event_has_no_photo(tmp_path: Path):
     latest = promote_current_roundup(www, today=date(2026, 12, 11))
     assert latest is None
     assert not (www / "feed.json").exists()
+
+
+def test_missing_hero_file_is_not_promoted_as_image(tmp_path: Path):
+    www = tmp_path / "roundup"
+    folder = www / "issues" / "2026-12-07"
+    folder.mkdir(parents=True)
+    (folder / "index.html").write_text("<html>HYC</html>")
+    (folder / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"feature","headline":"HYC",'
+        '"editorial_headline":"HYC Club Racing",'
+        '"blocks":[{"type":"paragraph","text":"Hermanus put 35 boats around seven fleets."}]},'
+        '{"type":"regatta_report","id":"hyc","headline":"HYC Club Racing",'
+        '"week_fact":{"title":"HYC Club Racing","winner":"Sean Kavanagh","entries":35},'
+        '"hero_image":{"url":"media/missing.jpg","caption":"gone"}}]}'
+    )
+    latest = promote_current_roundup(www, today=date(2026, 12, 11))
+    assert latest["issue_id"] == "2026-12-07"
+    assert latest["hero"] == ""
+    feed = json.loads((www / "feed.json").read_text())
+    assert feed[0]["image"] == ""
+
+
+def test_phantom_hero_json_does_not_beat_www_copy(tmp_path: Path):
+    www = tmp_path / "roundup"
+    www_issue = www / "issues" / "2026-12-14"
+    www_issue.mkdir(parents=True)
+    (www_issue / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"regatta_report","headline":"USSA is live",'
+        '"blocks":[{"type":"paragraph","text":"No photos yet. Results are not on the card."}],'
+        '"week_fact":{"title":"USSA"}}]}'
+    )
+    root_issue = tmp_path / "root" / "2026-12-14"
+    root_issue.mkdir(parents=True)
+    (root_issue / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"regatta_report","headline":"USSA",'
+        '"blocks":[{"type":"paragraph","text":"short"}],'
+        '"hero_image":{"url":"media/missing.jpg"}}]}'
+    )
+    data, path = fattest_issue([www_issue / "issue.json", root_issue / "issue.json"])
+    assert path == www_issue / "issue.json"
+    assert "No photos yet" in json.dumps(data)
