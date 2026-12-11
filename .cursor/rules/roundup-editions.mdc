@@ -1,0 +1,23 @@
+---
+description: Weekly roundup editions — keep published copy, add media
+globs:
+  - sailing-roundup/**
+  - sailingsa/frontend/sailing-roundup/**
+  - **/roundup*
+alwaysApply: true
+---
+
+# Weekly roundup editions
+
+Never discard published roundup content to add a hero, photo, or new result.
+
+- Restore or edit the existing issue in place (`index.html`, `issue.json`, `edition.pdf`, `cards.json`, `media/`).
+- Keep every sailor, class, club, and regatta link already in the edition.
+- Add new images and any genuinely new facts. Do not summarise, brief-rewrite, or replace a fat edition with a short one.
+- On failure, keep `.last-good`. If a rebuild would drop copy or links, stop and restore last-good.
+- Create the reporting-Monday URL as soon as an event is live or has results — do not wait until Monday morning.
+- Point `latest.json` and `feed.json[0]` at that in-progress URL the same day. Expand the same edition as more results land.
+- Never invent winners (`The leader wins`) before a results card exists.
+- Merge new results and media into that URL until 18:30 JHB on the last day, then while provisional, until Final / close (14-day cap).
+- Auto `rewritten` stubs are not desk-locked. Only `.desk-lock`, status `published`, or fat HTML is merge-only.
+- Live updates write `/var/www/sailingsa/sailing-roundup` directly so desk-lock rsync exclude cannot block them.

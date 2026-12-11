@@ -1,0 +1,12 @@
+[Unit]
+Description=SailingSA weekly roundup live results merge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/sailing-roundup
+Environment=PYTHONPATH=/opt/sailing-roundup/app
+Environment=SAILINGSA_ROUNDUP_ROOT=/var/www/sailingsa/sailing-roundup
+ExecStart=/opt/sailing-roundup/.venv/bin/python3 /opt/sailing-roundup/app/publish_weekend.py --live
+Nice=10

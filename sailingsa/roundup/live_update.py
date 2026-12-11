@@ -1,0 +1,664 @@
+#!/usr/bin/env python3
+"""Incremental weekly roundup: open the issue URL when an event is live
+with results, then merge new results and media until the event closes.
+
+Never replace published copy. Add facts, tables, and photos in place.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import shutil
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+JHB = ZoneInfo("Africa/Johannesburg")
+LIVE_ENDS_HOUR = 18
+LIVE_ENDS_MINUTE = 30
+BRIEF_MARKERS = (
+    "published fleet leaders",
+    "published standings",
+    "provisional fleet leaders",
+)
+MIN_COPY_CHARS = 280
+
+
+def reporting_monday(start: dt.date, end: dt.date) -> dt.date:
+    """Monday issue for the weekend the event overlaps (Sat–Sun → that Monday)."""
+    day = end
+    while day >= start and day.weekday() != 5:
+        day -= dt.timedelta(days=1)
+    if day < start:
+        days = (7 - end.weekday()) % 7
+        return end + dt.timedelta(days=days or 7)
+    return day + dt.timedelta(days=2)
+
+
+def issue_mondays_now(today: dt.date | None = None) -> list[dt.date]:
+    """Last Monday always. Coming Monday as soon as this week's events exist.
+
+    Do not wait until Monday morning — a live event or published result for
+    that reporting week opens the URL the same day.
+    """
+    today = today or dt.datetime.now(JHB).date()
+    last = today - dt.timedelta(days=today.weekday())
+    mondays = [last]
+    coming = last + dt.timedelta(days=7)
+    if coming not in mondays:
+        mondays.append(coming)
+    return mondays
+
+
+def event_close_at(end: dt.date) -> dt.datetime:
+    return dt.datetime(end.year, end.month, end.day, LIVE_ENDS_HOUR, LIVE_ENDS_MINUTE, tzinfo=JHB)
+
+
+def event_still_open(
+    start: dt.date,
+    end: dt.date,
+    result_status: str = "",
+    now: dt.datetime | None = None,
+    late_days: int = 14,
+) -> bool:
+    """Keep updating while racing, then while results stay provisional.
+
+    Stops at Final after 18:30 Johannesburg on the last day, or 14 days
+    after the event even if the sheet is still marked provisional.
+    """
+    now = now or dt.datetime.now(JHB)
+    status = (result_status or "").strip().lower()
+    if now.date() > end + dt.timedelta(days=late_days):
+        return False
+    if status in {"final", "published final"}:
+        return now < event_close_at(end)
+    return True
+
+
+def _paragraph_text(article: dict) -> str:
+    parts = []
+    for block in article.get("blocks") or []:
+        if (block.get("type") or "") == "paragraph" and block.get("text"):
+            parts.append(str(block["text"]))
+    return "\n".join(parts)
+
+
+def copy_is_substantial(article: dict) -> bool:
+    text = _paragraph_text(article).strip()
+    if len(text) >= MIN_COPY_CHARS:
+        return True
+    low = text.lower()
+    if any(low.startswith(m) or m in low[:80] for m in BRIEF_MARKERS) and len(text) < MIN_COPY_CHARS:
+        return False
+    return len(text) >= 120 and "http" in json.dumps(article.get("sources") or [])
+
+
+def would_thin_copy(existing: dict, incoming: dict) -> bool:
+    old = _paragraph_text(existing)
+    new = _paragraph_text(incoming)
+    if copy_is_substantial(existing) and len(new) < max(MIN_COPY_CHARS, int(len(old) * 0.6)):
+        return True
+    old_imgs = {b.get("url") for b in (existing.get("blocks") or []) if b.get("type") == "image" and b.get("url")}
+    new_imgs = {b.get("url") for b in (incoming.get("blocks") or []) if b.get("type") == "image" and b.get("url")}
+    hero = ((existing.get("hero_image") or {}) or {}).get("url")
+    if hero:
+        old_imgs.add(hero)
+    if old_imgs and not (old_imgs & new_imgs) and len(new_imgs) <= 1 and copy_is_substantial(existing):
+        return True
+    return False
+
+
+def _results_block(facts: dict) -> dict:
+    cols, rows = facts.get("leaderboard") or ([], [])
+    return {
+        "type": "results",
+        "source_event_url": facts.get("url") or "",
+        "columns": cols,
+        "rows": rows,
+        "as_of": facts.get("end") or "",
+        "status": facts.get("status") or "",
+    }
+
+
+def merge_article(existing: dict, incoming: dict | None = None, facts: dict | None = None) -> dict:
+    """Keep published prose and photos; fold in new results/media only."""
+    out = json.loads(json.dumps(existing))
+    incoming = incoming or {}
+    facts = facts or incoming.get("week_fact") or {}
+    media_in = incoming
+
+    if incoming and would_thin_copy(existing, incoming):
+        incoming = {}
+
+    if facts:
+        out["week_fact"] = {**(out.get("week_fact") or {}), **facts}
+        if facts.get("entries"):
+            out["entries"] = facts["entries"]
+        if facts.get("status"):
+            out["result_status"] = facts["status"]
+
+    keep_hero = out.get("hero_image") or {}
+    new_hero = incoming.get("hero_image") or {}
+    if keep_hero.get("url"):
+        out["hero_image"] = keep_hero
+    elif new_hero.get("url"):
+        out["hero_image"] = new_hero
+
+    old_blocks = list(out.get("blocks") or [])
+    para = [b for b in old_blocks if b.get("type") not in {"results"}]
+    if copy_is_substantial(existing):
+        blocks = para
+    else:
+        in_para = [b for b in (incoming.get("blocks") or []) if b.get("type") == "paragraph"]
+        blocks = para if para else in_para
+
+    seen_img = {b.get("url") for b in blocks if b.get("type") == "image" and b.get("url")}
+    hero_url = ((out.get("hero_image") or {}) or {}).get("url")
+    if hero_url:
+        seen_img.add(hero_url)
+    for block in media_in.get("blocks") or []:
+        if block.get("type") == "image" and block.get("url") and block["url"] not in seen_img:
+            blocks.append(block)
+            seen_img.add(block["url"])
+
+    if facts.get("leaderboard"):
+        blocks = [b for b in blocks if b.get("type") != "results"]
+        blocks.append(_results_block(facts))
+    else:
+        blocks.extend(b for b in old_blocks if b.get("type") == "results" and b not in blocks)
+
+    out["blocks"] = blocks
+    if copy_is_substantial(existing):
+        for key in ("headline", "deck", "kicker", "editorial_headline"):
+            if existing.get(key):
+                out[key] = existing[key]
+        out["review_status"] = existing.get("review_status") or out.get("review_status")
+        out["ai_writer"] = existing.get("ai_writer") or out.get("ai_writer")
+    return out
+
+
+def merge_media_dir(dest: Path, incoming: Path) -> list[str]:
+    """Copy new or larger image files; never delete existing media."""
+    added: list[str] = []
+    if not incoming.is_dir():
+        return added
+    dest.mkdir(parents=True, exist_ok=True)
+    for src in incoming.iterdir():
+        if not src.is_file():
+            continue
+        target = dest / src.name
+        if not target.exists() or src.stat().st_size > target.stat().st_size:
+            shutil.copy2(src, target)
+            added.append(src.name)
+    return added
+
+
+def snapshot_last_good(issue_dir: Path, last_good_root: Path) -> Path:
+    dest = last_good_root / issue_dir.name
+    dest.mkdir(parents=True, exist_ok=True)
+    if (issue_dir / "index.html").exists():
+        shutil.copy2(issue_dir / "index.html", dest / "index.html")
+    if (issue_dir / "issue.json").exists():
+        shutil.copy2(issue_dir / "issue.json", dest / "issue.json")
+    media = issue_dir / "media"
+    if media.is_dir():
+        (dest / "media").mkdir(exist_ok=True)
+        for img in media.iterdir():
+            if img.is_file():
+                shutil.copy2(img, dest / "media" / img.name)
+    return dest
+
+
+def html_is_thinner(old_html: str, new_html: str) -> bool:
+    old_links = old_html.count("href=")
+    new_links = new_html.count("href=")
+    if old_links >= 40 and new_links < max(20, int(old_links * 0.5)):
+        return True
+    if len(old_html) >= 200_000 and len(new_html) < int(len(old_html) * 0.7):
+        return True
+    return False
+
+
+def restore_last_good(issue_dir: Path, last_good: Path) -> None:
+    for name in ("index.html", "issue.json", "cards.json", "edition.pdf"):
+        src = last_good / name
+        if src.exists():
+            shutil.copy2(src, issue_dir / name)
+    media = last_good / "media"
+    if media.is_dir():
+        merge_media_dir(issue_dir / "media", media)
+
+
+def default_www_root() -> Path:
+    return Path(os.environ.get("SAILINGSA_ROUNDUP_ROOT", "/var/www/sailingsa/sailing-roundup"))
+
+
+def live_window(monday: dt.date) -> tuple[dt.date, dt.date]:
+    """Week that reports on this Monday: Tuesday through Sunday before it.
+
+    Midweek events (Wednesday USSA, Friday club racing) belong on the coming
+    Monday as soon as they start, not only Thu–Sun.
+    """
+    return monday - dt.timedelta(days=6), monday - dt.timedelta(days=1)
+
+
+def _as_day(value: Any) -> dt.date | None:
+    if isinstance(value, dt.date) and not isinstance(value, dt.datetime):
+        return value
+    text = str(value or "")[:10]
+    try:
+        return dt.date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
+FAKE_WINNERS = {"", "the leader", "leader", "unknown", "n/a", "tba"}
+
+
+def has_named_winner(facts: dict | None) -> bool:
+    """True only when a real helm/crew sits on a published card."""
+    facts = facts or {}
+    winner = str(facts.get("winner") or facts.get("winner_helm") or "").strip()
+    if winner.lower() in FAKE_WINNERS:
+        return False
+    return True
+
+
+def _short_venue(name: str) -> str:
+    text = (name or "").strip()
+    for suffix in (" Yacht Club", " Sports Club", " Aquatic Club", " Club"):
+        if text.endswith(suffix):
+            return text[: -len(suffix)]
+    return text
+
+
+def club_slug_from_regatta_id(rid: str) -> str:
+    parts = str(rid or "").split("-")
+    if len(parts) >= 4 and parts[0].isdigit() and len(parts[0]) == 4:
+        return parts[3]
+    return ""
+
+
+def live_or_upcoming_headline(ev: dict, today: dt.date | None = None) -> str:
+    """Honest live/upcoming title — never 'The leader wins'."""
+    today = today or dt.datetime.now(JHB).date()
+    title = str(ev.get("event_name") or ev.get("title") or "Regatta").strip()
+    venue = _short_venue(
+        str(ev.get("club_name") or ev.get("club") or ev.get("host_club") or "").strip()
+    )
+    start = _as_day(ev.get("start_date") or ev.get("start"))
+    end = _as_day(ev.get("end_date") or ev.get("end")) or start
+    at = f" at {venue}" if venue else ""
+    if start and today < start:
+        return f"{title} starts{at}"
+    if end and today > end:
+        return f"{title}{at}".strip()
+    return f"{title} is live{at}"
+
+
+def article_from_event_meta(issue: str, ev: dict, layout: str = "classic") -> dict:
+    """Initial roundup story for a live or upcoming event with no results yet."""
+    slug = str(ev.get("regatta_id") or ev.get("id") or "").strip()
+    title = str(ev.get("event_name") or ev.get("title") or "Regatta").strip()
+    start = str(ev.get("start_date") or ev.get("start") or "")[:10]
+    end = str(ev.get("end_date") or ev.get("end") or start)[:10]
+    club_slug = str(ev.get("host_club_slug") or club_slug_from_regatta_id(slug) or "").strip()
+    club = str(ev.get("club") or ev.get("host_club") or club_slug.upper() or "").strip()
+    club_name = str(ev.get("club_name") or club).strip()
+    url = f"https://sailingsa.co.za/regatta/{slug}" if slug else "https://sailingsa.co.za/events"
+    club_url = f"/club/{club_slug}" if club_slug else ""
+    today = dt.datetime.now(JHB).date()
+    start_d = _as_day(start)
+    started = bool(start_d and today >= start_d)
+    headline = live_or_upcoming_headline(
+        {"event_name": title, "club_name": club_name, "start_date": start, "end_date": end},
+        today,
+    )
+    if started:
+        body = (
+            f"The {title} is live at {club_name or 'the host club'} from {start} to {end}. "
+            f"Results are not on the SailingSA card yet. This story keeps the event URL "
+            f"({url}) and will take published fleet leaders, race counts and sailor, class "
+            f"and club links as soon as they are posted, then keep merging until full results "
+            f"and close. It does not invent a winner."
+        )
+    else:
+        body = (
+            f"{title} is scheduled at {club_name or 'the host club'} from {start} to {end}. "
+            f"Racing has not started. The event URL ({url}) will carry entries and scores "
+            f"when they are published. This edition adds that card in place rather than "
+            f"waiting for Monday."
+        )
+    return {
+        "id": slug or f"event-{issue}",
+        "type": "regatta_report",
+        "headline": headline,
+        "deck": f"{title} @ {club_name}" + (f" · {start}–{end}" if start else ""),
+        "byline": "SailingSA",
+        "kicker": f"REGATTA  ·  {club}",
+        "published_at": issue,
+        "event_id": slug,
+        "layout": layout,
+        "hero_image": ev.get("hero_image") or None,
+        "blocks": [{"type": "paragraph", "text": body}],
+        "sources": [url],
+        "review_status": "live",
+        "club": club,
+        "club_name": club_name,
+        "host_club_slug": club_slug,
+        "start_date": start,
+        "end_date": end,
+        "entries": int(ev.get("entries") or 0),
+        "result_status": "Live" if started else "Upcoming",
+        "week_fact": {
+            "slug": slug,
+            "title": title,
+            "club": club,
+            "club_name": club_name,
+            "host_club_slug": club_slug,
+            "start": start,
+            "end": end,
+            "entries": int(ev.get("entries") or 0),
+            "races": int(ev.get("races_sailed") or ev.get("races") or 0),
+            "status": "Live" if started else "Upcoming",
+            "winner": "",
+            "url": url,
+        },
+        "club_url": club_url,
+    }
+
+
+def weekend_lead_article(issue: str, events: list[dict], articles: list[dict]) -> dict:
+    """Lead for an in-progress week. Names every event; no fake winners."""
+    names = []
+    for ev in events:
+        title = str(ev.get("event_name") or ev.get("title") or "").strip()
+        if title and title not in names:
+            names.append(title)
+    for article in articles:
+        if article.get("type") == "regatta_report" and article.get("headline"):
+            title = str((article.get("week_fact") or {}).get("title") or "")
+            if title and title not in names:
+                names.append(title)
+    if len(names) >= 2:
+        headline = ", ".join(names[:6])
+    elif names:
+        headline = names[0]
+    else:
+        headline = "Weekly Roundup"
+    bits = [
+        "This edition is open before Monday. It is created as soon as an event "
+        "for this reporting week is live or has results, and it expands in place "
+        "as further results for the same week are published.",
+    ]
+    for article in articles:
+        if article.get("type") != "regatta_report":
+            continue
+        text = _paragraph_text(article).split(". ")[0].strip()
+        if text:
+            bits.append(text.rstrip(".") + ".")
+    dates = sorted(
+        {str(ev.get("start_date") or "")[:10] for ev in events if ev.get("start_date")}
+        | {str(ev.get("end_date") or "")[:10] for ev in events if ev.get("end_date")}
+    )
+    deck = ""
+    if dates:
+        start_d = _as_day(dates[0])
+        end_d = _as_day(dates[-1])
+        if start_d and end_d:
+            if start_d.month == end_d.month:
+                deck = f"{start_d.day}–{end_d.day} {end_d.strftime('%B %Y')}"
+            else:
+                deck = f"{start_d.strftime('%-d %B')}–{end_d.strftime('%-d %B %Y')}"
+    hero = None
+    for article in articles:
+        if (article.get("hero_image") or {}).get("url"):
+            hero = article.get("hero_image")
+            break
+    return {
+        "id": f"sailing-{issue}",
+        "type": "feature",
+        "headline": "Weekly Roundup",
+        "editorial_headline": headline,
+        "deck": deck or issue,
+        "byline": "SailingSA",
+        "kicker": "",
+        "published_at": issue,
+        "event_id": f"sailing-{issue}",
+        "layout": "lead",
+        "hero_image": hero,
+        "blocks": [{"type": "paragraph", "text": p} for p in bits[:6]],
+        "sources": ["https://sailingsa.co.za/api/events"],
+        "review_status": "live",
+    }
+
+
+PUBLIC_BASE = "https://sailingsa.co.za/sailing-roundup"
+
+
+def current_issue_id(today: dt.date | None = None, www: Path | None = None) -> str | None:
+    """Coming Monday if that folder exists, else last Monday."""
+    www = www or default_www_root()
+    for monday in reversed(issue_mondays_now(today)):
+        folder = www / "issues" / monday.isoformat()
+        if (folder / "index.html").exists() and (folder / "issue.json").exists():
+            return monday.isoformat()
+    return None
+
+
+def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
+    articles = data.get("articles") or []
+    lead = next((a for a in articles if a.get("type") == "feature"), articles[0] if articles else {})
+    reports = [a for a in articles if a.get("type") == "regatta_report"]
+    names = []
+    for article in reports:
+        title = str((article.get("week_fact") or {}).get("title") or "").strip()
+        if not title:
+            title = str(article.get("headline") or "").strip()
+        if title and title not in names:
+            names.append(title)
+    headline = (lead.get("editorial_headline") or "").strip()
+    if not headline:
+        headline = ", ".join(names) if names else str(data.get("title") or "Weekly Roundup")
+    excerpt = _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
+    hero = ""
+    caption = ""
+    for article in reports + [lead]:
+        img = (article.get("hero_image") or {}) or {}
+        url = img.get("url") or ""
+        if url:
+            hero = url if url.startswith("http") else f"{PUBLIC_BASE}/issues/{issue}/{url}"
+            caption = img.get("caption") or ""
+            break
+        for block in article.get("blocks") or []:
+            if block.get("type") == "image" and block.get("url"):
+                url = block["url"]
+                hero = url if url.startswith("http") else f"{PUBLIC_BASE}/issues/{issue}/{url}"
+                caption = block.get("caption") or ""
+                break
+        if hero:
+            break
+    return {
+        "title": f"{data.get('title') or 'Weekly Roundup'} — {issue}",
+        "headline": headline,
+        "url": f"{PUBLIC_BASE}/issues/{issue}/",
+        "excerpt": excerpt,
+        "published_at": issue,
+        "image": hero,
+        "image_caption": caption,
+        "source": "Weekly Roundup",
+        "category": "weekend_roundup",
+        "pdf": f"{PUBLIC_BASE}/issues/{issue}/edition.pdf",
+    }
+
+
+def latest_payload(issue: str, data: dict, www: Path) -> dict:
+    feed = _feed_item_from_issue(issue, data, www)
+    articles = data.get("articles") or []
+    cards = []
+    for article in articles:
+        if article.get("type") != "regatta_report":
+            continue
+        hero = ((article.get("hero_image") or {}) or {}).get("url") or ""
+        if hero and not hero.startswith("http"):
+            hero = f"{PUBLIC_BASE}/issues/{issue}/{hero}"
+        cards.append(
+            {
+                "id": article.get("id"),
+                "headline": article.get("headline") or "",
+                "deck": article.get("deck") or "",
+                "kicker": article.get("kicker") or "",
+                "image": hero,
+                "url": f"issues/{issue}/#{article.get('id')}",
+            }
+        )
+    return {
+        "issue_id": issue,
+        "title": data.get("title") or "Weekly Roundup",
+        "headline": feed["headline"],
+        "edition_date": issue,
+        "date_line": (articles[0].get("deck") if articles else issue),
+        "articles": len(articles),
+        "lead": feed["excerpt"],
+        "html": f"issues/{issue}/",
+        "pdf": f"issues/{issue}/edition.pdf",
+        "json": f"issues/{issue}/issue.json",
+        "hero": feed["image"],
+        "image_caption": feed.get("image_caption") or "",
+        "cards": cards,
+    }
+
+
+def promote_current_roundup(www: Path | None = None, today: dt.date | None = None) -> dict | None:
+    """Point latest.json and feed.json[0] at the in-progress week. Keep the archive."""
+    www = Path(www or default_www_root())
+    issue = current_issue_id(today=today, www=www)
+    if not issue:
+        return None
+    data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    latest = latest_payload(issue, data, www)
+    (www / "latest.json").write_text(json.dumps(latest, indent=2, ensure_ascii=False))
+    feed_path = www / "feed.json"
+    try:
+        feed = json.loads(feed_path.read_text()) if feed_path.exists() else []
+        if not isinstance(feed, list):
+            feed = []
+    except (OSError, json.JSONDecodeError):
+        feed = []
+    item = _feed_item_from_issue(issue, data, www)
+    url = item["url"]
+    feed = [row for row in feed if (row or {}).get("url") != url]
+    feed.insert(0, item)
+    feed_path.write_text(json.dumps(feed, indent=2, ensure_ascii=False))
+    return latest
+
+
+def events_for_live_issue(monday: dt.date, events: list[dict]) -> list[dict]:
+    win_s, win_e = live_window(monday)
+    out: list[dict] = []
+    seen: set[Any] = set()
+    for ev in events:
+        start = _as_day(ev.get("start_date"))
+        end = _as_day(ev.get("end_date")) or start
+        if not start or not end:
+            continue
+        if start > win_e or end < win_s:
+            continue
+        key = ev.get("regatta_id") or (str(ev.get("event_name") or "").lower(), start.isoformat())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(ev)
+    return out
+
+
+def copy_score(data: dict) -> int:
+    articles = data.get("articles") or []
+    text = 0
+    imgs = 0
+    for article in articles:
+        text += len(_paragraph_text(article))
+        imgs += sum(1 for b in (article.get("blocks") or []) if b.get("type") == "image")
+        if (article.get("hero_image") or {}).get("url"):
+            imgs += 1
+    return text + imgs * 400
+
+
+def fattest_issue(paths: list[Path]) -> tuple[dict | None, Path | None]:
+    best: dict | None = None
+    best_path: Path | None = None
+    best_score = -1
+    for path in paths:
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        score = copy_score(data)
+        if score > best_score:
+            best, best_path, best_score = data, path, score
+    return best, best_path
+
+
+def sync_issue_dir(src: Path, dest: Path) -> None:
+    """Copy generated HTML/JSON/PDF onto the public issue without deleting media."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "issue.json", "cards.json", "edition.pdf"):
+        file = src / name
+        if file.exists():
+            shutil.copy2(file, dest / name)
+    merge_media_dir(dest / "media", src / "media")
+
+
+def apply_html_guard(issue_dir: Path, last_good: Path) -> bool:
+    """Restore last-good if the new HTML dropped copy or links. True if kept."""
+    new = issue_dir / "index.html"
+    old = last_good / "index.html"
+    if not new.exists() or not old.exists():
+        return True
+    if html_is_thinner(old.read_text(errors="replace"), new.read_text(errors="replace")):
+        restore_last_good(issue_dir, last_good)
+        return False
+    return True
+
+
+def results_table_html(facts: dict) -> str:
+    cols, rows = facts.get("leaderboard") or ([], [])
+    if not cols or not rows:
+        return ""
+    head = "".join(f"<th>{html.escape(str(c))}</th>" for c in cols)
+    body = []
+    for row in rows:
+        body.append("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>")
+    status = html.escape(str(facts.get("status") or ""))
+    label = f"Live standings — {status}" if status else "Live standings"
+    return (
+        f"<div class='board' id='live-results-{html.escape(str(facts.get('slug') or ''))}'>"
+        f"<h3 class='board-label'>{label}</h3>"
+        f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+    )
+
+
+def upsert_live_results(page: str, article_id: str, table_html: str) -> str:
+    """Insert or replace the live standings board without touching desk copy."""
+    if not page or not article_id or not table_html:
+        return page
+    marker = f"live-results-{article_id}"
+    existing = re.search(
+        rf"<div class='board' id='{re.escape(marker)}'>.*?</div>",
+        page,
+        flags=re.S,
+    )
+    if existing:
+        return page[: existing.start()] + table_html + page[existing.end() :]
+    article = re.search(
+        rf"(<article[^>]*\bid=['\"]{re.escape(article_id)}['\"][\s\S]*?)(</article>)",
+        page,
+    )
+    if not article:
+        return page
+    return page[: article.end(1)] + table_html + page[article.start(2) :]
