@@ -45,14 +45,16 @@
     ]
   },
   "media": {
-    "hero": "media/2026-12-05-vlc-regatta-hero.jpg",
+    "hero": "media/2026-12-05-vlc-regatta-prizegiving.jpg",
     "photos": [
+      "media/2026-12-05-vlc-regatta-prizegiving.jpg",
       "media/2026-12-05-vlc-regatta-open-fleet.jpg",
       "media/2026-12-05-vlc-regatta-dabchick-finn.jpg",
       "media/2026-12-05-vlc-regatta-finn-585.jpg",
       "media/2026-12-05-vlc-regatta-clubhouse.jpg"
     ],
-    "source_sheet": "media/2026-12-05-vlc-regatta-sheet.jpg"
+    "source_sheet": "media/2026-12-05-vlc-regatta-sheet.jpg",
+    "roundup": "roundup/2026-12-07/"
   },
   "needs_user": [
     "David Smith Dabchick GP1: two VLC SAS IDs (3952 more recent 2026 Gauteng Regionals; 27289 last 2025). Staged 3952.",
