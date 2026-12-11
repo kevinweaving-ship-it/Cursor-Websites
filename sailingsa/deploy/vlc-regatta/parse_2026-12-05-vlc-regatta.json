@@ -1,0 +1,69 @@
+{
+  "pass": "2026 VLC Regatta — Victoria Lake Club, Germiston 5–6 Dec 2026",
+  "status": "PUBLISHED live 2026-12-11. Sailwave 2.38.02 sheet, PY Appendix A, 10 races 2 discards. Unmatched helms on temp IDs.",
+  "event": {
+    "listed": false,
+    "action": "create",
+    "candidate_regatta_id": "2026-12-05-vlc-regatta",
+    "url": "/regatta/2026-12-05-vlc-regatta",
+    "event_name": "2026 VLC Regatta",
+    "host_club_id": 68,
+    "host_club_code": "VLC",
+    "host_club_name": "Victoria Lake Club",
+    "venue": "Victoria Lake Club, Germiston",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "origin": "club",
+    "source": "club",
+    "regatta_type": "Club",
+    "source_platform": "club_sheet",
+    "category": "Club",
+    "ranking_eligible": false,
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 18:30:00+02",
+    "as_at_note": "Sheet has no as-at clock. Staged as 18:30 Johannesburg on the last racing day (event close).",
+    "scoring_system": "Appendix A",
+    "rating_system": "PY",
+    "entries": 31,
+    "races_sailed_per_fleet": 10,
+    "discard_count": 2,
+    "to_count": 8
+  },
+  "logos": {
+    "parent_event_left": "/artwork/Club Logo/VLC.png",
+    "host_right": "/artwork/Club Logo/VLC.png",
+    "event_logo_note": "No named Event Logo for VLC Regatta. Do not invent one. Parent uses VLC club logo (whole-name host match).",
+    "fleet_logos": {
+      "dabchick": "/artwork/Class Logo/Dabchick-Class-Logo.png",
+      "finn": "/artwork/Class Logo/Finn-Class-Logo.png",
+      "optimist": "/artwork/Class Logo/Optimist-Class-Logo.png",
+      "open": "/artwork/Class Logo/ILCA-Class-Logo.png"
+    },
+    "missing_class_logos": [
+      "Phantom — no Class Logo file on live",
+      "Sprog — no Class Logo file on live"
+    ]
+  },
+  "media": {
+    "hero": "media/2026-12-05-vlc-regatta-prizegiving.jpg",
+    "photos": [
+      "media/2026-12-05-vlc-regatta-prizegiving.jpg",
+      "media/2026-12-05-vlc-regatta-open-fleet.jpg",
+      "media/2026-12-05-vlc-regatta-dabchick-finn.jpg",
+      "media/2026-12-05-vlc-regatta-finn-585.jpg",
+      "media/2026-12-05-vlc-regatta-clubhouse.jpg"
+    ],
+    "source_sheet": "media/2026-12-05-vlc-regatta-sheet.jpg",
+    "roundup": "roundup/2026-12-07/"
+  },
+  "needs_user": [
+    "David Smith Dabchick GP1: two VLC SAS IDs (3952 more recent 2026 Gauteng Regionals; 27289 last 2025). Staged 3952.",
+    "Andrew Arthur Phantom 244 club ESC: two SAS IDs 10536 and 2742; ESC is not a SailingSA club. Unmatched pending advice.",
+    "Pierre van Rensburg Finn 246 DAC: no SAS ID. Temp.",
+    "Ivan Doncaster-Tatnall Optimist 1411 VLC: only Anja Doncaster (29781) in SAS. Temp.",
+    "Sue Thomson Sprog 997 crew: unmatched. Temp.",
+    "Stanley Thomson Sprog 901 crew: unmatched. Temp.",
+    "Dudley Thomson Sprog 901: staged as 13504 Dud thomson (likely).",
+    "Max Malan Dabchick 1st: sheet Total 18 Nett 8; race cells 1,1,1,1,(6),1,(5),1,1,1 sum to 19. Kept printed 18/8."
+  ]
+}

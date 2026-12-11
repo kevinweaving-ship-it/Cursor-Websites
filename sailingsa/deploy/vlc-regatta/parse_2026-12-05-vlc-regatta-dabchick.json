@@ -1,0 +1,31 @@
+{
+  "pass": "2026 VLC Regatta — Dabchick",
+  "status": "PY 1170, 10 races, 2 discards, DNC=10. Rank 1 total column 18 vs cells 19.",
+  "fleet": {
+    "tail": "dabchick",
+    "class_id": 5,
+    "class_equals_fleet": "Dabchick",
+    "trophy": "Dabchick",
+    "sailed": 10,
+    "discards": 2,
+    "to_count": 8,
+    "entries": 9,
+    "penalty_points": 10.0,
+    "scoring_system": "Appendix A",
+    "rating_system": "PY",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 18:30:00+02",
+    "logo": "/artwork/Class Logo/Dabchick-Class-Logo.png"
+  },
+  "rows": [
+    {"rank": 1, "sail": "3434", "club": "VLC/Aeolians", "helm": "Maximilian Malan", "helm_id": 12878, "py": 1170, "scores": {"R1": "1.0", "R2": "1.0", "R3": "1.0", "R4": "1.0", "R5": "(6.0)", "R6": "1.0", "R7": "(5.0)", "R8": "1.0", "R9": "1.0", "R10": "1.0"}, "total": 18.0, "nett": 8.0, "checksum": "sheet 18/8; cells 19/8"},
+    {"rank": 2, "sail": "3443", "club": "VLC/Aeolians", "helm": "Mika Malan", "helm_id": 12879, "py": 1170, "scores": {"R1": "3.0", "R2": "(6.0)", "R3": "2.0", "R4": "(5.0)", "R5": "2.0", "R6": "1.0", "R7": "2.0", "R8": "1.0", "R9": "2.0", "R10": "2.0"}, "total": 26.0, "nett": 15.0},
+    {"rank": 3, "sail": "3316", "club": "PSC", "helm": "Megan Stegen", "helm_id": 22702, "py": 1170, "scores": {"R1": "(5.0)", "R2": "2.0", "R3": "(5.0)", "R4": "2.0", "R5": "4.0", "R6": "4.0", "R7": "3.0", "R8": "2.0", "R9": "3.0", "R10": "3.0"}, "total": 33.0, "nett": 23.0},
+    {"rank": 4, "sail": "3452", "club": "VLC", "helm": "Ethan Biagio", "helm_id": 13961, "py": 1170, "scores": {"R1": "(4.0)", "R2": "3.0", "R3": "4.0", "R4": "4.0", "R5": "(5.0)", "R6": "3.0", "R7": "4.0", "R8": "3.0", "R9": "4.0", "R10": "4.0"}, "total": 38.0, "nett": 29.0},
+    {"rank": 5, "sail": "GP1", "club": "VLC", "helm": "David Smith", "helm_id": 3952, "helm_id_alt": 27289, "py": 1170, "scores": {"R1": "2.0", "R2": "4.0", "R3": "3.0", "R4": "3.0", "R5": "3.0", "R6": "2.0", "R7": "(10.0 DNC)", "R8": "(10.0 DNC)", "R9": "10.0 DNC", "R10": "10.0 DNC"}, "total": 57.0, "nett": 37.0},
+    {"rank": 6, "sail": "3410", "club": "BYC", "helm": "Angus Poppmeier", "helm_id": 18076, "py": 1170, "scores": {"R1": "(8.0)", "R2": "7.0", "R3": "7.0", "R4": "(10.0 DSQ)", "R5": "7.0", "R6": "6.0", "R7": "5.0", "R8": "4.0", "R9": "5.0", "R10": "5.0"}, "total": 64.0, "nett": 46.0},
+    {"rank": 7, "sail": "3334", "club": "LDYC", "helm": "Wianro Bester", "helm_id": 18628, "py": 1170, "scores": {"R1": "6.0", "R2": "5.0", "R3": "6.0", "R4": "6.0", "R5": "6.0", "R6": "(7.0)", "R7": "6.0", "R8": "(7.0)", "R9": "6.0", "R10": "6.0"}, "total": 61.0, "nett": 47.0},
+    {"rank": 8, "sail": "34", "club": "VLC", "helm": "Sebastian Marschall", "helm_id": 23953, "py": 1170, "scores": {"R1": "7.0", "R2": "8.0", "R3": "8.0", "R4": "(10.0 DNC)", "R5": "8.0", "R6": "8.0", "R7": "7.0", "R8": "6.0", "R9": "7.0", "R10": "(10.0 DNC)"}, "total": 79.0, "nett": 59.0},
+    {"rank": 9, "sail": "2886", "club": "LDYC", "helm": "Luan Bester", "helm_id": 20832, "py": 1170, "scores": {"R1": "9.0", "R2": "9.0", "R3": "9.0", "R4": "(10.0 DNC)", "R5": "(10.0 DNC)", "R6": "10.0 DNC", "R7": "10.0 DNC", "R8": "10.0 DNC", "R9": "10.0 DNC", "R10": "10.0 DNC"}, "total": 97.0, "nett": 77.0}
+  ]
+}

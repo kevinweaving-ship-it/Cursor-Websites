@@ -1,0 +1,44 @@
+{
+  "issue": "2026-12-07",
+  "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/",
+  "status": "MERGED live 2026-12-11 into 2026-12-07. HYC/MAC copy kept. More weekend events can still append.",
+  "keep_existing": true,
+  "more_events_expected": true,
+  "edition_hero": {
+    "keep": "media/2026-12-05-hyc-club-racing-hero.jpg",
+    "reason": "HYC still has the most entries (35 vs VLC 31 vs MAC 4). Prizegiving is the VLC story hero, not the masthead."
+  },
+  "feature_additions": {
+    "id": "sailing-2026-12-07",
+    "append_paragraphs": [
+      "Victoria Lake ran the 2026 VLC Regatta the same weekend: 31 boats across Dabchick, Finn, Optimist and a PY Open fleet, ten races with two discards."
+    ],
+    "append_sources": [
+      "https://sailingsa.co.za/regatta/2026-12-05-vlc-regatta"
+    ],
+    "append_week_card": {
+      "id": "2026-12-05-vlc-regatta",
+      "name": "2026 VLC Regatta",
+      "class_name": "",
+      "venue": "Victoria Lake Club",
+      "short_venue": "Germiston",
+      "club": "VLC",
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "winner": "Maximilian Malan",
+      "status": "provisional",
+      "entries": 31,
+      "mixed_class": true,
+      "races": 10,
+      "fleet_winners": [
+        {"fleet": "Dabchick", "entries": 9, "winner": "Maximilian Malan"},
+        {"fleet": "Finn", "entries": 7, "winner": "Randolph Verheij"},
+        {"fleet": "Optimist", "entries": 6, "winner": "Matthew Peake"},
+        {"fleet": "Open", "entries": 9, "winner": "Leon de Raay"}
+      ]
+    },
+    "editorial_headline_add": "and 2026 VLC Regatta"
+  },
+  "append_article_id": "2026-12-05-vlc-regatta",
+  "article_file": "article-2026-12-05-vlc-regatta.json"
+}

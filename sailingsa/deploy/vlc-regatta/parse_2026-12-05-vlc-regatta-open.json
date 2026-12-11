@@ -1,0 +1,31 @@
+{
+  "pass": "2026 VLC Regatta — O fleet (PY mixed ILCA 7 / Phantom / Sprog)",
+  "status": "10 races, 2 discards, DNC=10. Phantom/Sprog have no class logo on live. ESC club unknown.",
+  "fleet": {
+    "tail": "open",
+    "class_id": 46,
+    "class_equals_fleet": "Ilca 7",
+    "trophy": "O",
+    "sailed": 10,
+    "discards": 2,
+    "to_count": 8,
+    "entries": 9,
+    "penalty_points": 10.0,
+    "scoring_system": "Appendix A",
+    "rating_system": "PY",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 18:30:00+02",
+    "logo": "/artwork/Class Logo/ILCA-Class-Logo.png"
+  },
+  "rows": [
+    {"rank": 1, "sail": "214131", "club": "PSC", "class_id": 46, "class_name": "Ilca 7", "helm": "Leon de Raay", "helm_id": 16332, "py": 1104, "scores": {"R1": "1.0", "R2": "1.0", "R3": "(2.0)", "R4": "1.0", "R5": "1.0", "R6": "(2.0)", "R7": "1.0", "R8": "1.0", "R9": "1.0", "R10": "2.0"}, "total": 13.0, "nett": 9.0},
+    {"rank": 2, "sail": "160656", "club": "VLC", "class_id": 46, "class_name": "Ilca 7", "helm": "Clive Whitburn", "helm_id": 2453, "py": 1104, "scores": {"R1": "2.0", "R2": "(10.0 DNC)", "R3": "1.0", "R4": "2.0", "R5": "(3.0)", "R6": "1.0", "R7": "2.0", "R8": "2.0", "R9": "2.0", "R10": "1.0"}, "total": 26.0, "nett": 13.0},
+    {"rank": 3, "sail": "72752", "club": "BSC", "class_id": 46, "class_name": "Ilca 7", "helm": "Allan Lewthwaite", "helm_id": 9894, "py": 1104, "scores": {"R1": "(10.0 DNC)", "R2": "2.0", "R3": "3.0", "R4": "4.0", "R5": "2.0", "R6": "3.0", "R7": "3.0", "R8": "3.0", "R9": "3.0", "R10": "(6.0)"}, "total": 39.0, "nett": 23.0},
+    {"rank": 4, "sail": "145", "club": "VLC", "class_id": 130, "class_name": "Phantom", "helm": "Jared Miller", "helm_id": 2232, "py": 988, "scores": {"R1": "(5.0)", "R2": "4.0", "R3": "4.0", "R4": "3.0", "R5": "4.0", "R6": "4.0", "R7": "4.0", "R8": "(5.0)", "R9": "4.0", "R10": "3.0"}, "total": 40.0, "nett": 30.0},
+    {"rank": 5, "sail": "244", "club": "ESC", "class_id": 130, "class_name": "Phantom", "helm": "Andrew Arthur", "helm_id": null, "helm_id_alts": [10536, 2742], "py": 998, "scores": {"R1": "4.0", "R2": "(6.0)", "R3": "5.0", "R4": "5.0", "R5": "5.0", "R6": "(10.0 DNC)", "R7": "5.0", "R8": "4.0", "R9": "5.0", "R10": "5.0"}, "total": 54.0, "nett": 38.0},
+    {"rank": 6, "sail": "997", "club": "BSC", "class_id": 213, "class_name": "Sprog", "helm": "Ian Campbell", "helm_id": 12864, "crew": "Sue Thomson", "crew_id": null, "py": 1173, "scores": {"R1": "7.0", "R2": "7.0", "R3": "(9.0)", "R4": "(8.0)", "R5": "7.0", "R6": "6.0", "R7": "6.0", "R8": "6.0", "R9": "7.0", "R10": "7.0"}, "total": 70.0, "nett": 53.0},
+    {"rank": 7, "sail": "142560", "club": "BSC", "class_id": 46, "class_name": "Ilca 7", "helm": "Michael Lack", "helm_id": 24302, "py": 1104, "scores": {"R1": "(10.0 DNC)", "R2": "5.0", "R3": "7.0", "R4": "6.0", "R5": "(10.0 DNC)", "R6": "10.0 DNC", "R7": "10.0 DNC", "R8": "10.0 DNC", "R9": "6.0", "R10": "4.0"}, "total": 78.0, "nett": 58.0},
+    {"rank": 8, "sail": "901", "club": "BSC", "class_id": 213, "class_name": "Sprog", "helm": "Dudley Thomson", "helm_id": 13504, "crew": "Stanley Thomson", "crew_id": null, "py": 1173, "scores": {"R1": "6.0", "R2": "8.0", "R3": "8.0", "R4": "7.0", "R5": "6.0", "R6": "5.0", "R7": "(10.0 DNC)", "R8": "(10.0 DNC)", "R9": "10.0 DNC", "R10": "10.0 DNC"}, "total": 80.0, "nett": 60.0},
+    {"rank": 9, "sail": "83780", "club": "VLC", "class_id": 46, "class_name": "Ilca 7", "helm": "John Tucker", "helm_id": 14567, "py": 1104, "scores": {"R1": "3.0", "R2": "3.0", "R3": "8.0", "R4": "(10.0 DNC)", "R5": "(10.0 DNC)", "R6": "10.0 DNC", "R7": "10.0 DNC", "R8": "10.0 DNC", "R9": "10.0 DNC", "R10": "10.0 DNC"}, "total": 82.0, "nett": 62.0, "checksum": "cells 84 vs sheet 82"}
+  ]
+}

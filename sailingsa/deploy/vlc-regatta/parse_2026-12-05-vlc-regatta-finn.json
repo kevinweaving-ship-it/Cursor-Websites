@@ -1,0 +1,29 @@
+{
+  "pass": "2026 VLC Regatta — Finn",
+  "status": "PY 1049, 10 races, 2 discards, DNC=8. All checksums OK.",
+  "fleet": {
+    "tail": "finn",
+    "class_id": 9,
+    "class_equals_fleet": "Finn",
+    "trophy": "Finn",
+    "sailed": 10,
+    "discards": 2,
+    "to_count": 8,
+    "entries": 7,
+    "penalty_points": 8.0,
+    "scoring_system": "Appendix A",
+    "rating_system": "PY",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 18:30:00+02",
+    "logo": "/artwork/Class Logo/Finn-Class-Logo.png"
+  },
+  "rows": [
+    {"rank": 1, "sail": "583", "club": "DAC", "helm": "Randolph Verheij", "helm_id": 1250, "py": 1049, "scores": {"R1": "1.0", "R2": "1.0", "R3": "1.0", "R4": "1.0", "R5": "(2.0)", "R6": "(2.0)", "R7": "1.0", "R8": "1.0", "R9": "1.0", "R10": "1.0"}, "total": 12.0, "nett": 8.0},
+    {"rank": 2, "sail": "7", "club": "AYC", "helm": "Peter Funke", "helm_id": 2686, "py": 1049, "scores": {"R1": "(2.0)", "R2": "(2.0)", "R3": "2.0", "R4": "2.0", "R5": "1.0", "R6": "1.0", "R7": "2.0", "R8": "2.0", "R9": "2.0", "R10": "2.0"}, "total": 18.0, "nett": 14.0},
+    {"rank": 3, "sail": "518", "club": "LDYC", "helm": "Nichol Hakkesteeg", "helm_id": 549, "py": 1049, "scores": {"R1": "4.0", "R2": "3.0", "R3": "4.0", "R4": "4.0", "R5": "3.0", "R6": "(5.0)", "R7": "3.0", "R8": "(5.0)", "R9": "3.0", "R10": "3.0"}, "total": 37.0, "nett": 27.0},
+    {"rank": 4, "sail": "55", "club": "VLC", "helm": "Mark Biagio", "helm_id": 1279, "py": 1049, "scores": {"R1": "(5.0)", "R2": "4.0", "R3": "3.0", "R4": "(5.0)", "R5": "4.0", "R6": "3.0", "R7": "4.0", "R8": "3.0", "R9": "4.0", "R10": "4.0"}, "total": 39.0, "nett": 29.0},
+    {"rank": 5, "sail": "563", "club": "VLC", "helm": "Neil Armstrong", "helm_id": 2030, "py": 1049, "scores": {"R1": "(6.0)", "R2": "6.0", "R3": "5.0", "R4": "3.0", "R5": "(8.0 OCS)", "R6": "4.0", "R7": "5.0", "R8": "4.0", "R9": "5.0", "R10": "5.0"}, "total": 51.0, "nett": 37.0},
+    {"rank": 6, "sail": "246", "club": "DAC", "helm": "Pierre van Rensburg", "helm_id": null, "py": 1049, "scores": {"R1": "(7.0)", "R2": "7.0", "R3": "6.0", "R4": "6.0", "R5": "5.0", "R6": "6.0", "R7": "(8.0 DNC)", "R8": "6.0", "R9": "6.0", "R10": "6.0"}, "total": 63.0, "nett": 48.0},
+    {"rank": 7, "sail": "585", "club": "VLC", "helm": "Robert Willcox", "helm_id": 8583, "py": 1049, "scores": {"R1": "3.0", "R2": "5.0", "R3": "(8.0 DNC)", "R4": "(8.0 DNC)", "R5": "8.0 DNC", "R6": "8.0 DNC", "R7": "8.0 DNC", "R8": "8.0 DNC", "R9": "8.0 DNC", "R10": "8.0 DNC"}, "total": 72.0, "nett": 56.0}
+  ]
+}
