@@ -47,11 +47,6 @@ USSA = {
     "host_club_slug": "hmyc",
     "entries": 0,
     "races_sailed": 0,
-    "hero_image": {
-        "url": "media/2026-12-09-hmyc-ussa-sailing-championships.jpg",
-        "caption": "USSA Sailing Championships — Henley Midmar Yacht Club. Photo: Henley Midmar Yacht Club.",
-        "credit": "Henley Midmar Yacht Club",
-    },
 }
 MIRROR = {
     "regatta_id": "2026-12-13-ldyc-mirror-nationals",
@@ -199,27 +194,11 @@ def _linked_event(text: str, slug: str, club_slug: str, club_name: str, title: s
 
 
 def build_html(css: str, scripts: str, lead: dict, ussa: dict, mirror: dict) -> str:
-    ussa_figures = (
-        "<div class='photo-set hero-support'><figure data-role='hero'>"
-        '<img src="media/2026-12-09-hmyc-ussa-sailing-championships.jpg" '
-        'alt="USSA Sailing Championships at Henley Midmar Yacht Club">'
-        "<figcaption>USSA Sailing Championships — Henley Midmar Yacht Club. "
-        "Photo: Henley Midmar Yacht Club.</figcaption></figure>"
-        "<figure><img src=\"media/2026-12-09-hmyc-ussa-sailing-championships-2.jpg\" "
-        'alt="USSA Sailing Championships at Henley Midmar">'
-        "<figcaption>USSA Sailing Championships at Henley Midmar Yacht Club.</figcaption>"
-        "</figure></div>"
-    )
-    lead_figure = (
-        "<figure data-role='hero'>"
-        '<img src="media/2026-12-09-hmyc-ussa-sailing-championships.jpg" '
-        'alt="USSA Sailing Championships at Henley Midmar Yacht Club">'
-        "<figcaption>USSA Sailing Championships — Henley Midmar Yacht Club. "
-        "Photo: Henley Midmar Yacht Club.</figcaption></figure>"
-    )
+    # USSA/Mirror have no event photos yet. No hero until that event's own photo exists.
+    ussa_figures = ""
+    lead_figure = ""
     canonical = "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/"
     desc = html.escape(_paragraphs(lead)[0] if _paragraphs(lead) else "Weekly Roundup 9–15 December 2026")
-    og_image = "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/media/2026-12-09-hmyc-ussa-sailing-championships.jpg"
     ld = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -227,7 +206,7 @@ def build_html(css: str, scripts: str, lead: dict, ussa: dict, mirror: dict) -> 
         "datePublished": "2026-12-14",
         "dateModified": date.today().isoformat(),
         "author": {"@type": "Organization", "name": "SailingSA"},
-        "image": [og_image],
+        "image": [],
         "url": canonical,
     }
     head_tail = (
@@ -242,8 +221,6 @@ def build_html(css: str, scripts: str, lead: dict, ussa: dict, mirror: dict) -> 
         '<meta name="twitter:card" content="summary_large_image">'
         '<meta name="twitter:title" content="USSA Sailing Championships, Mirror Nationals — 2026-12-14">'
         f'<meta name="twitter:description" content="{desc}">'
-        f'<meta property="og:image" content="{og_image}">'
-        f'<meta name="twitter:image" content="{og_image}">'
         f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         "</head>"
     )
@@ -287,28 +264,12 @@ def write_issue(www: Path) -> dict:
     sibling = www / "issues" / SIBLING / "index.html"
     dest.mkdir(parents=True, exist_ok=True)
     snapshot_last_good(dest, www / ".last-good")
-    ussa = article_from_event_meta(ISSUE, USSA, layout="photo-led")
-    ussa["hero_image"] = USSA["hero_image"]
-    ussa["blocks"] = list(ussa.get("blocks") or []) + [
-        {
-            "type": "image",
-            "url": "media/2026-12-09-hmyc-ussa-sailing-championships.jpg",
-            "alt": "USSA Sailing Championships at Henley Midmar Yacht Club",
-            "caption": USSA["hero_image"]["caption"],
-            "credit": "Henley Midmar Yacht Club",
-        },
-        {
-            "type": "image",
-            "url": "media/2026-12-09-hmyc-ussa-sailing-championships-2.jpg",
-            "alt": "USSA Sailing Championships at Henley Midmar",
-            "caption": "USSA Sailing Championships at Henley Midmar Yacht Club.",
-            "credit": "Henley Midmar Yacht Club",
-        },
-    ]
+    ussa = article_from_event_meta(ISSUE, USSA, layout="classic")
+    ussa["hero_image"] = None
     mirror = article_from_event_meta(ISSUE, MIRROR, layout="classic")
     lead = weekend_lead_article(ISSUE, [USSA, MIRROR], [ussa, mirror])
     lead["editorial_headline"] = "USSA Sailing Championships, Mirror Nationals"
-    lead["hero_image"] = USSA["hero_image"]
+    lead["hero_image"] = None
     data = {
         "schema_version": "1.0",
         "issue_id": ISSUE,
@@ -324,7 +285,7 @@ def write_issue(www: Path) -> dict:
             "headline": ussa["headline"],
             "deck": ussa["deck"],
             "kicker": ussa["kicker"],
-            "image": f"https://sailingsa.co.za/sailing-roundup/issues/{ISSUE}/{USSA['hero_image']['url']}",
+            "image": "",
             "url": f"issues/{ISSUE}/#{ussa['id']}",
         },
         {

@@ -276,3 +276,21 @@ def test_promote_current_roundup_prefers_coming_monday(tmp_path: Path):
     assert feed[0]["url"].endswith("/issues/2026-12-14/")
     assert feed[1]["url"].endswith("/issues/2026-12-07/")
     assert "The leader" not in (latest.get("headline") or "")
+
+
+def test_no_hero_when_event_has_no_photo(tmp_path: Path):
+    www = tmp_path / "roundup"
+    folder = www / "issues" / "2026-12-14"
+    folder.mkdir(parents=True)
+    (folder / "index.html").write_text("<html><article class='edition-lead'></article></html>")
+    (folder / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"feature","headline":"Weekly Roundup",'
+        '"editorial_headline":"USSA Sailing Championships, Mirror Nationals",'
+        '"blocks":[{"type":"paragraph","text":"USSA is live. No photos yet."}]},'
+        '{"type":"regatta_report","id":"ussa","headline":"USSA is live at HMYC",'
+        '"week_fact":{"title":"USSA Sailing Championships"}}]}'
+    )
+    latest = promote_current_roundup(www, today=date(2026, 12, 11))
+    assert latest["hero"] in ("", None)
+    feed = json.loads((www / "feed.json").read_text())
+    assert feed[0].get("image") in ("", None)

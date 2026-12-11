@@ -192,6 +192,22 @@ def article_from_regatta(issue: str, slug: str, rows: list[dict], layout: str = 
     start = parse_day(first.get("start_date")) or dt.date.fromisoformat(slug[:10])
     end = parse_day(first.get("end_date")) or start
     url = facts["url"]
+    if not has_named_winner(facts):
+        return article_from_event_meta(
+            issue,
+            {
+                "regatta_id": slug,
+                "event_name": title,
+                "start_date": facts.get("start"),
+                "end_date": facts.get("end"),
+                "club": club,
+                "club_name": facts.get("club_name"),
+                "host_club_slug": facts.get("host_club_slug"),
+                "entries": facts.get("entries") or 0,
+                "races": facts.get("races") or 0,
+            },
+            layout=layout,
+        )
     from social_collect import collect as collect_social
 
     terms = event_terms(title, club, klass, slug)
@@ -222,27 +238,6 @@ def article_from_regatta(issue: str, slug: str, rows: list[dict], layout: str = 
     dest = ROOT / "issues" / issue / "sources"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / f"{slug}-social.json").write_text(json.dumps(pack, indent=2, ensure_ascii=False))
-    if article and not has_named_winner(article.get("week_fact") or facts):
-        meta = article_from_event_meta(
-            issue,
-            {
-                "regatta_id": slug,
-                "event_name": title,
-                "start_date": facts.get("start"),
-                "end_date": facts.get("end"),
-                "club": facts.get("club"),
-                "club_name": facts.get("club_name"),
-                "host_club_slug": facts.get("host_club_slug"),
-                "entries": facts.get("entries") or 0,
-                "races": facts.get("races") or 0,
-                "hero_image": article.get("hero_image"),
-            },
-            layout=layout,
-        )
-        images = [b for b in (article.get("blocks") or []) if b.get("type") == "image"]
-        meta["blocks"] = list(meta.get("blocks") or []) + images
-        meta["hero_image"] = article.get("hero_image") or meta.get("hero_image")
-        return meta
     if article and str(article.get("review_status") or "").lower() == "rewritten":
         article["review_status"] = "live"
     return article
