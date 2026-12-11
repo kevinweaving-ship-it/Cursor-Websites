@@ -48152,6 +48152,10 @@ def _event_logo_src_compatible_with_event(src: str, hay_flex: str) -> bool:
         return False
     fname = str(src).rsplit("/", 1)[-1].lower().replace("_", " ").replace("-", " ")
     hay = f" {(hay_flex or '').lower().replace('-', ' ')} "
+    # NKS Grand Prix artwork is not the SSSA Grand Prix Meet-up series.
+    if "nks grand prix" in fname or "nks-grand-prix" in str(src).lower():
+        if "nks" not in hay:
+            return False
     tokens = (
         "ilca", "laser", "mirror", "optimist", "dabchick", "505", "420",
         "29er", "j22", "hobie", "sonnet", "windsurfer", "soling", "finn",
@@ -72679,8 +72683,8 @@ _CLUB_EVENT_LOGO_RULES = (
     ("congella", "/artwork/Event Logo/Congella-Cup.png", "Congella Cup"),
     ("commodore", "/artwork/Event Logo/MSC.png", "MSC Commodore's Cup"),
     ("commodores cup", "/artwork/Event Logo/MSC.png", "MSC Commodore's Cup"),
+    ("sssa grand prix", "/artwork/Club Logo/SSSA.png", "SSSA Grand Prix"),
     ("nks grand prix", "/artwork/Event Logo/NKS-Grand-Prix.png", "NKS Grand Prix"),
-    ("grand prix", "/artwork/Event Logo/NKS-Grand-Prix.png", "NKS Grand Prix"),
     ("mod winter", "/artwork/Event Logo/MOD-Winter-Series.png", "MOD Winter Series"),
     ("winter series", "/artwork/Event Logo/MOD-Winter-Series.png", "Winter Series"),
     ("frank-lenz", "/artwork/Event Logo/Sailing-Legend-Frank-Lenz-Race.png", "Frank Lenz Race"),

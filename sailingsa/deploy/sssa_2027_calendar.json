@@ -5,7 +5,7 @@
   "host_club_code": "SSSA",
   "host_club_name": "Shorthanded Sailing South Africa",
   "venue": "Table Bay",
-  "contact": "sssa.matthys@gmail.com",
+  "contact": "matthys@sssa.africa",
   "events": [
     {
       "date": "2027-01-16",
@@ -83,6 +83,14 @@
       "kind": "dassen-island",
       "event_name": "Dassen Island Race",
       "regatta_id": "2027-11-20-sssa-dassen-island-race"
+    },
+    {
+      "date": "2027-12-04",
+      "backup": null,
+      "kind": "year-end",
+      "event_name": "SSSA Year-end Function",
+      "regatta_id": "2027-12-04-sssa-year-end",
+      "notes": "Year-end function incorporating Dassen Island prizegiving and various short-notice racing including night racing during the month."
     }
   ]
 }

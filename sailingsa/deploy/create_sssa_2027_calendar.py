@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Load the official SSSA 2027 calendar into events + Gold Event URL stubs.
 
-Idempotent. Does not invent short-notice races or the December year-end function.
-Backup dates are stored on the description only — primary date is the event date.
+Idempotent. Dated poster races plus the 4 Dec year-end function.
+Does not invent unnamed short-notice races. Backup dates are on the
+description only — primary date is the event date.
 Upcoming landing still uses the next-4 unstarted rule (show when close).
 """
 from __future__ import annotations
@@ -39,6 +40,8 @@ def _description(row: dict) -> str:
     if row.get("backup"):
         b = date.fromisoformat(row["backup"]).strftime("%-d %B %Y")
         bits.append("Backup date: %s." % b)
+    if row.get("notes"):
+        bits.append(str(row["notes"]).strip())
     return " ".join(bits)
 
 
