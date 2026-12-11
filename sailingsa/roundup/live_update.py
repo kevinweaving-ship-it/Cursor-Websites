@@ -449,34 +449,12 @@ def current_issue_id(today: dt.date | None = None, www: Path | None = None) -> s
     return None
 
 
-def edition_ready_for_landing(data: dict, issue_dir: Path) -> bool:
-    """Homepage keeps last week's card until this week has that event's photo or results."""
-    html = ""
-    html_path = issue_dir / "index.html"
-    if html_path.exists():
-        html = html_path.read_text(encoding="utf-8", errors="replace")
-    if html.count("<figure") < 1 and "data-role='hero'" not in html and 'data-role="hero"' not in html:
-        html_has_hero = False
-    else:
-        html_has_hero = True
+def edition_ready_for_landing(data: dict, issue_dir: Path | None = None) -> bool:
+    """Landing only. Needs a real published result — not a live stub, not CSS."""
     for article in data.get("articles") or []:
         if has_named_winner(article.get("week_fact") or {}):
             return True
-        urls = []
-        hero = ((article.get("hero_image") or {}) or {}).get("url") or ""
-        if hero:
-            urls.append(hero)
-        for block in article.get("blocks") or []:
-            if block.get("type") == "image" and block.get("url"):
-                urls.append(block["url"])
-        for url in urls:
-            name = str(url).split("/")[-1]
-            if name and (issue_dir / "media" / name).is_file():
-                return True
-            rel = issue_dir / str(url)
-            if rel.is_file():
-                return True
-    return html_has_hero
+    return False
 
 
 def landing_issue_id(today: dt.date | None = None, www: Path | None = None) -> str | None:
