@@ -16,7 +16,7 @@ Never discard published roundup content to add a hero, photo, or new result.
 - Add new images and any genuinely new facts. Do not summarise, brief-rewrite, or replace a fat edition with a short one.
 - On failure, keep `.last-good`. If a rebuild would drop copy or links, stop and restore last-good.
 - Create the reporting-Monday URL as soon as an event is live or has results — do not wait until Monday morning.
-- Point `latest.json` and `feed.json[0]` at that in-progress URL the same day. Expand the same edition as more results land.
+- Create/update that in-progress URL the same day. Do **not** put it on the homepage (`latest.json` / `feed.json[0]`) until it has that event’s own photo or published results. Landing keeps last week’s roundup until then.
 - Never invent winners (`The leader wins`) before a results card exists.
 - Hero photo is **that event's photo only**. If the event has no results and no photos, the edition has no hero. Never scrape a club Facebook post from a different event (Dart 18, last year's prizegiving, another class) and never reuse another weekend's photo (VLC prizegiving stays on 7 Dec).
 - Merge new results and media into that URL until 18:30 JHB on the last day, then while provisional, until Final / close (14-day cap).

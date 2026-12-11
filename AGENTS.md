@@ -121,13 +121,13 @@ links. If a rebuild would thin the edition, stop and keep last-good.
 
 The issue URL is created as soon as an event for that reporting week is live or
 has results (reporting Monday in Africa/Johannesburg). Do not wait until Monday
-morning. Point `latest.json` and `feed.json[0]` at that in-progress URL the same
-day, then keep merging new results, leaderboards and media until 18:30
-Johannesburg on the last racing day, then while the sheet is still provisional,
-until Final / full results / event close (14-day cap). Never invent winners
-before a card exists. Desk-locked copy is merge-only. Write the public issue in
-place (`/var/www/sailingsa/sailing-roundup`); do not rsync-replace a locked
-edition.
+morning. Do not put that URL on the homepage until it has that event’s own photo
+or published results — landing keeps last week’s roundup. Then keep merging new
+results, leaderboards and media until 18:30 Johannesburg on the last racing day,
+then while the sheet is still provisional, until Final / full results / event
+close (14-day cap). Never invent winners before a card exists. Desk-locked copy
+is merge-only. Write the public issue in place
+(`/var/www/sailingsa/sailing-roundup`); do not rsync-replace a locked edition.
 
 ## SSH / deploy / live — MUST use readme
 

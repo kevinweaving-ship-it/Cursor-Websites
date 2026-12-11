@@ -449,6 +449,53 @@ def current_issue_id(today: dt.date | None = None, www: Path | None = None) -> s
     return None
 
 
+def edition_ready_for_landing(data: dict, issue_dir: Path) -> bool:
+    """Homepage keeps last week's card until this week has that event's photo or results."""
+    html = ""
+    html_path = issue_dir / "index.html"
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8", errors="replace")
+    if html.count("<figure") < 1 and "data-role='hero'" not in html and 'data-role="hero"' not in html:
+        html_has_hero = False
+    else:
+        html_has_hero = True
+    for article in data.get("articles") or []:
+        if has_named_winner(article.get("week_fact") or {}):
+            return True
+        urls = []
+        hero = ((article.get("hero_image") or {}) or {}).get("url") or ""
+        if hero:
+            urls.append(hero)
+        for block in article.get("blocks") or []:
+            if block.get("type") == "image" and block.get("url"):
+                urls.append(block["url"])
+        for url in urls:
+            name = str(url).split("/")[-1]
+            if name and (issue_dir / "media" / name).is_file():
+                return True
+            rel = issue_dir / str(url)
+            if rel.is_file():
+                return True
+    return html_has_hero
+
+
+def landing_issue_id(today: dt.date | None = None, www: Path | None = None) -> str | None:
+    """Landing shows the newest edition that actually has results or that event's photo."""
+    www = www or default_www_root()
+    for monday in reversed(issue_mondays_now(today)):
+        folder = www / "issues" / monday.isoformat()
+        path = folder / "issue.json"
+        if not path.exists() or not (folder / "index.html").exists():
+            continue
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if edition_ready_for_landing(data, folder):
+            return monday.isoformat()
+    return None
+
+
 def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
     articles = data.get("articles") or []
     lead = next((a for a in articles if a.get("type") == "feature"), articles[0] if articles else {})
@@ -533,9 +580,14 @@ def latest_payload(issue: str, data: dict, www: Path) -> dict:
 
 
 def promote_current_roundup(www: Path | None = None, today: dt.date | None = None) -> dict | None:
-    """Point latest.json and feed.json[0] at the in-progress week. Keep the archive."""
+    """Point latest.json and feed.json[0] at a landing-ready edition.
+
+    An in-progress Monday URL can exist with no photos and no results.
+    Do not put that empty card on the homepage. Keep last week's roundup
+    there until this week has that event's own photo or published results.
+    """
     www = Path(www or default_www_root())
-    issue = current_issue_id(today=today, www=www)
+    issue = landing_issue_id(today=today, www=www)
     if not issue:
         return None
     data = json.loads((www / "issues" / issue / "issue.json").read_text())
@@ -550,7 +602,13 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
         feed = []
     item = _feed_item_from_issue(issue, data, www)
     url = item["url"]
-    feed = [row for row in feed if (row or {}).get("url") != url]
+    drop = {url}
+    mondays = issue_mondays_now(today)
+    if len(mondays) > 1:
+        coming = mondays[-1].isoformat()
+        if coming != issue:
+            drop.add(f"{PUBLIC_BASE}/issues/{coming}/")
+    feed = [row for row in feed if (row or {}).get("url") not in drop]
     feed.insert(0, item)
     feed_path.write_text(json.dumps(feed, indent=2, ensure_ascii=False))
     return latest

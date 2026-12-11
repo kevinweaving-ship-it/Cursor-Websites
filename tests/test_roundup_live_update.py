@@ -254,28 +254,40 @@ def test_no_fake_leader_headline_before_results():
     assert "starts" in live_or_upcoming_headline(upcoming, date(2026, 12, 11)).lower()
 
 
-def test_promote_current_roundup_prefers_coming_monday(tmp_path: Path):
+def test_landing_keeps_last_week_until_this_week_has_photo_or_results(tmp_path: Path):
     www = tmp_path / "roundup"
-    for issue, headline in (("2026-12-07", "HYC"), ("2026-12-14", "USSA Sailing Championships")):
-        folder = www / "issues" / issue
-        folder.mkdir(parents=True)
-        (folder / "index.html").write_text("<html></html>")
-        (folder / "issue.json").write_text(
-            '{"title":"Weekly Roundup","articles":[{"type":"feature","headline":"Weekly Roundup",'
-            f'"editorial_headline":"{headline}","blocks":[{{"type":"paragraph","text":"{headline} is live."}}]}},'
-            '{"type":"regatta_report","id":"ev","headline":"' + headline + ' is live at HMYC",'
-            '"week_fact":{"title":"' + headline + '"},"hero_image":{"url":"media/hero.jpg"}}]}'
-        )
+    last = www / "issues" / "2026-12-07"
+    last.mkdir(parents=True)
+    (last / "media").mkdir()
+    (last / "media" / "hyc-hero.jpg").write_bytes(b"photo")
+    (last / "index.html").write_text("<html><figure><img src='media/hyc-hero.jpg'></figure></html>")
+    (last / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"feature","headline":"Weekly Roundup",'
+        '"editorial_headline":"HYC Club Racing, MAC TSL, 2026 VLC Regatta",'
+        '"blocks":[{"type":"paragraph","text":"Hermanus put 35 boats around seven fleets."}]},'
+        '{"type":"regatta_report","id":"hyc","headline":"HYC Club Racing",'
+        '"week_fact":{"title":"HYC Club Racing","winner":"Sean Kavanagh","entries":35,"races":6},'
+        '"hero_image":{"url":"media/hyc-hero.jpg"}}]}'
+    )
+    coming = www / "issues" / "2026-12-14"
+    coming.mkdir(parents=True)
+    (coming / "index.html").write_text("<html><article class='edition-lead'></article></html>")
+    (coming / "issue.json").write_text(
+        '{"title":"Weekly Roundup","articles":[{"type":"feature","headline":"Weekly Roundup",'
+        '"editorial_headline":"USSA Sailing Championships, Mirror Nationals",'
+        '"blocks":[{"type":"paragraph","text":"USSA is live. No photos yet."}]},'
+        '{"type":"regatta_report","id":"ussa","headline":"USSA is live at HMYC",'
+        '"week_fact":{"title":"USSA Sailing Championships"}}]}'
+    )
     (www / "feed.json").write_text(
-        '[{"title":"Weekly Roundup — 2026-12-07","url":"https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/"}]'
+        '[{"title":"Weekly Roundup — 2026-12-07","url":"https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/","image":"https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/media/hyc-hero.jpg"}]'
     )
     latest = promote_current_roundup(www, today=date(2026, 12, 11))
-    assert latest["issue_id"] == "2026-12-14"
+    assert latest["issue_id"] == "2026-12-07"
     assert current_issue_id(date(2026, 12, 11), www) == "2026-12-14"
     feed = json.loads((www / "feed.json").read_text())
-    assert feed[0]["url"].endswith("/issues/2026-12-14/")
-    assert feed[1]["url"].endswith("/issues/2026-12-07/")
-    assert "The leader" not in (latest.get("headline") or "")
+    assert feed[0]["url"].endswith("/issues/2026-12-07/")
+    assert not any((row.get("url") or "").endswith("/issues/2026-12-14/") for row in feed)
 
 
 def test_no_hero_when_event_has_no_photo(tmp_path: Path):
@@ -291,6 +303,5 @@ def test_no_hero_when_event_has_no_photo(tmp_path: Path):
         '"week_fact":{"title":"USSA Sailing Championships"}}]}'
     )
     latest = promote_current_roundup(www, today=date(2026, 12, 11))
-    assert latest["hero"] in ("", None)
-    feed = json.loads((www / "feed.json").read_text())
-    assert feed[0].get("image") in ("", None)
+    assert latest is None
+    assert not (www / "feed.json").exists()
