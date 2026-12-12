@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Roundup — SailingSA</title>
+    <meta name="description" content="Every Weekly Roundup edition of South African weekend sailing — same cards as the landing page, with real edition photographs.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sailingsa.co.za/sailing-roundup">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SailingSA">
+    <meta property="og:title" content="Weekly Roundup — SailingSA">
+    <meta property="og:url" content="https://sailingsa.co.za/sailing-roundup">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/gold-header.css">
+    <link rel="stylesheet" href="/css/roundup-archive.css?v=ra1">
+</head>
+<body>
+    <!-- SSA_ARCHIVE_SHELL: site-header + feed.json. Do not replace with the Georgia generator. -->
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo js-go-home" id="headerLogoLink" title="Home – clear search and return to sailingsa.co.za">
+                <img src="/assets/logos/sailingsa-logo.png" alt="SailingSA Logo">
+            </a>
+            <div class="header-user-center" id="headerUserCenter"></div>
+            <div class="header-auth" id="headerAuth">
+                <div id="loggedInStatus" style="display: none;"></div>
+                <div id="loginBox" style="display: none;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container roundup-archive">
+            <div class="roundup-archive-head">
+                <h1>Weekly Roundup</h1>
+                <p class="roundup-archive-status" id="roundup-archive-status"></p>
+            </div>
+            <input id="roundup-archive-search" class="roundup-archive-search" type="search" placeholder="Search editions" aria-label="Search editions" autocomplete="off">
+            <div id="roundup-archive-list" class="roundup-archive-list"></div>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/session.js"></script>
+    <script src="/js/roundup-archive.js?v=ra1"></script>
+</body>
+</html>
