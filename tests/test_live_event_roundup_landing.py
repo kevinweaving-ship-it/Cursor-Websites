@@ -39,6 +39,7 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     html = (ROOT / "sailing-roundup/issues/2026-12-14/index.html").read_text()
     assert '"title": "Live Event"' in issue
     assert "Special" in html
+    assert "13 December 2026" in html
     assert "13–21 December 2026" in html or "13-21 December 2026" in html
     assert "2026-12-13-ldyc-mirror-nationals" in html
     assert "2026-12-16-ldyc-sa-sailing-youth-national-championship" in html

@@ -4,16 +4,19 @@
   "title": "Live Event",
   "edition_label": "Special",
   "edition_date": "2026-12-14",
+  "updated_at": "2026-12-13",
   "span_start": "2026-12-13",
   "span_end": "2026-12-21",
   "status": "live",
+  "series": "Live Event",
+  "category": "live_event",
   "articles": [
     {
       "id": "sailing-2026-12-14",
       "type": "feature",
       "headline": "Live Event",
       "editorial_headline": "Mirror Nationals, SA Sailing Youth Nationals",
-      "deck": "13–21 December 2026",
+      "deck": "13 December 2026",
       "byline": "SailingSA",
       "kicker": "SPECIAL",
       "published_at": "2026-12-14",
@@ -62,7 +65,21 @@
       "end_date": "2026-12-15",
       "entries": 26,
       "races": 3,
-      "result_status": "Provisional",
+      "result_status": "Provisional - Day 1 of 3",
+      "week_fact": {
+        "slug": "2026-12-13-ldyc-mirror-nationals",
+        "title": "Ziptrak Mirror Nationals",
+        "club": "LDYC",
+        "club_name": "Lake Deneys Yacht Club",
+        "host_club_slug": "ldyc",
+        "start": "2026-12-13",
+        "end": "2026-12-15",
+        "entries": 26,
+        "races": 3,
+        "status": "Provisional - Day 1 of 3",
+        "winner": "Grant Ekermans",
+        "url": "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals"
+      },
       "sources": [
         "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals",
         "https://www.windsail.co.za/resultsseries.php?sid=572"
