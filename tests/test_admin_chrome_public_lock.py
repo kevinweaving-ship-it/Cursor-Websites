@@ -39,25 +39,33 @@ def test_js_defaults_public_and_strips_without_admin_session():
 
 
 def test_event_and_host_header_logos_share_gold_mp_box():
-    assert "minmax(0,min(22vw,72px)) minmax(0,1fr) minmax(0,min(22vw,72px))" in API
-    assert (
-        ".header:not(.header--lipton) .regatta-header-left-logo-img,"
-        ".header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(14vw,52px)!important;max-width:min(20vw,80px)!important}"
-        in API
-    )
-    assert "@media (orientation:landscape){" in API
-    assert "max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important" in API
-    assert ".header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(34vw,180px)" not in API
-    assert ".regatta-header-club-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}" not in API
-    assert "max-width:min(44vw,220px)" not in API
     assert "ssa-header-logo-gold" in API
-    assert "@media screen{" in API
+    assert ".regatta-page .header:not(.header--lipton)" in API
+    assert ".regatta-page .class-header--with-logos" in API
+    assert "img.regatta-header-club-logo-img" in API
+    assert "img.class-header-logo-img" in API
+    assert "grid-template-columns:72px minmax(0,1fr) 72px!important" in API
     assert "max-height:52px!important;max-width:72px!important" in API
+    assert "height:52px!important;max-height:52px!important;overflow:hidden!important" in API
+    assert ".header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(34vw,180px)" not in API
+    assert "min(34vw, 180px)" not in API
+    assert "min(62vw, 440px)" not in API
+    css = (ROOT / "css/main.css").read_text()
+    fe = (ROOT / "sailingsa/frontend/css/main.css").read_text()
+    for sheet in (css, fe):
+        assert "min(34vw, 180px)" not in sheet
+        assert "min(62vw, 440px)" not in sheet
+        assert "grid-template-columns: 72px minmax(0, 1fr) 72px !important" in sheet
+        assert "img.regatta-header-club-logo-img" in sheet
+        assert ".class-header--with-logos .class-header-club-logo-col img" in sheet
     readme = (ROOT / "docs/EVENT_HEADER_LOGO_SIZE.md").read_text()
-    assert "same box" in readme.lower() or "same size" in readme.lower()
-    assert "34vw" in readme
+    assert "72" in readme and "52" in readme
+    assert "844" in readme
+    assert "getBoundingClientRect" in readme
+    assert "/class-" in readme
     agents = (ROOT / "AGENTS.md").read_text()
     assert "EVENT_HEADER_LOGO_SIZE.md" in agents
+    assert "72×52" in agents or "72x52" in agents or "72px" in agents
 
 
 def test_lock_readme_exists():

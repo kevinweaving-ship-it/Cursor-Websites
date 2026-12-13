@@ -24,7 +24,7 @@ See **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Public | Super Admin (edit) | News t
 
 ## Header logos (event vs host)
 
-Gold is **MP**: event logo left and host logo right are the **same box** (`max-height: min(14vw, 52px)`, `max-width: min(20vw, 80px)`, 72px grid columns). **ML and desktop must match that scale.** Do not let the host flag jump to `min(34vw, 180px)` because the phone is landscape (width > 768). Full lock: **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
+Gold is **MP**: event logo left and host logo right are the **same 72×52 box**. Same on ML, desktop, parent `/regatta/{id}` **and** child `/regatta/{id}/class-*` fleet headers. Do not let `min-width: 769px` blow only the host to 180×440 — that query is iPhone landscape. Measure both logos in the browser at 844×390 before calling it fixed. Full lock: **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
 
 ## Media
 
