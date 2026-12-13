@@ -83743,6 +83743,16 @@ def _lean_db_rollback(conn) -> None:
 
 
 
+def _roundup_card_display_date(folder_date: str, issues_root: Path, today_iso: str) -> str:
+    try:
+        from utils.roundup_traffic_date import card_display_date
+        return card_display_date(folder_date, issues_root, today_iso)
+    except Exception:
+        if len(folder_date) == 10 and today_iso and folder_date > today_iso:
+            return today_iso
+        return folder_date
+
+
 def _roundup_reads_for(range_key: str) -> dict:
     """Count edition navigations within the selected window."""
     import json
@@ -83774,13 +83784,16 @@ def _roundup_reads_for(range_key: str) -> dict:
         )
     edition_no = {date: index + 1 for index, date in enumerate(dates)}
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    today_iso = datetime.now(ZoneInfo("Africa/Johannesburg")).date().isoformat()
     rows = []
     for date in dates[-8:]:
         raw = int(edition_raw.get(date) or 0)
-        _year, month, day = date.split("-")
+        shown = _roundup_card_display_date(date, issues, today_iso)
+        _year, month, day = shown.split("-")
         rows.append(
             {
-                "date": date,
+                "date": shown,
+                "issue_id": date,
                 "label": "%d %s %s" % (int(day), months[int(month) - 1], _year),
                 "edition": edition_no.get(date),
                 "reads": raw,
