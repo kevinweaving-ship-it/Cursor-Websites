@@ -25,8 +25,10 @@ def test_landing_roundup_cards_keep_omit_hidden_and_show_live_event_special():
     assert "function editionBadge" in src
     assert 'item.series || item.category_label' in src
     assert '"Special"' in src
+    assert "aspect-ratio:16/9!important" in src
+    assert "object-fit:cover!important" in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "landing-roundup-cards.js?v=liveevent20261213" in html
+    assert "landing-roundup-cards.js?v=hero16x920261213" in html
     assert "index-script-b6cfa28521.js?v=hidelive20261213" in html
     assert 'data-landing-omit="1"' in html
     assert "2026-12-13-ldyc-mirror-nationals" in html
