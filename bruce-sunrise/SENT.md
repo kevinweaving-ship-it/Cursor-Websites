@@ -70,6 +70,7 @@ Times: **21 Nov 2026 ~02:21–02:22 Africa/Johannesburg** (SAST on the box).
 | **12 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **12 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **13 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
+| **13 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 
 Timer continues every 12h (~22 days since send; MX still empty).
 
