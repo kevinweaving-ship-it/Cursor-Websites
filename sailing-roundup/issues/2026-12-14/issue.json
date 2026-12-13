@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-12-14",
+  "title": "Live Event",
+  "edition_label": "Special",
+  "edition_date": "2026-12-14",
+  "span_start": "2026-12-13",
+  "span_end": "2026-12-21",
+  "status": "live",
+  "articles": [
+    {
+      "id": "sailing-2026-12-14",
+      "type": "feature",
+      "headline": "Live Event",
+      "editorial_headline": "Mirror Nationals, SA Sailing Youth Nationals",
+      "deck": "13–21 December 2026",
+      "byline": "SailingSA",
+      "kicker": "SPECIAL",
+      "published_at": "2026-12-14",
+      "event_id": "sailing-2026-12-14",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2026-12-13-ldyc-mirror-nationals-hero.jpg",
+        "caption": "Ziptrak Mirror Nationals at Lake Deneys Yacht Club, 13 December 2026.",
+        "credit": "SailingSA",
+        "event_id": "2026-12-13-ldyc-mirror-nationals"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This Special Live Event edition covers more than a week: the Ziptrak Mirror Nationals at Lake Deneys Yacht Club from 13–15 December, then the SA Sailing Youth National Championship at the same club from 16–21 December."
+        },
+        {
+          "type": "paragraph",
+          "text": "After three races with no discard, Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points. Mark Hawksworth is second on 7, Luke Liebrecht third on 12. Youth Nationals opens Wednesday 16 December at Lake Deneys."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals",
+        "https://sailingsa.co.za/regatta/2026-12-16-ldyc-sa-sailing-youth-national-championship"
+      ],
+      "review_status": "live"
+    },
+    {
+      "id": "2026-12-13-ldyc-mirror-nationals",
+      "type": "regatta_report",
+      "headline": "Ziptrak Mirror Nationals: Grant Ekermans leads after three races at Lake Deneys",
+      "deck": "2026 Mirror Nationals @ Lake Deneys Yacht Club · 13–15 December · 26 boats · 3 races",
+      "byline": "SailingSA",
+      "kicker": "REGATTA  ·  LDYC",
+      "published_at": "2026-12-14",
+      "event_id": "2026-12-13-ldyc-mirror-nationals",
+      "layout": "photo-led",
+      "hero_image": {
+        "url": "media/2026-12-13-ldyc-mirror-nationals-hero.jpg",
+        "caption": "Ziptrak Mirror Nationals at Lake Deneys Yacht Club, 13 December 2026."
+      },
+      "club": "LDYC",
+      "club_name": "Lake Deneys Yacht Club",
+      "host_club_slug": "ldyc",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-15",
+      "entries": 26,
+      "races": 3,
+      "result_status": "Provisional",
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals",
+        "https://www.windsail.co.za/resultsseries.php?sid=572"
+      ],
+      "review_status": "live",
+      "club_url": "/club/ldyc"
+    },
+    {
+      "id": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+      "type": "regatta_report",
+      "headline": "SA Sailing Youth National Championship follows at the same venue",
+      "deck": "2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · 16–21 December",
+      "byline": "SailingSA",
+      "kicker": "REGATTA  ·  LDYC",
+      "published_at": "2026-12-14",
+      "event_id": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+      "layout": "classic",
+      "club": "LDYC",
+      "club_name": "Lake Deneys Yacht Club",
+      "host_club_slug": "ldyc",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-21",
+      "entries": 0,
+      "result_status": "Upcoming",
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-12-16-ldyc-sa-sailing-youth-national-championship"
+      ],
+      "review_status": "live",
+      "club_url": "/club/ldyc"
+    }
+  ]
+}

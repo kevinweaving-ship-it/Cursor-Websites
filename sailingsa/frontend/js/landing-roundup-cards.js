@@ -80,7 +80,19 @@
         col.appendChild(inner);
       }
       var cards = Array.prototype.slice.call(col.querySelectorAll(".landing-event-card"));
-      cards.forEach(function (card) { card.hidden = false; });
+      cards.forEach(function (card) {
+        var a = card.querySelector("a[href*='/regatta/']");
+        var href = a ? String(a.getAttribute("href") || "").split("?")[0].replace(/\/+$/, "") : "";
+        if (card.getAttribute("data-landing-omit") === "1"
+            || href === "/regatta/2026-12-09-hmyc-ussa-sailing-championships"
+            || href === "/regatta/2026-11-29-glyc-sothebys-trophy-2026-2027") {
+          card.setAttribute("data-landing-omit", "1");
+          card.hidden = true;
+          return;
+        }
+        card.hidden = false;
+      });
+      cards = cards.filter(function (card) { return card.getAttribute("data-landing-omit") !== "1"; });
       var sideBySide = window.matchMedia("(min-width:1024px), (orientation:landscape)").matches;
       if (inner) {
         inner.style.removeProperty("transform");
@@ -322,6 +334,8 @@
       caption: cap,
       pageUrl: fullIssueUrl(pageUrl),
       title: (item && item.headline) || title || (item && item.title) || "Weekly Roundup",
+      series: (item && (item.series || item.category_label)) || "Weekly Roundup",
+      edition_label: (item && item.edition_label) || ((item && (item.series || item.category_label) === "Live Event") ? "Special" : ""),
       date: date || (item && item.published_at) || "",
       paragraphs: paragraphs.length ? paragraphs : ((item && item.excerpt) ? [item.excerpt] : []),
     };
@@ -345,12 +359,20 @@
     return '<span class="roundup-lead-event">' + htmlEscape(lead) + '</span>, <span class="roundup-other-events">' + htmlEscape(rest) + '</span>';
   }
 
+  function editionBadge(hero, opts) {
+    var custom = (hero && hero.edition_label) || (opts && opts.edition_label) || "";
+    if (custom) return String(custom);
+    if (opts && opts.edition) return "Edition " + opts.edition;
+    return "";
+  }
+
   function fillCard(root, hero, opts) {
     var eager = !!(opts && opts.eager);
+    var badge = editionBadge(hero, opts);
     root.setAttribute("data-issue-url", hero.pageUrl);
     root.innerHTML =
-      '<p class="landing-roundup-series">Weekly Roundup' +
-      (opts && opts.edition ? '<span class="landing-roundup-edition">Edition ' + opts.edition + '</span>' : '') +
+      '<p class="landing-roundup-series">' + htmlEscape(hero.series || "Weekly Roundup") +
+      (badge ? '<span class="landing-roundup-edition">' + htmlEscape(badge) + '</span>' : '') +
       '</p>' +
       '<p class="landing-roundup-title"></p>' +
       '<p class="landing-roundup-date"></p>' +

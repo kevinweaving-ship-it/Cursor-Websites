@@ -6565,6 +6565,16 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 if (endIso === todayIso) return (now.getHours() * 60 + now.getMinutes()) >= (18 * 60 + 30);
                 return false;
             }
+            function _saLandingOmitHref(href) {
+                href = String(href || "").split("?")[0].replace(/\/+$/, "");
+                return href === "/regatta/2026-12-09-hmyc-ussa-sailing-championships"
+                    || href === "/regatta/2026-11-29-glyc-sothebys-trophy-2026-2027";
+            }
+            function _saLandingOmitRid(rid) {
+                rid = String(rid || "").replace(/^\/regatta\//, "").replace(/\/+$/, "");
+                return rid === "2026-12-09-hmyc-ussa-sailing-championships"
+                    || rid === "2026-11-29-glyc-sothebys-trophy-2026-2027";
+            }
             function _saRegattaListingIsLive(r) {
                 if (!r) return false;
                 var rid = String(r.regatta_id != null ? r.regatta_id : (r.id || ''));
@@ -6614,7 +6624,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         if (card.classList.contains("landing-event-card")) return;
                         var a = card.querySelector("a.sa-home-regatta-btn") || card.querySelector("a[href^='/regatta/']");
                         var href = a ? String(a.getAttribute("href") || "").split("?")[0] : "";
-                        if (!href || existingHrefs[href]) return;
+                        if (!href || existingHrefs[href] || _saLandingOmitHref(href)) return;
                         liveCards.push(card);
                     });
                     for (var i = liveCards.length - 1; i >= 0; i--) {
@@ -6644,6 +6654,11 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     if (hero.getAttribute("data-sa-live-clone") === "1") return;
                     var link = hero.querySelector("a.sa-home-regatta-btn") || hero.querySelector("a.landing-event-card-hit");
                     var href = link ? String(link.getAttribute("href") || "").split("?")[0] : "";
+                    if (_saLandingOmitHref(href)) {
+                        hero.setAttribute("data-landing-omit", "1");
+                        hero.hidden = true;
+                        return;
+                    }
                     var src = byHref[href];
                     if (!src) return;
                     var clone = src.cloneNode(true);
@@ -7929,6 +7944,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     if (!Array.isArray(rows) || !rows.length) return;
                     var live = rows.filter(function (r) {
                         if (!r) return false;
+                        if (_saLandingOmitRid(r.regatta_id != null ? r.regatta_id : r.id)) return false;
                         if (r.is_live === true || r.is_live === 'true') return true;
                         var st = String(r.live_board_status || '').toUpperCase();
                         return st === 'LIVE' || st === 'RACING' || st === 'POSTPONED';

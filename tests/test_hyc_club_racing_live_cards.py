@@ -103,7 +103,10 @@ def test_landing_prepends_live_list_cards():
     assert "function _saBootLandingLiveCards" in src
     assert "ssa-landing-live-src" in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "index-script-b6cfa28521.js?v=hyclive20261206b" in html
+    assert "index-script-b6cfa28521.js?v=hidelive20261213" in html
+    assert "_saLandingOmitHref" in src
+    assert "2026-12-09-hmyc-ussa-sailing-championships" in src
+    assert "2026-11-29-glyc-sothebys-trophy-2026-2027" in src
 
 
 def test_barry_jones_matched_by_yob():

@@ -1,0 +1,46 @@
+"""Landing omit for USSA/Sothebys and Live Event / Special roundup series."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_extracted_js_omits_ussa_and_sothebys_from_landing_only():
+    src = (ROOT / "js/extracted/index-script-b6cfa28521.js").read_text()
+    assert "function _saLandingOmitHref" in src
+    assert "2026-12-09-hmyc-ussa-sailing-championships" in src
+    assert "2026-11-29-glyc-sothebys-trophy-2026-2027" in src
+    fn = src.split("function _saMirrorLandingCards")[1].split("function renderRegattasTable")[0]
+    assert "_saLandingOmitHref(href)" in fn
+    boot = src.split("function _saBootLandingLiveCards")[1].split("if (document.readyState")[0]
+    assert "_saLandingOmitRid" in boot
+    listing = src.split("function _saRegattaListingIsLive")[1].split("function _sortRegattasNewestFirst")[0]
+    assert "ussa-sailing-championships" not in listing
+    assert "sothebys-trophy" not in listing
+
+
+def test_landing_roundup_cards_keep_omit_hidden_and_show_live_event_special():
+    src = (ROOT / "js/landing-roundup-cards.js").read_text()
+    assert 'data-landing-omit' in src
+    assert "2026-12-09-hmyc-ussa-sailing-championships" in src
+    assert "function editionBadge" in src
+    assert 'item.series || item.category_label' in src
+    assert '"Special"' in src
+    html = (ROOT / "sailingsa/frontend/index.html").read_text()
+    assert "landing-roundup-cards.js?v=liveevent20261213" in html
+    assert "index-script-b6cfa28521.js?v=hidelive20261213" in html
+    assert 'data-landing-omit="1"' in html
+    assert "2026-12-13-ldyc-mirror-nationals" in html
+
+
+def test_special_live_event_issue_spans_mirror_and_youth():
+    issue = (ROOT / "sailing-roundup/issues/2026-12-14/issue.json").read_text()
+    html = (ROOT / "sailing-roundup/issues/2026-12-14/index.html").read_text()
+    assert '"title": "Live Event"' in issue
+    assert "Special" in html
+    assert "13–21 December 2026" in html or "13-21 December 2026" in html
+    assert "2026-12-13-ldyc-mirror-nationals" in html
+    assert "2026-12-16-ldyc-sa-sailing-youth-national-championship" in html
+    assert "ussa" not in html.lower()
+    assert "Grant Ekermans" in html
+    assert "/sailor/grant-ekermans" in html
+    assert "media/2026-12-13-ldyc-mirror-nationals-hero.jpg" in html
