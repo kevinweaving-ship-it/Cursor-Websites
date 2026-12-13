@@ -92,17 +92,28 @@ def fetch_json(url: str, timeout: int = 30):
         return json.loads(resp.read().decode("utf-8", "replace"))
 
 
-def _notify_google_sitemap() -> None:
-    """Rebuild the public sitemap so the new issue URL is on the map Google reads."""
+def _notify_google_publication(*urls: str) -> None:
+    """News24-style: tell Google now. Do not wait for the 6-hour sitemap cron."""
     import subprocess
 
-    script = pathlib.Path("/var/www/sailingsa/deploy/refresh-sitemap-cron.sh")
-    if not script.is_file():
-        return
-    try:
-        subprocess.run(["/bin/bash", str(script)], timeout=180, check=False)
-    except Exception as exc:
-        print(f"[publish] sitemap notify failed: {exc}", file=sys.stderr)
+    script = pathlib.Path("/var/www/sailingsa/deploy/notify_google_publication.py")
+    py = pathlib.Path("/var/www/sailingsa/api/venv/bin/python3")
+    if script.is_file():
+        cmd = [str(py if py.is_file() else sys.executable), str(script)]
+        cmd.extend(u for u in urls if u)
+        if len(cmd) == 2:
+            cmd.append("--auto-live")
+        try:
+            subprocess.run(cmd, timeout=180, check=False)
+            return
+        except Exception as exc:
+            print(f"[publish] google notify failed: {exc}", file=sys.stderr)
+    fallback = pathlib.Path("/var/www/sailingsa/deploy/refresh-sitemap-cron.sh")
+    if fallback.is_file():
+        try:
+            subprocess.run(["/bin/bash", str(fallback), "--sitemap-only"], timeout=180, check=False)
+        except Exception as exc:
+            print(f"[publish] sitemap notify failed: {exc}", file=sys.stderr)
 
 
 def last_monday(today: dt.date | None = None) -> dt.date:
@@ -428,7 +439,7 @@ def _render_and_publish(issue: str, data: dict | None = None) -> None:
             promote_current_roundup(WWW)
         except Exception:
             pass
-        _notify_google_sitemap()
+        _notify_google_publication(f"https://sailingsa.co.za/sailing-roundup/issues/{issue}/")
         return
     from landing import write_public_index
     from roundup import render
@@ -450,7 +461,7 @@ def _render_and_publish(issue: str, data: dict | None = None) -> None:
             promote_current_roundup(WWW)
         except Exception:
             pass
-    _notify_google_sitemap()
+    _notify_google_publication(f"https://sailingsa.co.za/sailing-roundup/issues/{issue}/")
 
 
 def _live_slugs(monday: dt.date) -> tuple[list[dict], list[str]]:

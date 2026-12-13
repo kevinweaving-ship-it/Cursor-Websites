@@ -14,7 +14,8 @@ SAST = ZoneInfo("Africa/Johannesburg")
 
 
 def _load(name: str, path: Path):
-    if "psycopg2" not in sys.modules:
+    fake = sys.modules.get("psycopg2")
+    if fake is None or not hasattr(fake, "extras"):
         fake = types.ModuleType("psycopg2")
         fake.extras = types.ModuleType("psycopg2.extras")
         sys.modules["psycopg2"] = fake

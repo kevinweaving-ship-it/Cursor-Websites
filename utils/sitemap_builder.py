@@ -636,6 +636,46 @@ def _build_news_urlset_xml(base_url: str, items: list[dict], now: datetime | Non
     return "\n".join(lines) + "\n", count
 
 
+def _entries_from_urlset(path: str) -> list[tuple[str, str]]:
+    """Child urlset → [(site path, lastmod)]."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return []
+    out: list[tuple[str, str]] = []
+    for block in re.findall(r"<url>(.*?)</url>", text, flags=re.I | re.S):
+        loc_m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", block, flags=re.I)
+        if not loc_m:
+            continue
+        loc = loc_m.group(1).strip()
+        path_part = urlsplit(loc).path or "/"
+        last_m = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", block, flags=re.I)
+        lastmod = (last_m.group(1).strip()[:10] if last_m else datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+        out.append((path_part, lastmod))
+    return out
+
+
+def publish_news_and_rss(db, out_dir: str, base_url: str | None = None) -> dict:
+    """Refresh News sitemap + RSS only. Used on every publish/update (News24-style)."""
+    base = (base_url or BASE_URL_DEFAULT).rstrip("/")
+    roundup_items = _fetch_roundup_issue_items(out_dir)
+    reg_path = os.path.join(out_dir, "sitemap-regattas.xml")
+    reg_entries = _entries_from_urlset(reg_path)
+    from utils.syndication_feeds import publish_feeds
+    try:
+        publish_feeds(db, out_dir, base, reg_entries, roundup_items, _atomic_write)
+        rss_ok = True
+    except Exception:
+        LOG.exception("sitemap_builder: RSS publish failed")
+        rss_ok = False
+    news_xml, news_count = _build_news_urlset_xml(base_url or base, roundup_items)
+    _atomic_write(os.path.join(out_dir, "sitemap-news.xml"), news_xml)
+    if os.environ.get("SITEMAP_PING_GOOGLE", "1") not in ("0", "false", "no"):
+        _ping_google(f"{base}/sitemap-news.xml")
+        _ping_google(f"{base}/sitemap.xml")
+    return {"ok": True, "news_count": news_count, "rss_ok": rss_ok, "roundups": len(roundup_items)}
+
+
 def _ping_google(sitemap_url: str) -> None:
     try:
         from urllib.request import Request, urlopen
@@ -993,14 +1033,8 @@ def build_sitemap(
     write_chunked("sitemap-boats", boat_entries)
     write_chunked("sitemap-marketplace", _fetch_marketplace_entries(out_dir))
     write_chunked("sitemap-roundups", _fetch_roundup_entries(out_dir, base_url))
-    roundup_items = _fetch_roundup_issue_items(out_dir)
-    from utils.syndication_feeds import publish_feeds
-    try:
-        publish_feeds(db, out_dir, base, reg_entries, roundup_items, _atomic_write)
-    except Exception:
-        LOG.exception("sitemap_builder: RSS publish failed")
-    news_xml, news_count = _build_news_urlset_xml(base_url, roundup_items)
-    _atomic_write(os.path.join(out_dir, "sitemap-news.xml"), news_xml)
+    news_stats = publish_news_and_rss(db, out_dir, base_url)
+    news_count = int(news_stats.get("news_count") or 0)
     written_names.add("sitemap-news.xml")
     if news_count:
         by_file["sitemap-news.xml"] = news_count

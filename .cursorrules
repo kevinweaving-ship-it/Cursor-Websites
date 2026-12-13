@@ -8,6 +8,7 @@
 - **Always reuse existing components.** Use `.container`, `.card`, `.table`, `.table-container`, `.section-title`; use `buildMasterPageLayout(container, opts)` for Regatta/Sailor/Class/Club pages.
 - **Do not invent new CSS frameworks or styles.** Follow **`docs/design_system.md`** and **`sailingsa/frontend/css/main.css`** strictly.
 - **Modify only components or page sections, not global layout.** Do not add extra wrappers, change order of Back/Title/Stats/Data cards, or remove `.table-container` from the master template.
+- **Google must know:** any new or updated public URL is pinged on live via `notify_google_publication.py` (see `.cursor/rules/google-url-notify.mdc`). Do not wait for sitemap cron. SSH is in `sailingsa/deploy/SSH_LIVE.md`.
 - **Allowed classes:** container, card, table, tabs, section. **Forbidden:** raw ol/ul for results, inline CSS, custom page-level fonts or colours.
 - **Admin chrome lock:** Public / Super Admin (edit) / News type never on any URL unless the session is real admin or super_admin. Public view hides it. **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**.
 - **Event vs host logos:** same box on MP, ML, and desktop. Gold is MP `min(14vw, 52px)` / `min(20vw, 80px)`. Never `min(34vw, 180px)` for the host on landscape. **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
