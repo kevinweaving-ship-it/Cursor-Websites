@@ -1,0 +1,47 @@
+{
+  "issue": "2026-12-14",
+  "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
+  "status": "MERGE live 2026-12-13 into 2026-12-14. Keep USSA and Mirror stubs. Do not touch 7 Dec.",
+  "keep_existing": true,
+  "more_events_expected": true,
+  "edition_hero": {
+    "policy": "Named results, most entries first. Hero is that event's own photo only. When a later result this Monday has more entries, order and hero change. Do not scrape USSA/Mirror/other photos.",
+    "set": "media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg",
+    "reason": "Leopard Challenge Leg 4 currently has the only named results (7 entries) and its own prizegiving photos. USSA and Mirror stay below until they publish results; if they then have more entries, they take the top and the hero once they have their own photo."
+  },
+  "drop_article_ids": [
+    "2026-11-29-glyc-sothebys-trophy-2026-2027"
+  ],
+  "feature_additions": {
+    "id": "sailing-2026-12-14",
+    "editorial_headline": "Leopard Challenge Leg 4, USSA Sailing Championships, Mirror Nationals",
+    "append_paragraphs": [
+      "Hayden Miller and Timothy Weaving won Leopard Challenge Leg 4 at Hout Bay in Let's Boogie: seven Hunter 19s, four races, no discards."
+    ],
+    "append_sources": [
+      "https://sailingsa.co.za/regatta/2026-12-12-hbyc-leopard-challenge-leg-4"
+    ],
+    "append_week_card": {
+      "id": "2026-12-12-hbyc-leopard-challenge-leg-4",
+      "name": "Leopard Challenge Leg 4",
+      "class_name": "Hunter 19",
+      "venue": "Hout Bay Yacht Club",
+      "short_venue": "Hout Bay",
+      "club": "HBYC",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "winner": "Hayden Miller and Timothy Weaving",
+      "status": "final",
+      "entries": 7,
+      "races": 4,
+      "winner_nett": "8",
+      "winner_boat": "Let's Boogie",
+      "mixed_class": false,
+      "fleet_winners": [
+        {"fleet": "Hunter 19", "entries": 7, "winner": "Hayden Miller and Timothy Weaving"}
+      ]
+    }
+  },
+  "append_article_id": "2026-12-12-hbyc-leopard-challenge-leg-4",
+  "article_file": "article-2026-12-12-hbyc-leopard-challenge-leg-4.json"
+}
