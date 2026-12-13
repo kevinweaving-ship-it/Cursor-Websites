@@ -239,7 +239,7 @@ def build_html(template: str) -> str:
                 "@context": "https://schema.org",
                 "@type": "NewsArticle",
                 "headline": "Mirror Nationals, SA Sailing Youth Nationals",
-                "datePublished": "2026-12-14",
+                "datePublished": "2026-12-13",
                 "dateModified": "2026-12-13",
                 "author": {"@type": "Organization", "name": "SailingSA"},
                 "image": [HERO_ABS],

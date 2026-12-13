@@ -15,6 +15,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urlsplit, urlunsplit
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import psycopg2.extras  # RealDictCursor for dict-like rows
 
@@ -560,9 +561,43 @@ def _news_article_metadata(root, item):
             continue
         if isinstance(obj, dict) and obj.get("@type") == "NewsArticle":
             item["published"] = obj.get("datePublished")
+            item["date_modified"] = obj.get("dateModified")
             if not item.get("news_title"):
                 item["news_title"] = obj.get("headline")
             return
+
+
+_SAST = ZoneInfo("Africa/Johannesburg")
+
+
+def _parse_news_dt(value: object) -> datetime | None:
+    """Parse News sitemap stamps. Date-only values are midnight Africa/Johannesburg."""
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            dt = datetime.strptime(raw[:10], "%Y-%m-%d")
+        except ValueError:
+            return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=_SAST)
+    return dt
+
+
+def _news_publication_dt(item: dict, now: datetime, cutoff: datetime) -> datetime | None:
+    """Prefer a stamp in the last 48h. Live specials dated next Monday still qualify via lastmod."""
+    stamps = [
+        _parse_news_dt(item.get("published")),
+        _parse_news_dt(item.get("date_modified")),
+        _parse_news_dt(item.get("lastmod")),
+    ]
+    in_window = [dt for dt in stamps if dt is not None and cutoff <= dt <= now]
+    if in_window:
+        return max(in_window)
+    return None
 
 
 def _build_news_urlset_xml(base_url: str, items: list[dict], now: datetime | None = None) -> tuple[str, int]:
@@ -577,11 +612,8 @@ def _build_news_urlset_xml(base_url: str, items: list[dict], now: datetime | Non
     ]
     count = 0
     for item in items:
-        try:
-            pub_dt = datetime.fromisoformat(item["published"].replace("Z", "+00:00"))
-        except Exception:
-            continue
-        if pub_dt.tzinfo is None or not cutoff <= pub_dt <= now:
+        pub_dt = _news_publication_dt(item, now, cutoff)
+        if pub_dt is None:
             continue
         loc = f"{base}{item['path']}"
         pub = pub_dt.isoformat()
