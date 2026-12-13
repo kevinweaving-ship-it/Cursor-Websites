@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 
@@ -5,6 +6,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PARSE = ROOT / "sailingsa/deploy/parse_2026-12-13-ldyc-mirror-nationals.json"
 LOADER = ROOT / "sailingsa/deploy/create_2026_12_13_ldyc_mirror_nationals.py"
 RID = "2026-12-13-ldyc-mirror-nationals"
+
+
+def _loader():
+    spec = importlib.util.spec_from_file_location("mirror_nats_loader", LOADER)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def test_parse_is_provisional_not_final():
@@ -53,3 +61,79 @@ def test_loader_keeps_provisional_and_existing_parent():
     assert "windsail_sid_572" in src
     assert "Does not rewrite origin" in src
     assert "CREATE TABLE" not in src
+    assert "rematch_rows" in src
+    assert "Never fills a blank skipper from sail number" in src
+    assert "fleet.get(\"sailed\")" in src or "fleet.get('sailed')" in src
+
+
+def test_parse_known_sas_rematch_ids():
+    data = json.loads(PARSE.read_text())
+    by_sail = {r["sail"]: r for r in data["rows"]}
+    assert by_sail["70822"]["crew_id"] == 29358
+    assert by_sail["70843"]["crew_id"] == 29943
+    assert by_sail["54843"]["crew_id"] == 29859
+    assert by_sail["7084"]["helm_id"] == 28173
+    assert by_sail["69488"]["helm_id"] == 12512
+    assert by_sail["69488"]["crew_id"] == 28508
+    assert by_sail["69640"]["crew_id"] is None
+    assert by_sail["54901"]["helm_id"] is None
+    assert not by_sail["70412"]["helm"]
+    assert not by_sail["70412"]["helm_id"]
+
+
+def test_rematch_known_and_amended_names():
+    mod = _loader()
+    sas = [
+        {"sa_sailing_id": 29358, "full_name": "Smith, Cody", "first_name": "Cody", "last_name": "Smith"},
+        {"sa_sailing_id": 29943, "full_name": "Abrahams, Ameera", "first_name": "Ameera", "last_name": "Abrahams"},
+        {"sa_sailing_id": 29859, "full_name": "Jones, Zaydee", "first_name": "Zaydee", "last_name": "Jones"},
+        {"sa_sailing_id": 12512, "full_name": "Athenkosi Mahluma", "first_name": "Athenkosi", "last_name": "Mahluma"},
+        {"sa_sailing_id": 28173, "full_name": "Luke Groenrwaldt", "first_name": "Luke", "last_name": "Groenrwaldt"},
+        {"sa_sailing_id": 28508, "full_name": "Cassidy Comberg", "first_name": "Cassidy", "last_name": "Comberg"},
+        {"sa_sailing_id": 28121, "full_name": "Jaden Arendse", "first_name": "Jaden", "last_name": "Arendse"},
+        {"sa_sailing_id": 28864, "full_name": "Fuzz Goble", "first_name": "Fuzz", "last_name": "Goble"},
+        {"sa_sailing_id": 29946, "full_name": "geldenhuys, zoe", "first_name": "zoe", "last_name": "geldenhuys"},
+        {"sa_sailing_id": 29198, "full_name": "Barry Hundley", "first_name": "Barry", "last_name": "Hundley"},
+        {"sa_sailing_id": 16875, "full_name": "Eleanor Hundley", "first_name": "Eleanor", "last_name": "Hundley"},
+        {"sa_sailing_id": 23604, "full_name": "Luke Liebrecht", "first_name": "Luke", "last_name": "Liebrecht"},
+        {"sa_sailing_id": 19639, "full_name": "Cassidy Adams", "first_name": "Cassidy", "last_name": "Adams"},
+        {"sa_sailing_id": 10166, "full_name": "Fatier Yon", "first_name": "Fatier", "last_name": "Yon"},
+    ]
+    mirror = [
+        {"sas": 28508, "name": "Cassidy Comberg", "club": "IZI"},
+        {"sas": 19639, "name": "Cassidy Adams", "club": "SBYC"},
+        {"sas": 12512, "name": "Athenkosi Mahluma", "club": "IZI"},
+        {"sas": 28173, "name": "Luke Groenrwaldt", "club": "IZI"},
+        {"sas": 23604, "name": "Luke Liebrecht", "club": "TSC"},
+        {"sas": 10166, "name": "Fatier Yon", "club": "IZI"},
+    ]
+    matcher = mod.SasMatcher(sas, mirror)
+
+    rows = [
+        {"helm_name": "Luke Groenewaldt", "helm_id": None, "crew_name": "Jayden Arendse", "crew_id": None, "club": "IZI"},
+        {"helm_name": "Athenkosi Mahlumba", "helm_id": None, "crew_name": "Cassidy Cornberg", "crew_id": None, "club": "IZI"},
+        {"helm_name": "Kimberly Dube", "helm_id": 29361, "crew_name": "Cody Smith", "crew_id": None, "club": "IZI"},
+        {"helm_name": "Bradwin Fritz", "helm_id": 28120, "crew_name": "Ameerah Abrahams", "crew_id": None, "club": "IZI"},
+        {"helm_name": "Zubair Davids", "helm_id": 10167, "crew_name": "Zydee Jones", "crew_id": None, "club": "IZI"},
+        {"helm_name": "Duncan Hawksworth", "helm_id": 1186, "crew_name": "Zoë Goble", "crew_id": None, "club": "HMYC"},
+        {"helm_name": "Yestin Hundley", "helm_id": None, "crew_name": "Eleanor Hundley", "crew_id": 16875, "club": "ESC"},
+        {"helm_name": "", "helm_id": None, "crew_name": "", "crew_id": None, "club": "", "sail_number": "70412"},
+        # Tomorrow: blank boat gets a name; spelling correction on Ameera
+        {"helm_name": "Fatier Yon", "helm_id": None, "crew_name": "Ameera Abrahams", "crew_id": None, "club": "IZI"},
+    ]
+    mod.rematch_rows(rows, matcher)
+    assert rows[0]["helm_id"] == 28173
+    assert rows[0]["crew_id"] == 28121
+    assert rows[1]["helm_id"] == 12512
+    assert rows[1]["crew_id"] == 28508
+    assert rows[1]["crew_name"] == "Cassidy Comberg"
+    assert rows[2]["crew_id"] == 29358
+    assert rows[3]["crew_id"] == 29943
+    assert rows[3]["crew_name"] == "Ameera Abrahams"
+    assert rows[4]["crew_id"] == 29859
+    assert rows[4]["crew_name"] == "Zaydee Jones"
+    assert rows[5]["crew_id"] is None
+    assert rows[6]["helm_id"] is None
+    assert rows[7]["helm_id"] is None
+    assert rows[8]["helm_id"] == 10166
+    assert rows[8]["crew_id"] == 29943

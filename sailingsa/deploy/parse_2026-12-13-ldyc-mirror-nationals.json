@@ -63,7 +63,7 @@
       "rank": 5, "ordinal": "5th", "sail": "69640", "boat": null, "club": "HMYC",
       "helm": "Duncan Hawksworth", "helm_id": 1186, "crew": "Zoë Goble", "crew_id": null,
       "scores": {"R1": "4.0", "R2": "5.0", "R3": "7.0"}, "total": 16.0, "nett": 16.0,
-      "match": "Duncan Hawksworth SAS 1186. Zoë Goble unmatched (no SAS row)."
+      "match": "Duncan Hawksworth SAS 1186. Zoë Goble still unmatched (no SAS row; not Fuzz Goble 28864; not geldenhuys, zoe 29946)."
     },
     {
       "rank": 6, "ordinal": "6th", "sail": "70207", "boat": null, "club": "PYC",
@@ -91,9 +91,9 @@
     },
     {
       "rank": 10, "ordinal": "10th", "sail": "70843", "boat": null, "club": "IZI",
-      "helm": "Bradwin Fritz", "helm_id": 28120, "crew": "Ameerah Abrahams", "crew_id": null,
+      "helm": "Bradwin Fritz", "helm_id": 28120, "crew": "Ameerah Abrahams", "crew_id": 29943,
       "scores": {"R1": "11.0", "R2": "11.0", "R3": "8.0"}, "total": 30.0, "nett": 30.0,
-      "match": "Bradwin Fritz SAS 28120. Ameerah Abrahams unmatched (Ameerah Gangat 27456 is a different surname)."
+      "match": "Bradwin Fritz SAS 28120 / Ameerah Abrahams = Ameera Abrahams SAS 29943 (not Gangat 27456)."
     },
     {
       "rank": 11, "ordinal": "11th", "sail": "66849", "boat": "Emma", "club": "VCA",
@@ -145,9 +145,9 @@
     },
     {
       "rank": 19, "ordinal": "19th", "sail": "54843", "boat": null, "club": "IZI",
-      "helm": "Zubair Davids", "helm_id": 10167, "crew": "Zydee Jones", "crew_id": null,
+      "helm": "Zubair Davids", "helm_id": 10167, "crew": "Zydee Jones", "crew_id": 29859,
       "scores": {"R1": "14.0", "R2": "27.0 DNF", "R3": "15.0"}, "total": 56.0, "nett": 56.0,
-      "match": "Zubair Davids SAS 10167. Zydee Jones unmatched."
+      "match": "Zubair Davids SAS 10167 / Zydee Jones = Zaydee Jones SAS 29859."
     },
     {
       "rank": 20, "ordinal": "20th", "sail": "54901", "boat": "Molly", "club": "ESC",
@@ -158,15 +158,15 @@
     },
     {
       "rank": 21, "ordinal": "21st", "sail": "70822", "boat": null, "club": "IZI",
-      "helm": "Kimberly Dube", "helm_id": 29361, "crew": "Cody Smith", "crew_id": null,
+      "helm": "Kimberly Dube", "helm_id": 29361, "crew": "Cody Smith", "crew_id": 29358,
       "scores": {"R1": "27.0 RET", "R2": "18.0", "R3": "27.0 DNC"}, "total": 72.0, "nett": 72.0,
-      "match": "Kimberly Dube SAS 29361 (registry Dube, Kimberly). Cody Smith unmatched."
+      "match": "Kimberly Dube SAS 29361 (registry Dube, Kimberly) / Cody Smith SAS 29358 (registry Smith, Cody)."
     },
     {
       "rank": 22, "ordinal": "22nd", "sail": "7084", "boat": null, "club": "IZI",
-      "helm": "Luke Groenewaldt", "helm_id": null, "crew": "Jayden Arendse", "crew_id": 28121,
+      "helm": "Luke Groenewaldt", "helm_id": 28173, "crew": "Jayden Arendse", "crew_id": 28121,
       "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
-      "match": "Luke Groenewaldt unmatched. Jayden Arendse matched to Jaden Arendse SAS 28121 (IZI spelling). Sail number as on Windsail (7084)."
+      "match": "Luke Groenewaldt = Luke Groenrwaldt SAS 28173. Jayden Arendse = Jaden Arendse SAS 28121. Sail as on Windsail (7084)."
     },
     {
       "rank": 23, "ordinal": "23rd", "sail": "59843", "boat": null, "club": "IZI",
@@ -176,9 +176,9 @@
     },
     {
       "rank": 24, "ordinal": "24th", "sail": "69488", "boat": null, "club": "IZI",
-      "helm": "Athenkosi Mahlumba", "helm_id": null, "crew": "Cassidy Cornberg", "crew_id": null,
+      "helm": "Athenkosi Mahlumba", "helm_id": 12512, "crew": "Cassidy Cornberg", "crew_id": 28508,
       "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
-      "match": "Athenkosi Mahlumba and Cassidy Cornberg unmatched."
+      "match": "Athenkosi Mahlumba = Athenkosi Mahluma SAS 12512. Cassidy Cornberg = Cassidy Comberg SAS 28508 IZI."
     },
     {
       "rank": 25, "ordinal": "25th", "sail": "69852", "boat": null, "club": "IZI",

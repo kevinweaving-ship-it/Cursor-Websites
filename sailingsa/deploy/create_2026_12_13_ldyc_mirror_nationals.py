@@ -2,11 +2,12 @@
 """Load Windsail sid=572 live provisional scores onto 2026 Mirror Nationals.
 
 Parent Event URL: /regatta/2026-12-13-ldyc-mirror-nationals
-  result_status=Provisional - Day 1 of 3 (must not stay empty/Final)
-  as_at from parse (WhatsApp race-day 13 Dec 2026 17:14 SAST after Race 3)
-  One-design Mirror — H/C unused.
+  result_status from parse (must stay Provisional until the event is Final)
+  as_at from parse. One-design Mirror — H/C unused.
 
-Idempotent. Does not rewrite origin, host, dates, or event_name.
+Idempotent. Re-run after an amended Windsail sheet: more races, blank skippers
+that later get names, and name corrections all rematch. Does not rewrite origin,
+host, dates, or event_name. Never fills a blank skipper from sail number alone.
 """
 from __future__ import annotations
 
@@ -14,11 +15,10 @@ import json
 import os
 import sys
 from datetime import date, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import psycopg2
-import psycopg2.extras
 
 RID = "2026-12-13-ldyc-mirror-nationals"
 EVENT_NAME = "2026 Mirror Nationals"
@@ -45,7 +45,274 @@ INVERTED_DISPLAY = {
     29909: "Nkosikhona Linda",
     29908: "Elethu Keke",
     12878: "Max Malan",
+    29358: "Cody Smith",
+    29943: "Ameera Abrahams",
+    29859: "Zaydee Jones",
 }
+
+# Sheet spellings that the first ingest left NULL. Rematch also uses SAS +
+# previous Mirror results for names that appear on later amended sheets.
+KNOWN_SHEET_SAS_IDS = {
+    "cody smith": 29358,
+    "ameerah abrahams": 29943,
+    "ameera abrahams": 29943,
+    "amiera abrahams": 29943,
+    "zydee jones": 29859,
+    "zaydee jones": 29859,
+    "athenkosi mahlumba": 12512,
+    "athenkosi mahluma": 12512,
+    "athekhosi mahluma": 12512,
+    "luke groenewaldt": 28173,
+    "luke groenrwaldt": 28173,
+    "luke groenewald": 28173,
+    "cassidy cornberg": 28508,
+    "cassidy comberg": 28508,
+    "jayden arendse": 28121,
+    "jaden arendse": 28121,
+}
+
+_AUTO_SIM = 0.85
+_FIRST_SIM = 0.80
+_MARGIN = 0.06
+
+
+def _norm_person_key(name: str) -> str:
+    s = (name or "").strip().lower().replace("ë", "e").replace("ö", "o")
+    if "," in s:
+        last, first = [p.strip() for p in s.split(",", 1)]
+        if first and last:
+            s = "%s %s" % (first, last)
+    return " ".join(s.split())
+
+
+def _first_last(key: str) -> tuple[str, str]:
+    parts = key.split()
+    if not parts:
+        return "", ""
+    if len(parts) == 1:
+        return parts[0], ""
+    return parts[0], parts[-1]
+
+
+def _sim(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def _display_from_full_name(full_name: str, sas_id=None) -> str:
+    if sas_id is not None:
+        try:
+            override = INVERTED_DISPLAY.get(int(sas_id))
+        except (TypeError, ValueError):
+            override = None
+        if override:
+            return override
+    s = (full_name or "").strip()
+    if "," in s:
+        last, first = [p.strip() for p in s.split(",", 1)]
+        if first and last:
+            return "%s %s" % (first, last)
+    return s
+
+
+def _club_key(club: str) -> str:
+    s = (club or "").strip().upper()
+    for token in (
+        "IZIVUNGUVUNGU",
+        "IZIVUNGU",
+        "IZI - MSC",
+        "IZI-MSC",
+        "IZIMSC",
+        "IZI MSC",
+        "MSC IZIVUNGU",
+        "ISIVUNGUVUNGU",
+    ):
+        if token in s or s == token:
+            return "IZI"
+    if s in ("IZI", "IV"):
+        return "IZI"
+    return s
+
+
+class SasMatcher:
+    """Exact / known-map / unique fuzzy rematch. Blank names stay unmatched."""
+
+    def __init__(self, sas_rows, mirror_rows=None):
+        self.by_id = {}
+        self.by_key = {}
+        self.sas_list = []
+        for row in sas_rows or []:
+            sid = row.get("sa_sailing_id")
+            if sid is None or str(sid).strip() == "":
+                continue
+            try:
+                sid_int = int(str(sid).strip())
+            except ValueError:
+                continue
+            full = _display_from_full_name(row.get("full_name") or "", sid_int)
+            first = (row.get("first_name") or "").strip()
+            last = (row.get("last_name") or "").strip()
+            key = _norm_person_key(full) or _norm_person_key("%s %s" % (first, last))
+            rec = {"id": sid_int, "display": full or ("%s %s" % (first, last)).strip(), "key": key}
+            rec["first"], rec["last"] = _first_last(key)
+            self.by_id[sid_int] = rec
+            if key and key not in self.by_key:
+                self.by_key[key] = rec
+            self.sas_list.append(rec)
+        self.mirror = []
+        for row in mirror_rows or []:
+            sid = row.get("sas") or row.get("sa_sailing_id")
+            name = row.get("name") or row.get("helm_name") or row.get("crew_name")
+            if sid is None or not name:
+                continue
+            try:
+                sid_int = int(str(sid).strip())
+            except ValueError:
+                continue
+            key = _norm_person_key(name)
+            rec = {
+                "id": sid_int,
+                "display": self.by_id.get(sid_int, {}).get("display") or name,
+                "key": key,
+                "club": _club_key(row.get("club") or row.get("club_raw") or ""),
+            }
+            rec["first"], rec["last"] = _first_last(key)
+            self.mirror.append(rec)
+
+    def display(self, sas_id, fallback=""):
+        rec = self.by_id.get(int(sas_id)) if sas_id is not None else None
+        if rec:
+            return rec["display"]
+        return fallback
+
+    def resolve(self, name: str, club: str = "") -> int | None:
+        key = _norm_person_key(name)
+        if not key:
+            return None
+        known = KNOWN_SHEET_SAS_IDS.get(key)
+        if known:
+            return known
+        exact = self.by_key.get(key)
+        if exact:
+            return exact["id"]
+        first, last = _first_last(key)
+        scored = []
+        for rec in self.sas_list:
+            if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
+                continue
+            ratio = _sim(key, rec["key"])
+            if ratio >= _AUTO_SIM:
+                scored.append((ratio, rec["id"]))
+        unique = _unique_top(scored)
+        if unique:
+            return unique
+        club_k = _club_key(club)
+        mirror_scored = []
+        for rec in self.mirror:
+            if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
+                continue
+            if club_k and rec["club"] and rec["club"] != club_k:
+                if _sim(key, rec["key"]) < 0.95:
+                    continue
+            ratio = _sim(key, rec["key"])
+            if ratio >= _AUTO_SIM:
+                mirror_scored.append((ratio, rec["id"]))
+        unique = _unique_top(mirror_scored)
+        if unique:
+            return unique
+        if first and club_k:
+            club_hits = [
+                rec for rec in self.mirror
+                if rec["club"] == club_k and rec["first"] and _sim(first, rec["first"]) >= _FIRST_SIM
+            ]
+            ids = {rec["id"] for rec in club_hits}
+            if len(ids) == 1:
+                rec = club_hits[0]
+                if last and rec["last"] and _sim(last, rec["last"]) >= 0.75:
+                    return rec["id"]
+        return None
+
+
+def _unique_top(scored):
+    if not scored:
+        return None
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    best_ratio, best_id = scored[0]
+    rest = [sid for ratio, sid in scored[1:] if sid != best_id]
+    if not rest:
+        return best_id
+    second = max(ratio for ratio, sid in scored[1:] if sid != best_id)
+    if best_ratio - second >= _MARGIN:
+        return best_id
+    return None
+
+
+def load_sas_matcher(cur) -> SasMatcher:
+    # cur is a psycopg2 cursor; imported only when applying to the DB.
+    cur.execute(
+        """
+        SELECT sa_sailing_id, full_name, first_name, last_name
+        FROM public.sas_id_personal
+        WHERE sa_sailing_id ~ '^[0-9]+$'
+        """
+    )
+    sas_rows = cur.fetchall()
+    cur.execute(
+        """
+        SELECT helm_sa_sailing_id AS sas, helm_name AS name, club_raw AS club
+        FROM public.results
+        WHERE class_id=%s AND helm_sa_sailing_id IS NOT NULL
+          AND NULLIF(trim(helm_name),'') IS NOT NULL
+        UNION ALL
+        SELECT crew_sa_sailing_id, crew_name, club_raw
+        FROM public.results
+        WHERE class_id=%s AND crew_sa_sailing_id IS NOT NULL
+          AND NULLIF(trim(crew_name),'') IS NOT NULL
+        UNION ALL
+        SELECT crew2_sa_sailing_id, crew2_name, club_raw
+        FROM public.results
+        WHERE class_id=%s AND crew2_sa_sailing_id IS NOT NULL
+          AND NULLIF(trim(crew2_name),'') IS NOT NULL
+        """,
+        (CLASS_ID, CLASS_ID, CLASS_ID),
+    )
+    return SasMatcher(sas_rows, cur.fetchall())
+
+
+def rematch_rows(rows, matcher: SasMatcher) -> None:
+    """Fill NULL SAS IDs from known map / SAS / previous Mirror. Blank names stay blank."""
+    for r in rows:
+        helm = (r.get("helm_name") or "").strip()
+        crew = (r.get("crew_name") or "").strip()
+        crew2 = (r.get("crew2_name") or "").strip()
+        club = r.get("club") or ""
+        if helm and not r.get("helm_id"):
+            sid = matcher.resolve(helm, club)
+            if sid:
+                r["helm_id"] = sid
+        if crew and not r.get("crew_id"):
+            sid = matcher.resolve(crew, club)
+            if sid:
+                r["crew_id"] = sid
+        if crew2 and not r.get("crew2_id"):
+            sid = matcher.resolve(crew2, club)
+            if sid:
+                r["crew2_id"] = sid
+        if r.get("helm_id"):
+            r["identity_status"] = "matched"
+            r["match_status_helm"] = "MATCH_CONFIRMED_EXACT"
+            r["helm_name"] = matcher.display(r["helm_id"], helm) or helm
+        else:
+            r["identity_status"] = "unmatched" if helm else "unmatched"
+            r["match_status_helm"] = "unmatched"
+        if r.get("crew_id"):
+            r["match_status_crew"] = "MATCH_CONFIRMED_EXACT"
+            r["crew_name"] = matcher.display(r["crew_id"], crew) or crew
+        elif crew:
+            r["match_status_crew"] = "unmatched"
+        if r.get("crew2_id") and crew2:
+            r["crew2_name"] = matcher.display(r["crew2_id"], crew2) or crew2
 
 
 def _db_url() -> str:
@@ -162,7 +429,15 @@ def _club_ids(cur):
     return {str(r["club_abbrev"]).upper(): int(r["club_id"]) for r in cur.fetchall()}
 
 
-def apply_rows(cur, rows, as_at) -> None:
+def apply_rows(cur, rows, as_at, fleet=None) -> None:
+    fleet = fleet or {}
+    sailed = int(fleet.get("sailed") or 3)
+    discards = int(fleet.get("discards") or 0)
+    to_count = int(fleet.get("to_count") or sailed)
+    entries = int(fleet.get("entries") or len(rows))
+    status = str(fleet.get("result_status") or "Provisional - Day 1 of 3").strip()
+    matcher = load_sas_matcher(cur)
+    rematch_rows(rows, matcher)
     clubs = _club_ids(cur)
     bid = "%s:%s" % (RID, BLOCK_TAIL)
     as_at_text = _as_at_text(as_at)
@@ -192,9 +467,9 @@ def apply_rows(cur, rows, as_at) -> None:
             """,
         (
             bid, RID, CLASS_NAME, CLASS_NAME, FLEET_LABEL,
-            CLASS_ID, 3, 0, 3,
+            CLASS_ID, sailed, discards, to_count,
             "Appendix A", None, "Mirror",
-            26,
+            entries,
         ),
     )
     ids = []
@@ -268,10 +543,10 @@ def apply_rows(cur, rows, as_at) -> None:
                 club or None, club_id,
                 r["helm_name"] or "", r["helm_id"], r["helm_temp_id"], r["crew_name"] or "",
                 r["crew_id"], r["crew_temp_id"], r["crew2_name"] or None, r["crew2_id"],
-                3, 0, 3, True,
+                sailed, discards, to_count, True,
                 json.dumps(r["scores"]), r["total"], r["nett"], None,
                 r["identity_status"], r["match_status_helm"], r["match_status_crew"],
-                "Provisional - Day 1 of 3", as_at_text,
+                status, as_at_text,
                 EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
             ),
         )
@@ -286,7 +561,7 @@ def apply_rows(cur, rows, as_at) -> None:
         WHERE regatta_id=%s
         """,
         (
-            "Provisional - Day 1 of 3", as_at, "Appendix A",
+            status, as_at, "Appendix A",
             "windsail", "parsed", "Mirror",
             "LOW_POINT",
             EVENT_LOGO, HOST_LOGO,
@@ -310,6 +585,9 @@ def main() -> int:
         if abs(float(expected) - r["nett"]) > 0.01:
             raise SystemExit("nett mismatch sail %s" % r["sail_number"])
     as_at = _parse_as_at(parse)
+    import psycopg2
+    import psycopg2.extras
+
     conn = psycopg2.connect(_db_url())
     conn.autocommit = False
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -325,7 +603,7 @@ def main() -> int:
         cur.execute("SELECT 1 FROM public.regattas WHERE regatta_id=%s", (RID,))
         if not cur.fetchone():
             raise SystemExit("regatta missing: %s" % RID)
-        apply_rows(cur, rows, as_at)
+        apply_rows(cur, rows, as_at, parse.get("fleet") or {})
         json_paths = upsert_header_json()
         if dry:
             conn.rollback()
@@ -335,7 +613,7 @@ def main() -> int:
         conn.commit()
         print("OK", RID)
         print("rows", len(rows))
-        print("result_status Provisional - Day 1 of 3")
+        print("result_status", (parse.get("fleet") or {}).get("result_status"))
         print("as_at", _as_at_text(as_at))
         print("header_json", json_paths)
         print("parse_checksums", parse.get("checksums"))
