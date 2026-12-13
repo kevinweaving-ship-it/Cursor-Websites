@@ -155,6 +155,15 @@ def notify(urls: list[str], *, full_if_new: bool = True) -> dict:
         payload["news"] = _refresh_news_and_rss()
     except Exception as exc:
         payload["news_error"] = f"{type(exc).__name__}: {exc}"[:400]
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import google_news_publisher as gnp
+
+        payload["section"] = gnp.build_hub(WEB)
+        gnp.ensure_robots(WEB / "robots.txt")
+        gnp.patch_homepage_jsonld(WEB / "index.html")
+    except Exception as exc:
+        payload["section_error"] = f"{type(exc).__name__}: {exc}"[:400]
     for feed in RSS_FEEDS:
         _websub(feed)
     try:

@@ -15,9 +15,10 @@ Every public URL create **or** content update must ping Google on live. Do not w
 ## What it does
 
 1. Rebuilds `sitemap-news.xml` (last 48 hours) and `roundups.rss` / `regattas.rss`
-2. WebSub ping so feed subscribers refetch
-3. Search Console PUT of `sitemap.xml` and `sitemap-news.xml`
-4. URL Inspection on the URLs just published (read coverage; not the JobPosting Indexing API)
+2. Rebuilds `/sailing-roundup/` with HTML article links (`google_news_publisher.py`)
+3. WebSub ping so feed subscribers refetch
+4. Search Console PUT of `sitemap.xml` and `sitemap-news.xml`
+5. URL Inspection on the URLs just published (read coverage; not the JobPosting Indexing API)
 
 ## Automatic paths
 

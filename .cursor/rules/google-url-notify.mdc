@@ -18,7 +18,9 @@ ssh -i ~/.ssh/sailingsa_live_key root@102.218.215.253 \
 
 Or `--auto-live` for the current roundup plus events in the live window.
 
-That script refreshes `sitemap-news.xml` + RSS, WebSub-pings the feeds, PUTs the sitemap index in Search Console, and inspects the URLs.
+That script refreshes `sitemap-news.xml` + RSS, rebuilds the `/sailing-roundup/` HTML news section, WebSub-pings the feeds, PUTs the sitemap index in Search Console, and inspects the URLs.
+
+Google News no longer uses Publisher Center RSS. The publication is the crawled site. See `docs/GOOGLE_NEWS_PUBLISHER.md`.
 
 ## Never
 

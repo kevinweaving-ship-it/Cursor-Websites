@@ -242,8 +242,21 @@ def build_html(template: str) -> str:
                 "datePublished": "2026-12-13",
                 "dateModified": "2026-12-13",
                 "author": {"@type": "Organization", "name": "SailingSA"},
+                "publisher": {
+                    "@type": "NewsMediaOrganization",
+                    "@id": "https://sailingsa.co.za/#organization",
+                    "name": "SailingSA",
+                    "url": "https://sailingsa.co.za/",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://sailingsa.co.za/assets/logos/sailingsa-logo.png",
+                    },
+                },
                 "image": [HERO_ABS],
                 "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
+                "isAccessibleForFree": True,
+                "inLanguage": "en-ZA",
+                "articleSection": "Sailing",
             },
             ensure_ascii=False,
         )
