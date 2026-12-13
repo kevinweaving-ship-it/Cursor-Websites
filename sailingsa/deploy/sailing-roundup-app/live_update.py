@@ -319,18 +319,11 @@ def article_from_event_meta(issue: str, ev: dict, layout: str = "classic") -> di
     )
     if started:
         body = (
-            f"The {title} is live at {club_name or 'the host club'} from {start} to {end}. "
-            f"Results are not on the SailingSA card yet. This story keeps the event URL "
-            f"({url}) and will take published fleet leaders, race counts and sailor, class "
-            f"and club links as soon as they are posted, then keep merging until full results "
-            f"and close. It does not invent a winner."
+            f"The {title} is live at {club_name or 'the host club'} from {start} to {end}."
         )
     else:
         body = (
-            f"{title} is scheduled at {club_name or 'the host club'} from {start} to {end}. "
-            f"Racing has not started. The event URL ({url}) will carry entries and scores "
-            f"when they are published. This edition adds that card in place rather than "
-            f"waiting for Monday."
+            f"{title} starts at {club_name or 'the host club'} on {start}."
         )
     return {
         "id": slug or f"event-{issue}",
@@ -389,11 +382,7 @@ def weekend_lead_article(issue: str, events: list[dict], articles: list[dict]) -
         headline = names[0]
     else:
         headline = "Weekly Roundup"
-    bits = [
-        "This edition is open before Monday. It is created as soon as an event "
-        "for this reporting week is live or has results, and it expands in place "
-        "as further results for the same week are published.",
-    ]
+    bits = []
     for article in articles:
         if article.get("type") != "regatta_report":
             continue
@@ -811,16 +800,38 @@ def apply_html_guard(issue_dir: Path, last_good: Path) -> bool:
     return True
 
 
+def _leaderboard_rows(facts: dict) -> tuple[list, list]:
+    raw = facts.get("leaderboard") or ([], [])
+    if isinstance(raw, dict):
+        cols = list(raw.get("columns") or raw.get("cols") or [])
+        rows = list(raw.get("rows") or [])
+    elif isinstance(raw, (list, tuple)) and len(raw) == 2 and isinstance(raw[0], (list, tuple)):
+        cols, rows = list(raw[0] or []), list(raw[1] or [])
+    else:
+        return [], []
+    filled = [row for row in rows if any(str(c).strip() for c in (row or []))]
+    return cols, filled
+
+
 def results_table_html(facts: dict) -> str:
-    cols, rows = facts.get("leaderboard") or ([], [])
+    cols, rows = _leaderboard_rows(facts)
     if not cols or not rows:
+        return ""
+    status = str(facts.get("status") or "").strip().lower()
+    if status in {"upcoming", "scheduled"}:
         return ""
     head = "".join(f"<th>{html.escape(str(c))}</th>" for c in cols)
     body = []
     for row in rows:
         body.append("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>")
-    status = html.escape(str(facts.get("status") or ""))
-    label = f"Live standings — {status}" if status else "Live standings"
+    klass = str(facts.get("class_name") or facts.get("class") or facts.get("title") or "").strip()
+    entries = facts.get("entries")
+    if klass and entries:
+        label = html.escape(f"{klass} · {entries} entries")
+    elif klass:
+        label = html.escape(klass)
+    else:
+        label = "Results"
     return (
         f"<div class='board' id='live-results-{html.escape(str(facts.get('slug') or ''))}'>"
         f"<h3 class='board-label'>{label}</h3>"
@@ -829,7 +840,7 @@ def results_table_html(facts: dict) -> str:
 
 
 def upsert_live_results(page: str, article_id: str, table_html: str) -> str:
-    """Insert or replace the live standings board without touching desk copy."""
+    """Insert or replace the live standings board without duplicating a class board."""
     if not page or not article_id or not table_html:
         return page
     marker = f"live-results-{article_id}"
@@ -845,5 +856,8 @@ def upsert_live_results(page: str, article_id: str, table_html: str) -> str:
         page,
     )
     if not article:
+        return page
+    chunk = article.group(1)
+    if re.search(r"<div class=['\"]board['\"]", chunk):
         return page
     return page[: article.end(1)] + table_html + page[article.start(2) :]

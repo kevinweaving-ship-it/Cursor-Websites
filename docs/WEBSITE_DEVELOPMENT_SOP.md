@@ -40,6 +40,7 @@ Do not fake unavailable tool outputs. If Stitch or MotionSites premium returns a
 - No more than two identical screenshot-fix attempts; diagnose at that point.
 - No fake screenshots, no guessed links, and no user babysitting for an already-authorised workflow.
 - Do not assume Mac, GoWifi server, GitHub Actions and ChatGPT share the same MCP sessions or credentials.
+- **Admin chrome lock:** never emit or reveal Public / Super Admin (edit) / News type for public or non-admin sessions, on any URL. See **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**.
 
 ## CI boundaries
 

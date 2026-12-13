@@ -164,16 +164,7 @@ def stamp_update_date(data: dict, today: dt.date | None = None) -> dict:
 
 
 def allowed_live_event_slug(slug: str, data: dict | None = None) -> bool:
-    slug = str(slug or "").strip()
-    if slug in LIVE_EVENT_SLUGS:
-        return True
-    if not data:
-        return False
-    existing = {
-        str(a.get("id") or a.get("event_id") or "")
-        for a in data.get("articles") or []
-    }
-    return slug in existing and not slug.startswith("weekend-") and not slug.startswith("sailing-")
+    return str(slug or "").strip() in LIVE_EVENT_SLUGS
 
 
 def feed_fields_for_live_event(data: dict, issue: str) -> dict:

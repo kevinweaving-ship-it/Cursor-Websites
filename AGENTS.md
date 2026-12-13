@@ -78,6 +78,8 @@ These already happened. Do not repeat them.
 9. **Cheap models, no loops.** Two identical failures then diagnose. No Max Mode, no extra Cloud agents, no Box MCP.
 10. **MotionSites does not override the design system** on SailingSA production. Cinematic rebuilds only when the user asks. New marketing pages (Aerialnet, etc.) may use the full skill.
 11. **Compact, modern, functional, mobile-portrait-first.** Kevin’s standing design complaint: agents make things **large**. Do not. Match an existing working card. Screenshot **390×844 first**. No large blank areas, no full-width giant buttons, no stretched graphs, no overflow tables, no overlay copy that blocks the photo on MP or ML. Copy existing CSS — do not invent a new look. Redo loops (Dockside, weather cams, landing type, Aerialnet overlay, print fonts, sailor-card width, WC Event URL / MP sticky ×3, Hub/sailor search ×3) happened because the first shot ignored MP density.
+12. **Admin chrome is never public.** Public / Super Admin (edit) / News type must not appear on any URL unless the session is a real **admin** or **super_admin**. Public view hides it. Guests and ordinary logged-in users never see it. Default is Public, not edit-on. **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Event URLs: **`docs/EVENT_URL_PUBLIC_RULES.md`**. Roundup: **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
+13. **Event header logos match.** Host club logo (right) is the same box as the event logo (left) on MP, ML, and desktop. Gold is MP `min(14vw, 52px)` / `min(20vw, 80px)`. Do not use `min(34vw, 180px)` for the host on landscape. **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
 
 ## Compact / mobile-first (do not make things large)
 

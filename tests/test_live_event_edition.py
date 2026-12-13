@@ -32,6 +32,8 @@ def test_allowed_slugs_are_mirror_and_youth_only():
     assert lee.allowed_live_event_slug(lee.YOUTH_SLUG, data)
     assert not lee.allowed_live_event_slug("2026-12-05-hyc-club-racing", data)
     assert not lee.allowed_live_event_slug("2026-12-12-hbyc-leopard-challenge-leg-4", data)
+    polluted = {"articles": [{"id": "2026-12-09-hmyc-ussa-sailing-championships"}]}
+    assert not lee.allowed_live_event_slug("2026-12-09-hmyc-ussa-sailing-championships", polluted)
 
 
 def test_ended_mirror_drops_below_live_youth():

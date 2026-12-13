@@ -50,7 +50,23 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     lead = html.split('id="sailing-2026-12-14"', 1)[1].split("</article>", 1)[0]
     assert 'data-role=\'hero\'' in lead or 'data-role="hero"' in lead
     assert "Day 1 of 3" in html
-    assert "Mirror · Leader board — Day 1 of 3" in html
+    assert "Mirror · 26 entries" in html
+    assert html.count("<div class='board'>") == 1
+    assert "Live standings" not in html
+    assert "expands in place" not in html
+    assert "does not invent" not in html
+    assert "this story keeps" not in html.lower()
+    assert "Monday-to-Sunday" not in html
+    assert "Results are not on the SailingSA card" not in html
+    assert "Windsail sid" not in html
+    assert "SailingSA event" not in html
+    assert "<ul class=\"sources\">" not in html
+    assert "Headline Sponsor" in html
+    assert "https://www.ziptrak.co.za/" in html
+    assert "/artwork/Sponsor Logo/Ziptrak.svg" in html
+    youth = html.split('id="2026-12-16-ldyc-sa-sailing-youth-national-championship"', 1)[1].split("</article>", 1)[0]
+    assert "<div class='board'" not in youth
+    assert "Headline Sponsor" not in youth
     board = html.split("<div class='board'>", 1)[1].split("</table>", 1)[0]
     assert board.count("<tr>") == 4
     assert "70412" not in board

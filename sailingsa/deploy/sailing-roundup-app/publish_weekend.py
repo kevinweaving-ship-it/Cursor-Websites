@@ -349,10 +349,10 @@ def merge_live_event_special(issue: str, data: dict) -> dict:
     articles = []
     for article in data.get("articles") or []:
         slug = str(article.get("id") or article.get("event_id") or "")
-        if article.get("type") == "regatta_report" and allowed_live_event_slug(slug, data):
-            articles.append(enrich_existing(issue, article))
-        else:
+        if article.get("type") == "feature":
             articles.append(article)
+        elif article.get("type") == "regatta_report" and allowed_live_event_slug(slug, data):
+            articles.append(enrich_existing(issue, article))
     data["articles"] = sort_live_event_articles(articles)
     data = apply_hero_from_lead_report(data)
     return stamp_update_date(data)
