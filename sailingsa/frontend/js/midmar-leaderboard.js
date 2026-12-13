@@ -46,7 +46,7 @@
   function onMidmar() {
     if (document.getElementById(CARD_ID)) return true;
     var rid = currentRid();
-    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
+    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-12-13-ldyc-mirror-nationals' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
   }
 
   function isHycClubRacing() {

@@ -34,6 +34,12 @@
     return !!(root && root.getAttribute('data-regatta-id') === '2026-11-28-tsc-cape-classic');
   }
 
+  function isMirrorNats() {
+    var root = cardEl();
+    var id = (root && root.getAttribute('data-regatta-id')) || '';
+    return id === '2026-12-13-ldyc-mirror-nationals';
+  }
+
   function readPayload(root) {
     try {
       return JSON.parse(root.getAttribute('data-mm-initial') || '{}');
@@ -96,7 +102,7 @@
       rest.sort(byRecent);
       return pin.concat(rest);
     }
-    if (isHycClubRacing()) {
+    if (isHycClubRacing() || isMirrorNats()) {
       list.sort(function (a, b) {
         var ap = a && a.pinned ? 0 : 1;
         var bp = b && b.pinned ? 0 : 1;
@@ -242,7 +248,7 @@
   function isMacTsl() {
     var root = cardEl();
     var id = (root && root.getAttribute('data-regatta-id')) || '';
-    return id === '2026-10-17-mac-tsl-wc-team-sailing';
+    return id === '2026-10-17-mac-tsl-wc-team-sailing' || id === '2026-12-06-mac-tsl';
   }
   function isHmycCompact() {
     return isDartNats() || isDamBottle() || isMacTsl();
@@ -1733,7 +1739,7 @@
 
   function latestThumbHtml(v, videos, skipHit) {
     var cam = isWebcam(v);
-    var ratio = isMidmar() || isHycClubRacing() ? midmarThumbAspect(v) : '16 / 9';
+    var ratio = isMidmar() || isHycClubRacing() || isMirrorNats() ? midmarThumbAspect(v) : '16 / 9';
     var extra =
       isSnapshotCam(v) || isMidmar() || isMacTsl()
         ? ''
@@ -2655,7 +2661,8 @@
     var jointNats = rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals';
     var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing';
     var tscCape = rid === '2026-11-28-tsc-cape-classic';
-    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape)
+    var mirrorNats = rid === '2026-12-13-ldyc-mirror-nationals';
+    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || mirrorNats)
       ? '/api/regatta/' + encodeURIComponent(rid) + '/mm-clips'
       : '/api/regatta/' + encodeURIComponent(rid) + '/mm-live-fb-feed';
     function apply(data) {
@@ -2664,7 +2671,7 @@
       });
       var prev = (payload.videos || []).slice();
       var prevLive = firstMmFbLive(payload.videos);
-      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape) {
+      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || mirrorNats) {
         if (jointNats ? videoKey(videos) === videoKey(payload.videos) : clipIdKey(videos) === clipIdKey(payload.videos)) return;
         payload.videos = videos;
         syncBrand(root, videos);
@@ -2734,7 +2741,7 @@
     }
     var pollMs = 60000;
     try {
-      if (jointNats || sonnetNats || tscCape || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
+      if (jointNats || sonnetNats || tscCape || mirrorNats || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
       else if (isMidmar()) pollMs = 5000;
       else if ((payload.videos || []).length) pollMs = 300000;
     } catch (e1) {}
@@ -2757,7 +2764,7 @@
     var tileCount = (reels.length || 1) + extra;
     var nFit = thumbsThatFit(avail, tileCount, liveN);
     if ((isCapeClassic() || isDamBottle()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
-    if ((isSonnetNats() || isHycClubRacing()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
+    if ((isSonnetNats() || isHycClubRacing() || isMirrorNats()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
     if (isDamBottle()) nFit = 5;
     if (isMacTsl()) nFit = macMediaFitCount();
     if (isDartNats() && isMobilePortrait()) nFit = 1;
@@ -2836,7 +2843,7 @@
       tiles[i].style.width = thumbW + 'px';
       tiles[i].style.height = outerH + 'px';
     }
-    if (isMidmar() || isHycClubRacing()) {
+    if (isMidmar() || isHycClubRacing() || isMirrorNats()) {
       var ri = 0;
       for (i = 0; i < tiles.length; i++) {
         if (tiles[i].classList.contains('mm-midmar-cup-thumb')) continue;

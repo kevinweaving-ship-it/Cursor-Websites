@@ -80512,6 +80512,18 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
                 '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
             )
+        elif str(regatta_id) == "2026-12-13-ldyc-mirror-nationals":
+            mm_card = (
+                '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
+                + html_module.escape(str(regatta_id), quote=True)
+                + '"><h2 class="section-title">Leader Board</h2>'
+                '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
+                '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+            )
+            mm_card_script = (
+                '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28mirror" defer></script>'
+            )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
             mm_card_script = '<script src="/js/zvyc-club-cam.js?v=zvycam1" defer></script>'

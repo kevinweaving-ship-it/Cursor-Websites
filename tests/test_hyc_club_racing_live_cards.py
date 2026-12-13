@@ -41,7 +41,7 @@ def test_live_media_treats_club_racing_as_hyc_venue():
 
 def test_live_media_skips_invented_add_clip_form():
     src = (ROOT / "js/midmar-live-media.js").read_text()
-    assert "var sa = isHycClubRacing() ? null : makeSaCard();" in src
+    assert "var sa = isHycClubRacing() || isMirrorNats() ? null : makeSaCard();" in src
     assert "if (sa) mountSa(host, sa);" in src
     assert "leftoverSa" in src
     assert "if (!isHycClubRacing()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
@@ -83,13 +83,13 @@ def test_synergy_first_media_photo_is_staged():
     assert photo.read_bytes()[:3] == b"\xff\xd8\xff"
     reels = (ROOT / "js/mm-lipton-reels-card.js").read_text()
     assert "return !!(isMidmar() && v && (v.id === 'midmar-cup-1' || v.pinned === true));" in reels
-    assert "if (isHycClubRacing()) {" in reels
+    assert "if (isHycClubRacing() || isMirrorNats()) {" in reels
     mm = (ROOT / "js/midmar-live-media.js").read_text()
     assert "mm-lipton-reels-card.js?v=sonnet5" in mm
     assert 'data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb img' in mm
     assert "object-fit:contain!important" in mm
     reels2 = (ROOT / "js/mm-lipton-reels-card.js").read_text()
-    assert "isMidmar() || isHycClubRacing() ? midmarThumbAspect(v)" in reels2
+    assert "isMidmar() || isHycClubRacing() || isMirrorNats() ? midmarThumbAspect(v)" in reels2
 
 
 def test_public_view_hides_race_steppers():
