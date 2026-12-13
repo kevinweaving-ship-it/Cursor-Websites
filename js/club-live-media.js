@@ -15,21 +15,36 @@
   var WX_ID = 'ssa-regatta-slot-card';
   var MM_ID = 'mmLiptonReels';
   var CSS_ID = 'club-live-media-css';
-  var JS_VER = 'wxlive5';
+  var JS_VER = 'macwx1';
   var HYC_CAM_ID = 'hyc-club-cam';
   var HMYC_CAM_ID = 'hmyc-club-cam';
   var TSC_CAM_ID = 'tsc-club-cam';
   var ZVYC_CAM_ID = 'zvyc-club-cam';
+  var MAC_CAM_ID = 'mac-club-cam';
   var HYC_LIVE_CAM = 'hyc-club';
   var ZVYC_HLS_PLAY = '/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam';
   var ZVYC_HLS_STATUS = '/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam-status';
   var TSC_HLS_PLAY = '/api/regatta/2026-11-28-tsc-cape-classic/tsc-live-cam';
   var TSC_HLS_STATUS = '/api/regatta/2026-11-28-tsc-cape-classic/tsc-live-cam-status';
+  var MAC_HLS_PLAY = '/api/club-cam/mac/live';
+  var MAC_HLS_STATUS = '/api/club-cam/mac';
 
   var AGRO_CAM = 'https://hmyccam1.nwsza.net/latest.jpg';
   var AGRO_PAGE = 'https://agromet.ukzn.ac.za/midmar/index.html#canvas_container';
 
   var CLUBS = {
+    mac: {
+      code: 'MAC',
+      weatherClub: 'MAC',
+      weatherStation: 'w2s-mac-3',
+      weatherRole: 'venue',
+      cam: 'hls',
+      hlsPlay: MAC_HLS_PLAY,
+      camStatusApi: MAC_HLS_STATUS,
+      camHref: 'https://wind2speed.africa/widgetPage/3',
+      camLabel: 'MAC club cam',
+      weatherHref: 'https://wind2speed.africa/widgetPage/3',
+    },
     tsc: {
       code: 'TSC', weatherClub: 'TSC', weatherRole: 'venue', weatherStation: 'w2s-theewater',
       camLabel: 'Theewater Sports Club live camera',
@@ -111,6 +126,7 @@
       ':is(.club-page,.regatta-page) .club-live-media .club-hmyc-cam,' +
       ':is(.club-page,.regatta-page) .club-live-media .club-tsc-cam,' +
       ':is(.club-page,.regatta-page) .club-live-media .club-zvyc-cam,' +
+      ':is(.club-page,.regatta-page) .club-live-media .club-mac-cam,' +
       ':is(.club-page,.regatta-page) .club-live-media .club-live-cam{order:1!important;margin-top:10px;width:100%;}' +
       '.club-page .club-story-inner > .club-live-media{max-width:100%;}' +
       '.mm-lipton-reels[data-mm-snapshot] .mm-lipton-reels-brand{display:none!important}' +
@@ -138,6 +154,8 @@
       '.club-tsc-cam[hidden]{display:none!important}' +
       '.club-zvyc-cam .cam-shot,.club-zvyc-cam .cam-cell{position:relative;aspect-ratio:16/9;width:100%;background:#000;overflow:hidden}' +
       '.club-zvyc-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}' +
+      '.club-mac-cam .cam-shot,.club-mac-cam .cam-cell{position:relative;aspect-ratio:16/9;width:100%;background:#000;overflow:hidden}' +
+      '.club-mac-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}' +
       '/* HMYC_CAM_VALID_HIDE_v1 */';
     document.head.appendChild(s);
   }
@@ -249,6 +267,7 @@
       document.getElementById(HMYC_CAM_ID) ||
       document.getElementById(TSC_CAM_ID) ||
       document.getElementById(ZVYC_CAM_ID) ||
+      document.getElementById(MAC_CAM_ID) ||
       document.getElementById(MM_ID)
     );
   }
@@ -288,6 +307,27 @@
     }
     var image = el.querySelector('img');
     image.alt = club.camLabel;
+    return el;
+  }
+
+  function makeMacCam(club) {
+    var el = document.getElementById(MAC_CAM_ID);
+    if (!el) {
+      el = document.createElement('section');
+      el.id = MAC_CAM_ID;
+    }
+    el.className = 'card club-live-cam club-mac-cam';
+    el.setAttribute('data-mac-club-cam', '');
+    el.setAttribute('aria-label', (club && club.camLabel) || 'MAC club cam');
+    el.setAttribute('data-mm-cam-status', (club && club.camStatusApi) || MAC_HLS_STATUS);
+    el.removeAttribute('hidden');
+    if (!el.querySelector('.cam-shot, .cam-cell')) {
+      el.innerHTML =
+        '<div class="cam-shot cam-cell" data-cam="mac">' +
+        '<span class="cam-cap">MAC</span>' +
+        '<video muted playsinline></video>' +
+        '</div>';
+    }
     return el;
   }
 
@@ -482,6 +522,8 @@
     else makeWx(club);
     if (club.livePass) {
       if (!document.getElementById(HYC_CAM_ID)) host.appendChild(makeHycCam(club));
+    } else if (club.code === 'MAC' && club.hlsPlay) {
+      if (!document.getElementById(MAC_CAM_ID)) host.appendChild(makeMacCam(club));
     } else if (club.code === 'TSC' && club.hlsPlay) {
       if (!document.getElementById(TSC_CAM_ID)) host.appendChild(makeTscCam(club));
     } else if (club.still) {
@@ -495,7 +537,9 @@
     mountSaCamToggle(host, club);
     if (club.livePass) startHycGo2rtc();
     if (club.still) startHmycStill();
-    if (club.code === 'TSC' && club.hlsPlay && window.SSATscClubCam && typeof window.SSATscClubCam.start === 'function') {
+    if (club.code === 'MAC' && club.hlsPlay && window.SSAMacClubCam && typeof window.SSAMacClubCam.start === 'function') {
+      window.SSAMacClubCam.start();
+    } else if (club.code === 'TSC' && club.hlsPlay && window.SSATscClubCam && typeof window.SSATscClubCam.start === 'function') {
       window.SSATscClubCam.start();
     } else if (club.hlsPlay && window.SSAZvycClubCam && typeof window.SSAZvycClubCam.start === 'function') {
       window.SSAZvycClubCam.start();
@@ -750,8 +794,18 @@
         }
         if (club.hlsPlay) {
           var camJs =
-            club.code === 'TSC' ? '/js/tsc-club-cam.js?v=' + JS_VER : '/js/zvyc-club-cam.js?v=' + JS_VER;
+            club.code === 'MAC'
+              ? '/js/mac-club-cam.js?v=' + JS_VER
+              : club.code === 'TSC'
+              ? '/js/tsc-club-cam.js?v=' + JS_VER
+              : '/js/zvyc-club-cam.js?v=' + JS_VER;
           return loadScript(camJs).then(function () {
+            if (club.code === 'MAC') {
+              if (window.SSAMacClubCam && typeof window.SSAMacClubCam.start === 'function') {
+                window.SSAMacClubCam.start();
+              }
+              return;
+            }
             if (club.code === 'TSC') {
               if (window.SSATscClubCam && typeof window.SSATscClubCam.start === 'function') {
                 window.SSATscClubCam.start();

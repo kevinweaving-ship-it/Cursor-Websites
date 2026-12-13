@@ -74205,7 +74205,7 @@ def _serve_club_page_impl(slug: str, club: tuple):
         "<script src=\"/js/club-page-std.js?v=clubstd2\" defer></script>"
         "<script src=\"/js/club-page-wizard.js?v=clubwz1\"></script>"
         "<link rel=\"stylesheet\" href=\"/css/mm-lipton-reels.css?v=clubwx23\">"
-        "<script src=\"/js/live-cam-sources.js?v=clubwx23\" defer></script><script src=\"/js/club-live-media.js?v=wxlive5\" defer></script>"
+        "<script src=\"/js/live-cam-sources.js?v=clubwx23\" defer></script><script src=\"/js/club-live-media.js?v=macwx1\" defer></script>"
         f"<script>{_CLUB_TABLES_SORT_JS}</script></body></html>"
     )
     return HTMLResponse(doc)
@@ -89004,6 +89004,139 @@ def api_club_cam_zvyc():
         "status_url": "/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam-status",
         "thumb_url": "/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam-thumb",
     }
+
+
+_MAC_CAM_MASTER = "https://cape-town.at/cam/rietvlei/index.m3u8"
+_MAC_CAM_HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "*/*",
+    "Referer": "https://cape-town.at/en/spots/rietvlei",
+}
+
+
+def _mac_cam_allowed(url: str) -> bool:
+    try:
+        parsed = urlparse(str(url or "").strip())
+    except Exception:
+        return False
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host != "cape-town.at":
+        return False
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        return False
+    path = parsed.path or ""
+    if not path.startswith("/cam/rietvlei/") or ".." in path:
+        return False
+    name = path.rsplit("/", 1)[-1]
+    return bool(name)
+
+
+def _mac_cam_proxy_url(dest: str) -> str:
+    dest = str(dest or "").strip()
+    if dest.endswith(".m3u8"):
+        return "/api/club-cam/mac/live?u=" + quote(dest, safe="")
+    return "/api/club-cam/mac/seg?u=" + quote(dest, safe="")
+
+
+def _mac_rewrite_playlist(text: str, base_url: str) -> str:
+    lines = []
+    for line in str(text or "").splitlines():
+        stripped = line.strip()
+
+        def _rewrite_uri(match):
+            dest = urljoin(base_url, match.group(1))
+            if _mac_cam_allowed(dest):
+                return 'URI="' + _mac_cam_proxy_url(dest) + '"'
+            return match.group(0)
+
+        if stripped.startswith("#") and "URI=" in stripped:
+            lines.append(re.sub(r'URI="([^"]+)"', _rewrite_uri, line))
+        elif stripped and not stripped.startswith("#"):
+            dest = urljoin(base_url, stripped)
+            if _mac_cam_allowed(dest):
+                lines.append(_mac_cam_proxy_url(dest))
+            else:
+                lines.append(line)
+        else:
+            lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
+def _mac_fetch_cam(url: str, timeout: float = 12.0):
+    dest = str(url or "").strip()
+    if not _mac_cam_allowed(dest):
+        return None
+    with httpx.Client(timeout=timeout, follow_redirects=True, headers=_MAC_CAM_HEADERS) as client:
+        resp = client.get(dest)
+    if resp.status_code >= 400:
+        return None
+    return resp
+
+
+@app.get("/api/club-cam/mac")
+def api_club_cam_mac():
+    """MAC Rietvlei cam status. Stream is proxied from cape-town.at."""
+    live = False
+    try:
+        resp = _mac_fetch_cam(_MAC_CAM_MASTER, timeout=8.0)
+        body = (resp.text if resp is not None else "") or ""
+        live = bool(resp is not None and "#EXTM3U" in body and "rietvlei" in body.lower())
+    except Exception as e:
+        print(f"[mac_club_cam] status failed: {e}", flush=True)
+    return {
+        "ok": True,
+        "kind": "hls",
+        "label": "MAC club cam",
+        "live": live,
+        "play_url": "/api/club-cam/mac/live",
+        "status_url": "/api/club-cam/mac",
+    }
+
+
+@app.get("/api/club-cam/mac/live")
+def api_club_cam_mac_live(u: str = Query("")):
+    dest = str(u or "").strip() or _MAC_CAM_MASTER
+    if not _mac_cam_allowed(dest) or not dest.endswith(".m3u8"):
+        raise HTTPException(status_code=400, detail="invalid cam url")
+    try:
+        resp = _mac_fetch_cam(dest)
+    except Exception as e:
+        print(f"[mac_club_cam] playlist failed: {e}", flush=True)
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    if resp is None:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    body = resp.text or ""
+    if "#EXTM3U" not in body:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    playlist = _mac_rewrite_playlist(body, str(resp.url) if resp.url else dest)
+    return Response(
+        content=playlist,
+        media_type="application/vnd.apple.mpegurl",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/club-cam/mac/seg")
+def api_club_cam_mac_seg(u: str = Query("")):
+    dest = str(u or "").strip()
+    if not _mac_cam_allowed(dest) or dest.endswith(".m3u8"):
+        raise HTTPException(status_code=400, detail="invalid cam url")
+    try:
+        resp = _mac_fetch_cam(dest, timeout=15.0)
+    except Exception as e:
+        print(f"[mac_club_cam] segment failed: {e}", flush=True)
+        raise HTTPException(status_code=502, detail="cam segment failed")
+    if resp is None:
+        raise HTTPException(status_code=502, detail="cam segment failed")
+    ctype = (resp.headers.get("content-type") or "").split(";")[0].strip()
+    if not ctype or ctype in ("text/html", "application/octet-stream"):
+        ctype = "video/mp4" if dest.endswith(".mp4") else "video/MP2T"
+    return Response(
+        content=resp.content,
+        media_type=ctype,
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
+
 
 # TSL_TEAM_RACING_ROUTES_v1 — extra routes only; does not replace fleet / Appendix A.
 try:
