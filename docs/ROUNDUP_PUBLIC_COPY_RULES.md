@@ -2,7 +2,7 @@
 
 Public roundup HTML (`/sailing-roundup/issues/YYYY-MM-DD/`, landing card, Live Event Special) is **roundup + results + media**. It is not a systems note.
 
-Gold siblings: TSC Cape Classic `2026-11-30`, False Bay `2026-11-16`. One class board (`{Class} · {n} entries`), photos, sailing copy. No “Live standings” duplicate. No laundry.
+Gold siblings: TSC Cape Classic `2026-11-30`, False Bay `2026-11-16`. One class board (`{Class} · {n} entries`), photos, sailing copy. No “Live standings” duplicate. No laundry. **No overlapping text.** Mirror compact boards: Rank | Helm | Crew | Club | Sail No | Nett — **no boat name**. `docs/LEADERBOARD_NO_OVERLAP.md`.
 
 ## Never publish
 

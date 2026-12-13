@@ -80,6 +80,7 @@ These already happened. Do not repeat them.
 11. **Compact, modern, functional, mobile-portrait-first.** Kevin’s standing design complaint: agents make things **large**. Do not. Match an existing working card. Screenshot **390×844 first**. No large blank areas, no full-width giant buttons, no stretched graphs, no overflow tables, no overlay copy that blocks the photo on MP or ML. Copy existing CSS — do not invent a new look. Redo loops (Dockside, weather cams, landing type, Aerialnet overlay, print fonts, sailor-card width, WC Event URL / MP sticky ×3, Hub/sailor search ×3) happened because the first shot ignored MP density.
 12. **Admin chrome is never public.** Public / Super Admin (edit) / News type must not appear on any URL unless the session is a real **admin** or **super_admin**. Public view hides it. Guests and ordinary logged-in users never see it. Default is Public, not edit-on. **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Event URLs: **`docs/EVENT_URL_PUBLIC_RULES.md`**. Roundup: **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
 13. **Event header logos match.** Host club logo (right) is the same box as the event logo (left) on MP, ML, and desktop. Gold is MP `min(14vw, 52px)` / `min(20vw, 80px)`. Do not use `min(34vw, 180px)` for the host on landscape. **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
+14. **No overlapping text.** Leader-board fields must not sit on top of each other. Mirror compact boards have **no boat name**. **`docs/LEADERBOARD_NO_OVERLAP.md`**.
 
 ## Compact / mobile-first (do not make things large)
 
@@ -95,7 +96,8 @@ Every visual change:
 - Tight padding, small type, slim rows. App pages are not cinematic heroes.
 - Full card width on MP and ML — not a partial-width island.
 - Tables: compact lite view; fit portrait or switch the print/PDF to
-  landscape; every rank line must stay readable.
+  landscape; every rank line must stay readable. **Never overlap text.**
+  Mirror compact leader boards have no boat name (`docs/LEADERBOARD_NO_OVERLAP.md`).
 - Overlay copy must not cover the photo on MP or ML.
 - Keep 44×44 tap targets **without** inflating the whole card.
 - Two identical visual failures then diagnose — do not spawn another agent

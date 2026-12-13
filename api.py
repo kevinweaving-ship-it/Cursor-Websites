@@ -80580,7 +80580,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             )
             mm_card_script = (
                 '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb28mirror" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28noboat" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()

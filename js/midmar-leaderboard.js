@@ -12,7 +12,7 @@
   var RID = '2026-09-19-hmyc-midmar-cup';
   var CARD_ID = 'midmar-leaderboard';
   var HOST_ID = 'midmar-lb-host';
-  var CSS_ID = 'midmar-leaderboard-css-v13';
+  var CSS_ID = 'midmar-leaderboard-css-v14';
   var POLL_MS = 15000;
   /* Historical Hunter names, temp until confirmed. 2013 Essex Girl + 442 Scout confirmed. */
   var TEMP_BOATS = {
@@ -51,6 +51,10 @@
 
   function isHycClubRacing() {
     return currentRid() === '2026-12-05-hyc-club-racing';
+  }
+
+  function isMirrorNats() {
+    return currentRid() === '2026-12-13-ldyc-mirror-nationals';
   }
 
   var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'hobie', 'lt-windsurfer', 'dabchick'];
@@ -157,6 +161,8 @@
   }
 
   function boatHtml(row) {
+    /* Mirror dinghies: no boat name on the compact board. Overlap with sail no is a bug. */
+    if (isMirrorNats()) return '';
     var bn = String(row.boat_name || '').trim();
     if (!bn) return '';
     var href = boatHref(row);
@@ -252,7 +258,7 @@
   }
 
   function injectCss() {
-    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11'].forEach(function (id) {
+    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11', 'midmar-leaderboard-css-v12', 'midmar-leaderboard-css-v13'].forEach(function (id) {
       var prev = document.getElementById(id);
       if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
     });
@@ -306,12 +312,14 @@
       '.midmar-lb-list{margin:0;padding:0;}' +
       /* MP first: wrap. A rank may use two lines (meta + helm/crew). */
       '.midmar-lb-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;' +
-      'padding:4px 0;border-bottom:1px solid #000;font-size:0.85rem;line-height:1.25;color:#1e293b;}' +
+      'padding:4px 0;border-bottom:1px solid #000;font-size:0.85rem;line-height:1.25;color:#1e293b;' +
+      'overflow:hidden;min-width:0;}' +
       '.midmar-lb-row:last-child{border-bottom:0;}' +
       '.midmar-lb-rank{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#001f3f;white-space:nowrap;}' +
       '.midmar-lb-nett{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
       '.midmar-lb-medal{font-size:1rem;line-height:1;}' +
-      '.midmar-lb-boat{flex:0 1 auto;font-weight:700;color:#001f3f;min-width:0;}' +
+      '.midmar-lb-boat{flex:0 1 auto;font-weight:700;color:#001f3f;min-width:0;max-width:9em;' +
+      'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
       '.midmar-lb-boat-temp,.midmar-lb-boat-temp a,.fleet-results-table td.midmar-boat-temp,' +
       '.fleet-results-table td.midmar-boat-temp a{color:#94a3b8!important;font-weight:600;text-decoration:underline;}' +
       '.midmar-lb-sail{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
@@ -332,9 +340,11 @@
       'border-right:1px solid rgba(26,39,80,0.22);}' +
       '.midmar-lb-people{flex:1 1 100%;min-width:0;white-space:normal;}' +
       '@media screen and (orientation:portrait) and (max-width:767px){' +
-      '.midmar-lb-row{flex-wrap:nowrap;gap:3px;padding:3px 0;font-size:clamp(9px,2.7vw,12px);white-space:nowrap;}' +
+      '.midmar-lb-row{flex-wrap:nowrap;gap:3px;padding:3px 0;font-size:clamp(9px,2.7vw,12px);white-space:nowrap;overflow:hidden;}' +
       '.midmar-lb-rank{gap:2px;}.midmar-lb-medal{font-size:0.8em;}' +
-      '.midmar-lb-sep{margin:0;}.midmar-lb-people{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.midmar-lb-boat{max-width:6.5em;overflow:hidden;text-overflow:ellipsis;}' +
+      '.midmar-lb-sail{flex:0 0 auto;}' +
+      '.midmar-lb-sep{margin:0;}.midmar-lb-people{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '.midmar-lb .rs-club-row-logo-sm{flex-basis:12px;width:12px;max-width:12px;max-height:11px;padding-right:2px;margin-right:2px;}' +
       '}' +
       '.midmar-lb-empty{margin:0;font-size:0.8rem;color:#334155;}' +

@@ -18,6 +18,8 @@ See **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Public | Super Admin (edit) | News t
 
 - One class board. Do not inject a second “Live standings” board when a class board already exists.
 - Compact 3-row leader snapshot when that is the gold sibling; full fleet table below.
+- **Never overlap text.** Rank, points, sail, club, helm must not sit on top of each other. Ellipsis the long field; do not shrink two fields into the same pixels. See **`docs/LEADERBOARD_NO_OVERLAP.md`**.
+- **Mirror compact leader board:** no boat name. Standard dinghy line is rank | points | sail no | club | helm (& crew). Boat names belong on keelboat / named-yacht boards, not Mirrors.
 - Status line: `Results are [Provisional|Final] as at DD Month YYYY at HH:MM` (`docs/RESULTS_HTML_STATUS_LINE_RULE.md`).
 
 ## Header logos (event vs host)
