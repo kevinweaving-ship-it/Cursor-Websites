@@ -1,10 +1,12 @@
-# Google News publication (Publisher Center)
+# Google News publication
 
-Google News **no longer uses RSS or web locations submitted in Publisher Center** (change completed March 2025). Publication pages are generated automatically from crawled content, favicon, and site name.
+The human vibes. Agents own live SSH (`sailingsa/deploy/SSH_LIVE.md`) and Google Search Console (`sc-domain:sailingsa.co.za`, siteOwner). Never ask them to open Publisher Center, Search Console, or Chrome.
+
+Google News **no longer uses RSS or web locations submitted in Publisher Center** (March 2025). Publication pages are generated from crawled content, favicon, and site name.
 
 https://support.google.com/news/publisher-center/answer/15898024
 
-## What we ship on live
+## What agents ship on live
 
 | Piece | URL / file |
 | --- | --- |
@@ -13,24 +15,20 @@ https://support.google.com/news/publisher-center/answer/15898024
 | Roundup RSS + WebSub | https://sailingsa.co.za/roundups.rss |
 | Live results RSS | https://sailingsa.co.za/regattas.rss |
 | Publisher JSON-LD | `NewsMediaOrganization` on home + hub + articles |
-| Favicon for Google News logo | `/favicon-48.png` |
+| Favicon (Google News logo) | `/favicon-48.png` |
 | Site name | `SailingSA` |
 | Googlebot-News | `robots.txt` Allow `/sailing-roundup/` and `/regatta/` |
 | Instant ping | `/var/www/sailingsa/deploy/notify_google_publication.py` |
+| GSC PUT + inspect | Search Console MCP / live `server_api.py` |
 
 Builder: `sailingsa/deploy/google_news_publisher.py`
 
-## Publisher Center (Google account)
+## Agent GSC steps (do not skip)
 
-Open https://publishercenter.google.com/ signed in as the Search Console owner for `sc-domain:sailingsa.co.za`.
-
-Still useful there:
-
-- Confirm the property is this domain
-- News Showcase / Reader Revenue Manager **if** Google offers them in ZA
-- Global distribution (leave worldwide unless you must restrict)
-
-Do **not** spend time pasting RSS URLs into Publisher Center. Google ignores those feeds for Google News now.
+1. SSH notify: `notify_google_publication.py` with the new/updated URLs
+2. MCP `submit_sitemap` for `https://sailingsa.co.za/sitemap.xml` and `https://sailingsa.co.za/sitemap-news.xml`
+3. MCP `inspect_url` for each published URL
+4. Do **not** enable the hourly Chrome Request-indexing cron (CPU lock). Do **not** write KEVIN-ACTION.txt into chat.
 
 ## Rebuild
 

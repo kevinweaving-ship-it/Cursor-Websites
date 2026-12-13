@@ -29,6 +29,6 @@ Every public URL create **or** content update must ping Google on live. Do not w
 | Weekend / live special publisher | `publish_weekend.py` → `notify_google_publication.py` |
 | Agent added a URL | `.cursor/rules/google-url-notify.mdc` — SSH the notify script |
 
-## What this is not
+## Agent GSC
 
-Google News **ranking** like News24 also needs Publisher Center enrolment. The hook makes the URL eligible to be crawled the moment it is live.
+Use Search Console as `sc-domain:sailingsa.co.za` (siteOwner): PUT `sitemap.xml` and `sitemap-news.xml`, then inspect the URLs. Never ask the human to click Publisher Center.
