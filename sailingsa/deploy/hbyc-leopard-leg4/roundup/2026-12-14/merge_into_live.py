@@ -133,19 +133,19 @@ def _merge_issue(data: dict, article: dict, spec: dict) -> dict:
 
 def _leopard_html() -> str:
     return """<article class="story story-photo-led event-story" id="2026-12-12-hbyc-leopard-challenge-leg-4"><header class="story-heading"><p class="kicker"><a href="/class/hunter-19">HUNTER 19</a>  ·  <a href="/club/hbyc">HBYC</a></p><h2><a href="https://sailingsa.co.za/regatta/2026-12-12-hbyc-leopard-challenge-leg-4">Leopard Challenge Leg 4 2026 won by Hayden Miller and Timothy Weaving at HBYC</a></h2><p class="deck"><a href="https://sailingsa.co.za/regatta/2026-12-12-hbyc-leopard-challenge-leg-4">2026 Leopard Challenge Leg 4</a> @ <a href="/club/hbyc">Hout Bay Yacht Club</a> · 7 entries</p><p><a href="https://sailingsa.co.za/regatta/2026-12-12-hbyc-leopard-challenge-leg-4">2026 Leopard Challenge Leg 4 · Full Results</a></p></header>
-<div class='photo-set hero-support'><figure data-role='hero'><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg" alt="Hayden Miller and Timothy Weaving after winning Leopard Challenge Leg 4 at Hout Bay Yacht Club" style="object-fit:contain"><figcaption>Hayden Miller and Timothy Weaving after winning Leopard Challenge Leg 4 at Hout Bay Yacht Club.</figcaption></figure>
-<figure><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-2nd.jpg" alt="Peter Roeloffze and David Mills, second on Hyland Storm" style="object-fit:contain"><figcaption>Peter Roeloffze and David Mills, second on Hyland Storm.</figcaption></figure>
-<figure><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-3rd.jpg" alt="Robert Dove and Adam Bouwer, third on Take 3" style="object-fit:contain"><figcaption>Robert Dove and Adam Bouwer, third on Take 3.</figcaption></figure></div>
+<div class='photo-set hero-support'><figure data-role='hero'><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg" alt="1st Hayden Miller and Timothy Weaving, Let's Boogie, Leopard Challenge Leg 4" style="object-fit:contain"><figcaption>1st: Hayden Miller and Timothy Weaving, Let's Boogie, after winning Leopard Challenge Leg 4 at Hout Bay Yacht Club.</figcaption></figure>
+<figure data-role='support'><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-2nd.jpg" alt="2nd Peter Roeloffze and David Mills, Hyland Storm" style="object-fit:contain"><figcaption>2nd: Peter Roeloffze and David Mills, Hyland Storm.</figcaption></figure>
+<figure data-role='support'><img src="media/2026-12-12-hbyc-leopard-challenge-leg-4-3rd.jpg" alt="3rd Robert Dove and Adam Bouwer, Take 3" style="object-fit:contain"><figcaption>3rd: Robert Dove and Adam Bouwer, Take 3.</figcaption></figure></div>
 <div class="copy"><p class='lede'>Congratulations to <a href="/sailor/hayden-miller">Hayden Miller</a> and <a href="/sailor/timothy-weaving">Timothy Weaving</a> sailing Let's Boogie, not only for a convincing win of the fourth leg of the Leopard Challenge but for bringing the average age of the fleet down by at least 40 years. Four races, no discards, seven <a href="/class/hunter-19">Hunter 19s</a> at <a href="/club/hbyc">Hout Bay Yacht Club</a> on 12 December. Results are Final as at 12 December 2026 at 17:50.</p>
 <p>2nd: <a href="/sailor/peter-roeloffze">Peter Roeloffze</a> and <a href="/sailor/david-mills">David Mills</a> sailing Hyland Storm. 3rd: <a href="/sailor/robert-dove">Robert Dove</a> and Adam Bouwer sailing Take 3.</p></div>
-<div class='board'><table><thead><tr><th>Pos</th><th>Boat</th><th>Helm</th><th>Crew</th><th>Nett</th></tr></thead><tbody>
-<tr><td>1</td><td>Let's Boogie</td><td><a href="/sailor/hayden-miller">Hayden Miller</a></td><td><a href="/sailor/timothy-weaving">Timothy Weaving</a></td><td>8</td></tr>
-<tr><td>2</td><td>Hyland Storm</td><td><a href="/sailor/peter-roeloffze">Peter Roeloffze</a></td><td><a href="/sailor/david-mills">David Mills</a></td><td>10</td></tr>
-<tr><td>3</td><td>Take 3</td><td><a href="/sailor/robert-dove">Robert Dove</a></td><td>Adam Bouwer</td><td>11</td></tr>
-<tr><td>4</td><td>Artemis</td><td><a href="/sailor/david-gough">David Gough</a></td><td><a href="/sailor/howard-donnelly">Howard Donnelly</a></td><td>16</td></tr>
-<tr><td>5</td><td>Freedom</td><td><a href="/sailor/jendo-ocenasek">Jendo Ocenasek</a></td><td><a href="/sailor/paul-pearce">Paul Pearce</a></td><td>17</td></tr>
-<tr><td>6</td><td>Knot Seanile Yet</td><td><a href="/sailor/paul-moxley">Paul Moxley</a> / <a href="/sailor/mark-preen">Mark Preen</a></td><td>Julia Moxley</td><td>22</td></tr>
-<tr><td>7</td><td>Buboo</td><td><a href="/sailor/dion-de-gruchy">Dion De Gruchy</a></td><td>singlehanded</td><td>28</td></tr>
+<div class='board'><table><thead><tr><th>Rank</th><th>Boat</th><th>Helm</th><th>Crew</th><th>Nett</th></tr></thead><tbody>
+<tr><td>1st</td><td>Let's Boogie</td><td><a href="/sailor/hayden-miller">Hayden Miller</a></td><td><a href="/sailor/timothy-weaving">Timothy Weaving</a></td><td>8</td></tr>
+<tr><td>2nd</td><td>Hyland Storm</td><td><a href="/sailor/peter-roeloffze">Peter Roeloffze</a></td><td><a href="/sailor/david-mills">David Mills</a></td><td>10</td></tr>
+<tr><td>3rd</td><td>Take 3</td><td><a href="/sailor/robert-dove">Robert Dove</a></td><td>Adam Bouwer</td><td>11</td></tr>
+<tr><td>4th</td><td>Artemis</td><td><a href="/sailor/david-gough">David Gough</a></td><td><a href="/sailor/howard-donnelly">Howard Donnelly</a></td><td>16</td></tr>
+<tr><td>5th</td><td>Freedom</td><td><a href="/sailor/jendo-ocenasek">Jendo Ocenasek</a></td><td><a href="/sailor/paul-pearce">Paul Pearce</a></td><td>17</td></tr>
+<tr><td>6th</td><td>Knot Seanile Yet</td><td><a href="/sailor/paul-moxley">Paul Moxley</a> / <a href="/sailor/mark-preen">Mark Preen</a></td><td>Julia Moxley</td><td>22</td></tr>
+<tr><td>7th</td><td>Buboo</td><td><a href="/sailor/dion-de-gruchy">Dion De Gruchy</a></td><td>singlehanded</td><td>28</td></tr>
 </tbody></table></div></article>
 """
 
@@ -174,6 +174,43 @@ def _patch_html(html: str) -> str:
     if og_old in html:
         html = html.replace(og_old, og_new, 1)
     return html
+
+
+def _write_cards() -> None:
+    hero = (
+        "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/media/"
+        "2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg"
+    )
+    cards = [
+        {
+            "id": ARTICLE_ID,
+            "headline": "Leopard Challenge Leg 4 2026 won by Hayden Miller and Timothy Weaving at HBYC",
+            "deck": "HBYC · 7 entries",
+            "kicker": "HUNTER 19  ·  HBYC",
+            "image": hero,
+            "url": "issues/2026-12-14/#%s" % ARTICLE_ID,
+        },
+        {
+            "id": USSA,
+            "headline": "2026 USSA Sailing Championships is live at Henley Midmar",
+            "deck": "2026 USSA Sailing Championships @ Henley Midmar Yacht Club",
+            "kicker": "REGATTA  ·  HMYC",
+            "image": "",
+            "url": "issues/2026-12-14/#%s" % USSA,
+        },
+        {
+            "id": MIRROR,
+            "headline": "Mirror Nationals starts at Lake Deneys",
+            "deck": "Mirror Nationals @ Lake Deneys Yacht Club",
+            "kicker": "MIRROR  ·  LDYC",
+            "image": "",
+            "url": "issues/2026-12-14/#%s" % MIRROR,
+        },
+    ]
+    text = json.dumps(cards, indent=2, ensure_ascii=False) + "\n"
+    (WWW / "cards.json").write_text(text, encoding="utf-8")
+    if ROOT.exists():
+        (ROOT / "cards.json").write_text(text, encoding="utf-8")
 
 
 def _promote() -> str:
@@ -227,6 +264,7 @@ def main() -> int:
     dec7_after = (DEC7 / "index.html").stat().st_mtime
     if dec7_after != dec7_before:
         raise SystemExit("refused: 7 Dec mtime changed")
+    _write_cards()
     promoted = _promote()
     print("ok issue", ISSUE)
     print("hrefs", before_href, "->", after_href)
