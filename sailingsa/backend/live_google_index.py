@@ -74,12 +74,21 @@ def _as_dt(value: Any) -> datetime | None:
     return None
 
 
-def live_day_number(start_date: Any, now: datetime | None = None) -> int:
+def live_day_number(start_date: Any, now: datetime | None = None, as_at_time: Any = None) -> int:
+    """Day N follows the last published scores, not the wall clock after midnight."""
     start = _as_date(start_date)
     if start is None:
         return 1
-    today = _now(now).date()
-    return max(1, (today - start).days + 1)
+    score_day = _as_date(as_at_time)
+    clock_day = _now(now).date()
+    day = score_day or clock_day
+    if score_day is not None and clock_day > score_day:
+        day = score_day
+    return max(1, (day - start).days + 1)
+
+
+def _results_day(start_date: Any, as_at_time: Any = None, now: datetime | None = None) -> date:
+    return _as_date(as_at_time) or _as_date(start_date) or _now(now).date()
 
 
 def _fmt_day(d: date) -> str:
@@ -169,18 +178,32 @@ def _sailor_href(row: dict) -> str:
     return ""
 
 
-def page_title(display_name: str, start_date: Any, host_club: str, venue: str, province: str, regatta_id: str, now: datetime | None = None) -> str:
+def page_title(
+    display_name: str,
+    start_date: Any,
+    host_club: str,
+    venue: str,
+    province: str,
+    regatta_id: str,
+    now: datetime | None = None,
+    as_at_time: Any = None,
+) -> str:
     name = (display_name or "Regatta").strip()
-    day_n = live_day_number(start_date, now)
-    start = _as_date(start_date) or _now(now).date()
+    day_n = live_day_number(start_date, now, as_at_time)
+    shown = _results_day(start_date, as_at_time, now)
     club, place, _loc = _venue_bits(host_club, venue, province, regatta_id)
     loc = ", ".join(p for p in (club, place) if p)
-    return f"{name} Day {day_n} Results ({_fmt_day(start)}) – {loc} | SailingSA"
+    return f"{name} Day {day_n} Results ({_fmt_day(shown)}) – {loc} | SailingSA"
 
 
-def visible_h1(display_name: str, start_date: Any, now: datetime | None = None) -> str:
+def visible_h1(
+    display_name: str,
+    start_date: Any,
+    now: datetime | None = None,
+    as_at_time: Any = None,
+) -> str:
     name = (display_name or "Regatta").strip()
-    return f"{name} Day {live_day_number(start_date, now)} Results"
+    return f"{name} Day {live_day_number(start_date, now, as_at_time)} Results"
 
 
 def page_description(
@@ -195,8 +218,8 @@ def page_description(
     now: datetime | None = None,
 ) -> str:
     name = (display_name or "Regatta").strip()
-    day_n = live_day_number(start_date, now)
-    start = _as_date(start_date) or _now(now).date()
+    day_n = live_day_number(start_date, now, as_at_time)
+    shown = _results_day(start_date, as_at_time, now)
     club, place, loc = _venue_bits(host_club, venue, province, regatta_id)
     board = podium_rows(fleets)
     names = ", ".join(str(r.get("helm_name") or "").strip() for r in board if r.get("helm_name"))
@@ -205,7 +228,7 @@ def page_description(
     if dt:
         as_at = dt.strftime(" Results as at %d %b %Y at %H:%M SAST.")
     loc_txt = ", ".join(p for p in (club, loc, place) if p)
-    lead = f"{name} Day {day_n} results ({_fmt_day(start)}) at {loc_txt}."
+    lead = f"{name} Day {day_n} results ({_fmt_day(shown)}) at {loc_txt}."
     if names:
         lead += f" Podium: {names}."
     return (lead + as_at).strip()
@@ -287,8 +310,10 @@ def overlay_pass_b(
     out = dict(bits or {})
     if not has_race_scores(fleets):
         return out
-    out["title"] = page_title(display_name, start_date, host_club, venue, province, regatta_id)
-    out["h1"] = visible_h1(display_name, start_date)
+    out["title"] = page_title(
+        display_name, start_date, host_club, venue, province, regatta_id, as_at_time=as_at_time
+    )
+    out["h1"] = visible_h1(display_name, start_date, as_at_time=as_at_time)
     out["description"] = page_description(
         display_name, start_date, host_club, venue, province, regatta_id, fleets, as_at_time
     )

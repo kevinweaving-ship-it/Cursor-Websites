@@ -58,12 +58,28 @@ class LiveGoogleIndexTests(unittest.TestCase):
             "Free State",
             "2026-12-13-ldyc-mirror-nationals",
             now=datetime(2026, 12, 13, 23, 0, tzinfo=SAST),
+            as_at_time=datetime(2026, 12, 13, 17, 14, tzinfo=SAST),
         )
         self.assertIn("Day 1 Results", title)
         self.assertIn("13 Dec 2026", title)
         self.assertIn("Vaal Dam", title)
         self.assertIn("Lake Deneys Yacht Club", title)
         self.assertEqual(title.count("Lake Deneys Yacht Club"), 1)
+
+    def test_day_label_stays_on_score_date_after_midnight(self):
+        title = self.lgi.page_title(
+            "2026 Mirror Nationals",
+            "2026-12-13",
+            "Lake Deneys Yacht Club",
+            "Vaal Dam",
+            "Free State",
+            "2026-12-13-ldyc-mirror-nationals",
+            now=datetime(2026, 12, 14, 0, 38, tzinfo=SAST),
+            as_at_time=datetime(2026, 12, 13, 17, 14, tzinfo=SAST),
+        )
+        self.assertIn("Day 1 Results", title)
+        self.assertNotIn("Day 2", title)
+        self.assertIn("13 Dec 2026", title)
 
     def test_ssr_leaderboard_contains_grant_not_waiting(self):
         html = self.lgi.ssr_leaderboard_html(
