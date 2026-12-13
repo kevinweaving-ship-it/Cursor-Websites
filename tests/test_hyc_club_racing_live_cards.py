@@ -41,7 +41,7 @@ def test_live_media_treats_club_racing_as_hyc_venue():
 
 def test_live_media_skips_invented_add_clip_form():
     src = (ROOT / "js/midmar-live-media.js").read_text()
-    assert "var sa = isHycClubRacing() ? null : makeSaCard();" in src
+    assert "var sa = isHycClubRacing() || isMirrorNats() ? null : makeSaCard();" in src
     assert "if (sa) mountSa(host, sa);" in src
     assert "leftoverSa" in src
     assert "if (!isHycClubRacing()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
@@ -52,6 +52,9 @@ def test_leaderboard_omits_day_on_fleet_cards():
     assert RID in src
     assert "if (day >= 1 && !isHycClubRacing())" in src
     assert "isHycClubRacing() ? 0 : eventDay(fleet.rows)" in src
+    assert "function eventDays(rows)" in src
+    assert "if (days > 1) t += ' of ' + days;" in src
+    assert "titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows), eventDays(fleet.rows))" in src
 
 
 def test_leaderboard_keeps_all_club_racing_fleets():
@@ -80,13 +83,13 @@ def test_synergy_first_media_photo_is_staged():
     assert photo.read_bytes()[:3] == b"\xff\xd8\xff"
     reels = (ROOT / "js/mm-lipton-reels-card.js").read_text()
     assert "return !!(isMidmar() && v && (v.id === 'midmar-cup-1' || v.pinned === true));" in reels
-    assert "if (isHycClubRacing()) {" in reels
+    assert "if (isHycClubRacing() || isMirrorNats()) {" in reels
     mm = (ROOT / "js/midmar-live-media.js").read_text()
     assert "mm-lipton-reels-card.js?v=sonnet5" in mm
     assert 'data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb img' in mm
     assert "object-fit:contain!important" in mm
     reels2 = (ROOT / "js/mm-lipton-reels-card.js").read_text()
-    assert "isMidmar() || isHycClubRacing() ? midmarThumbAspect(v)" in reels2
+    assert "isMidmar() || isHycClubRacing() || isMirrorNats() ? midmarThumbAspect(v)" in reels2
 
 
 def test_public_view_hides_race_steppers():
@@ -103,7 +106,10 @@ def test_landing_prepends_live_list_cards():
     assert "function _saBootLandingLiveCards" in src
     assert "ssa-landing-live-src" in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "index-script-b6cfa28521.js?v=hyclive20261206b" in html
+    assert "index-script-b6cfa28521.js?v=hidelive20261213" in html
+    assert "_saLandingOmitHref" in src
+    assert "2026-12-09-hmyc-ussa-sailing-championships" in src
+    assert "2026-11-29-glyc-sothebys-trophy-2026-2027" in src
 
 
 def test_barry_jones_matched_by_yob():

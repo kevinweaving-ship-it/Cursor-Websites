@@ -1,5 +1,7 @@
 # Landing page CSS reference (https://sailingsa.co.za/)
 
+**Public landing lock:** no Public / Super Admin (edit) / News type for guests. See **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Event URLs: **`docs/EVENT_URL_PUBLIC_RULES.md`**. Roundup copy: **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**. Cards: **`sailingsa/deploy/LIVE_EVENT_CARD_RULES.md`**.
+
 All CSS that styles the landing page comes from two places:
 
 1. **Linked stylesheet:** `sailingsa/frontend/css/main.css`  

@@ -58,6 +58,30 @@ def write_feed(directory, base, filename, title, description, destination, items
         _notify_hub(base + "/" + filename)
 
 
+def _roundup_rss_published(issue, data, now):
+    """Monday 06:00 SAST, or the live-special updated_at when that Monday is still ahead."""
+    monday_pub = datetime.fromisoformat(f"{issue}T06:00:00+02:00")
+    if monday_pub <= now:
+        return monday_pub
+    data = data or {}
+    stamps = [str(data.get("updated_at") or "")[:10]]
+    if str(data.get("status") or "").lower() == "live":
+        stamps.append(str(now.astimezone(ZoneInfo("Africa/Johannesburg")).date()))
+    for art in data.get("articles") or []:
+        if isinstance(art, dict):
+            stamps.append(str(art.get("published_at") or "")[:10])
+    for raw in stamps:
+        if len(raw) != 10:
+            continue
+        try:
+            dt = datetime.fromisoformat(f"{raw}T12:00:00+02:00")
+        except ValueError:
+            continue
+        if dt <= now:
+            return dt
+    return None
+
+
 def publish_feeds(db, out_dir, base, reg_entries, roundup_items, write):
     directory = Path(out_dir)
     urls = {path.removeprefix("/regatta/"): lastmod for path, lastmod in reg_entries}
@@ -106,6 +130,7 @@ def publish_feeds(db, out_dir, base, reg_entries, roundup_items, write):
         headline = metadata["title"]
         excerpt = "Read the full weekly sailing roundup on SailingSA."
         issue_file = directory / metadata["path"].lstrip("/") / "issue.json"
+        data = {}
         if issue_file.is_file():
             data = json.loads(issue_file.read_text(encoding="utf-8"))
             articles = data.get("articles") or []
@@ -113,8 +138,8 @@ def publish_feeds(db, out_dir, base, reg_entries, roundup_items, write):
             subjects = [str(item).strip() for item in headlines if item and item != data.get("title")]
             if subjects:
                 excerpt = " · ".join(dict.fromkeys(subjects)) + ". " + excerpt
-        published = datetime.fromisoformat(issue + "T06:00:00+02:00")
-        if published <= now:
+        published = _roundup_rss_published(issue, data, now)
+        if published:
             roundups.append((base + metadata["path"], headline, excerpt, published))
 
     recent = [(url, title, excerpt, published)

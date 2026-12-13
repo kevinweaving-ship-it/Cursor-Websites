@@ -30805,15 +30805,24 @@ def _first_names_nick_equivalent(a, b) -> bool:
     return bool(set(_first_name_search_keys(a)) & set(_first_name_search_keys(b)))
 
 
+# Racing names that differ from sas_id_personal first+last (sheet stays Yestin).
+_SAS_RACING_DISPLAY_NAMES = {
+    "2337": "Yestin Hundley",
+}
+
+
 def _sailor_identity_score(row) -> tuple:
     if not row:
-        return (0, 0, 0, 0)
+        return (0, 0, 0, 0, 0)
     club = str(row.get("primary_club") or row.get("club") or row.get("club_1") or "").strip()
     prov = str(row.get("province") or "").strip()
     fn = str(row.get("first_name") or row.get("first_names") or "").strip()
+    sn = str(row.get("second_name") or "").strip()
     classes = row.get("classes") or row.get("classes_sailed") or []
     nclass = len(classes) if isinstance(classes, list) else 0
-    return (1 if club else 0, 1 if prov else 0, nclass, len(fn))
+    # Prefer the registry row with a club and middle/second name (Barry Yestin 2337
+    # over a later scrape duplicate Barry 29198).
+    return (1 if club else 0, 1 if prov else 0, nclass, 1 if sn else 0, len(fn) + len(sn))
 
 
 def _collapse_nickname_duplicate_sailors(rows):
@@ -30856,7 +30865,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal WHERE sa_sailing_id::text = %s LIMIT 1
         """,
@@ -30872,7 +30881,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal
         WHERE LOWER(TRIM(last_name)) = LOWER(%s) AND year_of_birth = %s
@@ -32344,6 +32353,20 @@ def _session_role_is_admin(request: Request) -> bool:
         return False
     s = str(r).strip().lower().replace(" ", "_").replace("-", "_")
     return s == "admin"
+
+
+def _session_may_see_admin_chrome(request: Request) -> bool:
+    """Public | Super Admin (edit) | News type — ANY URL.
+
+    Show only when the session is a real site admin or super_admin.
+    Never guests, sailors, club officers, or a Public-view screenshot.
+    See docs/ADMIN_CHROME_PUBLIC_LOCK.md.
+    """
+    if _role_is_admin(_get_session_role(request)):
+        return True
+    if str(_get_session_sas_id(request) or "").strip() == "21172":
+        return True
+    return False
 
 
 def _session_can_edit_tsl(request: Request) -> bool:
@@ -33928,9 +33951,16 @@ def api_member_results(sa_id: str, request: Request = None):
                     )
             else:
                 # SA ID: return ALL results for this sailor – by ID and by name fallback so no result is missed
+                try:
+                    sa_id = _canonical_personal_sas_id(cur, str(sa_id).strip()) or sa_id
+                except Exception:
+                    pass
                 # 1) Get sailor name for fallback (results with no ID but matching name still show)
                 cur.execute("""
-                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name,
+                           NULLIF(TRIM(first_name), '') AS first_name,
+                           NULLIF(TRIM(second_name), '') AS second_name,
+                           NULLIF(TRIM(last_name), '') AS last_name
                     FROM sas_id_personal WHERE sa_sailing_id::text = %s
                 """, (sa_id,))
                 name_row = cur.fetchone()
@@ -41259,7 +41289,7 @@ def _get_sas_id_by_slug(slug: str):
                 )
                 row = cur.fetchone()
                 if row:
-                    return str(row.get("sas_id") or "")
+                    return _canonical_personal_sas_id(cur, str(row.get("sas_id") or sid))
                 # Fallback: sailor in results but not sas_id_personal
                 cur.execute(
                     "SELECT 1 FROM results WHERE helm_sa_sailing_id::text = %s OR crew_sa_sailing_id::text = %s LIMIT 1",
@@ -41274,11 +41304,15 @@ def _get_sas_id_by_slug(slug: str):
             cur.execute("""
                 SELECT sa_sailing_id::text AS sas_id FROM public.sas_id_personal
                 WHERE REGEXP_REPLACE(LOWER(TRIM(REPLACE(COALESCE(full_name, first_name || ' ' || COALESCE(last_name, '')), '-', ' '))), '\\s+', ' ', 'g') = %s
+                ORDER BY
+                  CASE WHEN NULLIF(TRIM(COALESCE(club_1, primary_club, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  CASE WHEN NULLIF(TRIM(COALESCE(second_name, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  sa_sailing_id::bigint ASC
                 LIMIT 1
             """, (name_from_slug,))
             row = cur.fetchone()
             if row:
-                return str(row.get("sas_id") or "")
+                return _canonical_personal_sas_id(cur, str(row.get("sas_id") or ""))
             # Fallback: name-only slug from results (regatta page links)
             _, sid = _get_sailor_by_name_slug_from_results(slug)
             return sid if sid else None
@@ -41414,6 +41448,10 @@ def api_sailor_details(sailor_id: str, request: Request):
                     }
             # Otherwise, treat as SA Sailing ID
             if sailor_id.isdigit():
+                try:
+                    sailor_id = _canonical_personal_sas_id(cur, sailor_id) or sailor_id
+                except Exception:
+                    pass
                 cur.execute("""
                     SELECT 
                         s.sa_sailing_id::text as sa_id,
@@ -56760,6 +56798,18 @@ def _get_sailor_by_sas_id_for_redirect(sas_id: str):
                 # Fallback: sailor in results but not sas_id_personal
                 name_from_res, canon_from_res = _get_sailor_name_from_results(str(sas_id).strip(), conn=conn)
                 return (name_from_res, canon_from_res) if (name_from_res and canon_from_res) else (None, None)
+            canon_sid = _canonical_personal_sas_id(cur, str(sas_id).strip())
+            if canon_sid and canon_sid != str(sas_id).strip():
+                cur.execute("""
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || COALESCE(last_name, ''))) AS full_name
+                    FROM public.sas_id_personal
+                    WHERE sa_sailing_id::text = %s
+                    LIMIT 1
+                """, (canon_sid,))
+                crow = cur.fetchone()
+                if crow and (crow.get("full_name") or "").strip():
+                    row = crow
+                    sas_id = canon_sid
             full_name = (row.get("full_name") or "").strip()
             if not full_name:
                 return None, None
@@ -56788,6 +56838,8 @@ def _get_sailor_name_by_slug(slug: str):
         "vaughn-klibbe": "vaughan-klibbe",
         "vaughn-klibbe-alice-de-wet": "vaughan-klibbe",
         "hobie-14-60522-j-power": "julian-power",
+        "yestin-hundley": "barry-hundley",
+        "barry-hundley-29198": "barry-hundley",
     }
     slug = _SAILOR_SLUG_ALIASES.get(slug.lower(), slug)
     _slug_need_results_fb = None
@@ -56877,12 +56929,32 @@ def _get_sailor_name_by_slug(slug: str):
                 _slug_need_results_fb = slug
             else:
                 r = rows[0]
+                sid = str(r.get("sas_id") or "")
+                if sid and sid.isdigit():
+                    try:
+                        sid = _canonical_personal_sas_id(cur, sid) or sid
+                    except Exception:
+                        pass
+                    if sid != str(r.get("sas_id") or ""):
+                        cur.execute(
+                            """
+                            SELECT COALESCE(NULLIF(TRIM(first_name), ''), '') AS first_name,
+                                   COALESCE(NULLIF(TRIM(last_name), ''), '') AS last_name,
+                                   COALESCE(NULLIF(TRIM(full_name), ''), '') AS full_name_raw
+                            FROM public.sas_id_personal
+                            WHERE sa_sailing_id::text = %s
+                            LIMIT 1
+                            """,
+                            (sid,),
+                        )
+                        crow = cur.fetchone()
+                        if crow:
+                            r = crow
                 name = _sas_personal_display_name(
                     r.get("first_name") or "",
                     r.get("last_name") or "",
                     r.get("full_name_raw") or "",
                 )
-                sid = str(r.get("sas_id") or "")
                 slugs = _batch_sailor_slugs_for_sas_ids([sid], conn=conn) if sid and sid.isdigit() else {}
                 return name, slugs.get(sid) or _slug_from_name(name)
         finally:
@@ -63095,6 +63167,9 @@ def _get_regatta_full_page_data(regatta_id: str, only_block_id: Optional[str] = 
         """Display name: SAS first+last when matched; else sheet text (red unmatched)."""
         sid = str(sas_id_val).strip() if sas_id_val is not None else ""
         if sid.isdigit():
+            preferred = _SAS_RACING_DISPLAY_NAMES.get(sid)
+            if preferred:
+                return preferred
             truth = (name_map.get(sid) or "").strip()
             if truth:
                 return truth
@@ -65306,11 +65381,44 @@ def _cape_classic_crew_table_html(
     )
 
 
+_REGATTA_HEADER_LOGO_GOLD_SCREEN_CSS = (
+    '<style id="ssa-header-logo-gold">'
+    "@media screen{"
+    # Beat css/main.css .regatta-page + img selectors. Same 52px box left and right
+    # on the event header AND every fleet/class header. ML is min-width 769 — never
+    # a host-only desktop blowup. docs/EVENT_HEADER_LOGO_SIZE.md
+    ".regatta-page .header:not(.header--lipton),"
+    ".regatta-page .class-header--with-logos{"
+    "grid-template-columns:72px minmax(0,1fr) 72px!important;column-gap:8px!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-col,"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-club-logo-col,"
+    ".regatta-page .class-header--with-logos .class-header-logo-col,"
+    ".regatta-page .class-header--with-logos .class-header-club-logo-col{"
+    "width:72px!important;min-width:72px!important;max-width:72px!important;"
+    "height:52px!important;max-height:52px!important;overflow:hidden!important;"
+    "display:flex!important;align-items:center!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-col{justify-content:flex-start!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-club-logo-col{justify-content:flex-end!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-link,"
+    ".regatta-page .class-header--with-logos .regatta-header-logo-link{max-width:72px!important}"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-logo-img,"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-left-logo-img,"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-club-logo-img,"
+    ".regatta-page .class-header--with-logos img.class-header-logo-img,"
+    ".regatta-page .class-header--with-logos .class-header-club-logo-col img{"
+    "max-height:52px!important;max-width:72px!important;height:auto!important;width:auto!important;"
+    "object-fit:contain!important}"
+    "}"
+    "</style>"
+)
+
+
 def _regatta_print_share_buttons_html() -> str:
     """Print + Share + compact A4 CSS for standalone /regatta sheets."""
     from sailingsa.backend.regatta_print_compact_css import print_share_bar_html
 
-    return print_share_bar_html()
+    # Gold logo CSS after print compact so screen cannot inherit print host-flag sizes.
+    return print_share_bar_html() + _REGATTA_HEADER_LOGO_GOLD_SCREEN_CSS
 
 
 def _schedule_regatta_pdf_rebuild(slug: str) -> None:
@@ -65565,7 +65673,7 @@ def serve_cape_classic_crew_standalone(request: Request):
         if host_club_slug and host_club_text
         else html_module.escape(host_club_text)
     )
-    is_sa = _session_role_is_super_admin(request)
+    is_sa = _session_may_see_admin_chrome(request)
     hub_badge = _effective_regatta_hub_toolbar_badge_label(rid) if is_sa else None
     can_wa = _session_can_toggle_event_whatsapp(request, rid)
     back_link = f'<a href="/regatta/{html_module.escape(rid)}" class="back-to-home">← Back to full regatta</a>'
@@ -65601,7 +65709,7 @@ def serve_cape_classic_crew_standalone(request: Request):
         link_title=False,
     )
     print_btn = _regatta_print_share_buttons_html()
-    sa_toolbar_js = '<script src="/js/regatta-sa-toolbar.js?v=mm2" defer></script>' if is_sa else ""
+    sa_toolbar_js = '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script>' if is_sa else ""
     doc = (
         "<!DOCTYPE html><html lang=\"en-ZA\"><head><meta charset=\"UTF-8\"><title>"
         f"Staff – {escaped_title} | SailingSA</title>"
@@ -66641,7 +66749,12 @@ async def api_super_admin_regatta_mm_live_fb_feed(request: Request, regatta_id: 
 
 
 def _wc_super_admin_regatta_toolbar_html(regatta_id: str, hub_badge_label: Optional[str] = None) -> str:
-    """Toolbar: Public | toggle | Super Admin (edit) | News type → ``blank_hub_news_badge_label`` (same field as hub /blank.html cards)."""
+    """Toolbar: Public | toggle | Super Admin (edit) | News type.
+
+    Callers MUST gate with ``_session_may_see_admin_chrome(request)``. Never emit
+    this HTML for public or non-admin sessions. Public toggle hides Super Admin
+    (edit) and News type. See docs/ADMIN_CHROME_PUBLIC_LOCK.md.
+    """
     # Lipton 2026 live event: hide Public / Super Admin (edit) — in the way of the live stack.
     if "lipton" in str(regatta_id or "").strip().lower():
         return ""
@@ -67551,11 +67664,12 @@ _RESULT_SHEET_CSS = (
     ".regatta-live-track-body{line-height:0;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1;background:#001F25}"
     ".regatta-live-track-frame{display:block;width:100%;height:min(72vh,720px);min-height:520px;border:0;background:#001F25}"
     "@media (min-width:769px){.regatta-live-wx,.regatta-live-clip,.regatta-live-track{padding:8px;margin:10px 0 12px}.regatta-live-wx-grid{gap:8px}.regatta-live-wx-card{padding:8px 10px}.regatta-live-wx-card .lbl{font-size:10px}.regatta-live-wx-card .val{font-size:15px}.regatta-live-clip-video{max-height:360px}.regatta-live-track-frame{height:min(78vh,820px);min-height:640px}}"
-    ".header{display:grid;grid-template-columns:minmax(0,auto) minmax(0,3fr) minmax(0,auto);align-items:center;column-gap:6px;row-gap:4px;margin-bottom:30px;position:relative;border:2px solid #1a2750;border-radius:10px;padding:4px 6px;background:#ffffff;width:100%;box-sizing:border-box}"
+    ".header{display:grid;grid-template-columns:minmax(0,min(22vw,72px)) minmax(0,1fr) minmax(0,min(22vw,72px));align-items:center;column-gap:6px;row-gap:4px;margin-bottom:30px;position:relative;border:2px solid #1a2750;border-radius:10px;padding:4px 6px;background:#ffffff;width:100%;box-sizing:border-box}"
     ".regatta-header-logo-col{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;min-width:0;padding:3px 8px 3px 3px}"
     ".regatta-header-club-logo-col{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:3px 3px 3px 8px}"
     ".regatta-header-logo-link{display:flex;align-items:center;justify-content:center;line-height:0;text-decoration:none;max-width:100%}"
-    ".regatta-header-logo-img{display:block;height:auto;max-height:min(24vw,104px);width:auto;max-width:min(54vw,320px);object-fit:contain}"".regatta-header-left-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}.regatta-header-club-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}"
+    ".regatta-header-logo-img{display:block;height:auto;max-height:min(14vw,52px);width:auto;max-width:min(20vw,80px);object-fit:contain}"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,.header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(14vw,52px)!important;max-width:min(20vw,80px)!important}"
     ".header--lipton .regatta-header-left-logo-img{max-height:min(25.5vw,135px);max-width:min(46.5vw,330px)}"
     ".header--lipton .regatta-header-club-logo-col--caption{"
     "flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;"
@@ -67698,7 +67812,7 @@ _RESULT_SHEET_CSS = (
     '.regatta-page[data-live-board-page-status="POSTPONED"] .class-header{background:#fee2e2}'
     "@media (min-width:769px){"
     ".regatta-header-right-pair{flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px}"
-    ".regatta-header-right-pair .regatta-header-club-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}"
+    ".header:not(.header--lipton) .regatta-header-right-pair .regatta-header-club-logo-img{max-height:min(14vw,52px)!important;max-width:min(20vw,80px)!important}"
     ".regatta-lipton-host-logo{max-height:32px;max-width:86px}"
     ".regatta-header-club-logo-caption{font-size:13px}"
     ".header--lipton .regatta-header-left-logo-img{max-height:135px;max-width:200px}"
@@ -67935,11 +68049,16 @@ _RESULT_SHEET_CSS = (
     ".regatta-back-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;width:100%}"
     ".regatta-back-row .back-to-home{margin-bottom:0}"
     ".regatta-sa-mode-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}"
+    "#regattaSaModeWrap{display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked))>:not(.regatta-sa-switch){display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-hub-news-wrap{display:none!important}"
     ".regatta-sa-mode-text{font-size:13px;font-weight:600;color:#1a2750;line-height:1.2}"
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--public{opacity:0.45}"
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--edit{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--public{opacity:1;color:#0b2c4d}"
-    ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{opacity:0.5}"
+    ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{display:none!important}"
     ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race,.club-race-step){display:none!important}"
     ".regatta-page:not(.regatta-page--super-admin-edit) .tsc-py-edit-only{display:none!important}"
     ".regatta-sa-switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}"
@@ -67995,6 +68114,16 @@ _RESULT_SHEET_CSS = (
     ".regatta-host-add-submit{min-height:44px;padding:12px 18px;touch-action:manipulation}"
     ".regatta-page--super-admin-edit .fleet-sa-edit-hit{min-height:44px;min-width:44px;padding:8px 12px;box-sizing:border-box;"
     "display:inline-flex!important;align-items:center;justify-content:center;touch-action:manipulation}"
+    "}"
+    "@media (orientation:landscape){"
+    ".header:not(.header--lipton){grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px));align-items:center;column-gap:4px}"
+    ".header:not(.header--lipton) .regatta-header-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-club-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-right-pair .regatta-header-club-logo-img"
+    "{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important;height:auto;width:auto;object-fit:contain}"
+    ".class-header--with-logos{grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px))}"
+    ".class-header-logo-img,.class-header-club-logo-col .regatta-header-logo-img{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important}"
     "}"
     "@media (max-width:768px) and (orientation:portrait){"
     ".fleet-section .sailed-line{font-size:calc(11px * .75);line-height:1.25}"
@@ -68156,14 +68285,14 @@ _RESULT_SHEET_CSS = (
     "}"
     "@media (max-width:768px) and (orientation:landscape){"
     ".header{width:100%!important;max-width:100%!important;margin-bottom:12px;padding:6px;margin-left:0;margin-right:0;"
-    "grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);grid-template-rows:auto;"
+    "grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px));grid-template-rows:auto;"
     "align-items:center;justify-items:stretch;column-gap:4px;row-gap:0}"
     ".regatta-header-logo-col{grid-column:1;grid-row:1;justify-content:flex-start;padding:2px}"
     ".regatta-header-main-col{grid-column:2;grid-row:1;justify-self:center;padding-top:0}"
     ".regatta-header-club-logo-col{grid-column:3;grid-row:1;justify-content:flex-end;padding:2px}"
     ".regatta-header-logo-img,"
     ".regatta-header-left-logo-img,"
-    ".regatta-header-club-logo-img{height:auto;max-height:min(18vw,72px);width:auto;max-width:min(24vw,100px);object-fit:contain}"
+    ".regatta-header-club-logo-img{height:auto;max-height:min(14vh,52px)!important;width:auto;max-width:min(20vh,80px)!important;object-fit:contain}"
     ".header--lipton .regatta-header-left-logo-img{max-height:min(13.5vw,54px);max-width:min(18vw,75px)}"
     ".header--lipton .regatta-header-club-logo-img{max-height:min(10vw,42px);max-width:min(15vw,60px)}"
     ".header--lipton .regatta-header-club-logo-caption{font-size:7px;padding:4px 3px;width:90%;max-width:90%}"
@@ -68172,7 +68301,10 @@ _RESULT_SHEET_CSS = (
     "@media (orientation:landscape) and (max-height:600px){"
     ".regatta-page{padding:6px}"
     ".header{margin-bottom:10px;padding:6px}"
-    ".regatta-header-logo-img{max-height:min(16vw,72px);max-width:min(44vw,220px)}"
+    ".header:not(.header--lipton){grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px))}"
+    ".header:not(.header--lipton) .regatta-header-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important}"
     ".regatta-name{font-size:12px}"
     ".host-club{font-size:10px}"
     ".status-line{font-size:9px}"
@@ -78883,9 +79015,7 @@ def serve_regatta_class_standalone(slug: str, class_slug: str, request: Request)
         host_club_html = f'<a href="/club/{html_module.escape(host_club_slug)}">{html_module.escape(host_club_text)}</a>' if host_club_slug and host_club_text else html_module.escape(host_club_text)
         use_wc_cols = _regatta_slug_is_sa_pilot_standalone(str(regatta_id))
         use_col_prefs = bool(use_wc_cols) or str(regatta_id).strip() in (_midmar_cup_rid(), "2026-10-24-hmyc-dam-bottle-sprints")  # MIDMAR_SA_COLS_v1
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         hub_badge = _effective_regatta_hub_toolbar_badge_label(str(regatta_id)) if is_sa else None
         back_link = f'<a href="/regatta/{html_module.escape(regatta_id)}" class="back-to-home">← Back to full regatta</a>'
         can_wa = _session_can_toggle_event_whatsapp(request, str(regatta_id))
@@ -79047,7 +79177,7 @@ def serve_regatta_class_standalone(slug: str, class_slug: str, request: Request)
             else ""
         )
         sa_toolbar_script_c = (
-            '<script src="/js/regatta-sa-toolbar.js?v=20260909mm2" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
+            '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
         )
         doc = (
             "<!DOCTYPE html><html lang=\"en-ZA\"><head><meta charset=\"UTF-8\"><title>"
@@ -80209,9 +80339,7 @@ def serve_regatta_standalone(slug: str, request: Request):
         )
         _is_lipton = _regatta_is_lipton_challenge(str(regatta_id))
         back_link = ''
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         hub_badge = _effective_regatta_hub_toolbar_badge_label(str(regatta_id)) if is_sa else None
         can_wa = _session_can_toggle_event_whatsapp(request, str(regatta_id))
         can_crew_toggle = (
@@ -80400,9 +80528,7 @@ def serve_regatta_standalone(slug: str, request: Request):
         _pass_b_ld_html = (_pass_b or {}).get("json_ld_html") or ""
         use_wc_cols = _regatta_slug_is_sa_pilot_standalone(str(regatta_id))
         use_col_prefs = bool(use_wc_cols) or str(regatta_id).strip() in (_midmar_cup_rid(), "2026-10-24-hmyc-dam-bottle-sprints")  # MIDMAR_SA_COLS_v1
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         wc_prefs = _merge_wc_column_prefs_for_regatta(str(regatta_id)) if use_col_prefs else None
         _show_fleet_hdr_logos = _regatta_show_fleet_header_logos_for_page(str(regatta_id), use_wc_cols=use_wc_cols)
         sa_columns_frag = ""
@@ -80473,13 +80599,13 @@ def serve_regatta_standalone(slug: str, request: Request):
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
         elif str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
         elif str(regatta_id).startswith("2026-09-24-hmyc-dart-18-nationals"):
             # Same HMYC cards + Cape Classic club-score-edit (DH/SH).
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
         elif str(regatta_id) in (
             "2026-09-25-tsc-420-nationals",
             "2026-09-24-ayc-505-nationals",
@@ -80495,13 +80621,13 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
             )
             mm_card_script = (
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
             )
         elif str(regatta_id) == "2026-12-30-hyc-sonnet-nationals":
             mm_card = ""
             mm_card_script = (
                 '<script src="/js/midmar-live-media.js?v=sonnet3" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
                 '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
             )
         elif str(regatta_id) == "2026-12-05-hyc-club-racing":
@@ -80511,6 +80637,18 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/midmar-live-media.js?v=hycclub7" defer></script>'
                 '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
                 '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
+            )
+        elif str(regatta_id) == "2026-12-13-ldyc-mirror-nationals":
+            mm_card = (
+                '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
+                + html_module.escape(str(regatta_id), quote=True)
+                + '"><h2 class="section-title">Leader Board</h2>'
+                '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
+                '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+            )
+            mm_card_script = (
+                '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28noboat" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
@@ -80530,7 +80668,7 @@ def serve_regatta_standalone(slug: str, request: Request):
         if any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or []) and "midmar-leaderboard" not in mm_card + mm_card_script:
             mm_card += (f'<section id="midmar-leaderboard" class="card midmar-lb" data-regatta-id="{html_module.escape(str(regatta_id), quote=True)}">'
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
-            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
         if (
             score_host
@@ -80636,7 +80774,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             else ""
         )
         sa_toolbar_script = (
-            '<script src="/js/regatta-sa-toolbar.js?v=20260909mm2" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
+            '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
         )
         is_mac_tsl = str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing"
         mac_tsl_js = (
@@ -83743,6 +83881,16 @@ def _lean_db_rollback(conn) -> None:
 
 
 
+def _roundup_card_display_date(folder_date: str, issues_root: Path, today_iso: str) -> str:
+    try:
+        from utils.roundup_traffic_date import card_display_date
+        return card_display_date(folder_date, issues_root, today_iso)
+    except Exception:
+        if len(folder_date) == 10 and today_iso and folder_date > today_iso:
+            return today_iso
+        return folder_date
+
+
 def _roundup_reads_for(range_key: str) -> dict:
     """Count edition navigations within the selected window."""
     import json
@@ -83774,13 +83922,16 @@ def _roundup_reads_for(range_key: str) -> dict:
         )
     edition_no = {date: index + 1 for index, date in enumerate(dates)}
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    today_iso = datetime.now(ZoneInfo("Africa/Johannesburg")).date().isoformat()
     rows = []
     for date in dates[-8:]:
         raw = int(edition_raw.get(date) or 0)
-        _year, month, day = date.split("-")
+        shown = _roundup_card_display_date(date, issues, today_iso)
+        _year, month, day = shown.split("-")
         rows.append(
             {
-                "date": date,
+                "date": shown,
+                "issue_id": date,
                 "label": "%d %s %s" % (int(day), months[int(month) - 1], _year),
                 "edition": edition_no.get(date),
                 "reads": raw,

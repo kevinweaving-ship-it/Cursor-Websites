@@ -12,6 +12,8 @@ Current codebase uses **desktop-first** (`@media (max-width: …)`). When adding
 
 **Do not change** portrait-mobile layout, spacing, typography, or breakpoint behaviour **while doing unrelated tasks** (tablet, desktop, mobile landscape–only tweaks, blank hub sections, new components, etc.).
 
+**Event URL header logos:** MP gold is event-left and host-right in the **same 52×80 box**. iPhone landscape is often **>768px wide**, so a `max-width: 768px` rule does **not** cover ML. Never give the host logo `min(34vw, 180px)` on ML. **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
+
 **How to change other sizes without touching portrait**
 
 - Prefer **`@media (min-width: 769px)`** (or higher) for tablet/desktop adjustments so **≤768px portrait rules stay as they are**.

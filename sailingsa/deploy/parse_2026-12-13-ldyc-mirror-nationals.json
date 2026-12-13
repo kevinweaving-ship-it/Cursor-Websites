@@ -1,0 +1,210 @@
+{
+  "pass": "2026 Ziptrak Mirror Nationals — live provisional from Windsail sid=572 after Race 3",
+  "std": "docs/RESULTS_PASSING_WORKFLOW.md",
+  "status": "Day 1 live. Three races, no discard. One-design Mirror; H/C unused. Status Provisional, not Final.",
+  "source_sheets": [
+    "https://www.windsail.co.za/resultsseries.php?sid=572",
+    "Header: 2026 Mirror Nationals at LDYC / Mirror / Sailed:3, Discards:0, To count:3, Ratings:TCF, Scoring system:Appendix A",
+    "DNC/DNF/RET = 27.0 (entries+1). Crew Tba omitted. as_at from WhatsApp race-day upload 13 Dec 2026 17:14 SAST after Race 3."
+  ],
+  "proposed_parent": {
+    "event_name": "2026 Mirror Nationals",
+    "candidate_regatta_id": "2026-12-13-ldyc-mirror-nationals",
+    "host_club_code": "LDYC",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-15",
+    "origin": "ops_ingest",
+    "source_platform": "windsail",
+    "headline_sponsor": "Ziptrak",
+    "sponsor_url": "https://www.ziptrak.co.za/",
+    "event_logo": "/artwork/Class Logo/Mirror-Class-Logo.png",
+    "host_logo": "/artwork/Club Logo/LDYC.png",
+    "fleets": ["Mirror"]
+  },
+  "fleet": {
+    "class_equals_fleet": "Mirror",
+    "class_id": 2,
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 26,
+    "penalty_points": 27.0,
+    "scoring_system": "Appendix A",
+    "scoring_note": "Windsail Ratings:TCF column is 1.0000 for every boat. One-design Mirror — ignore H/C.",
+    "result_status": "Provisional - Day 1 of 3",
+    "as_at_time": "2026-12-13 17:14:00+02"
+  },
+  "rows": [
+    {
+      "rank": 1, "ordinal": "1st", "sail": "70846", "boat": "Soul Surfer", "club": "TSC",
+      "helm": "Grant Ekermans", "helm_id": 324, "crew": null, "crew_id": null,
+      "scores": {"R1": "2.0", "R2": "1.0", "R3": "1.0"}, "total": 4.0, "nett": 4.0,
+      "match": "Grant Ekermans SAS 324. Crew Tba omitted."
+    },
+    {
+      "rank": 2, "ordinal": "2nd", "sail": "70415", "boat": "Manresa 2", "club": "HMYC",
+      "helm": "Mark Hawksworth", "helm_id": 458, "crew": "Mika Malan", "crew_id": 12879,
+      "scores": {"R1": "3.0", "R2": "2.0", "R3": "2.0"}, "total": 7.0, "nett": 7.0,
+      "match": "Mark Hawksworth SAS 458 / Mika Malan SAS 12879."
+    },
+    {
+      "rank": 3, "ordinal": "3rd", "sail": "48530", "boat": "White Lightning", "club": "TSC",
+      "helm": "Luke Liebrecht", "helm_id": 23604, "crew": "Jordan van Dyk", "crew_id": 15110,
+      "scores": {"R1": "6.0", "R2": "3.0", "R3": "3.0"}, "total": 12.0, "nett": 12.0,
+      "match": "Luke Liebrecht SAS 23604 / Jordan van Dyk SAS 15110."
+    },
+    {
+      "rank": 4, "ordinal": "4th", "sail": "69522", "boat": null, "club": "HMYC",
+      "helm": "Mark Flack", "helm_id": 11042, "crew": null, "crew_id": null,
+      "scores": {"R1": "1.0", "R2": "7.0", "R3": "5.0"}, "total": 13.0, "nett": 13.0,
+      "match": "Mark Flack SAS 11042. Race 1 winner."
+    },
+    {
+      "rank": 5, "ordinal": "5th", "sail": "69640", "boat": null, "club": "HMYC",
+      "helm": "Duncan Hawksworth", "helm_id": 1186, "crew": "Zoë Goble", "crew_id": null,
+      "scores": {"R1": "4.0", "R2": "5.0", "R3": "7.0"}, "total": 16.0, "nett": 16.0,
+      "match": "Duncan Hawksworth SAS 1186. Zoë Goble still unmatched (no SAS row; not Fuzz Goble 28864; not geldenhuys, zoe 29946)."
+    },
+    {
+      "rank": 6, "ordinal": "6th", "sail": "70207", "boat": null, "club": "PYC",
+      "helm": "Gust Funke", "helm_id": 21715, "crew": "Kai Funke", "crew_id": 22836,
+      "scores": {"R1": "8.0", "R2": "4.0", "R3": "6.0"}, "total": 18.0, "nett": 18.0,
+      "match": "Gust Funke SAS 21715 / Kai Funke SAS 22836."
+    },
+    {
+      "rank": 7, "ordinal": "7th", "sail": "70384", "boat": "Shape Shifter", "club": "HMYC",
+      "helm": "Steve Hegerstrom", "helm_id": 1232, "crew": "Sarah Keir", "crew_id": 22941,
+      "scores": {"R1": "5.0", "R2": "10.0", "R3": "9.0"}, "total": 24.0, "nett": 24.0,
+      "match": "Steve Hegerstrom SAS 1232 / Sarah Keir SAS 22941."
+    },
+    {
+      "rank": 8, "ordinal": "8th", "sail": "70412", "boat": null, "club": null,
+      "helm": null, "helm_id": null, "crew": null, "crew_id": null,
+      "scores": {"R1": "7.0", "R2": "12.0", "R3": "10.0"}, "total": 29.0, "nett": 29.0,
+      "match": "Windsail has no skipper or club. Unmatched."
+    },
+    {
+      "rank": 9, "ordinal": "9th", "sail": "70842", "boat": null, "club": "IZI",
+      "helm": "Giovanni Jansen", "helm_id": 28122, "crew": "Mike Manda", "crew_id": 28347,
+      "scores": {"R1": "9.0", "R2": "8.0", "R3": "13.0"}, "total": 30.0, "nett": 30.0,
+      "match": "Giovanni Jansen SAS 28122 / Mike Manda SAS 28347. Club Izivunguvungu = IZI."
+    },
+    {
+      "rank": 10, "ordinal": "10th", "sail": "70843", "boat": null, "club": "IZI",
+      "helm": "Bradwin Fritz", "helm_id": 28120, "crew": "Ameerah Abrahams", "crew_id": 29943,
+      "scores": {"R1": "11.0", "R2": "11.0", "R3": "8.0"}, "total": 30.0, "nett": 30.0,
+      "match": "Bradwin Fritz SAS 28120 / Ameerah Abrahams = Ameera Abrahams SAS 29943 (not Gangat 27456)."
+    },
+    {
+      "rank": 11, "ordinal": "11th", "sail": "66849", "boat": "Emma", "club": "VCA",
+      "helm": "Eckhard Lenz", "helm_id": 24910, "crew": "Rainhard Lenz", "crew_id": 2072,
+      "scores": {"R1": "10.0", "R2": "14.0", "R3": "11.0"}, "total": 35.0, "nett": 35.0,
+      "match": "Eckhard Lenz SAS 24910 / Rainhard Lenz SAS 2072."
+    },
+    {
+      "rank": 12, "ordinal": "12th", "sail": "32600", "boat": null, "club": null,
+      "helm": "Max Malan", "helm_id": 12878, "crew": null, "crew_id": null,
+      "scores": {"R1": "27.0 DNC", "R2": "6.0", "R3": "4.0"}, "total": 37.0, "nett": 37.0,
+      "match": "Sheet Max Malan = Maximilian Malan SAS 12878."
+    },
+    {
+      "rank": 13, "ordinal": "13th", "sail": "70434", "boat": "Umvikeli", "club": "PYC",
+      "helm": "Mkhanyiseni Chiliza", "helm_id": 9772, "crew": "Philasande Zungu", "crew_id": 13991,
+      "scores": {"R1": "16.0", "R2": "16.0", "R3": "12.0"}, "total": 44.0, "nett": 44.0,
+      "match": "Mkhanyiseni Chiliza SAS 9772 / Philasande Zungu SAS 13991. Club Point Yacht = PYC."
+    },
+    {
+      "rank": 14, "ordinal": "14th", "sail": "54828", "boat": null, "club": null,
+      "helm": null, "helm_id": null, "crew": null, "crew_id": null,
+      "scores": {"R1": "13.0", "R2": "15.0", "R3": "16.0"}, "total": 44.0, "nett": 44.0,
+      "match": "Windsail has no skipper or club. Unmatched."
+    },
+    {
+      "rank": 15, "ordinal": "15th", "sail": "66853", "boat": null, "club": null,
+      "helm": null, "helm_id": null, "crew": null, "crew_id": null,
+      "scores": {"R1": "12.0", "R2": "13.0", "R3": "20.0"}, "total": 45.0, "nett": 45.0,
+      "match": "Windsail has no skipper or club. Unmatched."
+    },
+    {
+      "rank": 16, "ordinal": "16th", "sail": "24121", "boat": "Amabutho", "club": "PYC",
+      "helm": "Thembeka Dlamini", "helm_id": 21853, "crew": "Nkosikhona Linda", "crew_id": 29909,
+      "scores": {"R1": "15.0", "R2": "19.0", "R3": "17.0"}, "total": 51.0, "nett": 51.0,
+      "match": "Thembeka Dlamini SAS 21853 / Nkosikhona Linda SAS 29909 (registry Linda, Nkosikhona)."
+    },
+    {
+      "rank": 17, "ordinal": "17th", "sail": "50552", "boat": "Ithuba", "club": "KSYC",
+      "helm": "Ntando Pulling", "helm_id": 21686, "crew": "Elethu Keke", "crew_id": 29908,
+      "scores": {"R1": "17.0", "R2": "17.0", "R3": "18.0"}, "total": 52.0, "nett": 52.0,
+      "match": "Ntando Pulling SAS 21686 / Elethu Keke SAS 29908 (registry keke, Elethu). Club King Shaka Yacht Club = KSYC."
+    },
+    {
+      "rank": 18, "ordinal": "18th", "sail": "30638", "boat": null, "club": null,
+      "helm": null, "helm_id": null, "crew": null, "crew_id": null,
+      "scores": {"R1": "27.0 DNC", "R2": "9.0", "R3": "19.0"}, "total": 55.0, "nett": 55.0,
+      "match": "Windsail has no skipper or club. Unmatched."
+    },
+    {
+      "rank": 19, "ordinal": "19th", "sail": "54843", "boat": null, "club": "IZI",
+      "helm": "Zubair Davids", "helm_id": 10167, "crew": "Zydee Jones", "crew_id": 29859,
+      "scores": {"R1": "14.0", "R2": "27.0 DNF", "R3": "15.0"}, "total": 56.0, "nett": 56.0,
+      "match": "Zubair Davids SAS 10167 / Zydee Jones = Zaydee Jones SAS 29859."
+    },
+    {
+      "rank": 20, "ordinal": "20th", "sail": "54901", "boat": "Molly", "club": "ESC",
+      "helm": "Yestin Hundley", "helm_id": 2337, "crew": "Eleanor Hundley", "crew_id": 16875,
+      "crew2": "Bryce Hundley", "crew2_id": 16874,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "14.0"}, "total": 68.0, "nett": 68.0,
+      "match": "Yestin Hundley = Hundley, Barry Yestin SAS 2337 (second_name Yestin, born 1972). Not duplicate Barry 29198. Crew Eleanor 16875 / Bryce 16874."
+    },
+    {
+      "rank": 21, "ordinal": "21st", "sail": "70822", "boat": null, "club": "IZI",
+      "helm": "Kimberly Dube", "helm_id": 29361, "crew": "Cody Smith", "crew_id": 29358,
+      "scores": {"R1": "27.0 RET", "R2": "18.0", "R3": "27.0 DNC"}, "total": 72.0, "nett": 72.0,
+      "match": "Kimberly Dube SAS 29361 (registry Dube, Kimberly) / Cody Smith SAS 29358 (registry Smith, Cody)."
+    },
+    {
+      "rank": 22, "ordinal": "22nd", "sail": "7084", "boat": null, "club": "IZI",
+      "helm": "Luke Groenewaldt", "helm_id": 28173, "crew": "Jayden Arendse", "crew_id": 28121,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
+      "match": "Luke Groenewaldt = Luke Groenrwaldt SAS 28173. Jayden Arendse = Jaden Arendse SAS 28121. Sail as on Windsail (7084)."
+    },
+    {
+      "rank": 23, "ordinal": "23rd", "sail": "59843", "boat": null, "club": "IZI",
+      "helm": "Zubair Davids", "helm_id": 10167, "crew": null, "crew_id": null,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
+      "match": "Second Zubair Davids SAS 10167 boat on Windsail. Keep as its own row."
+    },
+    {
+      "rank": 24, "ordinal": "24th", "sail": "69488", "boat": null, "club": "IZI",
+      "helm": "Athenkosi Mahlumba", "helm_id": 12512, "crew": "Cassidy Cornberg", "crew_id": 28508,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
+      "match": "Athenkosi Mahlumba = Athenkosi Mahluma SAS 12512. Cassidy Cornberg = Cassidy Comberg SAS 28508 IZI."
+    },
+    {
+      "rank": 25, "ordinal": "25th", "sail": "69852", "boat": null, "club": "IZI",
+      "helm": "Holden Van Litsenborgh", "helm_id": 28172, "crew": "Shamier Abrahams", "crew_id": 28123,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 DNC"}, "total": 81.0, "nett": 81.0,
+      "match": "Windsail Holden van Listenbotgh = Holden Van Litsenborgh SAS 28172 / Shamier Abrahams SAS 28123."
+    },
+    {
+      "rank": 26, "ordinal": "26th", "sail": "70825", "boat": null, "club": null,
+      "helm": null, "helm_id": null, "crew": null, "crew_id": null,
+      "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "27.0 RET"}, "total": 81.0, "nett": 81.0,
+      "match": "Windsail has no skipper or club. Unmatched."
+    }
+  ],
+  "checksums": {
+    "entries": 26,
+    "dnc_penalty": 27,
+    "discards": 0,
+    "races": 3,
+    "netts": {
+      "70846": 4.0, "70415": 7.0, "48530": 12.0, "69522": 13.0, "69640": 16.0,
+      "70207": 18.0, "70384": 24.0, "70412": 29.0, "70842": 30.0, "70843": 30.0,
+      "66849": 35.0, "32600": 37.0, "70434": 44.0, "54828": 44.0, "66853": 45.0,
+      "24121": 51.0, "50552": 52.0, "30638": 55.0, "54843": 56.0, "54901": 68.0,
+      "70822": 72.0, "7084": 81.0, "59843": 81.0, "69488": 81.0, "69852": 81.0,
+      "70825": 81.0
+    }
+  }
+}

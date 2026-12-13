@@ -27,6 +27,7 @@
 ### Lite View (compact)
 - Single-class blocks: `Rank | Class | Sail No | Club | Helm | [Crew] | Nett` (no Fleet column)
 - Multi-class blocks: Same as standard but Class shows boat per row
+- Compact 3-row Leader Board (`.midmar-lb-row`): **never overlap text**. Ellipsis the long field. **Mirror / unnamed dinghies: no boat name** — `medal + rank | points | sail no | club | helm & crew`. Full lock: **`docs/LEADERBOARD_NO_OVERLAP.md`**.
 
 ## Block Matching (for class-results, podium, popup)
 

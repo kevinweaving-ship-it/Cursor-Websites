@@ -19,3 +19,9 @@ Disallow: /sailing-roundup/latest.json
 Disallow: /*?*_dir_
 Sitemap: https://sailingsa.co.za/sitemap-roundups.xml
 Sitemap: https://sailingsa.co.za/sitemap-news.xml
+
+User-agent: Googlebot-News
+Allow: /
+Allow: /sailing-roundup/
+Allow: /regatta/
+Sitemap: https://sailingsa.co.za/sitemap-news.xml

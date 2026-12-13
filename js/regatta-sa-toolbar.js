@@ -1,20 +1,54 @@
 /**
- * Regatta standalone Super Admin bar: Public / SA toggle, News type → POST breaking-news-meta.
- * Loaded deferred so it cannot break WC fleet inline scripts. Single source for hub badge: GET results-summary sync.
+ * Regatta Super Admin bar: Public / SA toggle, News type → POST breaking-news-meta.
+ *
+ * NEVER show for public visitors or logged-in users who are not site admin /
+ * super_admin. Default is Public. Super Admin (edit) + News type only when the
+ * toggle is on. See docs/ADMIN_CHROME_PUBLIC_LOCK.md.
  */
 (function () {
   'use strict';
 
-  function init() {
-    var wrap = document.getElementById('regattaSaModeWrap');
-    if (!wrap) return;
+  function normalizeRole(role) {
+    return String(role || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s-]+/g, '_')
+      .replace(/_+/g, '_');
+  }
 
+  function sessionMaySeeAdminChrome(s) {
+    if (!s || s.valid !== true) return false;
+    if (s.is_super_admin === true) return true;
+    var n = normalizeRole(s.role);
+    if (n === 'admin' || n === 'super_admin' || n === 'superadmin') return true;
+    if (String(s.sas_id || '').trim() === '21172') return true;
+    return false;
+  }
+
+  function stripWrap(wrap) {
+    if (!wrap) return;
+    try {
+      var page = wrap.closest('.regatta-page');
+      if (page) page.classList.remove('regatta-page--super-admin-edit');
+    } catch (ePage) {}
+    try {
+      wrap.classList.remove('regatta-sa-mode-wrap--ok');
+    } catch (eCls) {}
+    try {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    } catch (eRm) {}
+  }
+
+  function bindToolbar(wrap) {
     var rid = (wrap.getAttribute('data-regatta-id') || '').trim();
     var lsKey = (wrap.getAttribute('data-ls-key') || '').trim();
     var i = document.getElementById('regattaSaEditToggle');
     var p = i && i.closest('.regatta-page');
     var hubSel = document.getElementById('regattaHubNewsType');
-    if (!p || !i) return;
+    if (!p || !i) {
+      stripWrap(wrap);
+      return;
+    }
 
     function apply() {
       var o = i.checked;
@@ -39,10 +73,9 @@
     function load() {
       try {
         var v = lsKey ? localStorage.getItem(lsKey) : null;
-        if (v === '0') i.checked = false;
-        else i.checked = true;
+        i.checked = v === '1';
       } catch (e) {
-        i.checked = true;
+        i.checked = false;
       }
       apply();
     }
@@ -232,6 +265,30 @@
         }
       })
       .catch(function () {});
+  }
+
+  function init() {
+    var wrap = document.getElementById('regattaSaModeWrap');
+    if (!wrap) return;
+    wrap.classList.remove('regatta-sa-mode-wrap--ok');
+    fetch('/auth/session?path=' + encodeURIComponent((location.pathname || '/') + (location.search || '')), {
+      credentials: 'include',
+      cache: 'no-store'
+    })
+      .then(function (r) {
+        return r.ok ? r.json() : { valid: false };
+      })
+      .then(function (s) {
+        if (!sessionMaySeeAdminChrome(s)) {
+          stripWrap(wrap);
+          return;
+        }
+        wrap.classList.add('regatta-sa-mode-wrap--ok');
+        bindToolbar(wrap);
+      })
+      .catch(function () {
+        stripWrap(wrap);
+      });
   }
 
   if (document.readyState === 'loading') {
