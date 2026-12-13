@@ -6,8 +6,10 @@ Parent Event URL: /regatta/2026-12-13-ldyc-mirror-nationals
   as_at from parse. One-design Mirror — H/C unused.
 
 Idempotent. Re-run after an amended Windsail sheet: more races, blank skippers
-that later get names, and name corrections all rematch. Does not rewrite origin,
-host, dates, or event_name. Never fills a blank skipper from sail number alone.
+that later get names, and name corrections all rematch. Similar names at the
+sailor's claimed club (sas_id_personal club_1..club_5) are an extra check.
+Does not rewrite origin, host, dates, or event_name. Never fills a blank
+skipper from sail number alone.
 """
 from __future__ import annotations
 
@@ -72,8 +74,11 @@ KNOWN_SHEET_SAS_IDS = {
 }
 
 _AUTO_SIM = 0.85
+_CLUB_SIM = 0.73  # name floor when the sailor claimed this club (+0.12 bonus)
+_CLUB_BONUS = 0.12
 _FIRST_SIM = 0.80
 _MARGIN = 0.06
+_CLUB_FIELDS = ("club_1", "club_2", "club_3", "club_4", "club_5", "primary_club", "club")
 
 
 def _norm_person_key(name: str) -> str:
@@ -135,8 +140,21 @@ def _club_key(club: str) -> str:
     return s
 
 
+def _claimed_clubs(row) -> set:
+    out = set()
+    for field in _CLUB_FIELDS:
+        key = _club_key(row.get(field) or "")
+        if key:
+            out.add(key)
+    return out
+
+
 class SasMatcher:
-    """Exact / known-map / unique fuzzy rematch. Blank names stay unmatched."""
+    """Exact / known-map / unique fuzzy rematch. Blank names stay unmatched.
+
+    Extra check: similar name among sailors who claimed the result club
+    (sas_id_personal club_1..club_5, plus clubs they have raced for).
+    """
 
     def __init__(self, sas_rows, mirror_rows=None):
         self.by_id = {}
@@ -154,7 +172,12 @@ class SasMatcher:
             first = (row.get("first_name") or "").strip()
             last = (row.get("last_name") or "").strip()
             key = _norm_person_key(full) or _norm_person_key("%s %s" % (first, last))
-            rec = {"id": sid_int, "display": full or ("%s %s" % (first, last)).strip(), "key": key}
+            rec = {
+                "id": sid_int,
+                "display": full or ("%s %s" % (first, last)).strip(),
+                "key": key,
+                "claimed": _claimed_clubs(row),
+            }
             rec["first"], rec["last"] = _first_last(key)
             self.by_id[sid_int] = rec
             if key and key not in self.by_key:
@@ -171,14 +194,17 @@ class SasMatcher:
             except ValueError:
                 continue
             key = _norm_person_key(name)
+            club = _club_key(row.get("club") or row.get("club_raw") or "")
             rec = {
                 "id": sid_int,
                 "display": self.by_id.get(sid_int, {}).get("display") or name,
                 "key": key,
-                "club": _club_key(row.get("club") or row.get("club_raw") or ""),
+                "club": club,
             }
             rec["first"], rec["last"] = _first_last(key)
             self.mirror.append(rec)
+            if club and sid_int in self.by_id:
+                self.by_id[sid_int]["claimed"].add(club)
 
     def display(self, sas_id, fallback=""):
         rec = self.by_id.get(int(sas_id)) if sas_id is not None else None
@@ -197,17 +223,19 @@ class SasMatcher:
         if exact:
             return exact["id"]
         first, last = _first_last(key)
+        club_k = _club_key(club)
         scored = []
         for rec in self.sas_list:
             if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
                 continue
             ratio = _sim(key, rec["key"])
-            if ratio >= _AUTO_SIM:
-                scored.append((ratio, rec["id"]))
+            club_hit = bool(club_k and club_k in rec.get("claimed", ()))
+            floor = _CLUB_SIM if club_hit else _AUTO_SIM
+            if ratio >= floor:
+                scored.append((ratio + (_CLUB_BONUS if club_hit else 0), rec["id"]))
         unique = _unique_top(scored)
         if unique:
             return unique
-        club_k = _club_key(club)
         mirror_scored = []
         for rec in self.mirror:
             if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
@@ -252,7 +280,8 @@ def load_sas_matcher(cur) -> SasMatcher:
     # cur is a psycopg2 cursor; imported only when applying to the DB.
     cur.execute(
         """
-        SELECT sa_sailing_id, full_name, first_name, last_name
+        SELECT sa_sailing_id, full_name, first_name, last_name,
+               club_1, club_2, club_3, club_4, club_5
         FROM public.sas_id_personal
         WHERE sa_sailing_id ~ '^[0-9]+$'
         """

@@ -62,7 +62,8 @@ def test_loader_keeps_provisional_and_existing_parent():
     assert "Does not rewrite origin" in src
     assert "CREATE TABLE" not in src
     assert "rematch_rows" in src
-    assert "Never fills a blank skipper from sail number" in src
+    assert "sail number alone" in src
+    assert "claimed club" in src
     assert "fleet.get(\"sailed\")" in src or "fleet.get('sailed')" in src
 
 
@@ -137,3 +138,36 @@ def test_rematch_known_and_amended_names():
     assert rows[7]["helm_id"] is None
     assert rows[8]["helm_id"] == 10166
     assert rows[8]["crew_id"] == 29943
+
+
+def test_rematch_claimed_club_similar_name():
+    """Ambiguous similar names: claimed club is the extra check."""
+    mod = _loader()
+    sas = [
+        {
+            "sa_sailing_id": 111,
+            "full_name": "Alex Petersen",
+            "first_name": "Alex",
+            "last_name": "Petersen",
+            "club_1": "IZI",
+        },
+        {
+            "sa_sailing_id": 222,
+            "full_name": "Alex Peterson",
+            "first_name": "Alex",
+            "last_name": "Peterson",
+            "club_1": "HMYC",
+        },
+        {
+            "sa_sailing_id": 28864,
+            "full_name": "Fuzz Goble",
+            "first_name": "Fuzz",
+            "last_name": "Goble",
+            "club_1": "HMYC",
+        },
+    ]
+    matcher = mod.SasMatcher(sas, [])
+    assert matcher.resolve("Alex Petersn", "IZI") == 111
+    assert matcher.resolve("Alex Petersn", "HMYC") == 222
+    assert matcher.resolve("Alex Petersn", "") is None
+    assert matcher.resolve("Zoë Goble", "HMYC") is None
