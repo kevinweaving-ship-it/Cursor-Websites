@@ -110,6 +110,14 @@ class LiveGoogleIndexTests(unittest.TestCase):
         headers = self.lgi.html_cache_headers(datetime(2026, 12, 13, 17, 14, tzinfo=SAST))
         self.assertEqual(headers["Cache-Control"], "public, max-age=60, must-revalidate")
         self.assertIn("Last-Modified", headers)
+        spaced = self.lgi.html_cache_headers("2026-12-13 17:14:00")
+        self.assertIn("15:14:00 GMT", spaced["Last-Modified"])
+
+    def test_regatta_route_keeps_cache_headers(self):
+        src = (ROOT / "api.py").read_text(encoding="utf-8")
+        self.assertIn("add_default_site_header(html)", src)
+        self.assertIn("if k.lower() not in (\"content-length\", \"content-type\")", src)
+        self.assertIn("headers=hdrs", src)
 
     def test_w3c_lastmod_is_iso_datetime(self):
         stamp = self.lgi.w3c_lastmod("2026-12-13T17:14:00+02:00")

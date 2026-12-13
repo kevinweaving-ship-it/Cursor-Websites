@@ -62,8 +62,11 @@ def _as_dt(value: Any) -> datetime | None:
     if not raw:
         return None
     try:
-        if len(raw) >= 19 and "T" in raw[:20]:
-            return datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(SAST)
+        if len(raw) >= 19 and ("T" in raw[:20] or raw[10] == " "):
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00").replace(" ", "T", 1))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=SAST)
+            return parsed.astimezone(SAST)
         if len(raw) >= 10:
             return datetime.fromisoformat(raw[:10] + "T12:00:00").replace(tzinfo=SAST)
     except ValueError:

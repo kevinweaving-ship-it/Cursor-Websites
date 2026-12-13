@@ -396,7 +396,7 @@ def _build_sitemap_index_xml(base_url: str, child_locs_lastmod: list[tuple[str, 
     for loc, lastmod in child_locs_lastmod:
         lines.append("  <sitemap>")
         lines.append(f"    <loc>{_escape_loc(loc)}</loc>")
-        lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append(f"    <lastmod>{_w3c_lastmod(lastmod)}</lastmod>")
         lines.append("  </sitemap>")
     lines.append("</sitemapindex>")
     return "\n".join(lines)
@@ -465,7 +465,9 @@ def _fetch_roundup_issue_items(out_dir: str) -> list[dict]:
                     with open(json_path, encoding="utf-8") as fh:
                         data = json.load(fh)
                     title = (data.get("title") or title).strip()
-                    lastmod = str(data.get("updated_at") or lastmod)
+                    json_mod = str(data.get("updated_at") or "").strip()
+                    if "T" in json_mod:
+                        lastmod = json_mod
                 except Exception:
                     pass
             items.append(

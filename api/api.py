@@ -29157,7 +29157,16 @@ def _regatta_standalone(request: Request, slug: str):
         from zvyc_cape_classic_2026 import add_default_site_header
         raw = resp.body
         html = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw or "")
-        return HTMLResponse(add_default_site_header(html), status_code=getattr(resp, "status_code", 200))
+        hdrs = {
+            k: v
+            for k, v in resp.headers.items()
+            if k.lower() not in ("content-length", "content-type")
+        }
+        return HTMLResponse(
+            add_default_site_header(html),
+            status_code=getattr(resp, "status_code", 200),
+            headers=hdrs,
+        )
     return resp
 
 
