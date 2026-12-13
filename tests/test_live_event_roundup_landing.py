@@ -46,3 +46,5 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     assert "Grant Ekermans" in html
     assert "/sailor/grant-ekermans" in html
     assert "media/2026-12-13-ldyc-mirror-nationals-hero.jpg" in html
+    assert "Day 1 of 3" in html
+    assert "Live standings — Provisional after 3 races — Day 1 of 3" in html

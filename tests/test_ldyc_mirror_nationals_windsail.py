@@ -10,7 +10,7 @@ RID = "2026-12-13-ldyc-mirror-nationals"
 def test_parse_is_provisional_not_final():
     data = json.loads(PARSE.read_text())
     fleet = data["fleet"]
-    assert fleet["result_status"] == "Provisional"
+    assert fleet["result_status"] == "Provisional - Day 1 of 3"
     assert fleet["as_at_time"] == "2026-12-13 17:14:00+02"
     assert fleet["sailed"] == 3
     assert fleet["discards"] == 0
@@ -49,7 +49,7 @@ def test_loader_keeps_provisional_and_existing_parent():
     src = LOADER.read_text()
     assert RID in src
     assert 'result_status' in src
-    assert '"Provisional"' in src or "'Provisional'" in src
+    assert "Provisional - Day 1 of 3" in src
     assert "windsail_sid_572" in src
     assert "Does not rewrite origin" in src
     assert "CREATE TABLE" not in src

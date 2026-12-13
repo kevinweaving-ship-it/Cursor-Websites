@@ -494,10 +494,35 @@
     return diff + 1;
   }
 
-  function titleAfter(n, day) {
+  function eventDays(rows) {
+    var start = '';
+    var end = '';
+    (rows || []).some(function (r) {
+      if (!start) start = ymdSlice(r.start_date || r.startDate);
+      if (!end) end = ymdSlice(r.end_date || r.endDate);
+      return !!start && !!end;
+    });
+    if (!start || !end) return 0;
+    var d0 = new Date(start + 'T12:00:00');
+    var d1 = new Date(end + 'T12:00:00');
+    if (isNaN(d0.getTime()) || isNaN(d1.getTime())) return 0;
+    var diff = Math.round((d1.getTime() - d0.getTime()) / 86400000);
+    if (diff < 0) return 0;
+    return diff + 1;
+  }
+
+  function dayOfLabel(day, days) {
+    if (day < 1) return '';
+    var t = 'Day ' + day;
+    if (days > 1) t += ' of ' + days;
+    return t;
+  }
+
+  function titleAfter(n, day, days) {
     if (n < 1) return 'Leader Board';
     var t = 'Leader Board after ' + n + (n === 1 ? ' Race' : ' Races');
-    if (day >= 1) t += ' on Day ' + day;
+    var dayBit = dayOfLabel(day, days);
+    if (dayBit) t += ' on ' + dayBit;
     return t;
   }
 
@@ -761,17 +786,23 @@
       board = d.board;
       var dayN = eventDay(fleet.rows) || 0;
       if (d.through) note = 'after ' + d.through + (d.through === 1 ? ' race' : ' races');
-      if (dayN && !isHycClubRacing()) note += (note ? ' · ' : '') + 'day ' + dayN;
+      if (dayN && !isHycClubRacing()) {
+        var dartDay = dayOfLabel(dayN, eventDays(fleet.rows));
+        if (dartDay) note += (note ? ' · ' : '') + dartDay;
+      }
     } else {
       board = podiumRows(fleet.rows);
       var n = racesAfter(fleet.rows);
       var day = eventDay(fleet.rows);
       if (n >= 1) note = 'after ' + n + (n === 1 ? ' race' : ' races');
-      if (day >= 1 && !isHycClubRacing()) note += (note ? ' · ' : '') + 'day ' + day;
+      if (day >= 1 && !isHycClubRacing()) {
+        var fleetDay = dayOfLabel(day, eventDays(fleet.rows));
+        if (fleetDay) note += (note ? ' · ' : '') + fleetDay;
+      }
     }
     if (!board.length) note = '';
     if (many) setCardTitle(card, fleet.label, note);
-    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows)), '');
+    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows), eventDays(fleet.rows)), '');
     card.setAttribute('data-mm-lb-fleet', fleet.key);
     if (!board.length) {
       list.innerHTML = '<p class="midmar-lb-empty">Waiting for race scores</p>';

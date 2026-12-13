@@ -2,7 +2,7 @@
 """Load Windsail sid=572 live provisional scores onto 2026 Mirror Nationals.
 
 Parent Event URL: /regatta/2026-12-13-ldyc-mirror-nationals
-  result_status=Provisional (must not stay empty/Final)
+  result_status=Provisional - Day 1 of 3 (must not stay empty/Final)
   as_at from parse (WhatsApp race-day 13 Dec 2026 17:14 SAST after Race 3)
   One-design Mirror — H/C unused.
 
@@ -271,7 +271,7 @@ def apply_rows(cur, rows, as_at) -> None:
                 3, 0, 3, True,
                 json.dumps(r["scores"]), r["total"], r["nett"], None,
                 r["identity_status"], r["match_status_helm"], r["match_status_crew"],
-                "Provisional", as_at_text,
+                "Provisional - Day 1 of 3", as_at_text,
                 EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
             ),
         )
@@ -286,7 +286,7 @@ def apply_rows(cur, rows, as_at) -> None:
         WHERE regatta_id=%s
         """,
         (
-            "Provisional", as_at, "Appendix A",
+            "Provisional - Day 1 of 3", as_at, "Appendix A",
             "windsail", "parsed", "Mirror",
             "LOW_POINT",
             EVENT_LOGO, HOST_LOGO,
@@ -335,7 +335,7 @@ def main() -> int:
         conn.commit()
         print("OK", RID)
         print("rows", len(rows))
-        print("result_status Provisional")
+        print("result_status Provisional - Day 1 of 3")
         print("as_at", _as_at_text(as_at))
         print("header_json", json_paths)
         print("parse_checksums", parse.get("checksums"))

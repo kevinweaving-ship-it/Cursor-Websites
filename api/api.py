@@ -80473,13 +80473,13 @@ def serve_regatta_standalone(slug: str, request: Request):
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
         elif str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
         elif str(regatta_id).startswith("2026-09-24-hmyc-dart-18-nationals"):
             # Same HMYC cards + Cape Classic club-score-edit (DH/SH).
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
         elif str(regatta_id) in (
             "2026-09-25-tsc-420-nationals",
             "2026-09-24-ayc-505-nationals",
@@ -80495,13 +80495,13 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
             )
             mm_card_script = (
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
             )
         elif str(regatta_id) == "2026-12-30-hyc-sonnet-nationals":
             mm_card = ""
             mm_card_script = (
                 '<script src="/js/midmar-live-media.js?v=sonnet3" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
                 '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
             )
         elif str(regatta_id) == "2026-12-05-hyc-club-racing":
@@ -80530,7 +80530,7 @@ def serve_regatta_standalone(slug: str, request: Request):
         if any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or []) and "midmar-leaderboard" not in mm_card + mm_card_script:
             mm_card += (f'<section id="midmar-leaderboard" class="card midmar-lb" data-regatta-id="{html_module.escape(str(regatta_id), quote=True)}">'
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
-            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
         if (
             score_host

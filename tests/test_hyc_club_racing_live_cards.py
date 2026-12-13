@@ -52,6 +52,9 @@ def test_leaderboard_omits_day_on_fleet_cards():
     assert RID in src
     assert "if (day >= 1 && !isHycClubRacing())" in src
     assert "isHycClubRacing() ? 0 : eventDay(fleet.rows)" in src
+    assert "function eventDays(rows)" in src
+    assert "if (days > 1) t += ' of ' + days;" in src
+    assert "titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows), eventDays(fleet.rows))" in src
 
 
 def test_leaderboard_keeps_all_club_racing_fleets():
