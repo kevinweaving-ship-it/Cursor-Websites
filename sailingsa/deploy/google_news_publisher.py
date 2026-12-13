@@ -225,6 +225,63 @@ def ensure_robots(path: Path) -> bool:
     return True
 
 
+HOME_NEWS_RE = re.compile(
+    r"<!-- SSA_HOME_LIVE_NEWS -->.*?<!-- /SSA_HOME_LIVE_NEWS -->",
+    re.S,
+)
+
+
+def homepage_live_news_html(items: list[dict]) -> str:
+    links = []
+    for item in items[:4]:
+        href = html.escape(str(item.get("url") or ""), quote=True)
+        headline = html.escape(str(item.get("headline") or item.get("title") or "Sailing news"))
+        if not href:
+            continue
+        links.append(f'<a href="{href}">{headline}</a>')
+    if not links:
+        return ""
+    return (
+        "<!-- SSA_HOME_LIVE_NEWS -->"
+        f'<p id="ssa-home-live-news">{" · ".join(links)}</p>'
+        "<!-- /SSA_HOME_LIVE_NEWS -->"
+    )
+
+
+def inject_homepage_live_news(page: str, items: list[dict]) -> str:
+    block = homepage_live_news_html(items)
+    if not block:
+        return page
+    if HOME_NEWS_RE.search(page):
+        return HOME_NEWS_RE.sub(block, page, count=1)
+    marker = '<div id="landing-dev1-home">'
+    start = page.find(marker)
+    if start >= 0:
+        close = page.find("</div>", start)
+        if close > 0:
+            return page[: close + 6] + block + page[close + 6 :]
+    if "</main>" in page:
+        return page.replace("</main>", block + "\n</main>", 1)
+    return page + block
+
+
+def patch_homepage_live_news(path: Path, items: list[dict] | None = None) -> bool:
+    if not path.is_file():
+        return False
+    if items is None:
+        web = path.parent
+        feed = load_feed(web / "sailing-roundup" / "feed.json")
+        items = latest_items(feed, limit=4)
+        if items:
+            items[0]["headline"] = items[0].get("headline") or items[0].get("title") or "Sailing news"
+    text = path.read_text(encoding="utf-8")
+    updated = inject_homepage_live_news(text, items or [])
+    if updated == text:
+        return False
+    path.write_text(updated, encoding="utf-8")
+    return True
+
+
 def patch_homepage_jsonld(path: Path) -> bool:
     if not path.is_file():
         return False
@@ -331,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
     robots = ensure_robots(root / "robots.txt")
     home = patch_homepage_jsonld(root / "index.html")
     blank = patch_homepage_jsonld(root / "blank.html")
+    patch_homepage_live_news(root / "index.html")
+    patch_homepage_live_news(root / "blank.html")
     print(
         "NEWS SECTION {n} | latest {u} | robots {r} | home {h}".format(
             n=stats.get("items"),

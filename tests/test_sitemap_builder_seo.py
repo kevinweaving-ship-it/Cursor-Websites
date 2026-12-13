@@ -51,6 +51,13 @@ class SitemapBuilderSeoTests(unittest.TestCase):
             self.assertIn('"/clubs/garden-route"', chunk)
             self.assertIn('"/clubs/west-coast"', chunk)
 
+    def test_urlset_lastmod_is_iso_datetime(self):
+        for path in SITEMAP_COPIES:
+            src = path.read_text(encoding="utf-8")
+            self.assertIn("def _w3c_lastmod", src, path)
+            self.assertIn("<lastmod>{_w3c_lastmod(lastmod)}</lastmod>", src, path)
+            self.assertIn("timespec=\"seconds\"", src, path)
+
     def test_urlset_denies_login_signup(self):
         for path in SITEMAP_COPIES:
             src = path.read_text(encoding="utf-8")

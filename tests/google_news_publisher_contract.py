@@ -52,6 +52,19 @@ class GoogleNewsPublisherTests(unittest.TestCase):
         self.assertIn("User-agent: Googlebot-News", src)
         self.assertIn("Allow: /sailing-roundup/", src)
 
+    def test_homepage_gets_crawlable_issue_link(self):
+        gnp = _load()
+        page = '<div id="landing-dev1-home"><a href="/sailing-roundup/">Weekly Sailing Roundup archive</a></div>'
+        items = [
+            {
+                "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
+                "headline": "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Vaal Dam",
+            }
+        ]
+        out = gnp.inject_homepage_live_news(page, items)
+        self.assertIn('href="https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/"', out)
+        self.assertIn("SSA_HOME_LIVE_NEWS", out)
+
     def test_notify_rebuilds_section(self):
         src = (ROOT / "sailingsa" / "deploy" / "notify_google_publication.py").read_text()
         self.assertIn("google_news_publisher", src)

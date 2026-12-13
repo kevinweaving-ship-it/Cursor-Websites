@@ -30,6 +30,7 @@ class GoogleUrlNotifyTests(unittest.TestCase):
         self.assertIn("sitemap-news.xml", src)
         self.assertIn("submit_sitemap", src)
         self.assertIn("--auto-live", src)
+        self.assertIn("patch_homepage_live_news", src)
 
     def test_watch_content_update_is_light(self):
         watch = _load_watch()

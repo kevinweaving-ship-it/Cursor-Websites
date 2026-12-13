@@ -20,6 +20,8 @@ Every public URL create **or** content update must ping Google on live. Do not w
 4. Search Console PUT of `sitemap.xml` and `sitemap-news.xml`
 5. URL Inspection on the URLs just published (read coverage; not the JobPosting Indexing API)
 
+Live results pages must ship scores, sailor names, Vaal Dam / club / date, and a crawlable roundup `<a href>` in the first HTML response. Empty JS shells (“Waiting for race scores”) are not enough. Sitemap `lastmod` is ISO-8601 with time so a same-day score upload is newer than the morning crawl. Keep the roundup reporting-week slug (`/issues/2026-12-14/`); put the race day in the title.
+
 ## Automatic paths
 
 | Trigger | Path |

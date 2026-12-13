@@ -180,7 +180,7 @@ CARDS = [
 
 FEED_ITEM = {
     "title": "Live Event — Special",
-    "headline": "Mirror Nationals, SA Sailing Youth Nationals",
+    "headline": "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam",
     "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
     "excerpt": "The Ziptrak Mirror Nationals opened Sunday at Lake Deneys Yacht Club. After three races with no discard, Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points. The SA Sailing Youth National Championship starts Wednesday 16 December at the same club.",
     "published_at": "2026-12-13",
@@ -195,12 +195,15 @@ FEED_ITEM = {
     "pdf": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/edition.pdf",
 }
 
-DESC = "13–21 December 2026. Ziptrak Mirror Nationals: Grant Ekermans leads after three races at Lake Deneys — then Youth Nationals at the same club."
+ISSUE_TITLE = "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam | SailingSA"
+OG_TITLE = "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Vaal Dam"
+DESC = "Day 1 results, 13 December 2026 at Lake Deneys Yacht Club, Deneysville, Vaal Dam. Grant Ekermans leads the Ziptrak Mirror Nationals after three races. Mark Hawksworth second, Luke Liebrecht third."
 
 
 def build_html(template: str) -> str:
     html = template
-    html = html.replace("<title>Weekly Roundup — 2026-12-14</title>", "<title>Live Event — Special — 2026-12-14</title>")
+    html = html.replace("<title>Weekly Roundup — 2026-12-14</title>", f"<title>{ISSUE_TITLE}</title>")
+    html = html.replace("<title>Live Event — Special — 2026-12-14</title>", f"<title>{ISSUE_TITLE}</title>")
     html = re.sub(
         r'<meta name="description" content="[^"]*">',
         f'<meta name="description" content="{DESC}">',
@@ -209,7 +212,7 @@ def build_html(template: str) -> str:
     )
     html = re.sub(
         r'<meta property="og:title" content="[^"]*">',
-        '<meta property="og:title" content="Mirror Nationals, SA Sailing Youth Nationals — Live Event Special">',
+        f'<meta property="og:title" content="{OG_TITLE}">',
         html,
         count=1,
     )
@@ -221,7 +224,7 @@ def build_html(template: str) -> str:
     )
     html = re.sub(
         r'<meta name="twitter:title" content="[^"]*">',
-        '<meta name="twitter:title" content="Mirror Nationals, SA Sailing Youth Nationals — Live Event Special">',
+        f'<meta name="twitter:title" content="{OG_TITLE}">',
         html,
         count=1,
     )
@@ -237,26 +240,52 @@ def build_html(template: str) -> str:
         + json.dumps(
             {
                 "@context": "https://schema.org",
-                "@type": "NewsArticle",
-                "headline": "Mirror Nationals, SA Sailing Youth Nationals",
-                "datePublished": "2026-12-13",
-                "dateModified": "2026-12-13",
-                "author": {"@type": "Organization", "name": "SailingSA"},
-                "publisher": {
-                    "@type": "NewsMediaOrganization",
-                    "@id": "https://sailingsa.co.za/#organization",
-                    "name": "SailingSA",
-                    "url": "https://sailingsa.co.za/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": "https://sailingsa.co.za/assets/logos/sailingsa-logo.png",
+                "@graph": [
+                    {
+                        "@type": "NewsArticle",
+                        "headline": "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam",
+                        "datePublished": "2026-12-13T12:00:00+02:00",
+                        "dateModified": "2026-12-13T17:14:00+02:00",
+                        "author": {"@type": "Organization", "name": "SailingSA"},
+                        "publisher": {
+                            "@type": "NewsMediaOrganization",
+                            "@id": "https://sailingsa.co.za/#organization",
+                            "name": "SailingSA",
+                            "url": "https://sailingsa.co.za/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://sailingsa.co.za/assets/logos/sailingsa-logo.png",
+                            },
+                        },
+                        "image": [HERO_ABS],
+                        "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
+                        "isAccessibleForFree": True,
+                        "inLanguage": "en-ZA",
+                        "articleSection": "Sailing",
                     },
-                },
-                "image": [HERO_ABS],
-                "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
-                "isAccessibleForFree": True,
-                "inLanguage": "en-ZA",
-                "articleSection": "Sailing",
+                    {
+                        "@type": "SportsEvent",
+                        "name": "2026 Mirror Nationals",
+                        "sport": "Sailing",
+                        "startDate": "2026-12-13",
+                        "endDate": "2026-12-15",
+                        "eventStatus": "https://schema.org/EventScheduled",
+                        "url": "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals",
+                        "location": {
+                            "@type": "Place",
+                            "name": "Lake Deneys Yacht Club, Vaal Dam",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "addressLocality": "Deneysville",
+                                "addressRegion": "Free State",
+                                "addressCountry": "ZA",
+                            },
+                        },
+                        "performer": [
+                            {"@type": "Person", "name": "Grant Ekermans", "url": "https://sailingsa.co.za/sailor/grant-ekermans"}
+                        ],
+                    },
+                ],
             },
             ensure_ascii=False,
         )
@@ -271,7 +300,7 @@ def build_html(template: str) -> str:
     )
     html = html.replace(
         "<h1>Weekly Roundup</h1>",
-        '<h1>Live Event<span class="roundup-edition-no">Special</span></h1>',
+        '<h1>Mirror Nationals Day 1 Results<span class="roundup-edition-no">13 Dec 2026</span></h1>',
     )
     start = html.find("<section class='edition-grid'>")
     end = html.find("</section>", start)
