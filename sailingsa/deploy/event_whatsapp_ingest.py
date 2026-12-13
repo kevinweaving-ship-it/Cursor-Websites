@@ -160,6 +160,10 @@ FF_WA_RID = "2026-11-14-hmyc-flying-fifteen-soling-nationals"
 TSC_WA_RID = "2026-11-28-tsc-cape-classic"
 HYC_WA_RID = "2026-12-05-hyc-club-racing"
 MIRROR_WA_RID = "2026-12-13-ldyc-mirror-nationals"
+MIRROR_WA_JIDS = (
+    "27721416961-1634487911@g.us",  # RSA mirror class
+    "120363428550172928@g.us",  # 2026 Mirror Nationals LDYC
+)
 
 def maybe_post_midmar_mm_clip(o: dict) -> None:
     cap = str(o.get("caption") or o.get("body") or "")
@@ -199,7 +203,9 @@ def maybe_post_midmar_mm_clip(o: dict) -> None:
     _is_ff = rid == FF_WA_RID
     _is_tsc = rid == TSC_WA_RID
     _is_hyc = rid == HYC_WA_RID
-    _is_mirror = rid == MIRROR_WA_RID
+    _is_mirror = rid == MIRROR_WA_RID or jid in MIRROR_WA_JIDS
+    if _is_mirror:
+        rid = MIRROR_WA_RID
     if not (_is_dart or _is_dam or _is_mm or _is_mac or _is_sonnet or _is_ff or _is_tsc or _is_hyc or _is_mirror):
         return
     _cutoff = _dt(2026, 9, 20, 18, 0, tzinfo=_sast)
