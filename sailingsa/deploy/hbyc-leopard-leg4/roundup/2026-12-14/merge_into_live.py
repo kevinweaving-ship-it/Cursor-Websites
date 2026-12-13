@@ -264,14 +264,15 @@ def main() -> int:
     dec7_after = (DEC7 / "index.html").stat().st_mtime
     if dec7_after != dec7_before:
         raise SystemExit("refused: 7 Dec mtime changed")
-    _write_cards()
-    promoted = _promote()
+    sys.path.insert(0, str(HERE))
+    from reorder_scored_lead import run as reorder_scored_lead
+    ordered = reorder_scored_lead(WWW)
     print("ok issue", ISSUE)
     print("hrefs", before_href, "->", after_href)
     print("html_bytes", before_len, "->", len(after_html))
     print("media_added", added)
     print("articles", [a.get("id") for a in data.get("articles") or []])
-    print("promoted", promoted)
+    print("scored_lead", ordered)
     return 0
 
 

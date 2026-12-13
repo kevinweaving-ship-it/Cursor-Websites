@@ -5,8 +5,9 @@
   "keep_existing": true,
   "more_events_expected": true,
   "edition_hero": {
+    "policy": "Named results, most entries first. Hero is that event's own photo only. When a later result this Monday has more entries, order and hero change. Do not scrape USSA/Mirror/other photos.",
     "set": "media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg",
-    "reason": "Leopard Challenge Leg 4 is the only event this week with named results and its own prizegiving photos. USSA and Mirror stay without a scraped hero."
+    "reason": "Leopard Challenge Leg 4 currently has the only named results (7 entries) and its own prizegiving photos. USSA and Mirror stay below until they publish results; if they then have more entries, they take the top and the hero once they have their own photo."
   },
   "drop_article_ids": [
     "2026-11-29-glyc-sothebys-trophy-2026-2027"
