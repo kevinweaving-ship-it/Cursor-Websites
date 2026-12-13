@@ -76,6 +76,7 @@ KNOWN_SHEET_SAS_IDS = {
     "yestin hindley": 2337,
     "yestin hudley": 2337,
     "barry yestin hundley": 2337,
+    "barry hundley": 2337,
 }
 
 _AUTO_SIM = 0.85
@@ -209,7 +210,10 @@ class SasMatcher:
             rec["first"], rec["last"] = _first_last(key)
             self.by_id[sid_int] = rec
             for k in keys:
-                if k and k not in self.by_key:
+                if not k:
+                    continue
+                old = self.by_key.get(k)
+                if old is None or _sas_rec_rank(rec) > _sas_rec_rank(old):
                     self.by_key[k] = rec
             self.sas_list.append(rec)
         self.mirror = []
@@ -291,6 +295,15 @@ class SasMatcher:
                 if last and rec["last"] and _sim(last, rec["last"]) >= 0.75:
                     return rec["id"]
         return None
+
+
+def _sas_rec_rank(rec) -> tuple:
+    """Prefer the real registry row (claimed club + second name) over a scrape duplicate."""
+    return (
+        len(rec.get("claimed") or ()),
+        len(rec.get("given") or []),
+        -int(rec.get("id") or 0),
+    )
 
 
 def _unique_top(scored):

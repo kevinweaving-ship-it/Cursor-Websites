@@ -30805,15 +30805,24 @@ def _first_names_nick_equivalent(a, b) -> bool:
     return bool(set(_first_name_search_keys(a)) & set(_first_name_search_keys(b)))
 
 
+# Racing names that differ from sas_id_personal first+last (sheet stays Yestin).
+_SAS_RACING_DISPLAY_NAMES = {
+    "2337": "Yestin Hundley",
+}
+
+
 def _sailor_identity_score(row) -> tuple:
     if not row:
-        return (0, 0, 0, 0)
+        return (0, 0, 0, 0, 0)
     club = str(row.get("primary_club") or row.get("club") or row.get("club_1") or "").strip()
     prov = str(row.get("province") or "").strip()
     fn = str(row.get("first_name") or row.get("first_names") or "").strip()
+    sn = str(row.get("second_name") or "").strip()
     classes = row.get("classes") or row.get("classes_sailed") or []
     nclass = len(classes) if isinstance(classes, list) else 0
-    return (1 if club else 0, 1 if prov else 0, nclass, len(fn))
+    # Prefer the registry row with a club and middle/second name (Barry Yestin 2337
+    # over a later scrape duplicate Barry 29198).
+    return (1 if club else 0, 1 if prov else 0, nclass, 1 if sn else 0, len(fn) + len(sn))
 
 
 def _collapse_nickname_duplicate_sailors(rows):
@@ -30856,7 +30865,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal WHERE sa_sailing_id::text = %s LIMIT 1
         """,
@@ -30872,7 +30881,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal
         WHERE LOWER(TRIM(last_name)) = LOWER(%s) AND year_of_birth = %s
@@ -33942,9 +33951,16 @@ def api_member_results(sa_id: str, request: Request = None):
                     )
             else:
                 # SA ID: return ALL results for this sailor – by ID and by name fallback so no result is missed
+                try:
+                    sa_id = _canonical_personal_sas_id(cur, str(sa_id).strip()) or sa_id
+                except Exception:
+                    pass
                 # 1) Get sailor name for fallback (results with no ID but matching name still show)
                 cur.execute("""
-                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name,
+                           NULLIF(TRIM(first_name), '') AS first_name,
+                           NULLIF(TRIM(second_name), '') AS second_name,
+                           NULLIF(TRIM(last_name), '') AS last_name
                     FROM sas_id_personal WHERE sa_sailing_id::text = %s
                 """, (sa_id,))
                 name_row = cur.fetchone()
@@ -41273,7 +41289,7 @@ def _get_sas_id_by_slug(slug: str):
                 )
                 row = cur.fetchone()
                 if row:
-                    return str(row.get("sas_id") or "")
+                    return _canonical_personal_sas_id(cur, str(row.get("sas_id") or sid))
                 # Fallback: sailor in results but not sas_id_personal
                 cur.execute(
                     "SELECT 1 FROM results WHERE helm_sa_sailing_id::text = %s OR crew_sa_sailing_id::text = %s LIMIT 1",
@@ -41288,11 +41304,15 @@ def _get_sas_id_by_slug(slug: str):
             cur.execute("""
                 SELECT sa_sailing_id::text AS sas_id FROM public.sas_id_personal
                 WHERE REGEXP_REPLACE(LOWER(TRIM(REPLACE(COALESCE(full_name, first_name || ' ' || COALESCE(last_name, '')), '-', ' '))), '\\s+', ' ', 'g') = %s
+                ORDER BY
+                  CASE WHEN NULLIF(TRIM(COALESCE(club_1, primary_club, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  CASE WHEN NULLIF(TRIM(COALESCE(second_name, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  sa_sailing_id::bigint ASC
                 LIMIT 1
             """, (name_from_slug,))
             row = cur.fetchone()
             if row:
-                return str(row.get("sas_id") or "")
+                return _canonical_personal_sas_id(cur, str(row.get("sas_id") or ""))
             # Fallback: name-only slug from results (regatta page links)
             _, sid = _get_sailor_by_name_slug_from_results(slug)
             return sid if sid else None
@@ -41428,6 +41448,10 @@ def api_sailor_details(sailor_id: str, request: Request):
                     }
             # Otherwise, treat as SA Sailing ID
             if sailor_id.isdigit():
+                try:
+                    sailor_id = _canonical_personal_sas_id(cur, sailor_id) or sailor_id
+                except Exception:
+                    pass
                 cur.execute("""
                     SELECT 
                         s.sa_sailing_id::text as sa_id,
@@ -56774,6 +56798,18 @@ def _get_sailor_by_sas_id_for_redirect(sas_id: str):
                 # Fallback: sailor in results but not sas_id_personal
                 name_from_res, canon_from_res = _get_sailor_name_from_results(str(sas_id).strip(), conn=conn)
                 return (name_from_res, canon_from_res) if (name_from_res and canon_from_res) else (None, None)
+            canon_sid = _canonical_personal_sas_id(cur, str(sas_id).strip())
+            if canon_sid and canon_sid != str(sas_id).strip():
+                cur.execute("""
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || COALESCE(last_name, ''))) AS full_name
+                    FROM public.sas_id_personal
+                    WHERE sa_sailing_id::text = %s
+                    LIMIT 1
+                """, (canon_sid,))
+                crow = cur.fetchone()
+                if crow and (crow.get("full_name") or "").strip():
+                    row = crow
+                    sas_id = canon_sid
             full_name = (row.get("full_name") or "").strip()
             if not full_name:
                 return None, None
@@ -56802,6 +56838,8 @@ def _get_sailor_name_by_slug(slug: str):
         "vaughn-klibbe": "vaughan-klibbe",
         "vaughn-klibbe-alice-de-wet": "vaughan-klibbe",
         "hobie-14-60522-j-power": "julian-power",
+        "yestin-hundley": "barry-hundley",
+        "barry-hundley-29198": "barry-hundley",
     }
     slug = _SAILOR_SLUG_ALIASES.get(slug.lower(), slug)
     _slug_need_results_fb = None
@@ -56891,12 +56929,32 @@ def _get_sailor_name_by_slug(slug: str):
                 _slug_need_results_fb = slug
             else:
                 r = rows[0]
+                sid = str(r.get("sas_id") or "")
+                if sid and sid.isdigit():
+                    try:
+                        sid = _canonical_personal_sas_id(cur, sid) or sid
+                    except Exception:
+                        pass
+                    if sid != str(r.get("sas_id") or ""):
+                        cur.execute(
+                            """
+                            SELECT COALESCE(NULLIF(TRIM(first_name), ''), '') AS first_name,
+                                   COALESCE(NULLIF(TRIM(last_name), ''), '') AS last_name,
+                                   COALESCE(NULLIF(TRIM(full_name), ''), '') AS full_name_raw
+                            FROM public.sas_id_personal
+                            WHERE sa_sailing_id::text = %s
+                            LIMIT 1
+                            """,
+                            (sid,),
+                        )
+                        crow = cur.fetchone()
+                        if crow:
+                            r = crow
                 name = _sas_personal_display_name(
                     r.get("first_name") or "",
                     r.get("last_name") or "",
                     r.get("full_name_raw") or "",
                 )
-                sid = str(r.get("sas_id") or "")
                 slugs = _batch_sailor_slugs_for_sas_ids([sid], conn=conn) if sid and sid.isdigit() else {}
                 return name, slugs.get(sid) or _slug_from_name(name)
         finally:
@@ -63109,6 +63167,9 @@ def _get_regatta_full_page_data(regatta_id: str, only_block_id: Optional[str] = 
         """Display name: SAS first+last when matched; else sheet text (red unmatched)."""
         sid = str(sas_id_val).strip() if sas_id_val is not None else ""
         if sid.isdigit():
+            preferred = _SAS_RACING_DISPLAY_NAMES.get(sid)
+            if preferred:
+                return preferred
             truth = (name_map.get(sid) or "").strip()
             if truth:
                 return truth

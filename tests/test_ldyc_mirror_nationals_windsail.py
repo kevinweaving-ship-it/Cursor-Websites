@@ -204,4 +204,30 @@ def test_rematch_second_name_used_as_sheet_first():
     matcher = mod.SasMatcher(sas, [])
     assert matcher.resolve("Yestin Hundley", "ESC") == 2337
     assert matcher.resolve("Yestin Hindley", "") == 2337
+    assert matcher.resolve("Yestin Hudley", "") == 2337
+    assert matcher.resolve("Barry Hundley", "ESC") == 2337
     assert matcher.resolve("James Smith", "") == 444
+
+
+def test_duplicate_barry_hundley_prefers_real_sas_2337():
+    """Scrape duplicate 29198 must not win the exact 'Barry Hundley' key."""
+    mod = _loader()
+    sas = [
+        {
+            "sa_sailing_id": 29198,
+            "full_name": "Barry Hundley",
+            "first_name": "Barry",
+            "last_name": "Hundley",
+        },
+        {
+            "sa_sailing_id": 2337,
+            "full_name": "Barry Hundley",
+            "first_name": "Barry",
+            "second_name": "Yestin",
+            "last_name": "Hundley",
+            "club_1": "EDYC",
+        },
+    ]
+    matcher = mod.SasMatcher(sas, [])
+    assert matcher.resolve("Barry Hundley", "") == 2337
+    assert matcher.resolve("Yestin Hundley", "") == 2337
