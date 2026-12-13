@@ -77,7 +77,7 @@ def test_parse_known_sas_rematch_ids():
     assert by_sail["69488"]["helm_id"] == 12512
     assert by_sail["69488"]["crew_id"] == 28508
     assert by_sail["69640"]["crew_id"] is None
-    assert by_sail["54901"]["helm_id"] is None
+    assert by_sail["54901"]["helm_id"] == 2337
     assert not by_sail["70412"]["helm"]
     assert not by_sail["70412"]["helm_id"]
 
@@ -94,6 +94,7 @@ def test_rematch_known_and_amended_names():
         {"sa_sailing_id": 28121, "full_name": "Jaden Arendse", "first_name": "Jaden", "last_name": "Arendse"},
         {"sa_sailing_id": 28864, "full_name": "Fuzz Goble", "first_name": "Fuzz", "last_name": "Goble"},
         {"sa_sailing_id": 29946, "full_name": "geldenhuys, zoe", "first_name": "zoe", "last_name": "geldenhuys"},
+        {"sa_sailing_id": 2337, "full_name": "Barry Hundley", "first_name": "Barry", "second_name": "Yestin", "last_name": "Hundley"},
         {"sa_sailing_id": 29198, "full_name": "Barry Hundley", "first_name": "Barry", "last_name": "Hundley"},
         {"sa_sailing_id": 16875, "full_name": "Eleanor Hundley", "first_name": "Eleanor", "last_name": "Hundley"},
         {"sa_sailing_id": 23604, "full_name": "Luke Liebrecht", "first_name": "Luke", "last_name": "Liebrecht"},
@@ -134,7 +135,8 @@ def test_rematch_known_and_amended_names():
     assert rows[4]["crew_id"] == 29859
     assert rows[4]["crew_name"] == "Zaydee Jones"
     assert rows[5]["crew_id"] is None
-    assert rows[6]["helm_id"] is None
+    assert rows[6]["helm_id"] == 2337
+    assert rows[6]["helm_name"] == "Yestin Hundley"
     assert rows[7]["helm_id"] is None
     assert rows[8]["helm_id"] == 10166
     assert rows[8]["crew_id"] == 29943
@@ -171,3 +173,35 @@ def test_rematch_claimed_club_similar_name():
     assert matcher.resolve("Alex Petersn", "HMYC") == 222
     assert matcher.resolve("Alex Petersn", "") is None
     assert matcher.resolve("Zoë Goble", "HMYC") is None
+
+
+def test_rematch_second_name_used_as_sheet_first():
+    """Registry first+second (Barry Yestin) must match sheet first Yestin."""
+    mod = _loader()
+    sas = [
+        {
+            "sa_sailing_id": 2337,
+            "full_name": "Barry Hundley",
+            "first_name": "Barry",
+            "second_name": "Yestin",
+            "last_name": "Hundley",
+            "club_1": "EDYC",
+        },
+        {
+            "sa_sailing_id": 29198,
+            "full_name": "Barry Hundley",
+            "first_name": "Barry",
+            "last_name": "Hundley",
+        },
+        {
+            "sa_sailing_id": 444,
+            "full_name": "Peter Smith",
+            "first_name": "Peter",
+            "second_name": "James",
+            "last_name": "Smith",
+        },
+    ]
+    matcher = mod.SasMatcher(sas, [])
+    assert matcher.resolve("Yestin Hundley", "ESC") == 2337
+    assert matcher.resolve("Yestin Hindley", "") == 2337
+    assert matcher.resolve("James Smith", "") == 444

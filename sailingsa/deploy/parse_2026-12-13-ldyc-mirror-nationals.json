@@ -151,10 +151,10 @@
     },
     {
       "rank": 20, "ordinal": "20th", "sail": "54901", "boat": "Molly", "club": "ESC",
-      "helm": "Yestin Hundley", "helm_id": null, "crew": "Eleanor Hundley", "crew_id": 16875,
+      "helm": "Yestin Hundley", "helm_id": 2337, "crew": "Eleanor Hundley", "crew_id": 16875,
       "crew2": "Bryce Hundley", "crew2_id": 16874,
       "scores": {"R1": "27.0 DNC", "R2": "27.0 DNC", "R3": "14.0"}, "total": 68.0, "nett": 68.0,
-      "match": "Yestin Hundley unmatched (family Eleanor 16875 / Bryce 16874 on crew). Club ESC not in clubs table. Sheet crew Eleanor & Bryce."
+      "match": "Yestin Hundley = Hundley, Barry Yestin SAS 2337 (second_name Yestin, born 1972). Not duplicate Barry 29198. Crew Eleanor 16875 / Bryce 16874."
     },
     {
       "rank": 21, "ordinal": "21st", "sail": "70822", "boat": null, "club": "IZI",

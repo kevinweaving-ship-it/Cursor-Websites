@@ -50,6 +50,7 @@ INVERTED_DISPLAY = {
     29358: "Cody Smith",
     29943: "Ameera Abrahams",
     29859: "Zaydee Jones",
+    2337: "Yestin Hundley",
 }
 
 # Sheet spellings that the first ingest left NULL. Rematch also uses SAS +
@@ -71,6 +72,10 @@ KNOWN_SHEET_SAS_IDS = {
     "cassidy comberg": 28508,
     "jayden arendse": 28121,
     "jaden arendse": 28121,
+    "yestin hundley": 2337,
+    "yestin hindley": 2337,
+    "yestin hudley": 2337,
+    "barry yestin hundley": 2337,
 }
 
 _AUTO_SIM = 0.85
@@ -88,6 +93,16 @@ def _norm_person_key(name: str) -> str:
         if first and last:
             s = "%s %s" % (first, last)
     return " ".join(s.split())
+
+
+def _given_ok(sheet_first: str, rec: dict) -> bool:
+    """Sheet first name may be a second/middle name (Yestin vs Barry Yestin)."""
+    if not sheet_first:
+        return True
+    for g in rec.get("given") or [rec.get("first") or ""]:
+        if g and (g == sheet_first or _sim(sheet_first, g) >= _FIRST_SIM):
+            return True
+    return False
 
 
 def _first_last(key: str) -> tuple[str, str]:
@@ -169,19 +184,33 @@ class SasMatcher:
             except ValueError:
                 continue
             full = _display_from_full_name(row.get("full_name") or "", sid_int)
-            first = (row.get("first_name") or "").strip()
-            last = (row.get("last_name") or "").strip()
-            key = _norm_person_key(full) or _norm_person_key("%s %s" % (first, last))
+            first = _norm_person_key(row.get("first_name") or "")
+            second = _norm_person_key(row.get("second_name") or "")
+            last = _norm_person_key(row.get("last_name") or "")
+            key = _norm_person_key(full) or (" ".join(p for p in (first, last) if p))
+            given = [p for p in (first, second) if p]
+            for tok in key.split()[:-1] if key else []:
+                if tok not in given:
+                    given.append(tok)
+            keys = {k for k in (key,) if k}
+            if last:
+                for g in given:
+                    keys.add("%s %s" % (g, last))
+                if first and second:
+                    keys.add("%s %s %s" % (first, second, last))
             rec = {
                 "id": sid_int,
-                "display": full or ("%s %s" % (first, last)).strip(),
+                "display": full or (" ".join(p for p in (first, last) if p)),
                 "key": key,
+                "keys": keys,
+                "given": given,
                 "claimed": _claimed_clubs(row),
             }
             rec["first"], rec["last"] = _first_last(key)
             self.by_id[sid_int] = rec
-            if key and key not in self.by_key:
-                self.by_key[key] = rec
+            for k in keys:
+                if k and k not in self.by_key:
+                    self.by_key[k] = rec
             self.sas_list.append(rec)
         self.mirror = []
         for row in mirror_rows or []:
@@ -202,6 +231,8 @@ class SasMatcher:
                 "club": club,
             }
             rec["first"], rec["last"] = _first_last(key)
+            rec["given"] = [p for p in key.split()[:-1]] if key else []
+            rec["keys"] = {key} if key else set()
             self.mirror.append(rec)
             if club and sid_int in self.by_id:
                 self.by_id[sid_int]["claimed"].add(club)
@@ -226,9 +257,9 @@ class SasMatcher:
         club_k = _club_key(club)
         scored = []
         for rec in self.sas_list:
-            if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
+            if first and not _given_ok(first, rec):
                 continue
-            ratio = _sim(key, rec["key"])
+            ratio = max(_sim(key, k) for k in (rec.get("keys") or {rec["key"]}))
             club_hit = bool(club_k and club_k in rec.get("claimed", ()))
             floor = _CLUB_SIM if club_hit else _AUTO_SIM
             if ratio >= floor:
@@ -238,7 +269,7 @@ class SasMatcher:
             return unique
         mirror_scored = []
         for rec in self.mirror:
-            if first and rec["first"] and _sim(first, rec["first"]) < _FIRST_SIM:
+            if first and not _given_ok(first, rec):
                 continue
             if club_k and rec["club"] and rec["club"] != club_k:
                 if _sim(key, rec["key"]) < 0.95:
@@ -280,7 +311,7 @@ def load_sas_matcher(cur) -> SasMatcher:
     # cur is a psycopg2 cursor; imported only when applying to the DB.
     cur.execute(
         """
-        SELECT sa_sailing_id, full_name, first_name, last_name,
+        SELECT sa_sailing_id, full_name, first_name, second_name, last_name,
                club_1, club_2, club_3, club_4, club_5
         FROM public.sas_id_personal
         WHERE sa_sailing_id ~ '^[0-9]+$'
