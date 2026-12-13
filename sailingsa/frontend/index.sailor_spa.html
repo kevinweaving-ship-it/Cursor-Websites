@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<script id="ssa-source-header-layout" src="/js/extracted/class-spa-ssa-source-header-layout-38366010ff.js"></script>
+    <base href="/">
+    <script src="/js/extracted/class-spa-script-7abafe6073.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South African Sailing Results &amp; Regatta Database | SailingSA</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SportsOrganization","name":"SailingSA","url":"https://sailingsa.co.za","description":"South African sailing results and regatta database including sailor profiles, club results and class standings."}
+    </script>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Search South African sailing results, regatta results, sailor profiles, Optimist results, ILCA results, club results and youth sailing standings across South Africa.">
+    <meta name="keywords" content="sailing, South Africa, regatta results, sailing results, sailor profiles, yacht racing, dinghy racing, sailing statistics">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="SailingSA">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SailingSA - South African Sailing Results">
+    <meta property="og:description" content="Search and view South African sailing results, regatta results, sailor profiles, and sailing statistics.">
+    <meta property="og:url" content="https://sailingsa.co.za">
+    <meta property="og:site_name" content="SailingSA">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SailingSA - South African Sailing Results">
+    <meta name="twitter:description" content="Search and view South African sailing results, regatta results, sailor profiles, and sailing statistics.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sailingsa.co.za">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/tabler-icons.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/css/extracted/class-spa-style-ccf1c7ec95.css">
+
+<link id="temp-landing-overrides" rel="stylesheet" href="/css/extracted/class-spa-temp-landing-overrides-4d1d3d9121.css">
+
+<!-- CLASS_ZVYC_CHROME_v1 --><!-- CLASS_SAILOR_CARDS_v1 --><!-- CLASS_SAILOR_OUTER_v2 --><!-- CLASS_CLUB_CARDS_v1 --><link rel="stylesheet" href="/css/gold-header.css?v=20261030source"></head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo js-go-home" id="headerLogoLink" title="Home – clear search and return to sailingsa.co.za">
+                <img src="/assets/logos/sailingsa-logo.png" alt="SailingSA Logo">
+            </a>
+            <div class="header-user-center" id="headerUserCenter"></div>
+            <div class="header-auth" id="headerAuth">
+                <div id="loggedInStatus" style="display: none;">
+                </div>
+                <div id="loginBox" style="display: none;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Three-column layout: left ad | main content | right ad -->
+        <div class="layout-three-col">
+            
+            <div class="main-column">
+        <div class="container">
+            <!-- Site stats gauges temporarily removed (mobile perf / layout); redo later via site-stats.html -->
+            <section id="site-stats-embed" class="site-stats-embed" aria-label="Site statistics" hidden></section>
+            <!-- Sailor Profile - rendered only after login state or sailor selection is known -->
+            <div class="search-row-container">
+                <div id="sailor-search-results" class="sailor-search-results" role="list" style="display:none;"></div>
+            </div>
+            <!-- Class page (SPA): /class/{slug} — renderClassPage targets this -->
+            <div id="class-view" style="display: none;"></div>
+        </div>
+            </div>
+            
+        </div>
+    </main>
+
+    
+    </div>
+
+    
+
+            <!-- State 1b: Username/Password Login -->
+            <div id="state-username-password" class="popup-state" style="display: none;">
+                <h2>Login</h2>
+                <p>Enter your SAS ID and password</p>
+                <form id="usernamePasswordForm">
+                    <input type="text" id="usernameInput" placeholder="SAS ID" required>
+                    <input type="password" id="passwordInput" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <button type="button" class="btn-secondary" onclick="showState('login-choice')">Back</button>
+                </form>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button type="button" class="btn-secondary" id="btnBackToPageFromLogin" style="width: 100%; padding: 10px; font-size: 14px;">Back to Page</button>
+                </div>
+            </div>
+
+            <!-- State 2: Registration – Find Profile -->
+            <div id="state-find-profile" class="popup-state" style="display: none;">
+                <h2>Find Your Profile</h2>
+                <p>Search by SAS ID or Name & Surname</p>
+                <form id="searchProfileForm">
+                    <input type="text" id="searchInput" placeholder="SAS ID or Name & Surname" required>
+                    <button type="submit" class="btn-primary">Search</button>
+                </form>
+                <div id="searchResults"></div>
+            </div>
+
+            <!-- State 3: Confirm Profile -->
+            <div id="state-confirm-profile" class="popup-state" style="display: none;">
+                <h2>Confirm Your Profile</h2>
+                <div id="profileDetails">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-primary" id="btnThisIsMe">This is me</button>
+                    <button class="btn-secondary" id="btnFamilyMember">This is my child / family member</button>
+                    <button class="btn-tertiary" id="btnNotMe">Not me</button>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button type="button" class="btn-secondary" id="btnBackToPageFromConfirm" style="width: 100%; padding: 10px; font-size: 14px;">Back to Page</button>
+                </div>
+            </div>
+
+            <!-- State 4: Relationship -->
+            <div id="state-relationship" class="popup-state" style="display: none;">
+                <h2>Relationship</h2>
+                <form id="relationshipForm">
+                    <select id="relationshipSelect" required>
+                        <option value="">Select relationship</option>
+                        <option value="parent">Parent / Guardian</option>
+                        <option value="child">Child</option>
+                        <option value="sibling">Sibling</option>
+                        <option value="grandparent">Grandparent</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <label>
+                        <input type="checkbox" id="consentCheckbox" required>
+                        I have consent to manage this profile
+                    </label>
+                    <button type="submit" class="btn-primary">Continue</button>
+                </form>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button type="button" class="btn-secondary" id="btnBackToPageFromRelationship" style="width: 100%; padding: 10px; font-size: 14px;">Back to Page</button>
+                </div>
+            </div>
+
+            <!-- State 5: Verification -->
+            <div id="state-verification" class="popup-state" style="display: none;">
+                <h2>Verify Your Account</h2>
+                <p>Choose a verification method:</p>
+                <div class="verification-options">
+                    <button class="btn-email" id="btnVerifyEmail">Verify by Email</button>
+                    <button class="btn-google" id="btnVerifyGoogle">Continue with Google</button>
+                    <button class="btn-facebook" id="btnVerifyFacebook">Continue with Facebook</button>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button type="button" class="btn-secondary" id="btnBackToPageFromVerification" style="width: 100%; padding: 10px; font-size: 14px;">Back to Page</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="state-loading" class="popup-state" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Login Required State (sailor profile / detailed results) -->
+            <div id="state-login-required" class="popup-state" style="display: none;">
+                <h2>Sign in required</h2>
+                <p style="margin-bottom: 1rem;">Please sign in or sign up to view sailor profiles and detailed results.</p>
+                <div class="auth-buttons" style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="btn-primary" id="btnLoginRequiredSignIn" style="width: 100%; padding: 12px; font-size: 16px; font-weight: 600;">Sign In</button>
+                    <button class="btn-primary" id="btnLoginRequiredSignUp" style="width: 100%; padding: 12px; font-size: 16px; font-weight: 600; background: #c62828; border-color: #c62828;">Sign Up</button>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button type="button" class="btn-secondary" id="btnBackToPageFromRestricted" style="width: 100%; padding: 10px; font-size: 14px;">Back to Page</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/extracted/class-spa-script-4dda908df6.js"></script>
+    <script src="/js/extracted/class-spa-script-4c7e1ddd51.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js?v=20260717regatta"></script>
+    <script src="/js/results.js?v=FORCE_CLEAN_1"></script>
+    <script src="/js/session.js?v=20260806_PURE_CSS_GRID_ZERO_NUDGE"></script>
+    
+    <script src="/js/extracted/class-spa-script-classlive2.js"></script>
+    
+
+<!-- function initTempLanding (extracted to /js/extracted/class-spa-script-6de1c3ae95.js) -->
+<script src="/js/extracted/class-spa-script-6de1c3ae95.js"></script>
+
+<script data-surgical-force="logout-pill-auto-login-popup-v1" src="/js/extracted/class-spa-script-7df37b37e4.js"></script>
+
+<script src="/js/signup-overlay.js?v=20261128claim5"></script>
+</body>
+</html>
