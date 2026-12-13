@@ -47,5 +47,11 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     assert "Grant Ekermans" in html
     assert "/sailor/grant-ekermans" in html
     assert "media/2026-12-13-ldyc-mirror-nationals-hero.jpg" in html
+    lead = html.split('id="sailing-2026-12-14"', 1)[1].split("</article>", 1)[0]
+    assert 'data-role=\'hero\'' in lead or 'data-role="hero"' in lead
     assert "Day 1 of 3" in html
-    assert "Live standings — Provisional after 3 races — Day 1 of 3" in html
+    assert "Mirror · Leader board — Day 1 of 3" in html
+    board = html.split("<div class='board'>", 1)[1].split("</table>", 1)[0]
+    assert board.count("<tr>") == 4
+    assert "70412" not in board
+    assert "<th>Rank</th>" in board
