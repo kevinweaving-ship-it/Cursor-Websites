@@ -41,7 +41,7 @@ def test_live_media_treats_club_racing_as_hyc_venue():
 
 def test_live_media_skips_invented_add_clip_form():
     src = (ROOT / "js/midmar-live-media.js").read_text()
-    assert "var sa = isHycVenue() ? null : makeSaCard();" in src
+    assert "var sa = isHycVenue() || isMirrorNats() ? null : makeSaCard();" in src
     assert "if (sa) mountSa(host, sa);" in src
     assert "leftoverSa" in src
     assert "if (!isHycVenue()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src

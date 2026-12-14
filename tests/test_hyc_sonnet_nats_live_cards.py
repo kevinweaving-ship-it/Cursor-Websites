@@ -37,7 +37,9 @@ def test_live_media_uses_club_cam_on_sonnet_nats():
     assert "if (!isHycVenue())" in src
     assert "if (!isHycVenue()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
     assert "if (!isSonnetNats()) loadScript(\"/js/midmar-leaderboard.js" in src
-    assert "var sa = isHycVenue() ? null : makeSaCard();" in src
+    assert "var sa = isHycVenue() || isMirrorNats() ? null : makeSaCard();" in src
+    assert "function isMirrorNats()" in src
+    assert "2026-12-13-ldyc-mirror-nationals" in src
 
 
 def test_leaderboard_stays_off_until_server_injects_card():
