@@ -89,7 +89,48 @@ def test_ingest_script_is_provisional_and_idempotent():
 RID_SNIPPET = "2026-12-30-hyc-sonnet-nationals"
 
 
-def test_clubs_are_hyc_or_zvsc_only():
+def test_clubs_are_hyc_zvsc_or_sbyc():
     clubs = {r["club"] for r in _parse()["rows"]}
-    assert clubs <= {"HYC", "ZVSC"}
+    assert clubs <= {"HYC", "ZVSC", "SBYC"}
     assert "ZVSC" in clubs
+    sean = next(r for r in _parse()["rows"] if r["helm"] == "Sean Kavanagh")
+    assert sean["club"] == "SBYC"
+
+
+def test_fuzzy_and_pairing_resolver():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("sonnet_ingest", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    people = [
+        {"id": 26243, "display": "Emma Dabbadie Rocke", "clubs": []},
+        {"id": 3549, "display": "Jacqueline Low", "clubs": ["HYC"]},
+        {"id": 24649, "display": "Julia Walton", "clubs": ["HYC"]},
+        {"id": 22172, "display": "Harrison Hudson", "clubs": ["HYC"]},
+        {"id": 22171, "display": "Benjamin Hudson", "clubs": ["HYC"]},
+        {"id": 6148, "display": "Tim Deversen", "clubs": ["HYC"]},
+        {"id": 21496, "display": "Achmat February", "clubs": ["ZVYC", "ZVSC"]},
+        {"id": 9286, "display": "Ashwin Davis", "clubs": ["ZVSC"]},
+        {"id": 27986, "display": "Eric Haering", "clubs": ["HYC"]},
+    ]
+    assert mod.auto_sas_id("Emma Rocke", people) == 26243
+    assert mod.auto_sas_id("Jacqui Low", people, "HYC") == 3549
+    assert mod.auto_sas_id("Julie Walton", people, "HYC") == 24649
+    assert mod.auto_sas_id("Harry Hudson", people, "HYC") == 22172
+    assert mod.auto_sas_id("Tim Deverson", people, "HYC") == 6148
+    assert mod.auto_sas_id("Achmat Davis", people, "ZVSC") is None
+    assert mod.auto_sas_id("Hellen Haering", people, "HYC") is None
+    assert mod.auto_sas_id("Cheryl Deverson", people, "HYC") is None
+    assert mod.auto_sas_id("HarriBen Hudson", people, "HYC") == 22171
+    used = {22172}
+    assert (
+        mod.pairing_sas_id(
+            "HarriBen Hudson",
+            4976,
+            [{"helm_id": 4976, "crew_id": 22171, "crew_name": "Benjamin Hudson"}],
+            used,
+        )
+        == 22171
+    )
+    assert mod._display_name("Hellen Haering", None, {}) == "Helen Haering"

@@ -15,15 +15,17 @@
   "notes": [
     "Source: club spreadsheet screenshot 14 Dec 2026. Contact columns omitted on purpose.",
     "All 17 helms have a unique sas_id_personal match. Crew TBA/TBC left unmatched.",
-    "Hellen Haering, Cheryl Deverson, Achmat Davis: no unique SAS row — names kept, IDs null.",
+    "Hellen Haering has no SAS row (trigram family-only: Eric/Anna Haering). Spelling from prior Sonnet results is Helen Haering; ID stays null.",
+    "Cheryl Deverson: same-surname rule with Tim Deversen 6148; she is not in sas_id_personal (regatta 385 test case). ID stays null.",
+    "Achmat Davis: no unique SAS row. Do not map to Achmat February 21496 (different surname) or Ashwin Davis.",
     "Emma Rocke is SAS Emma Dabbadie Rocke 26243.",
     "Jacqui Low is SAS Jacqueline Low 3549. Julie Walton is SAS Julia Walton 24649 (Sean Kavanagh 585 pairing).",
-    "Tim Deverson is SAS Tim Deversen 6148. Harry Hudson is SAS Harrison Hudson 22172 (David Rae pairing). HarriBen Hudson is SAS Benjamin Hudson 22171 (Roger Hudson pairing).",
+    "Tim Deverson is SAS Tim Deversen 6148. Harry Hudson fuzzy+pairing → Harrison Hudson 22172 (David Rae). HarriBen Hudson fuzzy prefers Harrison, but 22172 is already on 553; Roger Hudson prior crew is Benjamin Hudson 22171.",
     "Thomas Henshilwood helm of 570 uses 9612 (two SAS rows share the name; 9612 is the 570 helm in prior results).",
     "Sail 585 is on the sheet twice (Timothy Weaving / Sean Kavanagh) — both staged; needs a later correction.",
     "James Rae sail written Tba. Mornay Harding sail written ?. Mornay/Achmat flagged Development sailor on the sheet only.",
     "Gordon Guthrie 589 boat name Groovy from prior HYC club racing / Cape Classic rows.",
-    "Club HYC = Hermanus Yacht Club. Zeekoevlei sailing centre = ZVSC."
+    "Club HYC = Hermanus Yacht Club. Zeekoevlei sailing centre = ZVSC. Sean Kavanagh club_1 is SBYC (prior 585 results SBYC, not the sheet HYC default)."
   ],
   "rows": [
     {
@@ -168,7 +170,7 @@
       "crew": "Julie Walton",
       "crew_id": 24649,
       "sail": "585",
-      "club": "HYC",
+      "club": "SBYC",
       "boat": null
     },
     {

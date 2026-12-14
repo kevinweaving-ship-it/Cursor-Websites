@@ -14,11 +14,16 @@ import json
 import os
 import sys
 from datetime import date, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import psycopg2
-import psycopg2.extras
+try:
+    import psycopg2
+    import psycopg2.extras
+except ImportError:  # unit tests import the matcher without DB drivers
+    psycopg2 = None
+    extras = None
 
 RID = "2026-12-30-hyc-sonnet-nationals"
 EVENT_NAME = "2026 Sonnet National Championship"
@@ -38,7 +43,7 @@ HOST_LOGO = "/artwork/Club Logo/HYC.png"
 HERE = Path(__file__).resolve().parent
 PARSE_JSON = HERE / "parse_2026-12-30-hyc-sonnet-nationals.json"
 
-# Sheet name -> SAS display used when the JSON still has the club-list spelling.
+# Sheet spelling / nicknames -> canonical SAS display. IDs still come from sas_id_personal.
 NAME_ALIASES = {
     "jacqui low": "Jacqueline Low",
     "tim deverson": "Tim Deversen",
@@ -46,10 +51,146 @@ NAME_ALIASES = {
     "harry hudson": "Harrison Hudson",
     "harriben hudson": "Benjamin Hudson",
     "emma rocke": "Emma Dabbadie Rocke",
-    "hellen haering": "Hellen Haering",
+    "hellen haering": "Helen Haering",
+    "helen haering": "Helen Haering",
+}
+
+# docs/README_SAS_ID_MATCHING.md first-name variants (matching only, never stored).
+FIRST_NICKNAMES = {
+    "harry": {"harrison", "harold", "harrie"},
+    "harrison": {"harry", "harriben"},
+    "ben": {"benjamin", "benj"},
+    "benjamin": {"ben", "benj", "harriben"},
+    "harriben": {"harrison", "benjamin", "harry", "ben"},
+    "jacqui": {"jacqueline", "jackie"},
+    "jacqueline": {"jacqui", "jackie"},
+    "julie": {"julia"},
+    "julia": {"julie"},
+    "tim": {"timothy"},
+    "timothy": {"tim"},
+    "hellen": {"helen"},
+    "helen": {"hellen"},
 }
 
 PLACEHOLDER_CREW = {"", "tbc", "tba", "?", "n/a", "none"}
+AUTO_SIM = 0.90
+AUTO_MARGIN = 0.06
+CLUB_SIM = 0.82
+PAIRING_FLOOR = 0.45
+
+
+def _norm_name(name: str) -> str:
+    return " ".join((name or "").strip().lower().split())
+
+
+def _letters(s: str) -> str:
+    return "".join(ch for ch in (s or "").lower() if ch.isalpha())
+
+
+def _first_last(name: str) -> tuple[str, str]:
+    parts = _norm_name(name).split()
+    if not parts:
+        return "", ""
+    if len(parts) == 1:
+        return parts[0], ""
+    return parts[0], parts[-1]
+
+
+def _sim(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    return SequenceMatcher(None, _norm_name(a), _norm_name(b)).ratio()
+
+
+def _given_ok(sheet_first: str, rec_first: str) -> bool:
+    if not sheet_first or not rec_first:
+        return True
+    if sheet_first == rec_first:
+        return True
+    if rec_first in FIRST_NICKNAMES.get(sheet_first, ()):
+        return True
+    if sheet_first in FIRST_NICKNAMES.get(rec_first, ()):
+        return True
+    return _sim(sheet_first, rec_first) >= 0.8
+
+
+def fuzzy_candidates(name: str, people: list[dict], club: str = "") -> list[tuple[float, dict]]:
+    """Rank sas_id_personal rows. Never invents an id; people must already exist."""
+    key = _norm_name(NAME_ALIASES.get(_norm_name(name), name))
+    first, last = _first_last(key)
+    club_k = (club or "").strip().upper()
+    scored = []
+    for rec in people:
+        rec_key = _norm_name(rec.get("display") or "")
+        rec_first, rec_last = _first_last(rec_key)
+        if last and rec_last and _letters(last) != _letters(rec_last) and _sim(last, rec_last) < 0.82:
+            continue
+        if first and not _given_ok(first, rec_first):
+            # Allow full-string fuzzy for compound surnames (Emma Rocke / Emma Dabbadie Rocke).
+            if _sim(key, rec_key) < 0.55:
+                continue
+        ratio = max(_sim(key, rec_key), _sim(key, rec.get("display") or ""))
+        clubs = {str(c).upper() for c in (rec.get("clubs") or []) if c}
+        if club_k and club_k in clubs:
+            ratio = min(1.0, ratio + 0.12)
+        if ratio >= PAIRING_FLOOR:
+            scored.append((ratio, rec))
+    scored.sort(key=lambda x: (-x[0], x[1].get("id") or 0))
+    return scored
+
+
+def auto_sas_id(name: str, people: list[dict], club: str = "", used: set | None = None) -> int | None:
+    """High-confidence unique match only (score >= 0.90, margin >= 0.06)."""
+    used = used or set()
+    alias = NAME_ALIASES.get(_norm_name(name))
+    if alias:
+        exact = [p for p in people if _norm_name(p.get("display") or "") == _norm_name(alias) and p.get("id") not in used]
+        if len(exact) == 1:
+            return int(exact[0]["id"])
+    ranked = [(s, rec) for s, rec in fuzzy_candidates(name, people, club) if rec.get("id") not in used]
+    if not ranked:
+        return None
+    best_s, best = ranked[0]
+    if best_s < AUTO_SIM:
+        return None
+    nxt = ranked[1][0] if len(ranked) > 1 else 0.0
+    if best_s - nxt < AUTO_MARGIN:
+        return None
+    return int(best["id"])
+
+
+def pairing_sas_id(name: str, helm_id, prior_pairs: list[dict], used: set | None = None) -> int | None:
+    """Same helm SAS ID + similar crew name on a previous Sonnet (or any) result."""
+    used = used or set()
+    if helm_id is None:
+        return None
+    key = _norm_name(NAME_ALIASES.get(_norm_name(name), name))
+    hits = []
+    for row in prior_pairs:
+        if int(row.get("helm_id") or 0) != int(helm_id):
+            continue
+        cid = row.get("crew_id")
+        if not cid or int(cid) in used:
+            continue
+        ratio = _sim(key, row.get("crew_name") or "")
+        if ratio >= PAIRING_FLOOR:
+            hits.append((ratio, int(cid)))
+    if not hits:
+        return None
+    hits.sort(reverse=True)
+    if hits[0][0] < 0.72:
+        return None
+    return hits[0][1]
+
+
+def pick_unused(ranked: list[tuple[float, dict]], used: set, floor: float) -> int | None:
+    for score, rec in ranked:
+        sid = rec.get("id")
+        if sid is None or int(sid) in used:
+            continue
+        if score >= floor:
+            return int(sid)
+    return None
 
 
 def _db_url():
@@ -70,10 +211,6 @@ def _as_at():
     return datetime.now(TZ).replace(microsecond=0)
 
 
-def _norm_name(name: str) -> str:
-    return " ".join((name or "").strip().lower().split())
-
-
 def _is_placeholder(name: str) -> bool:
     return _norm_name(name) in PLACEHOLDER_CREW
 
@@ -91,30 +228,106 @@ def _load_parse():
     return data, rows
 
 
+def _canonical_full_name(row) -> str:
+    full = (row.get("full_name") or "").strip()
+    if "," in full:
+        last, first = [p.strip() for p in full.split(",", 1)]
+        if first and last:
+            full = "%s %s" % (first, last)
+    if not full:
+        full = " ".join(
+            p for p in ((row.get("first_name") or "").strip(), (row.get("last_name") or "").strip()) if p
+        )
+    return full
+
+
+def _person_from_row(r) -> dict:
+    sid = int(r["sa_sailing_id"])
+    display = _canonical_full_name(r)
+    clubs = [r.get("club_1"), r.get("club_2"), r.get("club_3")]
+    return {
+        "id": sid,
+        "display": display,
+        "clubs": [c for c in clubs if c],
+        "nickname": (r.get("nickname") or "").strip(),
+    }
+
+
 def _sas_map(cur, ids):
     want = sorted({int(i) for i in ids if i is not None})
     if not want:
         return {}
     cur.execute(
         """
-        SELECT sa_sailing_id::int AS sa_sailing_id, full_name, first_name, last_name
+        SELECT sa_sailing_id, full_name, first_name, last_name, club_1, club_2, club_3, nickname
         FROM public.sas_id_personal
         WHERE sa_sailing_id::text = ANY(%s)
         """,
         ([str(i) for i in want],),
     )
-    out = {}
-    for r in cur.fetchall():
-        sid = int(r["sa_sailing_id"])
-        full = (r["full_name"] or "").strip()
-        if "," in full:
-            last, first = [p.strip() for p in full.split(",", 1)]
-            if first and last:
-                full = "%s %s" % (first, last)
-        if not full:
-            full = " ".join(p for p in ((r["first_name"] or "").strip(), (r["last_name"] or "").strip()) if p)
-        out[sid] = full
-    return out
+    return {int(r["sa_sailing_id"]): _canonical_full_name(r) for r in cur.fetchall()}
+
+
+def _load_sas_people(cur, names: list[str]) -> list[dict]:
+    tokens = []
+    for n in names:
+        alias = NAME_ALIASES.get(_norm_name(n), n)
+        first, last = _first_last(alias)
+        if last:
+            tokens.append("%%%s%%" % last)
+        if first and last:
+            tokens.append("%%%s%%" % last)
+    if not tokens:
+        return []
+    cur.execute(
+        """
+        SELECT sa_sailing_id, full_name, first_name, last_name, club_1, club_2, club_3, nickname
+        FROM public.sas_id_personal
+        WHERE sa_sailing_id::text ~ '^[0-9]+$'
+          AND (
+            last_name ILIKE ANY(%s)
+            OR full_name ILIKE ANY(%s)
+            OR coalesce(nickname,'') ILIKE ANY(%s)
+          )
+        """,
+        (tokens, tokens, tokens),
+    )
+    return [_person_from_row(r) for r in cur.fetchall()]
+
+
+def _load_prior_pairs(cur, helm_ids: list[int]) -> list[dict]:
+    if not helm_ids:
+        return []
+    cur.execute(
+        """
+        SELECT helm_sa_sailing_id AS helm_id, crew_sa_sailing_id AS crew_id, crew_name, sail_number
+        FROM public.results
+        WHERE class_canonical ILIKE 'Sonnet'
+          AND helm_sa_sailing_id = ANY(%s)
+          AND crew_sa_sailing_id IS NOT NULL
+          AND regatta_id <> %s
+        """,
+        (helm_ids, RID),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def _store_helm_aliases(cur, pairs: list[tuple[str, int]]) -> int:
+    cur.execute("SELECT to_regclass('public.sailor_helm_aliases')")
+    if not cur.fetchone()["to_regclass"]:
+        return 0
+    n = 0
+    for alias, sid in pairs:
+        cur.execute(
+            """
+            INSERT INTO public.sailor_helm_aliases (helm_name_alias, sa_sailing_id)
+            VALUES (%s, %s)
+            ON CONFLICT (helm_name_alias) DO UPDATE SET sa_sailing_id = EXCLUDED.sa_sailing_id
+            """,
+            (_norm_name(alias), int(sid)),
+        )
+        n += 1
+    return n
 
 
 def _display_name(sheet_name: str, sas_id, sas_names: dict) -> str:
@@ -176,28 +389,48 @@ def upsert_header_json():
     return updated
 
 
-def _prepare_rows(parse_rows, sas_names):
+def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
+    people = people or []
+    prior_pairs = prior_pairs or []
     out = []
     missing_ids = []
+    used = set()
     for raw in parse_rows:
         helm_id = raw.get("helm_id")
-        crew_id = raw.get("crew_id")
         if helm_id is not None:
             helm_id = int(helm_id)
             if helm_id not in sas_names:
                 missing_ids.append(("helm", helm_id, raw.get("helm")))
-        if crew_id is not None:
-            crew_id = int(crew_id)
-            if crew_id not in sas_names:
-                missing_ids.append(("crew", crew_id, raw.get("crew")))
+            used.add(helm_id)
+    for raw in parse_rows:
+        helm_id = int(raw["helm_id"]) if raw.get("helm_id") is not None else None
         crew_sheet = (raw.get("crew") or "").strip()
-        if _is_placeholder(crew_sheet):
-            crew_id = None
-            crew_name = ""
-        else:
+        club = (raw.get("club") or HOST_CLUB_CODE).strip().upper()
+        crew_id = None
+        crew_status = "unmatched"
+        crew_name = ""
+        if not _is_placeholder(crew_sheet):
+            json_crew = int(raw["crew_id"]) if raw.get("crew_id") is not None else None
+            if json_crew is not None and json_crew not in sas_names:
+                missing_ids.append(("crew", json_crew, raw.get("crew")))
+            if json_crew is not None and json_crew not in used:
+                crew_id = json_crew
+                crew_status = "MATCH_CONFIRMED_EXACT"
+            else:
+                auto = auto_sas_id(crew_sheet, people, club, used)
+                paired = pairing_sas_id(crew_sheet, helm_id, prior_pairs, used)
+                picked = auto or paired
+                if picked:
+                    crew_id = picked
+                    crew_status = "MATCH_FUZZY_TYPO" if auto else "MATCH_SAILOR_ALIAS"
+                    sas_names.setdefault(
+                        crew_id,
+                        next((p["display"] for p in people if p["id"] == crew_id), crew_sheet),
+                    )
+            if crew_id is not None:
+                used.add(int(crew_id))
             crew_name = _display_name(crew_sheet, crew_id, sas_names)
         sail = str(raw.get("sail") if raw.get("sail") is not None else "").strip()
-        club = (raw.get("club") or HOST_CLUB_CODE).strip().upper()
         out.append(
             {
                 "sail_number": sail,
@@ -209,7 +442,7 @@ def _prepare_rows(parse_rows, sas_names):
                 "crew_id": crew_id,
                 "identity_status": "matched" if helm_id else "unmatched",
                 "match_status_helm": "MATCH_CONFIRMED_EXACT" if helm_id else "unmatched",
-                "match_status_crew": "MATCH_CONFIRMED_EXACT" if crew_id else "unmatched",
+                "match_status_crew": crew_status if crew_id else "unmatched",
                 "sheet_note": raw.get("sheet_note"),
             }
         )
@@ -218,6 +451,9 @@ def _prepare_rows(parse_rows, sas_names):
     helms = [r["helm_id"] for r in out if r["helm_id"]]
     if len(helms) != len(set(helms)):
         raise SystemExit("duplicate helm SAS IDs in parse")
+    crews = [r["crew_id"] for r in out if r["crew_id"]]
+    if len(crews) != len(set(crews)):
+        raise SystemExit("duplicate crew SAS IDs in this event: %s" % crews)
     if any(not r["helm_id"] for r in out):
         raise SystemExit("every helm must have a SAS ID for this pass")
     return out
@@ -430,13 +666,26 @@ def main() -> int:
             raise SystemExit("host_club_id mismatch: %s" % reg["host_club_id"])
 
         ids = []
+        sheet_names = []
         for r in parse_rows:
             if r.get("helm_id") is not None:
                 ids.append(int(r["helm_id"]))
             if r.get("crew_id") is not None:
                 ids.append(int(r["crew_id"]))
+            sheet_names.append(r.get("helm") or "")
+            sheet_names.append(r.get("crew") or "")
         sas_names = _sas_map(cur, ids)
-        rows = _prepare_rows(parse_rows, sas_names)
+        people = _load_sas_people(cur, sheet_names)
+        prior_pairs = _load_prior_pairs(cur, [int(x) for x in ids])
+        rows = _prepare_rows(parse_rows, sas_names, people=people, prior_pairs=prior_pairs)
+        alias_pairs = []
+        for raw, row in zip(parse_rows, rows):
+            if row.get("crew_id") and raw.get("crew") and not _is_placeholder(raw.get("crew") or ""):
+                if _norm_name(raw.get("crew") or "") != _norm_name(row["crew_name"]):
+                    alias_pairs.append((raw["crew"], int(row["crew_id"])))
+            if row.get("helm_id") and raw.get("helm"):
+                if _norm_name(raw.get("helm") or "") != _norm_name(row["helm_name"]):
+                    alias_pairs.append((raw["helm"], int(row["helm_id"])))
         stats = apply_entries(cur, rows, as_at, _club_ids(cur))
         unmatched_crew = [
             "%s / %s" % (r["helm_name"], r["crew_name"])
@@ -448,6 +697,7 @@ def main() -> int:
             sails.setdefault(r["sail_number"] or "(blank)", []).append(r["helm_name"])
         dup_sails = {k: v for k, v in sails.items() if k != "(blank)" and len(v) > 1}
         json_paths = []
+        alias_n = 0
         if dry:
             conn.rollback()
             print("DRY RUN rolled back")
@@ -455,11 +705,18 @@ def main() -> int:
             json_paths = upsert_header_json()
             conn.commit()
             print("OK", RID)
+            try:
+                alias_n = _store_helm_aliases(cur, alias_pairs)
+                conn.commit()
+            except Exception as exc:
+                conn.rollback()
+                print("alias_store_skipped", type(exc).__name__, exc)
         print("event", EVENT_NAME)
         print("as_at", as_at.isoformat())
         print("stats", json.dumps(stats))
         print("unmatched_crew", unmatched_crew)
         print("duplicate_sails", dup_sails)
+        print("aliases_stored", alias_n)
         print("header_json", json_paths)
         print("parse_notes", len(parse.get("notes") or []))
         return 0
