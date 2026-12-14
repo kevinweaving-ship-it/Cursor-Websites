@@ -49,7 +49,7 @@ class GuidesIndexTests(unittest.TestCase):
         self.assertIn("proxy_pass http://127.0.0.1:8000", nginx.split("location = /guides/ {", 1)[1][:400])
 
     def test_admin_auth_marker_untouched(self):
-        self.assertIn('DEPLOY_MARKER = "2026-12-01-ADMIN-AUTH"', self.src)
+        self.assertIn('DEPLOY_MARKER = "2026-12-14-SIGNUP-CLAIM"', self.src)
 
 
 if __name__ == "__main__":

@@ -179,6 +179,10 @@
         frame.addEventListener('load', function () {
             try {
                 var path = frame.contentWindow.location.pathname || '';
+                if (/\/auth\/google|\/auth\/facebook/i.test(path)) {
+                    try { window.location.href = frame.contentWindow.location.href; } catch (eGo) {}
+                    return;
+                }
                 if (/signup\.html|login\.html/i.test(path)) return;
                 if (/^\/sailor\//i.test(path) || path === '/') {
                     closeOverlay();
