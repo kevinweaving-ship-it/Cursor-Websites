@@ -22,6 +22,8 @@ Every public URL create **or** content update must ping Google on live. Do not w
 
 Live results pages must ship scores, sailor names, Vaal Dam / club / date, and a crawlable roundup `<a href>` in the first HTML response. Empty JS shells (“Waiting for race scores”) are not enough. Sitemap `lastmod` is ISO-8601 with time so a same-day score upload is newer than the morning crawl. Keep the roundup reporting-week slug (`/issues/2026-12-14/`); put the race day in the title.
 
+Do not ping Google after replacing a published roundup with a weekly stub. Keep yesterday’s named edition and patch new scores into it, then notify. **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
+
 ## Automatic paths
 
 | Trigger | Path |

@@ -81,6 +81,7 @@ These already happened. Do not repeat them.
 12. **Admin chrome is never public.** Public / Super Admin (edit) / News type must not appear on any URL unless the session is a real **admin** or **super_admin**. Public view hides it. Guests and ordinary logged-in users never see it. Default is Public, not edit-on. **`docs/ADMIN_CHROME_PUBLIC_LOCK.md`**. Event URLs: **`docs/EVENT_URL_PUBLIC_RULES.md`**. Roundup: **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
 13. **Event header logos match.** Host (right) and event/class (left) are the **same 72×52 box** on MP, ML, desktop, parent `/regatta/{id}` **and** child `/class-*` fleet headers. Never `@media (min-width: 769px)` host-only 180×440 — that is iPhone ML. Measure both logos in the browser at 844×390 before claiming fixed. **`docs/EVENT_HEADER_LOGO_SIZE.md`**.
 14. **No overlapping text.** Leader-board fields must not sit on top of each other. Mirror compact boards have **no boat name**. **`docs/LEADERBOARD_NO_OVERLAP.md`**.
+15. **Never replace a published roundup page.** `/sailing-roundup/issues/YYYY-MM-DD/` HTML that already has sailing copy, names, or photos must not be rebuilt as `Weekly Roundup`. Only patch new scores into the existing boards and add new/larger media. Same smash: 7 Dec `.thin-*` clones and 14 Dec 06:03 `.stage` weekly overwrite of Mirror Nationals Day 1. **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
 
 ## Compact / mobile-first (do not make things large)
 
@@ -110,13 +111,17 @@ baseline) and `docs/RESULTS_TABLE_RENDER_RULES.md` (lite/compact tables).
 
 All weekly roundup editions, including archived and previously skipped weeks, must
 reflect verified changes to the results or event data they cover. After a result is
-published, corrected, moved to a different reporting week, or withdrawn, rebuild
-each affected edition using the event's reporting week in Africa/Johannesburg.
-Late imports belong in the original reporting week. Update the existing issue URL
-and regenerate the HTML, PDF, issue JSON and dependent cards or indexes together.
-Validate before publishing and retain the last good edition on failure. Retries
-must be safe and must not create duplicate editions. A skipped week becomes
-publishable once it has qualifying verified results.
+published, corrected, moved to a different reporting week, or withdrawn, **update
+the existing issue URL in place** using the event's reporting week in
+Africa/Johannesburg. Late imports belong in the original reporting week.
+
+**Do not regenerate or replace published `index.html`.** If the edition already
+exists, only patch new scores into the current boards and add new or larger
+media. Live Event Special JSON must not be swapped for a weekly draft. PDF,
+cards and sitemap lastmod may refresh. Validate before publishing and retain
+the last-good edition on failure. Retries must be safe and must not create
+duplicate editions. A skipped week becomes publishable once it has qualifying
+verified results. **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
 
 ## SSH / deploy / live — MUST use readme
 

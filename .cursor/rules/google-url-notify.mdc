@@ -29,6 +29,7 @@ Google News no longer uses Publisher Center RSS. The publication is the crawled 
 - Ask the human to open Publisher Center, Search Console, or Chrome, or paste a KEVIN-ACTION sign-in
 - Call Google’s Indexing API for sailors / regattas / roundups (JobPosting and BroadcastEvent only)
 - Ship a new public page without NewsArticle/Event schema dates that are **now**, not a future Monday
+- Replace published roundup `index.html` with a weekly rebuild so Google recrawls an empty/generic page. Patch scores in place, then ping. **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.
 
 Minute watch: `/var/www/sailingsa/deploy/gsc-publication-watch.py` (cron `sailingsa_gsc_publication`). Roundup publish already calls the notify helper. If you add another publisher, call the same script.
 
