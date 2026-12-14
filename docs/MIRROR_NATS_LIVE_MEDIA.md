@@ -94,6 +94,7 @@ After 8 races (Day 2 of 3, 1 discard, as at 14 Dec 2026 19:02 SAST):
 - Edition lead is a one-line pointer. The Mirror article tells the story **once**. The board is the table. No second podium paragraph, no repeated hero.jpg
 - Keep Day 1 photos 2–10. Add Day 2 Johan Van Dyk shots as 11.jpg (article hero) and 12.jpg. Masthead keeps the original launch hero
 - Landing card date is **today** (`14 December 2026`), from `feed.json` `date_line` — not the 13 Dec Day 1 deck and not the ISO `2026-12-14` stamp
+- Every event story on this issue needs **at least one hero image**. Leopard Challenge Leg 4 uses `media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg` (Hayden Miller and Timothy Weaving). Do not leave that block as copy-only.
 
 ## Leader Board — no boat names
 

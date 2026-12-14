@@ -117,7 +117,41 @@ def patch_html(html: str) -> str:
         "Grant Ekermans leads the Ziptrak Mirror Nationals after three races. Mark Hawksworth second, Luke Liebrecht third.",
         "Grant Ekermans leads the Ziptrak Mirror Nationals after eight races. Mark Hawksworth second, Max Malan third.",
     )
-    return html
+    return ensure_leopard_hero(html)
+
+
+LEOPARD_ID = "2026-12-12-hbyc-leopard-challenge-leg-4"
+LEOPARD_HERO_SRC = "media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg"
+LEOPARD_HERO_HTML = (
+    "<div class='photo-set hero-support'><figure data-role='hero'>"
+    f'<img src="{LEOPARD_HERO_SRC}" alt="Hayden Miller and Timothy Weaving win '
+    'Leopard Challenge Leg 4 at Hout Bay Yacht Club">'
+    "<figcaption>Hayden Miller and Timothy Weaving on Let's Boogie — "
+    "Leopard Challenge Leg 4, Hout Bay Yacht Club.</figcaption></figure></div>\n"
+)
+
+
+def ensure_leopard_hero(html: str) -> str:
+    """Every event story on this issue needs at least one hero image."""
+    start = html.find(f'id="{LEOPARD_ID}"')
+    if start < 0:
+        return html
+    a0 = html.rfind("<article", 0, start)
+    a1 = html.find("</article>", start)
+    if a0 < 0 or a1 < 0:
+        raise SystemExit("leopard article bounds missing")
+    a1 += len("</article>")
+    art = html[a0:a1]
+    if LEOPARD_HERO_SRC in art:
+        if "photo-set" not in art:
+            art = art.replace("</header>", "</header>\n" + LEOPARD_HERO_HTML, 1)
+        art = art.replace("story-classic", "story-photo-led", 1)
+        return html[:a0] + art + html[a1:]
+    if "</header>" not in art:
+        raise SystemExit("leopard header missing")
+    art = art.replace("</header>", "</header>\n" + LEOPARD_HERO_HTML, 1)
+    art = art.replace("story-classic", "story-photo-led", 1)
+    return html[:a0] + art + html[a1:]
 
 
 def patch_issue(iss: dict) -> dict:
@@ -186,6 +220,11 @@ def patch_cards(cards: list) -> list:
                 "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/media/"
                 "2026-12-13-ldyc-mirror-nationals-11.jpg"
             )
+        elif c.get("id") == LEOPARD_ID:
+            c["image"] = (
+                "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/"
+                + LEOPARD_HERO_SRC
+            )
     return cards
 
 
@@ -227,6 +266,8 @@ def duplication_errors(html: str) -> list[str]:
         errs.append("deck still says Day 1 of 3")
     if html.count("After eight races Grant leads on 11") > 1:
         errs.append("8-race podium sentence duplicated")
+    if f'id="{LEOPARD_ID}"' in html and LEOPARD_HERO_SRC not in html:
+        errs.append("Leopard story has no hero image")
     paras = re.findall(r"<p[^>]*>([\s\S]*?)</p>", body)
     plain = []
     for p in paras:

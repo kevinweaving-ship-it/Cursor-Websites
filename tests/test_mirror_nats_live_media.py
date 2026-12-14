@@ -192,6 +192,20 @@ def test_live_roundup_follows_results_and_has_no_duplicate_copy():
     assert out.count('src="media/2026-12-13-ldyc-mirror-nationals-hero.jpg"') == 1
     assert ">11</td>" in out
     assert "Day 1 of 3" not in out
+    leopard = (
+        '<article class="story story-classic event-story" '
+        'id="2026-12-12-hbyc-leopard-challenge-leg-4">'
+        "<header class=\"story-heading\"><h2>Leopard Challenge Leg 4 2026 won by "
+        "Hayden Miller and Timothy Weaving at Hout Bay - HBYC</h2></header>"
+        "<div class=\"copy\"><p>Let's Boogie led the seven-boat Hunter 19 fleet "
+        "on 8 points after four races. Hyland Storm was second on 10 and Take 3 "
+        "third on 11.</p><p>Full results</p></div></article>"
+    )
+    with_leo = patch_html(stub.replace("</body>", leopard + "</body>"))
+    assert "2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg" in with_leo
+    assert with_leo.count("2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg") == 1
+    assert "Let's Boogie led the seven-boat Hunter 19 fleet" in with_leo
+    assert duplication_errors(with_leo) == []
 
 
 def test_landing_roundup_uses_feed_date_line_not_iso():

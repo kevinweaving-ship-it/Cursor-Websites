@@ -128,7 +128,9 @@ Keep Day 1 / earlier-race context and tell the new story (do not leave a 3-race
 special on an 8-race sheet). Keep existing photos; add or swap only when a newer
 shot is clearly better. Do **not** duplicate the podium, lede, hero, or the same
 paragraph on the roundup (edition lead is a one-line pointer; the event article
-tells the story once; the board is the table).
+tells the story once; the board is the table). **Every event story on the
+roundup needs at least one hero image** — do not ship copy-only blocks when a
+winner photo already exists in that issue’s `media/` folder.
 
 ## SSH / deploy / live — MUST use readme
 
