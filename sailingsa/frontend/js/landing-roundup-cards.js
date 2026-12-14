@@ -322,7 +322,7 @@
       caption: cap,
       pageUrl: fullIssueUrl(pageUrl),
       title: (item && item.headline) || title || (item && item.title) || "Weekly Roundup",
-      date: date || (item && item.published_at) || "",
+      date: (item && item.date_line) || date || (item && item.published_at) || "",
       paragraphs: paragraphs.length ? paragraphs : ((item && item.excerpt) ? [item.excerpt] : []),
     };
   }

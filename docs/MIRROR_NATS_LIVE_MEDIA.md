@@ -71,6 +71,20 @@ Do not go back to a 3-race sheet while Windsail has more races.
 
 WhatsApp still grabs extra http(s) results URLs into `whatsapp-results-urls.json`. Those do **not** replace this Windsail source.
 
+## Live roundup follows results (hard rule)
+
+**URL:** `https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/` (do not mint a second slug)
+
+When Windsail / live scores add races, this live special must be rebuilt in the same job. Script: `sailingsa/deploy/update_mirror_live_roundup.py`.
+
+After 8 races (Day 2 of 3, 1 discard, as at 14 Dec 2026 19:02 SAST):
+
+- Grant Ekermans 11, Mark Hawksworth / Mika Malan 13, Max Malan 26
+- Keep Sunday’s three-race, no-discard lead (Grant 2,1,1 for 4) as **context**, then tell Monday’s five races
+- Edition lead is a one-line pointer. The Mirror article tells the story **once**. The board is the table. No second podium paragraph, no repeated hero.jpg
+- Keep Day 1 photos 2–10. Add Day 2 Johan Van Dyk shots as 11.jpg (article hero) and 12.jpg. Masthead keeps the original launch hero
+- Landing card date is **today** (`14 December 2026`), from `feed.json` `date_line` — not the 13 Dec Day 1 deck and not the ISO `2026-12-14` stamp
+
 ## Leader Board — no boat names
 
 This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2`, etc.). Rank, nett, sail number, club, helm and crew stay. Do not strip boats on Midmar / HYC / Dart / other URLs.
@@ -88,6 +102,8 @@ This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2
 - `sailingsa/backend/mm_clip_order.py` (newest-first contract)
 - `sailingsa/deploy/look_mirror_class_whatsapp.py`
 - `sailingsa/deploy/apply_mirror_windsail_572.py`
+- `sailingsa/deploy/update_mirror_live_roundup.py`
+- live `/sailing-roundup/issues/2026-12-14/` (HTML, issue.json, cards.json, feed.json, media)
 - this README
 
 ## Files you must not touch “while fixing Mirror media”

@@ -140,3 +140,64 @@ def test_leaderboard_hides_mirror_boat_names():
     )
     media = _js("midmar-live-media.js")
     assert "if (!isSonnetNats() && !isMirrorNats()) loadScript(\"/js/midmar-leaderboard.js" in media
+
+
+def test_live_roundup_follows_results_and_has_no_duplicate_copy():
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    agents = (ROOT / "AGENTS.md").read_text()
+    assert "Live roundup follows results" in doc
+    assert "update_mirror_live_roundup.py" in doc
+    assert "Do not duplicate the podium" in agents or "no second podium" in doc.lower() or "No second podium" in doc
+    assert "Hard rule — live roundup follows results" in agents
+    import importlib.util
+
+    path = ROOT / "sailingsa" / "deploy" / "update_mirror_live_roundup.py"
+    spec = importlib.util.spec_from_file_location("update_mirror_live_roundup", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ARTICLE_HTML = mod.ARTICLE_HTML
+    HEADLINE_8 = mod.HEADLINE_8
+    duplication_errors = mod.duplication_errors
+    patch_html = mod.patch_html
+
+    assert "eight races" in HEADLINE_8
+    assert "led the provisional standings" not in ARTICLE_HTML
+    assert ARTICLE_HTML.count("photo-set") == 1
+    assert ARTICLE_HTML.count("Grant Ekermans") <= 4
+    stub = (
+        '<html><head><title>Day 1</title></head><body>'
+        '<article class="story story-lead edition-lead" id="sailing-2026-12-14">'
+        "<header class=\"story-heading\"><h1>Mirror Nationals Day 1 Results (13 Dec 2026) "
+        "– Lake Deneys Yacht Club, Vaal Dam</h1>"
+        '<h2 class="edition-headline">old</h2>'
+        '<p class="deck">13 December 2026</p></header>'
+        "<div class='photo-set hero-support'><figure data-role='hero'>"
+        '<img src="media/2026-12-13-ldyc-mirror-nationals-hero.jpg" alt="">'
+        "</figure></div>"
+        "<div class=\"copy\"><p class='lede'>After three races with no discard, "
+        "Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points. "
+        "Mark Hawksworth is second on 7, Luke Liebrecht third on 12.</p></div></article>"
+        '<article class="story story-photo-led event-story" id="2026-12-13-ldyc-mirror-nationals">'
+        "<h2>Grant Ekermans leads after three races at Lake Deneys</h2>"
+        "<p>Grant Ekermans led the provisional standings on 4 nett points.</p>"
+        "</article></body></html>"
+    )
+    out = patch_html(stub)
+    errs = duplication_errors(out)
+    assert errs == [], errs
+    assert "eight races" in out
+    assert "led the provisional standings" not in out
+    assert out.count('src="media/2026-12-13-ldyc-mirror-nationals-hero.jpg"') == 1
+    assert ">11</td>" in out
+    assert "Day 1 of 3" not in out
+
+
+def test_landing_roundup_uses_feed_date_line_not_iso():
+    src = _js("landing-roundup-cards.js")
+    assert "date: (item && item.date_line) || date || (item && item.published_at) || \"\"" in src
+    assert "date: date || (item && item.published_at) || \"\"" not in src
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    assert "14 December 2026" in doc
+    script = (ROOT / "sailingsa" / "deploy" / "update_mirror_live_roundup.py").read_text()
+    assert 'item["date_line"] = "14 December 2026"' in script
+    assert '<p class="deck">14 December 2026</p>' in script
