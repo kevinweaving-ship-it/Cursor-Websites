@@ -87,12 +87,19 @@ class ClaimPromptTests(unittest.TestCase):
     def test_regatta_claim_cta_additive(self):
         src = _api()
         self.assertIn("ssa-regatta-claim-cta", src)
-        self.assertIn("/js/regatta-claim-cta.js?v=20261214b", src)
+        self.assertIn("/js/regatta-claim-cta.js?v=20261214d", src)
+        self.assertIn("fleet_joined + _roundup_a + claim_cta", src)
+        self.assertNotIn("mm_card + _roundup_a + banner_top", src)
         js = CLAIM_JS.read_text(encoding="utf-8")
         self.assertNotIn("Is this you? Claim", js)
         self.assertNotIn("insertAdjacentElement", js)
+        self.assertIn("Is This You?", js)
+        self.assertIn("Claim Your Profile", js)
+        self.assertIn("SHOW_MS = 2800", js)
+        self.assertIn("sameIdentity", js)
+        self.assertIn("pendingLink", js)
+        self.assertIn("ssa-claim-hover", js)
         self.assertIn("a.ssa-row-claim{display:none!important;}", js)
-        self.assertIn("stripRowClaims", js)
 
     def test_claim_status_accepts_sas_ids_batch(self):
         src = _api()
