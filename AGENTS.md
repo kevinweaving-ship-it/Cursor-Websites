@@ -115,14 +115,20 @@ Validate before publishing and retain the last good edition on failure. Retries
 must be safe and must not create duplicate editions. A skipped week becomes
 publishable once it has qualifying verified results.
 
-**Hard rule — live roundup follows results.** When verified results on a live
-event change (new races, discards, helm/crew, rank), the live roundup at the
-existing issue URL must be updated in the same job. Keep Day 1 / earlier-race
-context and tell the new story (do not leave a 3-race special on an 8-race
-sheet). Keep existing photos; add or swap only when a newer shot is clearly
-better. Do **not** duplicate the podium, lede, hero, or the same paragraph on
-the page (edition lead is a one-line pointer; the event article tells the
-story once; the board is the table). Do not create a second issue URL.
+**Hard rule — results / images update all three live surfaces.** When verified
+results or images on a live event change (new races, discards, helm/crew, rank,
+new/better photos), the **same job** must update:
+
+1. the **event URL** (Leader Board, sheet, Event Reels)
+2. the **roundup URL** (existing issue slug — do not mint a second one)
+3. the **landing** Weekly Roundup card, if that issue is the live feed item
+   (headline, today’s date via `feed.json` `date_line`, hero image)
+
+Keep Day 1 / earlier-race context and tell the new story (do not leave a 3-race
+special on an 8-race sheet). Keep existing photos; add or swap only when a newer
+shot is clearly better. Do **not** duplicate the podium, lede, hero, or the same
+paragraph on the roundup (edition lead is a one-line pointer; the event article
+tells the story once; the board is the table).
 
 ## SSH / deploy / live — MUST use readme
 

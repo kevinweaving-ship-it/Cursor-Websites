@@ -71,11 +71,21 @@ Do not go back to a 3-race sheet while Windsail has more races.
 
 WhatsApp still grabs extra http(s) results URLs into `whatsapp-results-urls.json`. Those do **not** replace this Windsail source.
 
-## Live roundup follows results (hard rule)
+## When results or images update — all three surfaces (hard rule)
 
-**URL:** `https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/` (do not mint a second slug)
+Same job. Do not leave one surface on the old races / old photo / old date.
 
-When Windsail / live scores add races, this live special must be rebuilt in the same job. Script: `sailingsa/deploy/update_mirror_live_roundup.py`.
+| Surface | URL | Must update |
+| --- | --- | --- |
+| **Event URL** | `https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals` | Leader Board, sheet, Event Reels (newest clip left), scores, discards, helm/crew |
+| **Roundup URL** | `https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/` | Story, board, date, photos. Keep context; no duplicate podium/hero. Do not mint a second slug |
+| **Landing** (while this issue is live) | `https://sailingsa.co.za/` Weekly Roundup card | Headline, **today’s date**, hero from `feed.json` `date_line` + image |
+
+Results change (new races, discards, helm/crew, rank) **or** better/new images → patch event URL **and** the live roundup **and** the landing card together. Script for the special: `sailingsa/deploy/update_mirror_live_roundup.py`.
+
+## Live roundup follows results
+
+When Windsail / live scores add races, this live special must be rebuilt in the same job as the event URL and the landing card.
 
 After 8 races (Day 2 of 3, 1 discard, as at 14 Dec 2026 19:02 SAST):
 
@@ -114,7 +124,8 @@ This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2
 
 ## Verify
 
-1. `GET /api/regatta/2026-12-13-ldyc-mirror-nationals/mm-clips` — first video is the latest `started_at`
-2. Phone portrait **390×844** on the event URL — first thumb after the Mirror logo is that clip; `‹` hidden; `›` only if older clips overflow
-3. Cron + ingest still active; looker log shows refresh/backfill, not “window closed” during racing
-4. `python3 -m pytest tests/test_mirror_nats_live_media.py tests/test_hyc_sonnet_nats_live_cards.py -q`
+1. Event URL — LB / sheet / reels match the new races; first thumb after the Mirror logo is the latest `started_at`
+2. Roundup URL — same races/story/date/photos; no duplicate podium or hero
+3. Landing (if live) — same headline, **today’s date**, matching hero
+4. Cron + ingest still active; looker log shows refresh/backfill, not “window closed” during racing
+5. `python3 -m pytest tests/test_mirror_nats_live_media.py tests/test_hyc_sonnet_nats_live_cards.py -q`

@@ -145,10 +145,12 @@ def test_leaderboard_hides_mirror_boat_names():
 def test_live_roundup_follows_results_and_has_no_duplicate_copy():
     doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
     agents = (ROOT / "AGENTS.md").read_text()
-    assert "Live roundup follows results" in doc
+    assert "When results or images update — all three surfaces" in doc
     assert "update_mirror_live_roundup.py" in doc
+    assert "https://sailingsa.co.za/" in doc
+    assert "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/" in doc
     assert "Do not duplicate the podium" in agents or "no second podium" in doc.lower() or "No second podium" in doc
-    assert "Hard rule — live roundup follows results" in agents
+    assert "Hard rule — results / images update all three live surfaces" in agents
     import importlib.util
 
     path = ROOT / "sailingsa" / "deploy" / "update_mirror_live_roundup.py"
