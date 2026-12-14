@@ -134,3 +134,5 @@ def test_fuzzy_and_pairing_resolver():
         == 22171
     )
     assert mod._display_name("Hellen Haering", None, {}) == "Helen Haering"
+    assert mod._display_name("Cheryl Deverson", None, {}) == "Cheryl Deversen"
+    assert mod.align_unmatched_crew_surname("Cheryl Deverson", "Tim Deversen") == "Cheryl Deversen"

@@ -16,7 +16,7 @@
     "Source: club spreadsheet screenshot 14 Dec 2026. Contact columns omitted on purpose.",
     "All 17 helms have a unique sas_id_personal match. Crew TBA/TBC left unmatched.",
     "Hellen Haering has no SAS row (trigram family-only: Eric/Anna Haering). Spelling from prior Sonnet results is Helen Haering; ID stays null.",
-    "Cheryl Deverson: same-surname rule with Tim Deversen 6148; she is not in sas_id_personal (regatta 385 test case). ID stays null.",
+    "Cheryl Deverson is not in sas_id_personal. Display as Cheryl Deversen to match helm Tim Deversen 6148 (same family; sheet Deverson is a spelling variant). ID stays null.",
     "Achmat Davis: no unique SAS row. Do not map to Achmat February 21496 (different surname) or Ashwin Davis.",
     "Emma Rocke is SAS Emma Dabbadie Rocke 26243.",
     "Jacqui Low is SAS Jacqueline Low 3549. Julie Walton is SAS Julia Walton 24649 (Sean Kavanagh 585 pairing).",

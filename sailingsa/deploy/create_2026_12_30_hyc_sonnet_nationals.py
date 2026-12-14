@@ -53,6 +53,8 @@ NAME_ALIASES = {
     "emma rocke": "Emma Dabbadie Rocke",
     "hellen haering": "Helen Haering",
     "helen haering": "Helen Haering",
+    "cheryl deverson": "Cheryl Deversen",
+    "cheryl deversen": "Cheryl Deversen",
 }
 
 # docs/README_SAS_ID_MATCHING.md first-name variants (matching only, never stored).
@@ -340,6 +342,24 @@ def _display_name(sheet_name: str, sas_id, sas_names: dict) -> str:
     return (sheet_name or "").strip()
 
 
+def align_unmatched_crew_surname(crew_name: str, helm_name: str) -> str:
+    """Unmatched crew uses the helm's SAS surname when the sheet spelling is a variant."""
+    crew_name = (crew_name or "").strip()
+    helm_name = (helm_name or "").strip()
+    if not crew_name or not helm_name:
+        return crew_name
+    crew_parts = crew_name.split()
+    helm_parts = helm_name.split()
+    if len(crew_parts) < 2 or len(helm_parts) < 2:
+        return crew_name
+    crew_last, helm_last = crew_parts[-1], helm_parts[-1]
+    if _norm_name(crew_last) == _norm_name(helm_last):
+        return crew_name
+    if _letters(crew_last) == _letters(helm_last) or _sim(crew_last, helm_last) >= 0.82:
+        return " ".join(crew_parts[:-1] + [helm_last])
+    return crew_name
+
+
 def _scores_have_races(raw) -> bool:
     if not raw:
         return False
@@ -430,6 +450,9 @@ def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
             if crew_id is not None:
                 used.add(int(crew_id))
             crew_name = _display_name(crew_sheet, crew_id, sas_names)
+            if crew_id is None:
+                helm_disp = _display_name(raw.get("helm") or "", helm_id, sas_names)
+                crew_name = align_unmatched_crew_surname(crew_name, helm_disp)
         sail = str(raw.get("sail") if raw.get("sail") is not None else "").strip()
         out.append(
             {
