@@ -71,10 +71,20 @@ Do not go back to a 3-race sheet while Windsail has more races.
 
 WhatsApp still grabs extra http(s) results URLs into `whatsapp-results-urls.json`. Those do **not** replace this Windsail source.
 
+## Leader Board — no boat names
+
+This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2`, etc.). Rank, nett, sail number, club, helm and crew stay. Do not strip boats on Midmar / HYC / Dart / other URLs.
+
+- `js/midmar-leaderboard.js` `boatHtml()` returns empty when `isMirrorNats()`
+- CSS hide `.midmar-lb[data-regatta-id="2026-12-13-ldyc-mirror-nationals"] .midmar-lb-boat`
+- live `live_google_index._row_html` skips boat for this RID (first paint)
+- Mirror page does **not** load the shared `mmlb18bottle` extra copy (api.py already injects the board script)
+
 ## Files you may touch for this RID
 
 - `js/midmar-live-media.js` + `sailingsa/frontend/js/midmar-live-media.js`
 - `js/mm-lipton-reels-card.js` + `sailingsa/frontend/js/mm-lipton-reels-card.js`
+- `js/midmar-leaderboard.js` + `sailingsa/frontend/js/midmar-leaderboard.js` (boat names off)
 - `sailingsa/backend/mm_clip_order.py` (newest-first contract)
 - `sailingsa/deploy/look_mirror_class_whatsapp.py`
 - `sailingsa/deploy/apply_mirror_windsail_572.py`

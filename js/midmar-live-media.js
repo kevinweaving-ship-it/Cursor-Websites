@@ -1444,7 +1444,7 @@
     }
     // MIDMAR_LEADERBOARD_v1: compact 1st/2nd/3rd between header and weather.
     // Sonnet Nationals 2026: no board until a race is scored (api.py injects the script then).
-    if (!isSonnetNats()) loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
+    if (!isSonnetNats() && !isMirrorNats()) loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
     if (hasWxCam()) {
     if (!isHycVenue()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
     loadScript("/js/regatta-slot-card.js?v=" + JS_VER).then(function () {

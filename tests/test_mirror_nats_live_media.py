@@ -126,3 +126,17 @@ def test_looker_grabs_google_results_url():
         '"results https://www.windsail.co.za/resultsseries.php?sid=572"}'
     )
     assert windsail == ["https://www.windsail.co.za/resultsseries.php?sid=572"]
+
+
+def test_leaderboard_hides_mirror_boat_names():
+    src = _js("midmar-leaderboard.js")
+    assert "function isMirrorNats()" in src
+    assert RID in src
+    boat = src.split("function boatHtml(row)")[1].split("function injectCss")[0]
+    assert "if (isMirrorNats()) return '';" in boat
+    assert (
+        '.midmar-lb[data-regatta-id="2026-12-13-ldyc-mirror-nationals"] .midmar-lb-boat{display:none!important;}'
+        in src
+    )
+    media = _js("midmar-live-media.js")
+    assert "if (!isSonnetNats() && !isMirrorNats()) loadScript(\"/js/midmar-leaderboard.js" in media
