@@ -57,15 +57,16 @@ class SitemapBuilderSeoTests(unittest.TestCase):
             for banned in AUTH_PATHS:
                 self.assertIn(f'"{banned}"', src, path)
 
-    def test_boats_query_requires_two_results_or_a_name(self):
+    def test_boats_query_requires_two_results_matching_html_noindex(self):
+        where = "(SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id) >= 2"
         for path in SITEMAP_COPIES:
             src = path.read_text(encoding="utf-8")
+            self.assertIn("BOAT_SITEMAP_MIN_RESULTS = 2", src, path)
             start = src.index("def _fetch_boats_with_results")
             chunk = src[start : src.index("def _fetch_marketplace_entries")]
-            self.assertIn(") >= 2", chunk, path)
-            self.assertIn("FROM boat_names bn", chunk, path)
-            self.assertIn("r.boat_name", chunk, path)
-            self.assertIn("EXISTS (\n            SELECT 1 FROM results r WHERE r.boat_id = b.boat_id", chunk, path)
+            self.assertIn(where, chunk, path)
+            self.assertNotIn("boat_names", chunk, path)
+            self.assertNotIn("recorded boat name", chunk, path)
 
 
 if __name__ == "__main__":
