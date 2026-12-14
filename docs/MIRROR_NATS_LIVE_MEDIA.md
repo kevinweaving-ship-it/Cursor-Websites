@@ -1,0 +1,86 @@
+# Mirror Nationals 2026 — live media (do not break this)
+
+**Event:** `https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals`  
+**RID:** `2026-12-13-ldyc-mirror-nationals`
+
+This page uses the shared Event Reels card (`midmar-live-media.js` + `mm-lipton-reels-card.js`). HYC club-racing / Midmar / Sonnet rules are **not** Mirror rules. Copying those sorts or gates onto this RID hides the card or hides the newest photo.
+
+## Why the card vanished (14 Dec 2026)
+
+Someone overwrote live `/js/midmar-live-media.js` **without** `isMirrorNats()`. Then `onMidmar()` was false, the host never mounted, and the rail disappeared even though `/api/regatta/2026-12-13-ldyc-mirror-nationals/mm-clips` still had photos.
+
+**Never strip `isMirrorNats()` from that file.** Never deploy a shared JS copy that only knows HYC / Midmar / Dart.
+
+Required in `js/midmar-live-media.js` (and the `sailingsa/frontend/js/` copy):
+
+- `function isMirrorNats()` returns RID `2026-12-13-ldyc-mirror-nationals`
+- `onMidmar()` includes `isMirrorNats()`
+- `makeMmCard()` mounts Event Reels for Mirror, `data-mm-poll="1"`
+- brand is `/artwork/Class%20Logo/Mirror-Class-Logo.png`
+- Super Admin add-clip card stays off (`sa = isHycVenue() || isMirrorNats() ? null`)
+- cache-bust: load `/js/mm-lipton-reels-card.js?v=mirrormm5` (bump the query if you change the file; nginx caches JS for a day)
+
+## Newest clip is always LEFT
+
+**Most recent `started_at` is the first thumb after the class logo. Always. Left side. No exceptions.**
+
+Older clips sit to the right. The `›` arrow is only for older clips. The newest clip must never sit off-screen to the right so the user has to scroll to find it.
+
+Do **not**:
+
+- reuse HYC club-racing sort (`pinned` then `seq`) on Mirror — that parked Ziptrak on the left and shoved today’s WhatsApp photos to the right
+- pin Ziptrak (or any sponsor still) as the first public clip on this RID
+- auto-scroll the rail to the end
+- put newest-last / RTL / `row-reverse` on this rail
+
+Do:
+
+- `sortVideos`: `if (isMirrorNats()) { list.sort(byRecent); return list; }` **before** `isHycClubRacing()`
+- API `public_payload` for this RID: newest-first, ignore `pinned` / `seq`
+- after paint / after a new clip poll: `scrollLeft = 0` (`pinRailStart`)
+- poll `/api/regatta/{rid}/mm-clips` every 2s on this RID, not the Facebook live feed
+
+## WhatsApp auto for new clips
+
+Keep this running through 18:00 Africa/Johannesburg on **15 Dec 2026**:
+
+| Piece | Path | Role |
+| --- | --- | --- |
+| Cron every 2 min | `/opt/arial-whatsapp-poc/look_mirror_class_whatsapp.py` | bind RSA Mirror Class + 2026 Mirror Nationals LDYC, history/backfill |
+| Ingest `--watch` | `event-whatsapp-ingest.service` → `event_whatsapp_ingest.py` | photo/video → `mm_event_clips` on this RID |
+| Groups | `27721416961-1634487911@g.us` (RSA mirror class), `120363428550172928@g.us` (2026 Mirror Nationals LDYC) | do not unbind |
+
+Repo copy of the looker: `sailingsa/deploy/look_mirror_class_whatsapp.py`.
+
+Do not stop the cron, skip the live window, or drop those JIDs from the allow-list. New WhatsApp media must land on the rail without a manual upload.
+
+## Results URL grab
+
+The same looker **grabs http(s) results URLs** posted in those groups (Google Sheets / Drive, Sailwave, PDF, manage2sail, TopYacht). It writes:
+
+`/var/www/sailingsa/data/regatta-pdfs/2026-12-13-ldyc-mirror-nationals/whatsapp-results-urls.json`
+
+It logs the URLs every run. It does **not** silently replace the live results sheet. A human (or an explicit ingest) applies a grabbed URL.
+
+Do not delete `scan_results()` / URL grab from the looker and leave only “log clues”.
+
+## Files you may touch for this RID
+
+- `js/midmar-live-media.js` + `sailingsa/frontend/js/midmar-live-media.js`
+- `js/mm-lipton-reels-card.js` + `sailingsa/frontend/js/mm-lipton-reels-card.js`
+- `sailingsa/backend/mm_clip_order.py` (newest-first contract)
+- `sailingsa/deploy/look_mirror_class_whatsapp.py`
+- this README
+
+## Files you must not touch “while fixing Mirror media”
+
+- Sonnet 2026 URL / leaderboard / HYC cam unless the user names that URL
+- locked headers / gold-header / `class-results.html` / `results.html`
+- live `api.py` wholesale overwrite (Gold lock). A one-line cache-bust of `mirrormmN` on the Mirror script tag is the only api.py string this job needs.
+
+## Verify
+
+1. `GET /api/regatta/2026-12-13-ldyc-mirror-nationals/mm-clips` — first video is the latest `started_at`
+2. Phone portrait **390×844** on the event URL — first thumb after the Mirror logo is that clip; `‹` hidden; `›` only if older clips overflow
+3. Cron + ingest still active; looker log shows refresh/backfill, not “window closed” during racing
+4. `python3 -m pytest tests/test_mirror_nats_live_media.py tests/test_hyc_sonnet_nats_live_cards.py -q`

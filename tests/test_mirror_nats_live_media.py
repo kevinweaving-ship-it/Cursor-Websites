@@ -1,0 +1,82 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RID = "2026-12-13-ldyc-mirror-nationals"
+
+
+def _js(name: str) -> str:
+    return (ROOT / "js" / name).read_text()
+
+
+def test_midmar_live_media_keeps_mirror_mount():
+    src = _js("midmar-live-media.js")
+    assert "function isMirrorNats()" in src
+    assert RID in src
+    assert "isTscCape() || isMirrorNats()" in src
+    assert "isHycVenue() || isTscCape() || isMirrorNats()" in src
+    assert "var sa = isHycVenue() || isMirrorNats() ? null : makeSaCard();" in src
+    assert "/artwork/Class%20Logo/Mirror-Class-Logo.png" in src
+    assert "mm-lipton-reels-card.js?v=mirrormm5" in src
+    assert "mm-lipton-reels-card.js?v=mirrormm1" not in src
+    pin = src.index("if (isMirrorNats())")
+    sort = src.index("list = (videos || []).slice().sort")
+    assert pin < sort
+
+
+def test_reels_sort_newest_left_not_hyc_pin():
+    src = _js("mm-lipton-reels-card.js")
+    assert "function isMirrorNats()" in src
+    assert RID in src
+    mirror_sort = src.index("if (isMirrorNats()) {\n      list.sort(byRecent);")
+    hyc_sort = src.index("if (isHycClubRacing()) {")
+    assert mirror_sort < hyc_sort
+    assert "isHycClubRacing() || isMirrorNats()" not in src.split("function sortVideos")[1].split("function aspectCss")[0]
+    assert "function pinRailStart(root)" in src
+    assert "rail.scrollTo({ left: 0, behavior: 'auto' })" in src
+    assert "var mirrorNats = rid === '2026-12-13-ldyc-mirror-nationals';" in src
+    assert "sonnetNats || tscCape || mirrorNats" in src
+    poll = src.split("function startFeedPoll")[1].split("function layoutCompactStrip")[0]
+    assert "/mm-clips" in poll
+    assert "pinRailStart(root)" in poll
+    assert "window.location.reload()" not in poll
+
+
+def test_readme_locks_newest_left_and_whatsapp():
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    assert RID in doc
+    assert "Newest clip is always LEFT" in doc
+    assert "isMirrorNats()" in doc
+    assert "look_mirror_class_whatsapp.py" in doc
+    assert "whatsapp-results-urls.json" in doc
+    assert "Never strip" in doc or "Never strip `isMirrorNats()`" in doc
+
+
+def test_clip_order_mirror_ignores_pin():
+    from sailingsa.backend.mm_clip_order import sort_public_videos
+
+    videos = [
+        {"id": "zip", "pinned": True, "started_at": "2026-12-13T13:00:00+02:00"},
+        {"id": "old", "started_at": "2026-12-14T15:20:00+02:00"},
+        {"id": "new", "started_at": "2026-12-14T16:15:00+02:00"},
+    ]
+    out = sort_public_videos(videos, RID)
+    assert [v["id"] for v in out] == ["new", "old", "zip"]
+
+
+def test_looker_grabs_google_results_url():
+    import importlib.util
+
+    path = ROOT / "sailingsa" / "deploy" / "look_mirror_class_whatsapp.py"
+    spec = importlib.util.spec_from_file_location("look_mirror_class_whatsapp", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    line = (
+        '{"group_jid":"27721416961-1634487911@g.us","body":'
+        '"Results after 3 races https://docs.google.com/spreadsheets/d/abc/edit"}'
+    )
+    urls = mod.extract_results_urls(line)
+    assert urls == ["https://docs.google.com/spreadsheets/d/abc/edit"]
+    skip = mod.extract_results_urls(
+        '{"group_jid":"27721416961-1634487911@g.us","body":"https://sailingsa.co.za/regatta/x"}'
+    )
+    assert skip == []

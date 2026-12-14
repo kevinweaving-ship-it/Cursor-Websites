@@ -763,15 +763,21 @@
   function applyVideos(videos) {
     var mm = document.getElementById(MM_ID);
     if (!mm || !videos) return;
+    var list = videos;
+    if (isMirrorNats()) {
+      list = (videos || []).slice().sort(function (a, b) {
+        return String((b && b.started_at) || "").localeCompare(String((a && a.started_at) || ""));
+      });
+    }
     mm.setAttribute(
       "data-mm-initial",
-      JSON.stringify({ enabled: true, feed_source: "midmar", videos: videos })
+      JSON.stringify({ enabled: true, feed_source: "midmar", videos: list })
     );
     if (typeof window.mmLiptonReelsReplaceVideos === "function") {
-      window.mmLiptonReelsReplaceVideos(videos);
+      window.mmLiptonReelsReplaceVideos(list);
     }
     if (typeof window.mmApplyClipRotations === "function") {
-      window.mmApplyClipRotations(videos);
+      window.mmApplyClipRotations(list);
     }
   }
 
@@ -1414,7 +1420,7 @@
     if (isJointNatsMedia() || isDartNats() || isHycVenue() || isTscCape() || isMirrorNats() || (currentRid() === "2026-10-10-hmyc-dam-bottle-sprints" || currentRid() === "2026-10-24-hmyc-dam-bottle-sprints")) {
     if (isDartNats()) playDartTheme();
     loadCss("/css/mm-lipton-reels.css?v=hmycdbsmedia2");
-    loadScript(isTscCape() ? "/js/mm-lipton-reels-card.js?v=tsccape9" : (isJointNatsMedia() ? "/js/mm-lipton-reels-card.js?v=hmycjointmedia1" : (isMirrorNats() ? "/js/mm-lipton-reels-card.js?v=mirrormm1" : (isHycVenue() ? "/js/mm-lipton-reels-card.js?v=sonnet5" : "/js/mm-lipton-reels-card.js?v=hmycdbsmedia2")))).then(function () {
+    loadScript(isTscCape() ? "/js/mm-lipton-reels-card.js?v=tsccape9" : (isJointNatsMedia() ? "/js/mm-lipton-reels-card.js?v=hmycjointmedia1" : (isMirrorNats() ? "/js/mm-lipton-reels-card.js?v=mirrormm5" : (isHycVenue() ? "/js/mm-lipton-reels-card.js?v=sonnet5" : "/js/mm-lipton-reels-card.js?v=hmycdbsmedia2")))).then(function () {
       if (typeof window.mmLiptonReelsInit === "function") window.mmLiptonReelsInit();
     });
     } else if (!emptyMedia()) {
