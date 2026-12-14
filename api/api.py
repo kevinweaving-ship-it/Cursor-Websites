@@ -25696,7 +25696,7 @@ _DASHBOARD_DATA_HEADERS = {"Cache-Control": "no-store, no-cache, must-revalidate
 
 
 # Bump this after each deploy to confirm the running process loaded new code (visible in /admin/api/version).
-DEPLOY_MARKER = "2026-12-01-ADMIN-AUTH"
+DEPLOY_MARKER = "2026-12-14-SIGNUP-CLAIM"
 
 
 @app.get("/admin/api/version")
@@ -41320,25 +41320,31 @@ def api_sailor_claim_status(
     request: Request,
     sas_id: Optional[str] = Query(None),
     sailor_id: Optional[str] = Query(None),
+    sas_ids: Optional[str] = Query(None),
 ):
     """Public claimed tick for sailor pages. No PII. Keep above /api/sailor/{sailor_id}."""
-    sid = str(sas_id or sailor_id or "").strip()
-    out = {"claimed": False}
-    if not sid:
-        return out
+    ids = []
+    for raw in (str(sas_ids or "").split(",") + [str(sas_id or ""), str(sailor_id or "")]):
+        sid = str(raw or "").strip()
+        if sid and sid not in ids:
+            ids.append(sid)
+    if not ids:
+        return {"claimed": False}
     conn = None
     cur = None
+    claimed_map = {}
     try:
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        out["claimed"] = bool(_sas_profile_claimed(cur, sid))
+        for sid in ids[:80]:
+            claimed_map[sid] = bool(_sas_profile_claimed(cur, sid))
         try:
             conn.rollback()
         except Exception:
             pass
     except Exception:
         logging.exception("claim-status")
-        out["claimed"] = False
+        claimed_map = {sid: False for sid in ids}
         if conn is not None:
             try:
                 conn.rollback()
@@ -41355,12 +41361,23 @@ def api_sailor_claim_status(
                 return_db_connection(conn)
             except Exception:
                 pass
+    session_sas = ""
     try:
-        session_sas = _get_session_sas_id(request)
-        if session_sas:
-            out["is_mine"] = str(session_sas) == sid
+        session_sas = str(_get_session_sas_id(request) or "")
     except Exception:
-        pass
+        session_sas = ""
+    if sas_ids:
+        out_list = []
+        for sid in ids:
+            item = {"sas_id": sid, "claimed": bool(claimed_map.get(sid))}
+            if session_sas:
+                item["is_mine"] = session_sas == sid
+            out_list.append(item)
+        return {"claimed": out_list}
+    sid = ids[0]
+    out = {"claimed": bool(claimed_map.get(sid))}
+    if session_sas:
+        out["is_mine"] = session_sas == sid
     return out
 
 
@@ -43275,8 +43292,10 @@ def _safe_relative_return_to(value: Any, default: str = "/") -> str:
 
 
 _VERIFY_LINK_GENERIC_ERROR = "Could not confirm this link. Try again or request a new email."
-_VERIFY_LINK_EXPIRED_ERROR = "This confirmation link has expired. Sign up again to get a new email."
+_VERIFY_LINK_EXPIRED_ERROR = "This confirmation link has expired. Request a new email below."
 _VERIFY_LINK_USED_ERROR = "Your account is already confirmed, please log in"
+_SIGNUP_LINK_TTL_SECONDS = 24 * 3600
+_SIGNUP_PASSWORD_MIN = 6
 
 
 def _auth_link_error_kind(exc: BaseException) -> str:
@@ -43298,7 +43317,7 @@ def _auth_link_client_error(exc: BaseException) -> tuple:
             "error": _VERIFY_LINK_EXPIRED_ERROR,
             "expired": True,
             "resend": True,
-            "resend_url": "/signup.html",
+            "resend_url": "/auth/verify-link?expired=1",
         }, 400
     if kind == "used":
         return {
@@ -43313,12 +43332,19 @@ def _oauth_landing_page(flow: Optional[str]) -> str:
     return "/signup.html" if str(flow or "").lower() == "signup" else "/login.html"
 
 
-def _build_google_state(flow: str, return_to: Optional[str]) -> str:
+_PENDING_EMAIL_SIGNUPS = {}
+_PENDING_EMAIL_SIGNUPS_LOCK = threading.Lock()
+
+
+def _build_google_state(flow: str, return_to: Optional[str], sas_id: Optional[str] = None) -> str:
     payload = {
         "flow": "signup" if str(flow or "").lower() == "signup" else "login",
         "returnTo": _safe_auth_return_to(return_to),
         "ts": int(time.time()),
     }
+    sid = str(sas_id or "").strip()
+    if sid.isdigit():
+        payload["sas_id"] = sid
     encoded = base64.urlsafe_b64encode(
         json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
     ).decode("ascii").rstrip("=")
@@ -43432,13 +43458,20 @@ def _safe_auth_return_path(return_to: Optional[str]) -> str:
     try:
         if raw.startswith("/") and not raw.startswith("//"):
             path = raw.split("?", 1)[0].rstrip("/") or "/"
-            return "/" if path in blocked else raw
+            qs = raw.split("?", 1)[1] if "?" in raw else ""
+            if path in blocked:
+                if "step=sailor-choice" in qs:
+                    return raw
+                return "/"
+            return raw
         parsed = urlparse(raw)
         host = (parsed.hostname or "").lower()
         if parsed.scheme not in ("http", "https") or host not in ("sailingsa.co.za", "www.sailingsa.co.za"):
             return "/"
         path = (parsed.path or "/").rstrip("/") or "/"
         if path in blocked:
+            if "step=sailor-choice" in (parsed.query or ""):
+                return parsed.path + (("?" + parsed.query) if parsed.query else "")
             return "/"
         return parsed.path + (("?" + parsed.query) if parsed.query else "")
     except Exception:
@@ -43586,18 +43619,128 @@ def _auth_session_response(payload, session_token):
 
 
 
-def _ensure_public_member_sas(cur, email="", full_name="", relationship="public"):
+def _signup_password_ok(password: str) -> tuple:
+    """Signup/login share a 6-character minimum. Extra strength is optional."""
+    raw = str(password or "")
+    if _auth_id:
+        try:
+            ok, message = _auth_id.valid_new_password(raw)
+            if ok:
+                return True, ""
+            if len(raw) >= _SIGNUP_PASSWORD_MIN and message and (
+                "character" in str(message).lower() or "7" in str(message)
+            ):
+                return True, ""
+            if len(raw) >= _SIGNUP_PASSWORD_MIN and not ok:
+                # Form is length-only; keep optional complexity as a hint, not a hard fail.
+                if "letter" in str(message).lower() or "number" in str(message).lower() or "special" in str(message).lower():
+                    return True, ""
+            return False, message or f"Password must be at least {_SIGNUP_PASSWORD_MIN} characters"
+        except Exception:
+            pass
+    if len(raw) < _SIGNUP_PASSWORD_MIN:
+        return False, f"Password must be at least {_SIGNUP_PASSWORD_MIN} characters"
+    return True, ""
+
+
+def _remember_pending_email_signup(email: str, pending: dict) -> None:
+    key = str(email or "").strip().lower()
+    if not key or not isinstance(pending, dict):
+        return
+    with _PENDING_EMAIL_SIGNUPS_LOCK:
+        _PENDING_EMAIL_SIGNUPS[key] = {"pending": dict(pending), "ts": time.time()}
+
+
+def _take_pending_email_signup(email: str):
+    key = str(email or "").strip().lower()
+    if not key:
+        return None
+    now = time.time()
+    with _PENDING_EMAIL_SIGNUPS_LOCK:
+        stale = [k for k, v in _PENDING_EMAIL_SIGNUPS.items() if now - float(v.get("ts") or 0) > _SIGNUP_LINK_TTL_SECONDS]
+        for k in stale:
+            _PENDING_EMAIL_SIGNUPS.pop(k, None)
+        row = _PENDING_EMAIL_SIGNUPS.get(key)
+        if not row:
+            return None
+        return dict(row.get("pending") or {})
+
+
+def _issue_signup_link_challenge(destination: str, hint: str):
+    store = _auth_store()
+    kwargs = {
+        "purpose": "signup",
+        "channel": "email",
+        "destination": destination,
+        "account_hint": hint,
+    }
+    for extra in (
+        {"ttl_seconds": _SIGNUP_LINK_TTL_SECONDS},
+        {"expires_in": _SIGNUP_LINK_TTL_SECONDS},
+        {"ttl": _SIGNUP_LINK_TTL_SECONDS},
+    ):
+        try:
+            return _auth_id.issue_link_challenge(store, **kwargs, **extra)
+        except TypeError:
+            continue
+    return _auth_id.issue_link_challenge(store, **kwargs)
+
+
+def _apply_signup_profile_fields(cur, sas_id, *, dob="", phone="", full_name=""):
+    sid = str(sas_id or "").strip()
+    if not sid:
+        return
+    dob_s = _iso_date_only(dob)
+    yob = dob_s[:4] if dob_s else ""
+    phone_s = re.sub(r"\D", "", str(phone or ""))[:10]
+    name = str(full_name or "").strip()[:200]
+    cur.execute(
+        """
+        UPDATE public.sas_id_personal
+        SET date_of_birth = COALESCE(date_of_birth, %s::date),
+            year_of_birth = COALESCE(year_of_birth, %s),
+            phone_primary = COALESCE(NULLIF(phone_primary, ''), %s),
+            full_name = CASE
+                WHEN %s <> '' AND (full_name IS NULL OR BTRIM(full_name) = '' OR full_name IN ('Pending match', 'General public'))
+                THEN %s ELSE full_name END
+        WHERE sa_sailing_id::text = %s
+        """,
+        (
+            dob_s or None,
+            int(yob) if yob.isdigit() else None,
+            phone_s or None,
+            name,
+            name or None,
+            sid,
+        ),
+    )
+
+
+def _ensure_public_member_sas(cur, email="", full_name="", relationship="public", date_of_birth="", phone=""):
     if not _auth_id:
         raise ValueError("auth module missing")
     pub = _auth_id.new_public_sas_id()
     rel = str(relationship or "public").strip() or "public"
     label = (full_name or "").strip() or ("General public" if rel == "public" else "Pending match")
+    dob_s = _iso_date_only(date_of_birth)
+    yob = dob_s[:4] if dob_s else ""
+    phone_s = re.sub(r"\D", "", str(phone or ""))[:10] or None
     cur.execute(
         """
-        INSERT INTO public.sas_id_personal (sa_sailing_id, email, full_name, account_relationship)
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO public.sas_id_personal (
+            sa_sailing_id, email, full_name, account_relationship, date_of_birth, year_of_birth, phone_primary
+        )
+        VALUES (%s, %s, %s, %s, %s::date, %s, %s)
         """,
-        (pub, (email or "").strip() or None, label, rel),
+        (
+            pub,
+            (email or "").strip() or None,
+            label,
+            rel,
+            dob_s or None,
+            int(yob) if yob.isdigit() else None,
+            phone_s,
+        ),
     )
     return pub
 
@@ -43743,6 +43886,8 @@ def _complete_register_from_email_link(request, ch):
     requested_sas = str(data.get("sas_id") or "").strip()
     relationship = str(data.get("relationship") or "pending")
     full_name = str(data.get("full_name") or "").strip()[:200]
+    dob_in = _iso_date_only(data.get("date_of_birth"))
+    phone_in = re.sub(r"\D", "", str(data.get("whatsapp") or data.get("phone") or ""))[:10]
     if not email or email != str(ch.destination or "").strip().lower():
         raise ValueError("Signup email does not match this link")
     if not password_hash:
@@ -43780,12 +43925,14 @@ def _complete_register_from_email_link(request, ch):
         else:
             account_sas = _ensure_public_member_sas(
                 cur, email=email, full_name=full_name,
-                relationship="public" if ownership == "general_public" else "pending_match")
+                relationship="public" if ownership == "general_public" else "pending_match",
+                date_of_birth=dob_in, phone=phone_in)
         cur.execute("""INSERT INTO public.user_accounts
             (sas_id, login_method, provider_id, email, email_verified, password_hash)
             VALUES (%s, 'email', %s, %s, TRUE, %s) RETURNING account_id""",
             (account_sas, email, email, password_hash))
         account_id = cur.fetchone()["account_id"]
+        _apply_signup_profile_fields(cur, account_sas, dob=dob_in, phone=phone_in, full_name=full_name)
         if writes_sas:
             cur.execute("""INSERT INTO public.user_accounts
                 (sas_id, login_method, provider_id, password_hash)
@@ -47889,7 +48036,10 @@ def _wc_sailor_name_link_html(nm: str, sid, slug, *, sas_id_only=False) -> str:
     if not slug:
         slug = _identity_pending_name_slug(nm)
     if slug:
-        inner = f'<a href="/sailor/{html_module.escape(str(slug))}">{html_module.escape(nm)}</a>'
+        attrs = f' href="/sailor/{html_module.escape(str(slug))}"'
+        if sid_s.isdigit():
+            attrs += f' data-sas-id="{html_module.escape(sid_s)}"'
+        inner = f'<a{attrs}>{html_module.escape(nm)}</a>'
         cls = "wc-sailor-linked" if matched else "wc-sailor-unmatched"
         return f'<span class="{cls}">{inner}</span>'
     if matched:
@@ -53029,7 +53179,13 @@ _VERIFY_LINK_PAGE_JS = r"""
         try { data = await res.json(); } catch (e1) { data = {}; }
         if ((data && (data.success || data.ok)) && res.ok) {
           status.textContent = "Verified. Taking you back…";
-          window.location.replace(ssaSafeReturnTo(data.return_to || returnTo, "/"));
+          var next = ssaSafeReturnTo(data.return_to || returnTo, "/");
+          if (data.sailor_choice_required) {
+            next = "/signup.html?step=sailor-choice";
+            var rt = ssaSafeReturnTo(data.return_to || returnTo, "");
+            if (rt && rt !== "/") next += "&returnTo=" + encodeURIComponent(rt);
+          }
+          window.location.replace(next);
         } else {
           status.textContent = ssaFriendlyVerifyError(data);
           if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
@@ -53051,6 +53207,38 @@ _VERIFY_LINK_PAGE_JS = r"""
       }
     };
 """
+
+
+def _verify_link_expired_html() -> str:
+    return (
+        "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        "<title>Link expired — SailingSA</title>"
+        "<link rel=\"stylesheet\" href=\"/css/main.css\"></head><body>"
+        "<div class=\"container\"><div class=\"card\">"
+        "<h1 class=\"section-title\">This link has expired</h1>"
+        "<p>Confirmation links now last 24 hours. Enter the same email to send a new one.</p>"
+        "<p id=\"status\"></p>"
+        "<form id=\"resendForm\" class=\"card\">"
+        "<label for=\"resendEmail\">Email</label>"
+        "<input id=\"resendEmail\" name=\"email\" type=\"email\" required autocomplete=\"email\">"
+        "<button type=\"submit\" class=\"btn-login btn-primary\">Resend link</button>"
+        "</form>"
+        "<p><a href=\"/signup.html\">Back to sign up</a></p>"
+        "</div></div>"
+        "<script>"
+        "document.getElementById('resendForm').onsubmit=async function(ev){"
+        "ev.preventDefault();var status=document.getElementById('status');"
+        "status.textContent='Sending…';"
+        "try{var res=await fetch('/auth/verify-link/resend',{method:'POST',credentials:'include',"
+        "headers:{'Content-Type':'application/json'},"
+        "body:JSON.stringify({email:document.getElementById('resendEmail').value})});"
+        "var data={};try{data=await res.json()}catch(e){}"
+        "status.textContent=(data&&data.message)||(res.ok?'If that email is waiting to be confirmed, we sent a new link.':'Could not resend. Try sign up again.');"
+        "}catch(e){status.textContent='Could not resend. Try sign up again.';}"
+        "};"
+        "</script></body></html>"
+    )
 
 
 def _verify_link_page_html(token: str = "") -> str:
@@ -53089,6 +53277,8 @@ def _confirm_register_link_after_peek(request: Request, store, token: str, ch, r
 @app.get("/auth/verify-link")
 async def auth_verify_link_preview(request: Request, token: str = ""):
     token = (token or request.query_params.get("token") or "").strip()
+    if str(request.query_params.get("expired") or "") in ("1", "true"):
+        return HTMLResponse(_verify_link_expired_html())
     store = _auth_store()
     if not _auth_id or not token or not store:
         return HTMLResponse("<html><body class=\"card container\"><p>Missing verification link.</p></body></html>", status_code=400)
@@ -53098,7 +53288,7 @@ async def auth_verify_link_preview(request: Request, token: str = ""):
         logging.exception("verify-link preview")
         kind = _auth_link_error_kind(e)
         if kind == "expired":
-            msg = "This confirmation link has expired. <a href=\"/signup.html\">Sign up again</a> to get a new email."
+            return HTMLResponse(_verify_link_expired_html(), status_code=400)
         elif kind == "used":
             msg = "Your account is already confirmed, please <a href=\"/login.html\">log in</a>."
         else:
@@ -53143,6 +53333,11 @@ async def auth_verify_link_confirm(request: Request):
             resp = _auth_session_response(payload, session_token)
             if form:
                 dest = payload.get("return_to") or "/?signup=verified"
+                if payload.get("sailor_choice_required"):
+                    dest = "/signup.html?step=sailor-choice"
+                    rt = payload.get("return_to") or return_to
+                    if rt and rt not in ("/", "/?signup=verified"):
+                        dest += "&returnTo=" + quote(str(rt), safe="")
                 redir = RedirectResponse(url=dest, status_code=303)
                 for key, val in resp.headers.items():
                     if str(key).lower() == "set-cookie":
@@ -53169,6 +53364,55 @@ async def auth_verify_link_confirm(request: Request):
         logging.exception("verify-link confirm failed")
         payload, status = _auth_link_client_error(e)
         return JSONResponse(payload, status_code=status)
+
+
+@app.post("/auth/verify-link/resend")
+async def auth_verify_link_resend(request: Request):
+    """Re-issue an email signup confirm link from the stored pending payload."""
+    body = {}
+    try:
+        body = await request.json()
+    except Exception:
+        pass
+    email = str(body.get("email") or "").strip().lower()
+    if not email or "@" not in email:
+        return JSONResponse({"error": "Enter the email you signed up with"}, status_code=400)
+    send_keys = _auth_rate_keys("send", _get_client_ip(request), email)
+    if _auth_rate_blocked(send_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
+        return _auth_rate_429()
+    _auth_rate_note_keys(send_keys, _AUTH_SEND_WINDOW_S)
+    pending = _take_pending_email_signup(email)
+    if not pending or str(pending.get("email") or "").strip().lower() != email:
+        return {
+            "ok": True,
+            "message": "If that email is waiting to be confirmed, we sent a new link.",
+        }
+    if not _auth_id or not _auth_store():
+        return JSONResponse({"error": "Verification is temporarily unavailable"}, status_code=503)
+    hint = "register-link:" + json.dumps(pending, separators=(",", ":"))
+    try:
+        _cid, raw = _issue_signup_link_challenge(email, hint)
+    except Exception:
+        return JSONResponse({"error": "Could not send a new link. Sign up again."}, status_code=502)
+    _remember_pending_email_signup(email, pending)
+    base = "https://sailingsa.co.za"
+    try:
+        base = _canonical_base_url() if "_canonical_base_url" in globals() else base
+    except Exception:
+        pass
+    link = f"{base}/auth/verify-link?token={raw}"
+    text = (
+        "Confirm your SailingSA email to create your account.\n\n"
+        f"{link}\n\n"
+        "No account is created until you click Confirm. "
+        "This link expires in 24 hours."
+    )
+    try:
+        _send_auth_email(email, "Confirm your SailingSA email", text)
+    except Exception:
+        return JSONResponse({"error": "Could not send the confirmation email."}, status_code=502)
+    return {"ok": True, "message": "If that email is waiting to be confirmed, we sent a new link."}
+
 
 @app.post("/auth/challenge/send")
 async def auth_challenge_send(request: Request):
@@ -53610,7 +53854,7 @@ async def auth_recovery_start(request: Request):
             cur_bind.close()
             return_db_connection(conn_bind)
         if not account:
-            return JSONResponse({"error": "No matching account for that email or WhatsApp number"}, status_code=400)
+            return {"ok": True, "channel": channel, "message": "If that account exists we have sent a PIN"}
         rec_keys = _auth_rate_keys("send", _get_client_ip(request), dest)
         if _auth_rate_blocked(rec_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
             return _auth_rate_429()
@@ -53627,9 +53871,9 @@ async def auth_recovery_start(request: Request):
                 return JSONResponse({"error": err or "Could not send"}, status_code=502)
         else:
             _send_auth_email(dest, "SailingSA recovery code", text)
-        return {"ok": True, "challenge_id": cid, "channel": channel}
-    except Exception as e:
-        return JSONResponse({"error": str(e)}, status_code=400)
+        return {"ok": True, "challenge_id": cid, "channel": channel, "message": "If that account exists we have sent a PIN"}
+    except Exception:
+        return {"ok": True, "message": "If that account exists we have sent a PIN"}
 
 @app.post("/auth/recovery/complete")
 async def auth_recovery_complete(request: Request):
@@ -53889,7 +54133,7 @@ async def facebook_callback(request: Request, code: Optional[str] = None, state:
 
 
 @app.get("/auth/google")
-async def google_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None):
+async def google_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None, sas_id: Optional[str] = None):
     """Initiate Google OAuth login/signup using standard server-side code flow."""
     if not GOOGLE_CLIENT_ID:
         return HTMLResponse("""
@@ -53900,7 +54144,7 @@ async def google_auth(request: Request, flow: str = "login", returnTo: Optional[
         """)
 
     redirect_uri = f"{_public_https_origin(request)}/auth/google/callback"
-    state = _build_google_state(flow, returnTo)
+    state = _build_google_state(flow, returnTo, sas_id=sas_id)
     params = {
         "client_id": GOOGLE_CLIENT_ID,
         "redirect_uri": redirect_uri,
@@ -53927,9 +54171,15 @@ async def google_callback(
     landing_page = _oauth_landing_page(flow)
 
     if error:
-        return _redirect_with_query(landing_page, {"error": "google_login_failed", "returnTo": return_to})
+        q = {"error": "google_login_failed", "returnTo": return_to}
+        if flow == "signup":
+            q["email_fallback"] = "1"
+        return _redirect_with_query(landing_page, q)
     if not code:
-        return _redirect_with_query(landing_page, {"error": "google_no_code", "returnTo": return_to})
+        q = {"error": "google_no_code", "returnTo": return_to}
+        if flow == "signup":
+            q["email_fallback"] = "1"
+        return _redirect_with_query(landing_page, q)
     if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
         return _redirect_with_query(landing_page, {"error": "google_not_configured", "returnTo": return_to})
 
@@ -54037,28 +54287,72 @@ async def google_callback(
 
         if flow != "signup":
             return _redirect_with_query("/login.html", {"error": "google_not_linked", "returnTo": return_to})
-        proof = _issue_oauth_proof(
+        proof_token = _issue_oauth_proof(
             "google", google_id, google_email, bool(email_verified),
             first_name, last_name, google_name, picture_url or "",
         )
+        sas_claim = str(state_data.get("sas_id") or "").strip()
+        try:
+            proof_obj = _auth_id.consume_identity_proof(_auth_store(), proof_token) if (_auth_id and proof_token) else None
+            if proof_obj:
+                body = {
+                    "relationship": "self" if sas_claim.isdigit() else "pending",
+                    "sas_id": sas_claim if sas_claim.isdigit() else "",
+                }
+                result = _complete_provider_signup(request, proof_obj, body)
+                payload = {}
+                if hasattr(result, "body"):
+                    try:
+                        payload = json.loads(result.body)
+                    except Exception:
+                        payload = getattr(result, "content", None) or {}
+                elif isinstance(result, dict):
+                    payload = result
+                token = str((payload or {}).get("session_token") or (payload or {}).get("session") or "")
+                if token:
+                    dest = return_to or "/"
+                    if payload.get("sailor_choice_required"):
+                        dest = "/signup.html?step=sailor-choice"
+                        if return_to:
+                            dest += "&returnTo=" + quote(str(return_to), safe="")
+                    redir = _redirect_with_session(token, dest)
+                    try:
+                        for key, val in result.headers.items():
+                            if str(key).lower() == "set-cookie":
+                                redir.headers.append("set-cookie", val)
+                    except Exception:
+                        pass
+                    return redir
+        except PermissionError:
+            return _redirect_with_query("/login.html", {"error": "already_claimed", "returnTo": return_to})
+        except Exception:
+            logging.exception("google signup complete")
+            proof_token = _issue_oauth_proof(
+                "google", google_id, google_email, bool(email_verified),
+                first_name, last_name, google_name, picture_url or "",
+            )
         resp = _redirect_with_query(
             "/signup.html",
             {
                 "google_signup": "1",
-                "proof": proof,
+                "proof": proof_token,
                 "google_name": google_name,
                 "google_given_name": first_name,
                 "google_family_name": last_name,
                 "returnTo": return_to,
+                "email_fallback": "1",
             },
         )
-        if proof:
-            resp.set_cookie("ssa_id_proof", proof, httponly=True, samesite="lax", max_age=900, path="/")
+        if proof_token:
+            resp.set_cookie("ssa_id_proof", proof_token, httponly=True, samesite="lax", max_age=900, path="/")
         return resp
     except Exception as e:
         print(f"Google callback error: {e}")
         traceback.print_exc()
-        return _redirect_with_query(landing_page, {"error": "google_callback_error", "returnTo": return_to})
+        q = {"error": "google_callback_error", "returnTo": return_to}
+        if flow == "signup":
+            q["email_fallback"] = "1"
+        return _redirect_with_query(landing_page, q)
     finally:
         if conn:
             try:
@@ -54627,7 +54921,7 @@ async def register_account(request: Request):
         if _auth_rate_blocked(reg_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
             return _auth_rate_429()
         _auth_rate_note_keys(reg_keys, _AUTH_SEND_WINDOW_S)
-        ok, message = _auth_id.valid_new_password(password)
+        ok, message = _signup_password_ok(password)
         if not ok:
             return JSONResponse({"error": message}, status_code=400)
         if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
@@ -54646,13 +54940,31 @@ async def register_account(request: Request):
             _exist_cur = _exist_conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
             try:
                 _exist_cur.execute(
-                    """SELECT account_id FROM public.user_accounts
+                    """SELECT account_id, sas_id, password_hash FROM public.user_accounts
                        WHERE (%s <> '' AND (lower(email) = %s OR (login_method = 'email' AND lower(provider_id) = %s)))
                           OR (%s <> '' AND login_method = 'whatsapp' AND provider_id = %s)
+                       ORDER BY account_id
                        LIMIT 1""",
                     (email or "", email or "", email or "", phone or "", phone or ""),
                 )
-                if _exist_cur.fetchone():
+                existing_row = _exist_cur.fetchone()
+                if existing_row:
+                    pw_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
+                    stored = str(existing_row.get("password_hash") or "")
+                    if stored and stored == pw_hash:
+                        token = _create_login_session_record(
+                            _exist_cur, request, existing_row["account_id"],
+                            existing_row.get("sas_id"), "email" if email else "whatsapp")
+                        _exist_conn.commit()
+                        return _auth_session_response({
+                            "success": True, "ok": True, "already_registered": True,
+                            "session_token": token, "session": token,
+                            "account_id": existing_row["account_id"],
+                            "login_method": "email" if email else "whatsapp",
+                            "_remember_sas_id": existing_row.get("sas_id"),
+                            "sas_id": existing_row.get("sas_id"),
+                            "sailor_choice_required": False, "claimed": bool(existing_row.get("sas_id")),
+                        }, token)
                     return JSONResponse(
                         {"error": "That email or phone is already registered — sign in instead", "existing_account": True},
                         status_code=409,
@@ -54674,15 +54986,16 @@ async def register_account(request: Request):
                 pending = {
                     "email": email,
                     "phone": phone,
+                    "whatsapp": phone,
                     "sas_id": requested_sas,
                     "relationship": relationship,
                     "password_hash": hashlib.sha256(password.encode()).hexdigest(),
                     "full_name": str(body.get("full_name") or "").strip()[:200],
+                    "date_of_birth": _iso_date_only(body.get("date_of_birth")),
                 }
                 hint = "register-link:" + json.dumps(pending, separators=(",", ":"))
-                cid, raw = _auth_id.issue_link_challenge(
-                    _auth_store(), purpose="signup", channel="email",
-                    destination=destination, account_hint=hint)
+                _remember_pending_email_signup(email, pending)
+                cid, raw = _issue_signup_link_challenge(destination, hint)
                 base = "https://sailingsa.co.za"
                 try:
                     base = _canonical_base_url() if "_canonical_base_url" in globals() else base
@@ -54693,7 +55006,7 @@ async def register_account(request: Request):
                     "Confirm your SailingSA email to create your account.\n\n"
                     f"{link}\n\n"
                     "No account is created until you click Confirm. "
-                    "This link expires in 30 minutes."
+                    "This link expires in 24 hours."
                 )
                 try:
                     _send_auth_email(destination, "Confirm your SailingSA email", text)
@@ -54742,13 +55055,21 @@ async def register_account(request: Request):
         else:
             account_sas = _ensure_public_member_sas(cur, email=email,
                 full_name=str(body.get("full_name") or "").strip()[:200],
-                relationship="public" if ownership == "general_public" else "pending_match")
+                relationship="public" if ownership == "general_public" else "pending_match",
+                date_of_birth=_iso_date_only(body.get("date_of_birth")),
+                phone=phone)
         password_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
         cur.execute("""INSERT INTO public.user_accounts
             (sas_id, login_method, provider_id, email, email_verified, password_hash)
             VALUES (%s, %s, %s, %s, %s, %s) RETURNING account_id""",
             (account_sas, channel, destination, email or None, channel == "email", password_hash))
         account_id = cur.fetchone()["account_id"]
+        _apply_signup_profile_fields(
+            cur, account_sas,
+            dob=_iso_date_only(body.get("date_of_birth")),
+            phone=phone,
+            full_name=str(body.get("full_name") or "").strip()[:200],
+        )
         _remember_admin_password(cur, account_sas, password)
         if writes_sas:
             cur.execute("""INSERT INTO public.user_accounts
@@ -80564,13 +80885,20 @@ def serve_regatta_standalone(slug: str, request: Request):
             _sponsor_strip = _sponsor_profiles_deps()["sp"].regatta_results_sponsor_html(str(regatta_id), display_name or "")
         except Exception:
             _sponsor_strip = ""
+        claim_cta = (
+            '<p class="card ssa-regatta-claim-cta" id="ssa-regatta-claim-cta">'
+            'Sailed this event? Find your name and '
+            '<a href="/signup.html?signup=1&amp;entry=regatta_cta">'
+            'claim your profile</a> — free, 30 seconds.</p>'
+            '<script src="/js/regatta-claim-cta.js?v=20261214a" defer></script>'
+        )
         body_html = (
             header_html + _upcoming_html + mm_card + banner_top + event_info_frag + sa_columns_frag + "\n"
-            + fleet_joined + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
+            + fleet_joined + claim_cta + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
         )
         if str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
             body_html = (header_html + mm_card + banner_top + sa_columns_frag + fleet_joined
-                         + crew_frag + banner_bottom + _sponsor_strip + print_btn + joint_entry_frag)
+                         + claim_cta + crew_frag + banner_bottom + _sponsor_strip + print_btn + joint_entry_frag)
         seo_sailors = ""
         seo_disc = "" if sonnet_nationals else _seo_discovery_block_html()
         wc_club_edit_script = (

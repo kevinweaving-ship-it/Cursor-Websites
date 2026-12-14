@@ -50,10 +50,22 @@
         try { data = await res.json(); } catch (e1) { data = {}; }
         if ((data && (data.success || data.ok)) && res.ok) {
           status.textContent = "Verified. Taking you back…";
-          window.location.replace(ssaSafeReturnTo(data.return_to || returnTo, "/"));
+          var next = ssaSafeReturnTo(data.return_to || returnTo, "/");
+          if (data.sailor_choice_required) {
+            next = "/signup.html?step=sailor-choice";
+            var rt = ssaSafeReturnTo(data.return_to || returnTo, "");
+            if (rt && rt !== "/") next += "&returnTo=" + encodeURIComponent(rt);
+          }
+          window.location.replace(next);
         } else {
           status.textContent = ssaFriendlyVerifyError(data);
-          if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
+          if (data && data.expired) {
+            status.appendChild(document.createTextNode(" "));
+            var resend = document.createElement("a");
+            resend.href = (data.resend_url && String(data.resend_url).charAt(0) === "/") ? data.resend_url : "/auth/verify-link?expired=1";
+            resend.textContent = "Resend link";
+            status.appendChild(resend);
+          } else if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
             status.appendChild(document.createTextNode(" "));
             var a = document.createElement("a");
             a.href = data.resend_url;
