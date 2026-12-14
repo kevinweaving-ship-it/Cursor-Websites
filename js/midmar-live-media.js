@@ -1214,11 +1214,9 @@
       host.setAttribute("data-venue-club", "hyc");
       var leftoverCam = document.getElementById(CAM_ID);
       if (leftoverCam && leftoverCam.parentNode) leftoverCam.parentNode.removeChild(leftoverCam);
-      if (isHycClubRacing()) {
-        host.classList.remove("midmar-live-media--sa");
-        var leftoverSa = document.getElementById("midmar-mm-sa");
-        if (leftoverSa && leftoverSa.parentNode) leftoverSa.parentNode.removeChild(leftoverSa);
-      }
+      host.classList.remove("midmar-live-media--sa");
+      var leftoverSa = document.getElementById("midmar-mm-sa");
+      if (leftoverSa && leftoverSa.parentNode) leftoverSa.parentNode.removeChild(leftoverSa);
     }
 
     removeAbandoned();
@@ -1237,7 +1235,7 @@
 
     var row = makeMmRow();
     var mm = makeMmCard();
-    var sa = isHycClubRacing() ? null : makeSaCard();
+    var sa = isHycVenue() ? null : makeSaCard();
     if (hasWxCam()) {
       var wx = makeWx();
       if (wx.parentNode !== host) host.appendChild(wx);
@@ -1435,7 +1433,8 @@
     });
     }
     // MIDMAR_LEADERBOARD_v1: compact 1st/2nd/3rd between header and weather.
-    loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
+    // Sonnet Nationals 2026: no board until a race is scored (api.py injects the script then).
+    if (!isSonnetNats()) loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
     if (hasWxCam()) {
     if (!isHycVenue()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
     loadScript("/js/regatta-slot-card.js?v=" + JS_VER).then(function () {
