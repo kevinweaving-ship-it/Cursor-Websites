@@ -81799,7 +81799,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             'Sailed this event? Find your name and '
             '<a href="/signup.html?signup=1&amp;entry=regatta_cta">'
             'claim your profile</a> — free, 30 seconds.</p>'
-            '<script src="/js/regatta-claim-cta.js?v=20261214a" defer></script>'
+            '<script src="/js/regatta-claim-cta.js?v=20261214b" defer></script>'
         )
         body_html = (
 
