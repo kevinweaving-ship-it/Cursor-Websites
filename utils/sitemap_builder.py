@@ -660,12 +660,22 @@ def _boat_public_path(class_name: str = "", sail: str = "") -> str:
     return ""
 
 
+# Live boat HTML (api.py): noindex, follow when len(results) < 2.
+# sitemap-boats.xml must use the identical threshold. Named one-result
+# boats stay noindex on the page — do not list them in the sitemap.
+# Do not restore the boat_names / results.boat_name exception; that
+# re-listed noindex boats after the 3 Dec 2026 filter (lost 13 Dec).
+BOAT_SITEMAP_MIN_RESULTS = 2
+BOAT_SITEMAP_WHERE_SQL = (
+    "(SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id) >= 2"
+)
+
+
 def _fetch_boats_with_results(cur) -> list[tuple[str, str]]:
     """Canonical /boat/{class}-{sail} paths worth indexing.
 
-    Keep boats with two or more results, or with a recorded boat name
-    (boat_names row or results.boat_name). One-result unnamed boats are
-    thin/soft-404s; named one-result boats stay in the sitemap.
+    Same rule as boat HTML robots in api.py: noindex, follow when
+    len(results) < 2. Sitemap lists only boats with at least 2 results.
     """
     cur.execute("""
         SELECT DISTINCT ON (b.boat_id)
@@ -681,26 +691,7 @@ def _fetch_boats_with_results(cur) -> list[tuple[str, str]]:
         FROM boats b
         LEFT JOIN boat_identifiers bi ON bi.boat_id = b.boat_id AND bi.is_current = TRUE
         LEFT JOIN classes c ON c.class_id = bi.class_id
-        WHERE EXISTS (
-            SELECT 1 FROM results r WHERE r.boat_id = b.boat_id
-        )
-        AND (
-            (
-                SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id
-            ) >= 2
-            OR EXISTS (
-                SELECT 1
-                FROM boat_names bn
-                WHERE bn.boat_id = b.boat_id
-                  AND NULLIF(BTRIM(bn.boat_name::text), '') IS NOT NULL
-            )
-            OR EXISTS (
-                SELECT 1
-                FROM results r
-                WHERE r.boat_id = b.boat_id
-                  AND NULLIF(BTRIM(r.boat_name::text), '') IS NOT NULL
-            )
-        )
+        WHERE (SELECT COUNT(*) FROM results r WHERE r.boat_id = b.boat_id) >= 2
         ORDER BY b.boat_id, bi.is_current DESC NULLS LAST
     """)
     out: list[tuple[str, str]] = []
