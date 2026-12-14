@@ -140,3 +140,80 @@ def test_leaderboard_hides_mirror_boat_names():
     )
     media = _js("midmar-live-media.js")
     assert "if (!isSonnetNats() && !isMirrorNats()) loadScript(\"/js/midmar-leaderboard.js" in media
+
+
+def test_live_roundup_follows_results_and_has_no_duplicate_copy():
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    agents = (ROOT / "AGENTS.md").read_text()
+    assert "When results or images update — all three surfaces" in doc
+    assert "update_mirror_live_roundup.py" in doc
+    assert "https://sailingsa.co.za/" in doc
+    assert "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/" in doc
+    assert "Do not duplicate the podium" in agents or "no second podium" in doc.lower() or "No second podium" in doc
+    assert "Hard rule — results / images update all three live surfaces" in agents
+    import importlib.util
+
+    path = ROOT / "sailingsa" / "deploy" / "update_mirror_live_roundup.py"
+    spec = importlib.util.spec_from_file_location("update_mirror_live_roundup", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ARTICLE_HTML = mod.ARTICLE_HTML
+    HEADLINE_8 = mod.HEADLINE_8
+    duplication_errors = mod.duplication_errors
+    patch_html = mod.patch_html
+
+    assert "eight races" in HEADLINE_8
+    assert "led the provisional standings" not in ARTICLE_HTML
+    assert ARTICLE_HTML.count("photo-set") == 1
+    assert ARTICLE_HTML.count("Grant Ekermans") <= 4
+    stub = (
+        '<html><head><title>Day 1</title></head><body>'
+        '<article class="story story-lead edition-lead" id="sailing-2026-12-14">'
+        "<header class=\"story-heading\"><h1>Mirror Nationals Day 1 Results (13 Dec 2026) "
+        "– Lake Deneys Yacht Club, Vaal Dam</h1>"
+        '<h2 class="edition-headline">old</h2>'
+        '<p class="deck">13 December 2026</p></header>'
+        "<div class='photo-set hero-support'><figure data-role='hero'>"
+        '<img src="media/2026-12-13-ldyc-mirror-nationals-hero.jpg" alt="">'
+        "</figure></div>"
+        "<div class=\"copy\"><p class='lede'>After three races with no discard, "
+        "Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points. "
+        "Mark Hawksworth is second on 7, Luke Liebrecht third on 12.</p></div></article>"
+        '<article class="story story-photo-led event-story" id="2026-12-13-ldyc-mirror-nationals">'
+        "<h2>Grant Ekermans leads after three races at Lake Deneys</h2>"
+        "<p>Grant Ekermans led the provisional standings on 4 nett points.</p>"
+        "</article></body></html>"
+    )
+    out = patch_html(stub)
+    errs = duplication_errors(out)
+    assert errs == [], errs
+    assert "eight races" in out
+    assert "led the provisional standings" not in out
+    assert out.count('src="media/2026-12-13-ldyc-mirror-nationals-hero.jpg"') == 1
+    assert ">11</td>" in out
+    assert "Day 1 of 3" not in out
+    leopard = (
+        '<article class="story story-classic event-story" '
+        'id="2026-12-12-hbyc-leopard-challenge-leg-4">'
+        "<header class=\"story-heading\"><h2>Leopard Challenge Leg 4 2026 won by "
+        "Hayden Miller and Timothy Weaving at Hout Bay - HBYC</h2></header>"
+        "<div class=\"copy\"><p>Let's Boogie led the seven-boat Hunter 19 fleet "
+        "on 8 points after four races. Hyland Storm was second on 10 and Take 3 "
+        "third on 11.</p><p>Full results</p></div></article>"
+    )
+    with_leo = patch_html(stub.replace("</body>", leopard + "</body>"))
+    assert "2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg" in with_leo
+    assert with_leo.count("2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg") == 1
+    assert "Let's Boogie led the seven-boat Hunter 19 fleet" in with_leo
+    assert duplication_errors(with_leo) == []
+
+
+def test_landing_roundup_uses_feed_date_line_not_iso():
+    src = _js("landing-roundup-cards.js")
+    assert "date: (item && item.date_line) || date || (item && item.published_at) || \"\"" in src
+    assert "date: date || (item && item.published_at) || \"\"" not in src
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    assert "14 December 2026" in doc
+    script = (ROOT / "sailingsa" / "deploy" / "update_mirror_live_roundup.py").read_text()
+    assert 'item["date_line"] = "14 December 2026"' in script
+    assert '<p class="deck">14 December 2026</p>' in script

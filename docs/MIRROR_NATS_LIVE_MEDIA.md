@@ -71,6 +71,31 @@ Do not go back to a 3-race sheet while Windsail has more races.
 
 WhatsApp still grabs extra http(s) results URLs into `whatsapp-results-urls.json`. Those do **not** replace this Windsail source.
 
+## When results or images update — all three surfaces (hard rule)
+
+Same job. Do not leave one surface on the old races / old photo / old date.
+
+| Surface | URL | Must update |
+| --- | --- | --- |
+| **Event URL** | `https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals` | Leader Board, sheet, Event Reels (newest clip left), scores, discards, helm/crew |
+| **Roundup URL** | `https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/` | Story, board, date, photos. Keep context; no duplicate podium/hero. Do not mint a second slug |
+| **Landing** (while this issue is live) | `https://sailingsa.co.za/` Weekly Roundup card | Headline, **today’s date**, hero from `feed.json` `date_line` + image |
+
+Results change (new races, discards, helm/crew, rank) **or** better/new images → patch event URL **and** the live roundup **and** the landing card together. Script for the special: `sailingsa/deploy/update_mirror_live_roundup.py`.
+
+## Live roundup follows results
+
+When Windsail / live scores add races, this live special must be rebuilt in the same job as the event URL and the landing card.
+
+After 8 races (Day 2 of 3, 1 discard, as at 14 Dec 2026 19:02 SAST):
+
+- Grant Ekermans 11, Mark Hawksworth / Mika Malan 13, Max Malan 26
+- Keep Sunday’s three-race, no-discard lead (Grant 2,1,1 for 4) as **context**, then tell Monday’s five races
+- Edition lead is a one-line pointer. The Mirror article tells the story **once**. The board is the table. No second podium paragraph, no repeated hero.jpg
+- Keep Day 1 photos 2–10. Add Day 2 Johan Van Dyk shots as 11.jpg (article hero) and 12.jpg. Masthead keeps the original launch hero
+- Landing card date is **today** (`14 December 2026`), from `feed.json` `date_line` — not the 13 Dec Day 1 deck and not the ISO `2026-12-14` stamp
+- Every event story on this issue needs **at least one hero image**. Leopard Challenge Leg 4 uses `media/2026-12-12-hbyc-leopard-challenge-leg-4-1st.jpg` (Hayden Miller and Timothy Weaving). Do not leave that block as copy-only.
+
 ## Leader Board — no boat names
 
 This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2`, etc.). Rank, nett, sail number, club, helm and crew stay. Do not strip boats on Midmar / HYC / Dart / other URLs.
@@ -88,6 +113,8 @@ This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2
 - `sailingsa/backend/mm_clip_order.py` (newest-first contract)
 - `sailingsa/deploy/look_mirror_class_whatsapp.py`
 - `sailingsa/deploy/apply_mirror_windsail_572.py`
+- `sailingsa/deploy/update_mirror_live_roundup.py`
+- live `/sailing-roundup/issues/2026-12-14/` (HTML, issue.json, cards.json, feed.json, media)
 - this README
 
 ## Files you must not touch “while fixing Mirror media”
@@ -98,7 +125,8 @@ This RID must not show boat names on the Leader Board (`Soul Surfer`, `Manresa 2
 
 ## Verify
 
-1. `GET /api/regatta/2026-12-13-ldyc-mirror-nationals/mm-clips` — first video is the latest `started_at`
-2. Phone portrait **390×844** on the event URL — first thumb after the Mirror logo is that clip; `‹` hidden; `›` only if older clips overflow
-3. Cron + ingest still active; looker log shows refresh/backfill, not “window closed” during racing
-4. `python3 -m pytest tests/test_mirror_nats_live_media.py tests/test_hyc_sonnet_nats_live_cards.py -q`
+1. Event URL — LB / sheet / reels match the new races; first thumb after the Mirror logo is the latest `started_at`
+2. Roundup URL — same races/story/date/photos; no duplicate podium or hero
+3. Landing (if live) — same headline, **today’s date**, matching hero
+4. Cron + ingest still active; looker log shows refresh/backfill, not “window closed” during racing
+5. `python3 -m pytest tests/test_mirror_nats_live_media.py tests/test_hyc_sonnet_nats_live_cards.py -q`
