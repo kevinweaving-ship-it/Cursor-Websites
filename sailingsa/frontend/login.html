@@ -868,6 +868,7 @@
                         <span>No account yet?</span>
                         <a href="/signup.html?signup=1">Sign up</a>
                     </div>
+                    <p class="ssa-auth-privacy" style="margin:10px 0 0;font-size:12px;line-height:1.35;color:#64748b;text-align:center;">By continuing you agree to the <a href="/privacy" style="color:#1a365d;font-weight:700;">Privacy Policy</a>.</p>
                 </div>
             </div>
 
@@ -1554,6 +1555,15 @@
         }
 
         // Login functions
+        function ssaOpenAuthUrl(url) {
+            try {
+                if (window.top && window.top !== window) {
+                    window.top.location.href = url;
+                    return;
+                }
+            } catch (eTop) {}
+            window.location.href = url;
+        }
         function loginWithGoogle() {
             try {
                 const oauthUrl = new URL((window.location.origin || '') + '/auth/google');
@@ -1562,10 +1572,10 @@
                 if (returnTo) {
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
-                window.location.href = oauthUrl.toString();
+                ssaOpenAuthUrl(oauthUrl.toString());
             } catch (error) {
                 console.error('[ERROR] Failed to start Google login:', error);
-                showError('Failed to start Google login. Please try again.');
+                showError('Failed to start Google login. Please try again. You can still sign in with email below.');
             }
         }
 
@@ -1584,7 +1594,7 @@
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
                 console.log('[DEBUG] Redirecting to:', oauthUrl.toString());
-                window.location.href = oauthUrl.toString();
+                ssaOpenAuthUrl(oauthUrl.toString());
             } catch (error) {
                 console.error('[ERROR] Failed to redirect:', error);
                 showError('Failed to start Facebook login. Please try again.');

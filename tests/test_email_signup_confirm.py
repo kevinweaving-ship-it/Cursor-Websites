@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import logging
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -90,6 +91,7 @@ def _register_ns(cur):
 
     ns = {
         "json": json,
+        "re": __import__("re"),
         "get_db_connection": lambda: conn,
         "return_db_connection": lambda c: None,
         "psycopg2": SimpleNamespace(extras=SimpleNamespace(RealDictCursor=object)),
@@ -98,9 +100,13 @@ def _register_ns(cur):
         "_require_sailor_contact": lambda *a, **k: None,
         "_sas_profile_claimed": lambda *a, **k: False,
         "_ensure_public_member_sas": lambda *a, **k: "PUB_1",
+        "_apply_signup_profile_fields": lambda *a, **k: None,
+        "_iso_date_only": lambda v: str(v)[:10] if v else "",
         "_create_login_session_record": lambda *a, **k: "sess-token-1",
         "_CLAIMED_PROFILE_ERROR": "claimed",
         "_remember_admin_password": lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not write admin password")),
+        "_send_registered_followup_email": lambda *a, **k: None,
+        "logging": logging,
     }
     exec(compile(src[start:end], "api.py:complete_register", "exec"), ns, ns)
     ns["_conn"] = conn
@@ -145,7 +151,7 @@ class SafeReturnToTests(unittest.TestCase):
         expired, estatus = self.ns["_auth_link_client_error"](ValueError("token expired"))
         self.assertEqual(estatus, 400)
         self.assertTrue(expired.get("expired"))
-        self.assertEqual(expired.get("resend_url"), "/signup.html")
+        self.assertEqual(expired.get("resend_url"), "/auth/verify-link?expired=1")
         used, ustatus = self.ns["_auth_link_client_error"](ValueError("already used"))
         self.assertEqual(ustatus, 409)
         self.assertIn("already confirmed", used["error"].lower())

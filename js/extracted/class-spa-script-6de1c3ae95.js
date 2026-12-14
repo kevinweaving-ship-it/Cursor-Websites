@@ -534,18 +534,23 @@ document.addEventListener('DOMContentLoaded', function () {
             setupTempLandingSearchLayout();
             var signUpBanner = document.getElementById('temp-landing-claim-profile-banner');
             if (signUpBanner) {
-                signUpBanner.setAttribute('role', 'link');
-                signUpBanner.setAttribute('tabindex', '0');
-                signUpBanner.setAttribute('aria-label', 'Open sign up');
-                signUpBanner.addEventListener('click', function () {
-                    window.location.href = tempSignupUrl();
-                });
-                signUpBanner.addEventListener('keydown', function (event) {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
+                var signupLink = signUpBanner.querySelector('a.ssa-home-signup-link, a[href*="signup.html"]');
+                if (signupLink) {
+                    signupLink.setAttribute('href', tempSignupUrl());
+                } else {
+                    signUpBanner.setAttribute('role', 'link');
+                    signUpBanner.setAttribute('tabindex', '0');
+                    signUpBanner.setAttribute('aria-label', 'Open sign up');
+                    signUpBanner.addEventListener('click', function () {
                         window.location.href = tempSignupUrl();
-                    }
-                });
+                    });
+                    signUpBanner.addEventListener('keydown', function (event) {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            window.location.href = tempSignupUrl();
+                        }
+                    });
+                }
             }
         } catch (_) {}
 
