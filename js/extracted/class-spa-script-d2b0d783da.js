@@ -380,10 +380,46 @@
                 return '<img src="' + esc(u) + '" alt="" class="row-av" width="28" height="28" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/assets/avatars/default-youth.png\'">';
             }
 
-            /* CLASS_GOLD_EVENT_CARDS_v1 */
+            /* CLASS_GOLD_EVENT_CARDS_v2 — Live Event while the live window is open; Upcoming only before start. */
             function isoDay(raw) {
                 var s = String(raw || '').trim().slice(0, 10);
                 return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : '';
+            }
+            function johannesburgNow() {
+                try {
+                    var parts = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Africa/Johannesburg',
+                        year: 'numeric', month: '2-digit', day: '2-digit',
+                        hour: '2-digit', minute: '2-digit', hour12: false
+                    }).formatToParts(new Date());
+                    var get = function(t) {
+                        for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value;
+                        return '';
+                    };
+                    var hh = parseInt(get('hour'), 10);
+                    var mm = parseInt(get('minute'), 10);
+                    return {
+                        iso: get('year') + '-' + get('month') + '-' + get('day'),
+                        minutes: (isFinite(hh) ? hh : 0) * 60 + (isFinite(mm) ? mm : 0)
+                    };
+                } catch (_) {
+                    var n = new Date();
+                    var m = String(n.getMonth() + 1);
+                    var d = String(n.getDate());
+                    if (m.length < 2) m = '0' + m;
+                    if (d.length < 2) d = '0' + d;
+                    return { iso: n.getFullYear() + '-' + m + '-' + d, minutes: n.getHours() * 60 + n.getMinutes() };
+                }
+            }
+            function classEventLiveWindowClosed(r) {
+                var endIso = isoDay(r && (r.end_date || r.event_date || r.start_date));
+                var startIso = isoDay(r && (r.start_date || r.event_date || r.end_date));
+                if (!endIso) return false;
+                var now = johannesburgNow();
+                if (startIso && startIso > now.iso) return false;
+                if (endIso < now.iso) return true;
+                if (endIso === now.iso) return now.minutes >= (18 * 60 + 30);
+                return false;
             }
             function shortDate(raw) {
                 var s = isoDay(raw);
@@ -405,12 +441,7 @@
                 return isoDay(r.end_date || r.event_date || r.start_date);
             }
             function todayIso() {
-                var n = new Date();
-                var m = String(n.getMonth() + 1);
-                var d = String(n.getDate());
-                if (m.length < 2) m = '0' + m;
-                if (d.length < 2) d = '0' + d;
-                return n.getFullYear() + '-' + m + '-' + d;
+                return johannesburgNow().iso;
             }
             function countLabel(n, one, many) {
                 if (n == null || n === '') return '';
@@ -451,11 +482,20 @@
                 var hostHtml = hostSlug
                     ? '<a class="sa-home-regatta-host" href="/club/' + encodeURIComponent(hostSlug) + '">' + hostInner + '</a>'
                     : '<div class="sa-home-regatta-host">' + hostInner + '</div>';
-                var btnLabel = panel === 'upcoming' ? 'Upcoming Event' : 'Results';
+                var btnLabel = 'Results';
+                var btnMod = '';
+                var bg = ' ec-past-results';
+                if (panel === 'live') {
+                    btnLabel = 'Live Event';
+                    btnMod = ' sa-home-regatta-btn--live';
+                    bg = ' ec-live';
+                } else if (panel === 'upcoming') {
+                    btnLabel = 'Upcoming Event';
+                    bg = ' ec-upcoming';
+                }
                 var actions = '<div class="sa-home-regatta-actions">' +
-                    (url ? '<a class="sa-home-regatta-btn" href="' + esc(url) + '">' + btnLabel + '</a>' : '') +
+                    (url ? '<a class="sa-home-regatta-btn' + btnMod + '" href="' + esc(url) + '">' + btnLabel + '</a>' : '') +
                     '</div>';
-                var bg = panel === 'upcoming' ? ' ec-upcoming' : ' ec-past-results';
                 var hay = esc((title + ' ' + dateL + ' ' + hostCode).toLowerCase());
                 return '<article class="sa-home-regatta-card' + bg + '" data-search="' + hay + '">' +
                     '<div class="sa-home-regatta-top">' + logo +
@@ -463,13 +503,17 @@
                     hostHtml + actions + '</div></article>';
             }
             var today = todayIso();
+            var live = [];
             var upcoming = [];
             var past = [];
             regattas.forEach(function(r) {
+                var start = isoDay(r.start_date || r.event_date);
                 var end = eventEndDay(r);
-                if (end && end >= today) upcoming.push(r);
+                if (start && start > today) upcoming.push(r);
+                else if (end && !classEventLiveWindowClosed(r)) live.push(r);
                 else past.push(r);
             });
+            live.sort(function(a, b) { return eventEndDay(a).localeCompare(eventEndDay(b)); });
             upcoming.sort(function(a, b) { return eventEndDay(a).localeCompare(eventEndDay(b)); });
             past.sort(function(a, b) { return eventEndDay(b).localeCompare(eventEndDay(a)); });
             function classToggleTitle(title, listId) {
@@ -520,6 +564,7 @@
                 '.class-gold-page .club-list-body[hidden]{display:none!important;}' +
                 '.class-gold-page .sa-home-regatta-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;}' +
                 '.class-gold-page .sa-home-regatta-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:6px;border:1px solid #a5d7de;background:#f9ffff;color:#0f6d7a;font-weight:900;font-size:12px;text-decoration:none;white-space:nowrap;min-width:126px;min-height:44px;}' +
+                '.class-gold-page .sa-home-regatta-btn--live{background:#c2410c;border-color:#c2410c;color:#fff;}' +
                 '@media (max-width:768px){' +
                 '.class-gold-page .sa-home-regatta-top{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"logo main" "host host" "actions actions";gap:8px 10px;align-items:start;}' +
                 '.class-gold-page .sa-home-regatta-event-logo{width:68px;height:52px;}' +
@@ -527,6 +572,7 @@
                 '.class-gold-page .sa-home-regatta-btn{flex:1;}' +
                 '}' +
                 '</style>' +
+                eventSection('Live events', live, 'live', 'class-live-cards') +
                 eventSection('Upcoming events', upcoming, 'upcoming', 'class-upcoming-cards') +
                 eventSection('Past events', past, 'past', 'class-past-cards') +
                 '</div>';
@@ -621,7 +667,7 @@
             var sailorsHtml =
                 '<div class="club-home-cards-stack class-gold-sailor-cards">' +
                 '<style id="class-gold-sailor-cards-style">' +
-                '.class-gold-page .club-sailors-section.card.stats-section,.class-gold-page .club-home-cards-stack .card.stats-section,.class-gold-page #clubs.card.stats-section,.class-gold-page .club-upcoming-events-section.card,.class-gold-page .club-past-events-section.card{background:#fff!important;border:2px solid #001f3f!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(0,31,63,.08)!important;padding:1rem 1.25rem!important;margin:0 auto 1.25rem!important;width:100%!important;max-width:52rem!important;box-sizing:border-box!important;display:block!important;}' +
+                '.class-gold-page .club-sailors-section.card.stats-section,.class-gold-page .club-home-cards-stack .card.stats-section,.class-gold-page #clubs.card.stats-section,.class-gold-page .club-live-events-section.card,.class-gold-page .club-upcoming-events-section.card,.class-gold-page .club-past-events-section.card{background:#fff!important;border:2px solid #001f3f!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(0,31,63,.08)!important;padding:1rem 1.25rem!important;margin:0 auto 1.25rem!important;width:100%!important;max-width:52rem!important;box-sizing:border-box!important;display:block!important;}' +
                 '.class-gold-page .club-home-sailor-list{display:flex;flex-direction:column;gap:10px;width:100%;}' +
                 '.class-gold-page .club-home-sailor-slot,.class-gold-page .club-home-sailor-slot .sa-approved-sailor-card{width:100%;max-width:100%;box-sizing:border-box;}' +
                 '.class-gold-page .club-home-sailor-slot .sa-approved-sailor-card{margin:0;}' +

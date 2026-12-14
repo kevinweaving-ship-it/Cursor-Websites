@@ -2503,10 +2503,13 @@
             if (e) e.preventDefault();
             try {
                 var oauthUrl = new URL((window.location.origin || '') + '/auth/' + provider);
-                oauthUrl.searchParams.set('flow', 'login');
+                oauthUrl.searchParams.set('flow', 'signup');
                 var returnTo = getAuthReturnToValue();
                 if (returnTo) oauthUrl.searchParams.set('returnTo', returnTo);
-                window.location.href = oauthUrl.toString();
+                var sas = (typeof ssaOAuthSailorId === 'function') ? ssaOAuthSailorId() : '';
+                if (sas) oauthUrl.searchParams.set('sas_id', sas);
+                if (typeof ssaOAuthGo === 'function') ssaOAuthGo(oauthUrl);
+                else window.location.href = oauthUrl.toString();
             } catch (err) {
                 showError('Failed to start ' + provider + ' login. Please try again.');
             }
@@ -3208,6 +3211,30 @@
         }
 
         // Login functions
+        function ssaOAuthGo(oauthUrl) {
+            var go = oauthUrl.toString();
+            try {
+                if (window.top && window.top !== window.self) {
+                    window.top.location.href = go;
+                    return;
+                }
+            } catch (eTop) {}
+            window.location.href = go;
+        }
+        function ssaOAuthSailorId() {
+            try {
+                if (typeof currentProfile !== 'undefined' && currentProfile && (currentProfile.sas_id || currentProfile.sasId)) {
+                    return String(currentProfile.sas_id || currentProfile.sasId);
+                }
+            } catch (e1) {}
+            try {
+                if (typeof claimSelectedSasId !== 'undefined' && claimSelectedSasId) return String(claimSelectedSasId);
+            } catch (e2) {}
+            try {
+                return new URLSearchParams(window.location.search).get('sas_id') || '';
+            } catch (e3) {}
+            return '';
+        }
         function loginWithGoogle() {
             try {
                 rememberClaimProfile();
@@ -3217,7 +3244,9 @@
                 if (returnTo) {
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
-                window.location.href = oauthUrl.toString();
+                var sas = ssaOAuthSailorId();
+                if (sas) oauthUrl.searchParams.set('sas_id', sas);
+                ssaOAuthGo(oauthUrl);
             } catch (error) {
                 console.error('[ERROR] Failed to start Google sign up:', error);
                 showError('Failed to start Google sign up. Please try again.');
@@ -3234,8 +3263,10 @@
                 if (returnTo) {
                     oauthUrl.searchParams.set('returnTo', returnTo);
                 }
+                var sasFb = ssaOAuthSailorId();
+                if (sasFb) oauthUrl.searchParams.set('sas_id', sasFb);
                 console.log('[DEBUG] Redirecting to:', oauthUrl.toString());
-                window.location.href = oauthUrl.toString();
+                ssaOAuthGo(oauthUrl);
             } catch (error) {
                 console.error('[ERROR] Failed to redirect:', error);
                 showError('Failed to start Facebook login. Please try again.');
@@ -3468,7 +3499,7 @@
                     var count = cls.count || 0;
                     var lastDate = '';
                     if (cls.last_date) {
-                        try { lastDate = new Date(cls.last_date).toLocaleDateString('en-GB'); } catch (_) {}
+                        try { lastDate = new Date(cls.last_date).toLocaleDateString('en-GB', { timeZone: 'Africa/Johannesburg' }); } catch (_) {}
                     }
                     var slug = classSlug(className);
                     var href = slug ? ('/class/' + slug) : '#';
@@ -3610,7 +3641,7 @@
                         ? (yob ? '<span class="confirm-pill">Born ' + String(yob).replace(/</g, '&lt;') + '</span>' : '')
                         : '') +
                     (classesDisplay && classesDisplay !== 'N/A' ? '<span class="confirm-pill">' + String(classesDisplay).replace(/</g, '&lt;') + '</span>' : '') +
-                    (function(){ var last = profile.last_event || profile.last_regatta || ''; if (!last && profile.classes && profile.classes[0]) { last = profile.classes[0].last_event || ''; if (!last && profile.classes[0].last_date) { try { last = new Date(profile.classes[0].last_date).toLocaleDateString('en-GB'); } catch(_){} } } return last ? '<span class="confirm-pill">' + String(last).replace(/</g, '&lt;') + '</span>' : ''; })() +
+                    (function(){ var last = profile.last_event || profile.last_regatta || ''; if (!last && profile.classes && profile.classes[0]) { last = profile.classes[0].last_event || ''; if (!last && profile.classes[0].last_date) { try { last = new Date(profile.classes[0].last_date).toLocaleDateString('en-GB', { timeZone: 'Africa/Johannesburg' }); } catch(_){} } } return last ? '<span class="confirm-pill">' + String(last).replace(/</g, '&lt;') + '</span>' : ''; })() +
                     '</div>';
                 div.onclick = () => {
                     console.log('[DEBUG] displayProfileResults: Profile clicked:', profile);
@@ -3936,10 +3967,19 @@
 
             if (!socialSignup) {
                 var phoneOk = wa.length === 10 && wa.charAt(0) === '0';
+                var method = '';
+                try { method = sessionStorage.getItem('signup_method') || ''; } catch (eM) {}
+                var gmail = /@(gmail|googlemail)\.com$/i.test(effectiveEmail);
+                if (gmail) {
+                    return issues;
+                }
+                if (method === 'whatsapp' && phoneOk) {
+                    return issues;
+                }
                 if (!isValidEmail(effectiveEmail) && !phoneOk) {
                     issues.push({ id: 'regEmail', msg: 'Enter an email or a 10-digit phone number' });
                 }
-                if (password.length < 7) {
+                if (password.length < 7 && !(method === 'whatsapp' && phoneOk)) {
                     issues.push({ id: 'regPassword', msg: 'Password needs at least 7 characters' });
                 }
                 if (password.length >= 7 && password !== confirm) {
@@ -4258,6 +4298,13 @@
             if (!currentProfile) currentProfile = {};
             var explicitClaim = !!(currentProfile.confirmed && (currentProfile.sas_id || currentProfile.sasId));
             try { wireRegFormFieldFlow(); } catch (eWire) {}
+            var _emailEarly = '';
+            try { _emailEarly = (document.getElementById('regEmail')?.value || '').trim().toLowerCase(); } catch (eEm0) {}
+            if (_emailEarly.endsWith('@gmail.com') || _emailEarly.endsWith('@googlemail.com')) {
+                try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'google' }); } catch (eG0) {}
+                loginWithGoogle();
+                return;
+            }
             var _issuesEarly = collectRegFormIssues();
             if (_issuesEarly.length) {
                 try { trackClaimFunnel('validation_error', currentProfile.sas_id || claimSelectedSasId || '', false, 'form_incomplete', { count: _issuesEarly.length }); } catch (eIss) {}
@@ -4294,7 +4341,10 @@
             });
             
             // Validate (easy rules — length + match; strength tips are optional)
-            if (!socialSignup && password.length < 7) {
+            var signupMethod = '';
+            try { signupMethod = sessionStorage.getItem('signup_method') || ''; } catch (eSm) {}
+            var whatsappOnly = signupMethod === 'whatsapp' && whatsappDigits.length === 10 && whatsappDigits.charAt(0) === '0';
+            if (!socialSignup && password.length < 7 && !whatsappOnly) {
                 try { trackClaimFunnel('validation_error', currentProfile.sas_id || claimSelectedSasId || '', false, 'password_requirements', {}); } catch (e1) {}
                 showRegIssuesAndFocus(collectRegFormIssues());
                 return;
@@ -4348,6 +4398,7 @@
                         email: effectiveEmail,
                         full_name: (document.getElementById("regFullName")?.value || "").trim(),
                         password: password,
+                        returnTo: (typeof getAuthReturnToValue === 'function' ? getAuthReturnToValue() : '') || '',
                         whatsapp: whatsappDigits,
                         date_of_birth: dob,
                         proof: (googleSignup && googleSignup.proof) || (facebookSignup && facebookSignup.proof) || '',
@@ -4388,15 +4439,26 @@
                 console.log('[DEBUG] handleRegistrationData: Response status:', response.status);
                 const data = await response.json();
                 // Never log authentication response tokens.
+                if (data.use_google) {
+                    try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'google' }); } catch (e6g) {}
+                    try { loginWithGoogle(); } catch (eG) {}
+                    return;
+                }
+                if (data.success && data.existing_account && data.session_token) {
+                    try { trackClaimFunnel('account_created', currentProfile.sas_id || claimSelectedSasId || '', true, '', { existing: true }); } catch (eOk) {}
+                    try { if (window.__ssaAuthDone) window.__ssaAuthDone(data.return_to || '/?signup=verified'); } catch (eDone) {}
+                    window.location.replace((data.return_to && String(data.return_to).charAt(0) === '/') ? data.return_to : '/?signup=verified');
+                    return;
+                }
                 if (data.verification_required) {
                     showSection('registrationDataForm');
                     document.getElementById('regVerificationGroup').hidden = false;
                     if (data.via === 'link' || data.channel === 'email') {
                         try { trackClaimFunnel('verification_requested', currentProfile.sas_id || claimSelectedSasId || '', true, '', { via: 'email_link' }); } catch (eVR) {}
                         window.__registrationCode = null;
-                        document.getElementById('regVerificationHint').textContent = 'Check your email. Click Confirm in the message we sent. No account is created until you do that.';
+                        document.getElementById('regVerificationHint').textContent = 'Check your email. Tap the link to finish signup and sign in. You are registered once that link is used.';
                         document.getElementById('regVerificationPin').hidden = true;
-                        document.getElementById('regSubmitBtn').textContent = 'Email sent — click the link';
+                        document.getElementById('regSubmitBtn').textContent = 'Email sent — tap the link to sign in';
                         document.getElementById('regSubmitBtn').disabled = true;
                         return;
                     }

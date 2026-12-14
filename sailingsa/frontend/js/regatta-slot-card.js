@@ -11,8 +11,9 @@
   var CSS_ID = "ssa-regatta-slot-card-css";
   var ROOT_ID = "ssa-regatta-slot-card";
   var CAPE_CLASSIC_ID = "2026-09-13-zvyc-cape-classic";
-  var JS_VER = "wxlive2";
+  var JS_VER = "macwx1";
   var TWW_CURRENT = "https://weather.theewater.co.za/wp-json/theewater-weather/v1/current";
+  var MAC_WX = "/api/wind2speed/mac";
   var LIVE_MS = 15000;
   var HIST_MS = 300000;
   var HOUR_MS = 3600000;
@@ -237,6 +238,38 @@
       live_source: "theewater-current"
     };
   }
+  function macToReading(c) {
+    if (!c || c.ok === false) return null;
+    var now = c.wind_kt;
+    if (now == null || isNaN(Number(now))) return null;
+    var gust = c.gust_kt != null ? c.gust_kt : c.high_kt;
+    var iso = new Date().toISOString();
+    var last = Array.isArray(c.hour) && c.hour.length ? c.hour[c.hour.length - 1] : null;
+    if (last && last.t) {
+      try {
+        iso = new Date(String(last.t)).toISOString();
+      } catch (e) {}
+    }
+    return {
+      station_slug: "w2s-mac-3",
+      observed_at: iso,
+      wind_kt: Number(now),
+      wind_avg_kt: c.avg_kt != null ? Number(c.avg_kt) : Number(now),
+      wind_gust_kt: gust != null && !isNaN(Number(gust)) ? Number(gust) : null,
+      wind_dir_deg: c.wind_dir != null ? Number(c.wind_dir) : null,
+      live_source: "wind2speed-mac"
+    };
+  }
+  async function fetchMacWx() {
+    var res = await fetch(MAC_WX + "?_=" + Date.now(), {
+      cache: "no-store",
+      credentials: "same-origin"
+    });
+    if (!res.ok) return null;
+    var body = await res.json();
+    if (!body || body.ok === false) return null;
+    return body;
+  }
   async function fetchLatest(slug) {
     var res = await fetch("/api/weather/stations/" + encodeURIComponent(slug) + "/latest?_=" + Date.now(), {
       cache: "no-store",
@@ -257,6 +290,12 @@
     return twwToReading(await res.json());
   }
   async function fetchLive(slug) {
+    if (slug === "w2s-mac-3") {
+      try {
+        var mac = macToReading(await fetchMacWx());
+        if (mac) return mac;
+      } catch (eMac) {}
+    }
     if (slug === "w2s-theewater") {
       try {
         var tww = await fetchTwwCurrent();
@@ -282,6 +321,19 @@
     return data;
   }
   async function fetchHistory(slug) {
+    if (slug === "w2s-mac-3") {
+      var mac = await fetchMacWx();
+      var hour = mac && Array.isArray(mac.hour) ? mac.hour : [];
+      return hour.map(function (row) {
+        return {
+          station_slug: "w2s-mac-3",
+          observed_at: row && row.t ? row.t : null,
+          wind_kt: row && row.avg_kt != null ? Number(row.avg_kt) : null,
+          wind_avg_kt: row && row.avg_kt != null ? Number(row.avg_kt) : null,
+          wind_gust_kt: row && row.high_kt != null ? Number(row.high_kt) : null
+        };
+      });
+    }
     var href =
       slug === "agromet-midmar"
         ? "/api/weather/agromet-midmar/history?hours=12&_=" + Date.now()
@@ -853,6 +905,34 @@
       if (!slug) throw new Error("no weather station");
       slot._wxSlug = slug;
       slot.setAttribute("data-weather-station", slug);
+      if (slug === "w2s-mac-3") {
+        var macBody = await fetchMacWx();
+        var macLive = macToReading(macBody);
+        if (macLive) slot._wxLive = macLive;
+        var macRows = ((macBody && macBody.hour) || []).map(function (row) {
+          return {
+            station_slug: "w2s-mac-3",
+            observed_at: row && row.t ? row.t : null,
+            wind_kt: row && row.avg_kt != null ? Number(row.avg_kt) : null,
+            wind_avg_kt: row && row.avg_kt != null ? Number(row.avg_kt) : null,
+            wind_gust_kt: row && row.high_kt != null ? Number(row.high_kt) : null,
+            wind_dir_deg: macBody && macBody.wind_dir != null ? Number(macBody.wind_dir) : null
+          };
+        });
+        slot._wxReadings = macRows;
+        slot._wxHistAt = Date.now();
+        var macData = applyLive(viewFromReadings(mergeLiveReading(macRows, macLive || null)), macLive || null);
+        macData.slug = slug;
+        if (macBody && Array.isArray(macBody.wds)) macData.wds = macBody.wds;
+        if (slot.classList.contains("ssa-wa-open")) {
+          loadWa(slot);
+        } else {
+          render(slot, macData);
+          fitGauge(slot);
+          sizeSparkPlot(slot);
+        }
+        return;
+      }
       var live = await fetchLive(slug);
       if (live) slot._wxLive = live;
       function paint(rows) {

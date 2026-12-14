@@ -1217,6 +1217,8 @@
                             var resultsData = { results: [] };
                             try { resultsData = (resultsRes && resultsRes.ok) ? await resultsRes.json() : { results: [] }; } catch (_) {}
                             var results = (resultsData && Array.isArray(resultsData.results)) ? resultsData.results : (Array.isArray(resultsData) ? resultsData : []);
+                            var apiCareerRaces = Number(resultsData && resultsData.total_races);
+                            var apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                             var m = (members.length && members[0]) ? members[0] : {};
                             var clubsList = [];
                             try { clubsList = (clubsRes && clubsRes.ok) ? await clubsRes.json() : []; } catch (_) {}
@@ -1263,6 +1265,8 @@
                                 }
                             });
                             var regattaCount = Object.keys(regattaEventKeys).length;
+                            if (apiCareerRaces > 0) raceCount = apiCareerRaces;
+                            if (apiCareerRegattas > 0) regattaCount = apiCareerRegattas;
                             var normalizeClassName = function(n) {
                                 if (!n) return '';
                                 var norm = n.trim();
@@ -4410,6 +4414,8 @@
                 
                 const resultsData = await resultsResponse.json();
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (!results || results.length === 0) {
                     congratsSection.style.display = 'none';
@@ -4583,6 +4589,8 @@
                 
                 const member = Array.isArray(members) ? members[0] : members;
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (!member) {
                     profileBoxes.innerHTML = '<div style="grid-column: 1 / -1; padding: 1rem; text-align: center; color: #666;">Profile not found.</div>';
@@ -4658,7 +4666,9 @@
                     }
 
                     if (shouldCountMemberResultRaces(r, regattaRaceSeen)) {
-                        if (r.race_scores && typeof r.race_scores === 'object') {
+                        if (r.races_sailed && typeof r.races_sailed === 'number') {
+                            totalRaces += r.races_sailed;
+                        } else if (r.race_scores && typeof r.race_scores === 'object') {
                             Object.keys(r.race_scores).forEach(k => {
                                 if (/^R\d+$/i.test(k)) {
                                     const score = r.race_scores[k];
@@ -4667,8 +4677,6 @@
                                     }
                                 }
                             });
-                        } else if (r.races_sailed && typeof r.races_sailed === 'number') {
-                            totalRaces += r.races_sailed;
                         }
                     }
 
@@ -4684,7 +4692,9 @@
                     }
                 });
 
-                const totalRegattas = regattaEventKeys.size;
+                let totalRegattas = regattaEventKeys.size;
+                if (apiCareerRaces > 0) totalRaces = apiCareerRaces;
+                if (apiCareerRegattas > 0) totalRegattas = apiCareerRegattas;
                 
                 // Sort classes by regatta count (descending)
                 const sortedClasses = Array.from(classesSailed).sort((a, b) => {
@@ -4808,6 +4818,8 @@
                 
                 const resultsData = await resultsResponse.json();
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 if (results.length === 0) {
                     container.style.display = 'none';
@@ -6565,6 +6577,16 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 if (endIso === todayIso) return (now.getHours() * 60 + now.getMinutes()) >= (18 * 60 + 30);
                 return false;
             }
+            function _saLandingOmitHref(href) {
+                href = String(href || "").split("?")[0].replace(/\/+$/, "");
+                return href === "/regatta/2026-12-09-hmyc-ussa-sailing-championships"
+                    || href === "/regatta/2026-11-29-glyc-sothebys-trophy-2026-2027";
+            }
+            function _saLandingOmitRid(rid) {
+                rid = String(rid || "").replace(/^\/regatta\//, "").replace(/\/+$/, "");
+                return rid === "2026-12-09-hmyc-ussa-sailing-championships"
+                    || rid === "2026-11-29-glyc-sothebys-trophy-2026-2027";
+            }
             function _saRegattaListingIsLive(r) {
                 if (!r) return false;
                 var rid = String(r.regatta_id != null ? r.regatta_id : (r.id || ''));
@@ -6590,8 +6612,13 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
         function _saMirrorLandingCards(listRoot) {
             try {
                 if (!listRoot) return;
-                var heroes = document.querySelectorAll(".landing-event-card[data-event-id]");
-                if (!heroes.length) return;
+                var col = document.getElementById("temp-landing-hero-image");
+                var inner = col && (col.querySelector(".landing-events-fit") || col);
+                if (col) {
+                    Array.prototype.forEach.call(col.querySelectorAll(".landing-event-card[data-sa-live-clone='1']"), function (el) {
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                    });
+                }
                 var byHref = {};
                 Array.prototype.forEach.call(listRoot.querySelectorAll("a.sa-home-regatta-btn"), function (a) {
                     var card = a.closest ? a.closest(".sa-home-regatta-card") : null;
@@ -6599,9 +6626,51 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     var href = String(a.getAttribute("href") || "").split("?")[0];
                     if (href) byHref[href] = card;
                 });
+                if (inner) {
+                    var existingHrefs = {};
+                    Array.prototype.forEach.call(inner.querySelectorAll("a[href^='/regatta/']"), function (a) {
+                        existingHrefs[String(a.getAttribute("href") || "").split("?")[0]] = true;
+                    });
+                    var liveCards = [];
+                    Array.prototype.forEach.call(listRoot.querySelectorAll(".sa-home-regatta-card--live, .sa-home-regatta-card--racing, .sa-home-regatta-card--postponed"), function (card) {
+                        if (card.classList.contains("landing-event-card")) return;
+                        var a = card.querySelector("a.sa-home-regatta-btn") || card.querySelector("a[href^='/regatta/']");
+                        var href = a ? String(a.getAttribute("href") || "").split("?")[0] : "";
+                        if (!href || existingHrefs[href] || _saLandingOmitHref(href)) return;
+                        liveCards.push(card);
+                    });
+                    for (var i = liveCards.length - 1; i >= 0; i--) {
+                        var srcLive = liveCards[i];
+                        var liveClone = srcLive.cloneNode(true);
+                        liveClone.classList.add("landing-event-card", "landing-event-card--live");
+                        liveClone.setAttribute("data-sa-live-clone", "1");
+                        liveClone.setAttribute("data-state", "live");
+                        liveClone.removeAttribute("data-event-id");
+                        liveClone.removeAttribute("data-landing-event-slot");
+                        var hrefA = liveClone.querySelector("a.sa-home-regatta-btn") || liveClone.querySelector("a[href^='/regatta/']");
+                        var liveHref = hrefA ? String(hrefA.getAttribute("href") || "").split("?")[0] : "";
+                        if (liveHref && !liveClone.querySelector(".landing-event-card-hit")) {
+                            var liveHit = document.createElement("a");
+                            liveHit.className = "landing-event-card-hit";
+                            liveHit.href = liveHref;
+                            liveHit.tabIndex = -1;
+                            liveHit.setAttribute("aria-hidden", "true");
+                            liveClone.appendChild(liveHit);
+                        }
+                        inner.insertBefore(liveClone, inner.firstChild);
+                    }
+                }
+                var heroes = document.querySelectorAll(".landing-event-card[data-event-id]");
+                if (!heroes.length && !inner) return;
                 Array.prototype.forEach.call(heroes, function (hero) {
+                    if (hero.getAttribute("data-sa-live-clone") === "1") return;
                     var link = hero.querySelector("a.sa-home-regatta-btn") || hero.querySelector("a.landing-event-card-hit");
                     var href = link ? String(link.getAttribute("href") || "").split("?")[0] : "";
+                    if (_saLandingOmitHref(href)) {
+                        hero.setAttribute("data-landing-omit", "1");
+                        hero.hidden = true;
+                        return;
+                    }
                     var src = byHref[href];
                     if (!src) return;
                     var clone = src.cloneNode(true);
@@ -6631,8 +6700,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             } catch (err) {}
         }
 
-        function renderRegattasTable(regattas, searchQuery) {
-            var publicRegattasList = document.getElementById('public-regattas-list');
+        function renderRegattasTable(regattas, searchQuery, targetEl) {
+            var publicRegattasList = targetEl || document.getElementById('public-regattas-list');
             if (!publicRegattasList) return;
             if (!regattas || regattas.length === 0) {
                 publicRegattasList.innerHTML = '<p>No regattas match.</p>';
@@ -7869,6 +7938,36 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             }
             await applyRegattaFilter();
         }
+
+        function _saBootLandingLiveCards() {
+            try {
+                if (window.__ssaBootLandingLive) return;
+                window.__ssaBootLandingLive = true;
+                if (typeof getRegattas !== 'function') return;
+                var ghost = document.getElementById('ssa-landing-live-src');
+                if (!ghost) {
+                    ghost = document.createElement('div');
+                    ghost.id = 'ssa-landing-live-src';
+                    ghost.hidden = true;
+                    ghost.setAttribute('aria-hidden', 'true');
+                    document.body.appendChild(ghost);
+                }
+                Promise.resolve(getRegattas({ limit: 40 })).then(function (rows) {
+                    if (!Array.isArray(rows) || !rows.length) return;
+                    var live = rows.filter(function (r) {
+                        if (!r) return false;
+                        if (_saLandingOmitRid(r.regatta_id != null ? r.regatta_id : r.id)) return false;
+                        if (r.is_live === true || r.is_live === 'true') return true;
+                        var st = String(r.live_board_status || '').toUpperCase();
+                        return st === 'LIVE' || st === 'RACING' || st === 'POSTPONED';
+                    });
+                    if (!live.length) return;
+                    renderRegattasTable(live, '', ghost);
+                }).catch(function () {});
+            } catch (e1) {}
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _saBootLandingLiveCards);
+        else _saBootLandingLiveCards();
         
         /**
          * Show Sailor Stats Modal
@@ -7907,6 +8006,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 
                 const m = (Array.isArray(members) ? members[0] : null) || {};
                 const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                 
                 // Calculate sailing duration
                 let sailingDuration = '0 years & 0 months';
@@ -7955,7 +8056,9 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         }
                     }
                 });
-                const regattaCount = regattaEventKeys.size;
+                let regattaCount = regattaEventKeys.size;
+                if (apiCareerRaces > 0) raceCount = apiCareerRaces;
+                if (apiCareerRegattas > 0) regattaCount = apiCareerRegattas;
                 
                 // Calculate class stats and medals
                 const classStats = {};
@@ -8335,6 +8438,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 .then(r => r.json())
                 .then(resultsData => {
                     const results = resultsData.results || [];
+                const apiCareerRaces = Number(resultsData && resultsData.total_races);
+                const apiCareerRegattas = Number(resultsData && resultsData.total_regattas);
                     const classResults = results.filter(r => {
                         const rClass = (r.class_canonical || r.class_original || '').trim();
                         return rClass === className;

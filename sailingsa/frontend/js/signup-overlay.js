@@ -10,6 +10,11 @@
     var TEASER_ID = 'ssa-sailor-teaser';
 
     var sessionState = 'unknown';
+    try {
+        if (/(?:^|[?&])signup=verified(?:&|$)/.test(String(location.search || ''))) {
+            sessionState = 'in';
+        }
+    } catch (eVerified) {}
 
     function headerShowsLoggedIn() {
         try {

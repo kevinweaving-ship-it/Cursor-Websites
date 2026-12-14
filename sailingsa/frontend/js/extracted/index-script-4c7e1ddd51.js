@@ -1,7 +1,7 @@
 
         (function() {
             function esc(s) { if (s == null || s === undefined) return ''; try { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } catch (e) { return ''; } }
-            function fmtDate(iso) { if (iso == null || iso === undefined) return ''; var d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+            function fmtDate(iso) { if (iso == null || iso === undefined) return ''; var d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-ZA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: 'short', day: 'numeric' }); }
             var placeholderThumb = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="68" viewBox="0 0 120 68"><rect fill="#e5e7eb" width="120" height="68"/><text x="60" y="36" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="sans-serif">News</text></svg>');
             function renderCompactList(items, allowNoImage) {
                 var h = '<div class="news-feed-compact-list">';

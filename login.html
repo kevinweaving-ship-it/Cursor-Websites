@@ -1832,7 +1832,7 @@
                 profile.classes.forEach(cls => {
                     const className = cls.class_name || cls.class || '';
                     const count = cls.count || 0;
-                    const lastDate = cls.last_date ? new Date(cls.last_date).toLocaleDateString('en-GB') : '';
+                    const lastDate = cls.last_date ? new Date(cls.last_date).toLocaleDateString('en-GB', { timeZone: 'Africa/Johannesburg' }) : '';
                     
                     // Truncate regatta name to first 3 words only
                     let regattaName = cls.last_event || '';
