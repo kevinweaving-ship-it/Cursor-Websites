@@ -86,7 +86,7 @@ def test_synergy_first_media_photo_is_staged():
     assert 'data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb img' in mm
     assert "object-fit:contain!important" in mm
     reels2 = (ROOT / "js/mm-lipton-reels-card.js").read_text()
-    assert "isMidmar() || isHycClubRacing() ? midmarThumbAspect(v)" in reels2
+    assert "isMidmar() || isHycClubRacing() || isMirrorNats() ? midmarThumbAspect(v)" in reels2
 
 
 def test_public_view_hides_race_steppers():

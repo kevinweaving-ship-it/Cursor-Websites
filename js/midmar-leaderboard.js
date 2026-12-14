@@ -12,7 +12,7 @@
   var RID = '2026-09-19-hmyc-midmar-cup';
   var CARD_ID = 'midmar-leaderboard';
   var HOST_ID = 'midmar-lb-host';
-  var CSS_ID = 'midmar-leaderboard-css-v14';
+  var CSS_ID = 'midmar-leaderboard-css-v15';
   var POLL_MS = 15000;
   /* Historical Hunter names, temp until confirmed. 2013 Essex Girl + 442 Scout confirmed. */
   var TEMP_BOATS = {
@@ -52,6 +52,9 @@
 
   function isHycClubRacing() {
     return currentRid() === '2026-12-05-hyc-club-racing';
+  }
+  function isMirrorNats() {
+    return currentRid() === '2026-12-13-ldyc-mirror-nationals';
   }
 
   var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'hobie', 'lt-windsurfer', 'dabchick'];
@@ -158,6 +161,7 @@
   }
 
   function boatHtml(row) {
+    if (isMirrorNats()) return '';
     var bn = String(row.boat_name || '').trim();
     if (!bn) return '';
     var href = boatHref(row);
@@ -253,7 +257,7 @@
   }
 
   function injectCss() {
-    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11', 'midmar-leaderboard-css-v12', 'midmar-leaderboard-css-v13'].forEach(function (id) {
+    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11', 'midmar-leaderboard-css-v12', 'midmar-leaderboard-css-v13', 'midmar-leaderboard-css-v14'].forEach(function (id) {
       var prev = document.getElementById(id);
       if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
     });
@@ -313,6 +317,7 @@
       '.midmar-lb-nett{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
       '.midmar-lb-medal{font-size:1rem;line-height:1;}' +
       '.midmar-lb-boat{flex:0 1 auto;font-weight:700;color:#001f3f;min-width:0;}' +
+      '.midmar-lb[data-regatta-id="2026-12-13-ldyc-mirror-nationals"] .midmar-lb-boat{display:none!important;}' +
       '.midmar-lb-boat-temp,.midmar-lb-boat-temp a,.fleet-results-table td.midmar-boat-temp,' +
       '.fleet-results-table td.midmar-boat-temp a{color:#94a3b8!important;font-weight:600;text-decoration:underline;}' +
       '.midmar-lb-sail{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +

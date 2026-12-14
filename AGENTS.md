@@ -78,6 +78,7 @@ These already happened. Do not repeat them.
 9. **Cheap models, no loops.** Two identical failures then diagnose. No Max Mode, no extra Cloud agents, no Box MCP.
 10. **MotionSites does not override the design system** on SailingSA production. Cinematic rebuilds only when the user asks. New marketing pages (Aerialnet, etc.) may use the full skill.
 11. **Compact, modern, functional, mobile-portrait-first.** Kevin’s standing design complaint: agents make things **large**. Do not. Match an existing working card. Screenshot **390×844 first**. No large blank areas, no full-width giant buttons, no stretched graphs, no overflow tables, no overlay copy that blocks the photo on MP or ML. Copy existing CSS — do not invent a new look. Redo loops (Dockside, weather cams, landing type, Aerialnet overlay, print fonts, sailor-card width, WC Event URL / MP sticky ×3, Hub/sailor search ×3) happened because the first shot ignored MP density.
+12. **Mirror Nationals live media.** Do not strip `isMirrorNats()` from `midmar-live-media.js`. Newest WhatsApp clip is always leftmost — never HYC pin/seq (that hid today on the right). Keep WhatsApp auto ingest. Always check **`https://www.windsail.co.za/resultsseries.php?sid=572`** for Mirror results (discards + helm/crew). Full lock: **`docs/MIRROR_NATS_LIVE_MEDIA.md`**.
 
 ## Compact / mobile-first (do not make things large)
 
