@@ -1210,11 +1210,15 @@
     host.id = HOST_ID;
     host.className = "midmar-live-media club-live-media";
     host.setAttribute("aria-label", "Live weather and club camera");
-    if (isHycClubRacing()) {
+    if (isHycVenue()) {
       host.setAttribute("data-venue-club", "hyc");
-      host.classList.remove("midmar-live-media--sa");
-      var leftoverSa = document.getElementById("midmar-mm-sa");
-      if (leftoverSa && leftoverSa.parentNode) leftoverSa.parentNode.removeChild(leftoverSa);
+      var leftoverCam = document.getElementById(CAM_ID);
+      if (leftoverCam && leftoverCam.parentNode) leftoverCam.parentNode.removeChild(leftoverCam);
+      if (isHycClubRacing()) {
+        host.classList.remove("midmar-live-media--sa");
+        var leftoverSa = document.getElementById("midmar-mm-sa");
+        if (leftoverSa && leftoverSa.parentNode) leftoverSa.parentNode.removeChild(leftoverSa);
+      }
     }
 
     removeAbandoned();
@@ -1241,7 +1245,7 @@
       if (mm.parentNode !== row) row.appendChild(mm);
       if (sa && sa.parentNode !== row) row.appendChild(sa);
       if (wx.nextSibling !== row) host.insertBefore(row, wx.nextSibling);
-      if (!isHycClubRacing()) {
+      if (!isHycVenue()) {
         var cam = makeCam();
         if (cam.parentNode !== host) host.appendChild(cam);
         if (row.nextSibling !== cam) host.insertBefore(cam, row.nextSibling);
@@ -1433,7 +1437,7 @@
     // MIDMAR_LEADERBOARD_v1: compact 1st/2nd/3rd between header and weather.
     loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
     if (hasWxCam()) {
-    if (!isHycClubRacing()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
+    if (!isHycVenue()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
     loadScript("/js/regatta-slot-card.js?v=" + JS_VER).then(function () {
       var wx = document.getElementById(WX_ID);
       if (wx && typeof window.ssaMountWeatherCard === "function") {

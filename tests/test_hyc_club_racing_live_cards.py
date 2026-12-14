@@ -34,7 +34,8 @@ def test_live_media_treats_club_racing_as_hyc_venue():
     assert "function isHycVenue()" in src
     assert RID in src
     assert 'host.setAttribute("data-venue-club", "hyc")' in src
-    assert "if (!isHycClubRacing())" in src
+    assert "if (isHycClubRacing())" in src
+    assert "if (!isHycVenue())" in src
     assert "/artwork/Event%20Logo/HYC-Club-Racing.png" in src
     assert "pws-iovers2" in src
 
@@ -44,7 +45,7 @@ def test_live_media_skips_invented_add_clip_form():
     assert "var sa = isHycClubRacing() ? null : makeSaCard();" in src
     assert "if (sa) mountSa(host, sa);" in src
     assert "leftoverSa" in src
-    assert "if (!isHycClubRacing()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
+    assert "if (!isHycVenue()) loadScript(\"/js/midmar-media-rotate.js?v=mmrot4\")" in src
 
 
 def test_leaderboard_omits_day_on_fleet_cards():

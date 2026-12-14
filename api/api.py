@@ -75947,15 +75947,10 @@ try{{
 
 
 def _hyc_sonnet_live_cards_html(regatta_id: str) -> str:
-    """HYC Sonnet Nationals: warning times, IOVERS2 card, leaderboard, media rail."""
+    """HYC Sonnet Nationals: IOVERS2 weather + media rail. Leaderboard mounts only after race scores."""
     rid = html_module.escape(str(regatta_id).strip())
     return (
-        '<div class="midmar-live-media club-live-media" id="midmar-live-media" aria-label="Weather, leaderboard and media">'
-        '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
-        + rid
-        + '"><h2 class="section-title">Leader Board</h2>'
-        '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
-        '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+        '<div class="midmar-live-media club-live-media" id="midmar-live-media" data-venue-club="hyc" aria-label="Weather, camera and media">'
         '<section id="ssa-regatta-slot-card" class="card ssa-wx-card ssa-regatta-slot-card" data-weather-club="HYC" data-weather-station="pws-iovers2" data-weather-role="venue" aria-label="Hermanus Yacht Club IOVERS2"></section>'
         '<section id="mmLiptonReels" class="card mm-lipton-reels mm-lipton-reels--compact" data-regatta-id="'
         + rid
@@ -80500,9 +80495,10 @@ def serve_regatta_standalone(slug: str, request: Request):
         elif str(regatta_id) == "2026-12-30-hyc-sonnet-nationals":
             mm_card = ""
             mm_card_script = (
-                '<script src="/js/midmar-live-media.js?v=sonnet3" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
-                '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=sonnet4" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycsonnet1" defer></script>'
             )
         elif str(regatta_id) == "2026-12-05-hyc-club-racing":
             mm_card = ""
