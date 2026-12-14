@@ -54,15 +54,22 @@ Repo copy of the looker: `sailingsa/deploy/look_mirror_class_whatsapp.py`.
 
 Do not stop the cron, skip the live window, or drop those JIDs from the allow-list. New WhatsApp media must land on the rail without a manual upload.
 
-## Results URL grab
+## Results — always check Windsail
 
-The same looker **grabs http(s) results URLs** posted in those groups (Google Sheets / Drive, Sailwave, PDF, manage2sail, TopYacht). It writes:
+**Canonical live results URL (do not lose this):**  
+`https://www.windsail.co.za/resultsseries.php?sid=572`
 
-`/var/www/sailingsa/data/regatta-pdfs/2026-12-13-ldyc-mirror-nationals/whatsapp-results-urls.json`
+Poll this on every looker run (`look_mirror_class_whatsapp.py` → `apply_mirror_windsail_572.py`). When the HTML fingerprint changes, apply:
 
-It logs the URLs every run. It does **not** silently replace the live results sheet. A human (or an explicit ingest) applies a grabbed URL.
+- race scores R1…Rn from the series table
+- Appendix A discards as parentheses (`"(4.0)"`, `"(27.0 DNC)"`)
+- `races_sailed` / `discard_count` / `to_count` on the Mirror block
+- rank, total, nett
+- missing boat / helm / crew (skip empty and `Tba`; keep SAS IDs and SAS-linked names)
 
-Do not delete `scan_results()` / URL grab from the looker and leave only “log clues”.
+Do not go back to a 3-race sheet while Windsail has more races.
+
+WhatsApp still grabs extra http(s) results URLs into `whatsapp-results-urls.json`. Those do **not** replace this Windsail source.
 
 ## Files you may touch for this RID
 
@@ -70,6 +77,7 @@ Do not delete `scan_results()` / URL grab from the looker and leave only “log 
 - `js/mm-lipton-reels-card.js` + `sailingsa/frontend/js/mm-lipton-reels-card.js`
 - `sailingsa/backend/mm_clip_order.py` (newest-first contract)
 - `sailingsa/deploy/look_mirror_class_whatsapp.py`
+- `sailingsa/deploy/apply_mirror_windsail_572.py`
 - this README
 
 ## Files you must not touch “while fixing Mirror media”

@@ -44,6 +44,7 @@ RESULTS_URL_HINTS = (
     "docs.google",
     "drive.google",
     "sailwave",
+    "windsail",
     "topyacht",
     "manage2sail",
     ".pdf",
@@ -52,6 +53,8 @@ RESULTS_URL_HINTS = (
     "provisional",
     "final",
 )
+WINDSAIL_URL = "https://www.windsail.co.za/resultsseries.php?sid=572"
+APPLY_WINDSAIL = Path("/opt/arial-whatsapp-poc/apply_mirror_windsail_572.py")
 SAST = ZoneInfo("Africa/Johannesburg")
 WINDOW_OPEN = datetime(2026, 12, 13, 0, 0, tzinfo=SAST)
 WINDOW_CLOSE = datetime(2026, 12, 15, 18, 0, tzinfo=SAST)
@@ -220,6 +223,18 @@ def extract_results_urls(text: str) -> list[str]:
     return found
 
 
+def check_windsail() -> None:
+    """Always poll Windsail sid=572 for Mirror score updates (discards included)."""
+    apply = APPLY_WINDSAIL if APPLY_WINDSAIL.is_file() else Path(__file__).resolve().with_name(
+        "apply_mirror_windsail_572.py"
+    )
+    if not apply.is_file():
+        print("windsail apply missing", apply)
+        return
+    out = subprocess.check_output([sys.executable, str(apply)], text=True, stderr=subprocess.STDOUT)
+    print(out.rstrip())
+
+
 def scan_results() -> None:
     """Grab results URLs from the Mirror WhatsApp groups. Do not replace the live sheet."""
     if RESULTS_PDF.is_file():
@@ -249,10 +264,11 @@ def scan_results() -> None:
         print(" results-url", row["url"])
     if not grabbed:
         return
+    urls = [WINDSAIL_URL] + [row["url"] for row in grabbed if row["url"] != WINDSAIL_URL]
     payload = {
         "regatta_id": RID,
         "updated_at": now_sast().isoformat(),
-        "urls": [row["url"] for row in grabbed],
+        "urls": urls,
     }
     try:
         RESULTS_URLS.parent.mkdir(parents=True, exist_ok=True)
@@ -264,6 +280,10 @@ def scan_results() -> None:
 
 def main() -> int:
     now = now_sast()
+    try:
+        check_windsail()
+    except Exception as e:
+        print("windsail failed", type(e).__name__, e)
     if not in_live_window(now):
         print("Mirror live window closed (until 18:00 last day) — skip look", now.isoformat())
         return 0

@@ -63,6 +63,47 @@ def test_clip_order_mirror_ignores_pin():
     assert [v["id"] for v in out] == ["new", "old", "zip"]
 
 
+def test_windsail_url_is_canonical_mirror_source():
+    look = (ROOT / "sailingsa" / "deploy" / "look_mirror_class_whatsapp.py").read_text()
+    apply = (ROOT / "sailingsa" / "deploy" / "apply_mirror_windsail_572.py").read_text()
+    doc = (ROOT / "docs" / "MIRROR_NATS_LIVE_MEDIA.md").read_text()
+    url = "https://www.windsail.co.za/resultsseries.php?sid=572"
+    assert url in look
+    assert url in apply
+    assert url in doc
+    assert "check_windsail" in look
+    assert "norm_cell" in apply
+    assert "(4.0)" in doc or "discards as parentheses" in doc
+
+
+def test_windsail_score_and_discard_format():
+    import importlib.util
+
+    path = ROOT / "sailingsa" / "deploy" / "apply_mirror_windsail_572.py"
+    spec = importlib.util.spec_from_file_location("apply_mirror_windsail_572", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.norm_cell("(4.00)") == "(4.0)"
+    assert mod.norm_cell("27.00 DNC") == "27.0 DNC"
+    assert mod.norm_cell("(27.00 DNC)") == "(27.0 DNC)"
+    assert mod.norm_cell("(17.00 TLE)") == "(17.0 TLE)"
+    mini = """
+    <p>Sailed:8, Discards:1, To count:7, Ratings:TCF, Scoring system:Appendix A</p>
+    <table><tr><td>1st</td><td></td><td>Soul surfer</td><td>Mirror</td><td>70846</td>
+    <td>TSC</td><td>Grant Ekermans</td><td>Tba</td><td>1.0000</td>
+    <td>2.0</td><td>1.0</td><td>1.0</td><td>(4.00)</td><td>3.0</td><td>1.0</td><td>2.0</td><td>1.0</td>
+    <td>15.0</td><td>11.0</td></tr></table>
+    """
+    series = mod.parse_series(mini)
+    assert series["sailed"] == 8
+    assert series["discards"] == 1
+    assert series["boats"][0]["sail"] == "70846"
+    assert series["boats"][0]["races"][3] == "(4.0)"
+    sql = mod.apply_sql(series, mod.now_sast())
+    assert "(4.0)" in sql
+    assert "70846" in sql
+
+
 def test_looker_grabs_google_results_url():
     import importlib.util
 
@@ -80,3 +121,8 @@ def test_looker_grabs_google_results_url():
         '{"group_jid":"27721416961-1634487911@g.us","body":"https://sailingsa.co.za/regatta/x"}'
     )
     assert skip == []
+    windsail = mod.extract_results_urls(
+        '{"group_jid":"27721416961-1634487911@g.us","body":'
+        '"results https://www.windsail.co.za/resultsseries.php?sid=572"}'
+    )
+    assert windsail == ["https://www.windsail.co.za/resultsseries.php?sid=572"]
