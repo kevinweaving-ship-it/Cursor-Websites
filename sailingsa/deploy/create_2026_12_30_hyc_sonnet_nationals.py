@@ -48,8 +48,6 @@ NAME_ALIASES = {
     "jacqui low": "Jacqueline Low",
     "tim deverson": "Tim Deversen",
     "julie walton": "Julia Walton",
-    "harry hudson": "Harrison Hudson",
-    "harriben hudson": "Benjamin Hudson",
     "emma rocke": "Emma Dabbadie Rocke",
     "hellen haering": "Helen Haering",
     "helen haering": "Helen Haering",
@@ -57,13 +55,16 @@ NAME_ALIASES = {
     "cheryl deversen": "Cheryl Deversen",
 }
 
+# Sheet mashup = two sailors. Split by sas_id_personal year_of_birth (older first).
+COMPOUND_CREW = {"harriben hudson"}
+COMPOUND_GIVENS = {"harrison", "benjamin"}
+
 # docs/README_SAS_ID_MATCHING.md first-name variants (matching only, never stored).
 FIRST_NICKNAMES = {
     "harry": {"harrison", "harold", "harrie"},
-    "harrison": {"harry", "harriben"},
+    "harrison": {"harry"},
     "ben": {"benjamin", "benj"},
-    "benjamin": {"ben", "benj", "harriben"},
-    "harriben": {"harrison", "benjamin", "harry", "ben"},
+    "benjamin": {"ben", "benj"},
     "jacqui": {"jacqueline", "jackie"},
     "jacqueline": {"jacqui", "jackie"},
     "julie": {"julia"},
@@ -144,6 +145,8 @@ def fuzzy_candidates(name: str, people: list[dict], club: str = "") -> list[tupl
 def auto_sas_id(name: str, people: list[dict], club: str = "", used: set | None = None) -> int | None:
     """High-confidence unique match only (score >= 0.90, margin >= 0.06)."""
     used = used or set()
+    if _norm_name(name) in COMPOUND_CREW:
+        return None
     alias = NAME_ALIASES.get(_norm_name(name))
     if alias:
         exact = [p for p in people if _norm_name(p.get("display") or "") == _norm_name(alias) and p.get("id") not in used]
@@ -161,10 +164,54 @@ def auto_sas_id(name: str, people: list[dict], club: str = "", used: set | None 
     return int(best["id"])
 
 
+def split_compound_crew(sheet_name: str, people: list[dict]) -> list[dict] | None:
+    """HarriBen Hudson is Harrison and Benjamin — Roger's kids. Older YOB first."""
+    key = _norm_name(sheet_name)
+    if key not in COMPOUND_CREW:
+        return None
+    _first, last = _first_last(key)
+    if not last:
+        return None
+    found = {}
+    for rec in people:
+        rec_first, rec_last = _first_last(rec.get("display") or "")
+        if rec_last != last or rec_first not in COMPOUND_GIVENS:
+            continue
+        sid = rec.get("id")
+        if sid is None:
+            continue
+        found[int(sid)] = rec
+    kids = list(found.values())
+    if len(kids) != 2:
+        return None
+    kids.sort(key=lambda p: (p.get("yob") if p.get("yob") is not None else 9999, int(p["id"])))
+    return kids
+
+
+def _expand_compound_crews(parse_rows, people):
+    out = []
+    for raw in parse_rows:
+        row = dict(raw)
+        if row.get("crew2_id") is not None:
+            out.append(row)
+            continue
+        kids = split_compound_crew(row.get("crew") or "", people)
+        if kids:
+            row["sheet_crew"] = raw.get("crew")
+            row["crew"] = kids[0]["display"]
+            row["crew_id"] = int(kids[0]["id"])
+            row["crew2"] = kids[1]["display"]
+            row["crew2_id"] = int(kids[1]["id"])
+        out.append(row)
+    return out
+
+
 def pairing_sas_id(name: str, helm_id, prior_pairs: list[dict], used: set | None = None) -> int | None:
     """Same helm SAS ID + similar crew name on a previous Sonnet (or any) result."""
     used = used or set()
     if helm_id is None:
+        return None
+    if _norm_name(name) in COMPOUND_CREW:
         return None
     key = _norm_name(NAME_ALIASES.get(_norm_name(name), name))
     hits = []
@@ -247,11 +294,17 @@ def _person_from_row(r) -> dict:
     sid = int(r["sa_sailing_id"])
     display = _canonical_full_name(r)
     clubs = [r.get("club_1"), r.get("club_2"), r.get("club_3")]
+    yob = r.get("year_of_birth")
+    try:
+        yob = int(yob) if yob is not None else None
+    except (TypeError, ValueError):
+        yob = None
     return {
         "id": sid,
         "display": display,
         "clubs": [c for c in clubs if c],
         "nickname": (r.get("nickname") or "").strip(),
+        "yob": yob,
     }
 
 
@@ -283,7 +336,7 @@ def _load_sas_people(cur, names: list[str]) -> list[dict]:
         return []
     cur.execute(
         """
-        SELECT sa_sailing_id, full_name, first_name, last_name, club_1, club_2, club_3, nickname
+        SELECT sa_sailing_id, full_name, first_name, last_name, club_1, club_2, club_3, nickname, year_of_birth
         FROM public.sas_id_personal
         WHERE sa_sailing_id::text ~ '^[0-9]+$'
           AND (
@@ -412,28 +465,38 @@ def upsert_header_json():
 def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
     people = people or []
     prior_pairs = prior_pairs or []
+    parse_rows = _expand_compound_crews(parse_rows, people)
+    for rec in people:
+        if rec.get("id") is not None and rec.get("display"):
+            sas_names.setdefault(int(rec["id"]), rec["display"])
     out = []
     missing_ids = []
     used = set()
     for raw in parse_rows:
-        helm_id = raw.get("helm_id")
-        if helm_id is not None:
-            helm_id = int(helm_id)
-            if helm_id not in sas_names:
-                missing_ids.append(("helm", helm_id, raw.get("helm")))
-            used.add(helm_id)
+        for key, kind in (("helm_id", "helm"), ("crew_id", "crew"), ("crew2_id", "crew2")):
+            sid = raw.get(key)
+            if sid is None:
+                continue
+            sid = int(sid)
+            if sid not in sas_names:
+                missing_ids.append((kind, sid, raw.get(kind.replace("2", "")) if kind != "helm" else raw.get("helm")))
+            used.add(sid)
     for raw in parse_rows:
         helm_id = int(raw["helm_id"]) if raw.get("helm_id") is not None else None
         crew_sheet = (raw.get("crew") or "").strip()
+        crew2_sheet = (raw.get("crew2") or "").strip()
         club = (raw.get("club") or HOST_CLUB_CODE).strip().upper()
         crew_id = None
         crew_status = "unmatched"
         crew_name = ""
+        crew2_id = None
+        crew2_status = "unmatched"
+        crew2_name = ""
         if not _is_placeholder(crew_sheet):
             json_crew = int(raw["crew_id"]) if raw.get("crew_id") is not None else None
             if json_crew is not None and json_crew not in sas_names:
                 missing_ids.append(("crew", json_crew, raw.get("crew")))
-            if json_crew is not None and json_crew not in used:
+            if json_crew is not None:
                 crew_id = json_crew
                 crew_status = "MATCH_CONFIRMED_EXACT"
             else:
@@ -453,6 +516,26 @@ def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
             if crew_id is None:
                 helm_disp = _display_name(raw.get("helm") or "", helm_id, sas_names)
                 crew_name = align_unmatched_crew_surname(crew_name, helm_disp)
+        if not _is_placeholder(crew2_sheet):
+            json_c2 = int(raw["crew2_id"]) if raw.get("crew2_id") is not None else None
+            if json_c2 is not None and json_c2 not in sas_names:
+                missing_ids.append(("crew2", json_c2, raw.get("crew2")))
+            if json_c2 is not None:
+                crew2_id = json_c2
+                crew2_status = "MATCH_CONFIRMED_EXACT"
+            else:
+                auto = auto_sas_id(crew2_sheet, people, club, used)
+                paired = pairing_sas_id(crew2_sheet, helm_id, prior_pairs, used)
+                if auto or paired:
+                    crew2_id = auto or paired
+                    crew2_status = "MATCH_FUZZY_TYPO" if auto else "MATCH_SAILOR_ALIAS"
+                    sas_names.setdefault(
+                        crew2_id,
+                        next((p["display"] for p in people if p["id"] == crew2_id), crew2_sheet),
+                    )
+            if crew2_id is not None:
+                used.add(int(crew2_id))
+            crew2_name = _display_name(crew2_sheet, crew2_id, sas_names)
         sail = str(raw.get("sail") if raw.get("sail") is not None else "").strip()
         out.append(
             {
@@ -463,9 +546,12 @@ def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
                 "helm_id": helm_id,
                 "crew_name": crew_name or "",
                 "crew_id": crew_id,
+                "crew2_name": crew2_name or "",
+                "crew2_id": crew2_id,
                 "identity_status": "matched" if helm_id else "unmatched",
                 "match_status_helm": "MATCH_CONFIRMED_EXACT" if helm_id else "unmatched",
                 "match_status_crew": crew_status if crew_id else "unmatched",
+                "match_status_crew2": crew2_status if crew2_id else "unmatched",
                 "sheet_note": raw.get("sheet_note"),
             }
         )
@@ -474,9 +560,13 @@ def _prepare_rows(parse_rows, sas_names, people=None, prior_pairs=None):
     helms = [r["helm_id"] for r in out if r["helm_id"]]
     if len(helms) != len(set(helms)):
         raise SystemExit("duplicate helm SAS IDs in parse")
-    crews = [r["crew_id"] for r in out if r["crew_id"]]
-    if len(crews) != len(set(crews)):
-        raise SystemExit("duplicate crew SAS IDs in this event: %s" % crews)
+    sailor_ids = []
+    for r in out:
+        for k in ("helm_id", "crew_id", "crew2_id"):
+            if r.get(k):
+                sailor_ids.append(int(r[k]))
+    if len(sailor_ids) != len(set(sailor_ids)):
+        raise SystemExit("duplicate sailor SAS IDs in this event: %s" % sailor_ids)
     if any(not r["helm_id"] for r in out):
         raise SystemExit("every helm must have a SAS ID for this pass")
     return out
@@ -552,6 +642,7 @@ def apply_entries(cur, rows, as_at, clubs):
                     UPDATE public.results SET
                       helm_name=%s, helm_sa_sailing_id=%s, helm_temp_id=NULL,
                       crew_name=%s, crew_sa_sailing_id=%s,
+                      crew2_name=%s, crew2_sa_sailing_id=%s, crew2_temp_id=NULL,
                       sail_number=%s, boat_name=COALESCE(boat_name, %s),
                       club_raw=%s, club_id=%s,
                       identity_status=%s, match_status_helm=%s, match_status_crew=%s,
@@ -560,7 +651,8 @@ def apply_entries(cur, rows, as_at, clubs):
                     """,
                     (
                         row["helm_name"], row["helm_id"],
-                        row["crew_name"], row["crew_id"],
+                        row["crew_name"] or None, row["crew_id"],
+                        row["crew2_name"] or None, row["crew2_id"],
                         row["sail_number"] or None, row["boat_name"],
                         row["club"], club_id,
                         row["identity_status"], row["match_status_helm"], row["match_status_crew"],
@@ -575,6 +667,7 @@ def apply_entries(cur, rows, as_at, clubs):
                     UPDATE public.results SET
                       helm_name=%s, helm_sa_sailing_id=%s, helm_temp_id=NULL,
                       crew_name=%s, crew_sa_sailing_id=%s,
+                      crew2_name=%s, crew2_sa_sailing_id=%s, crew2_temp_id=NULL,
                       sail_number=%s, boat_name=%s,
                       club_raw=%s, club_id=%s,
                       class_original=%s, class_canonical=%s, class_id=%s,
@@ -589,7 +682,8 @@ def apply_entries(cur, rows, as_at, clubs):
                     """,
                     (
                         row["helm_name"], row["helm_id"],
-                        row["crew_name"], row["crew_id"],
+                        row["crew_name"] or None, row["crew_id"],
+                        row["crew2_name"] or None, row["crew2_id"],
                         row["sail_number"] or None, row["boat_name"],
                         row["club"], club_id,
                         CLASS_NAME, CLASS_NAME, CLASS_ID,
@@ -607,7 +701,8 @@ def apply_entries(cur, rows, as_at, clubs):
             INSERT INTO public.results (
               regatta_id, block_id, rank, fleet_label, class_original, class_canonical,
               class_id, sail_number, boat_name, club_raw, club_id,
-              helm_name, helm_sa_sailing_id, helm_temp_id, crew_name, crew_sa_sailing_id,
+              helm_name, helm_sa_sailing_id, helm_temp_id,
+              crew_name, crew_sa_sailing_id, crew2_name, crew2_sa_sailing_id,
               races_sailed, discard_count, ranks_sailed, raced,
               race_scores, total_points_raw, nett_points_raw,
               identity_status, match_status_helm, match_status_crew, result_status, as_at_time,
@@ -615,7 +710,8 @@ def apply_entries(cur, rows, as_at, clubs):
             ) VALUES (
               %s,%s,%s,%s,%s,%s,
               %s,%s,%s,%s,%s,
-              %s,%s,%s,%s,%s,
+              %s,%s,%s,
+              %s,%s,%s,%s,
               %s,%s,%s,%s,
               %s::jsonb,%s,%s,
               %s,%s,%s,%s,%s,
@@ -627,7 +723,9 @@ def apply_entries(cur, rows, as_at, clubs):
                 CLASS_NAME, CLASS_NAME, CLASS_ID,
                 row["sail_number"] or None, row["boat_name"],
                 row["club"], club_id,
-                row["helm_name"], row["helm_id"], None, row["crew_name"], row["crew_id"],
+                row["helm_name"], row["helm_id"], None,
+                row["crew_name"] or None, row["crew_id"],
+                row["crew2_name"] or None, row["crew2_id"],
                 0, 0, 0, True,
                 "{}", None, None,
                 row["identity_status"], row["match_status_helm"], row["match_status_crew"],
@@ -691,12 +789,14 @@ def main() -> int:
         ids = []
         sheet_names = []
         for r in parse_rows:
-            if r.get("helm_id") is not None:
-                ids.append(int(r["helm_id"]))
-            if r.get("crew_id") is not None:
-                ids.append(int(r["crew_id"]))
+            for key in ("helm_id", "crew_id", "crew2_id"):
+                if r.get(key) is not None:
+                    ids.append(int(r[key]))
             sheet_names.append(r.get("helm") or "")
             sheet_names.append(r.get("crew") or "")
+            sheet_names.append(r.get("crew2") or "")
+            if r.get("sheet_crew"):
+                sheet_names.append(r.get("sheet_crew") or "")
         sas_names = _sas_map(cur, ids)
         people = _load_sas_people(cur, sheet_names)
         prior_pairs = _load_prior_pairs(cur, [int(x) for x in ids])
@@ -714,6 +814,10 @@ def main() -> int:
             "%s / %s" % (r["helm_name"], r["crew_name"])
             for r in rows
             if r["crew_name"] and not r["crew_id"]
+        ] + [
+            "%s / crew2 %s" % (r["helm_name"], r["crew2_name"])
+            for r in rows
+            if r.get("crew2_name") and not r.get("crew2_id")
         ]
         sails = {}
         for r in rows:

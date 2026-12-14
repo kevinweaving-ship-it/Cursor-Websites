@@ -50,11 +50,22 @@ def test_known_sas_aliases_are_documented():
     assert by_crew["Emma Rocke"]["crew_id"] == 26243
     assert by_crew["Jacqui Low"]["crew_id"] == 3549
     assert by_crew["Julie Walton"]["crew_id"] == 24649
-    assert by_crew["Harry Hudson"]["crew_id"] == 22172
-    assert by_crew["HarriBen Hudson"]["crew_id"] == 22171
+    assert by_crew["Harry Hudson"]["crew_id"] is None
+    roger = rows["Roger Hudson"]
+    assert roger["crew"] == "Benjamin Hudson"
+    assert roger["crew_id"] == 22171
+    assert roger["crew2"] == "Harrison Hudson"
+    assert roger["crew2_id"] == 22172
+    assert roger["sheet_crew"] == "HarriBen Hudson"
     assert by_crew["Hellen Haering"]["crew_id"] is None
     assert by_crew["Cheryl Deverson"]["crew_id"] is None
     assert by_crew["Achmat Davis"]["crew_id"] is None
+    sailor_ids = []
+    for r in _parse()["rows"]:
+        for k in ("helm_id", "crew_id", "crew2_id"):
+            if r.get(k) is not None:
+                sailor_ids.append(int(r[k]))
+    assert len(sailor_ids) == len(set(sailor_ids))
 
 
 def test_placeholder_crew_and_missing_sails():
@@ -107,8 +118,8 @@ def test_fuzzy_and_pairing_resolver():
         {"id": 26243, "display": "Emma Dabbadie Rocke", "clubs": []},
         {"id": 3549, "display": "Jacqueline Low", "clubs": ["HYC"]},
         {"id": 24649, "display": "Julia Walton", "clubs": ["HYC"]},
-        {"id": 22172, "display": "Harrison Hudson", "clubs": ["HYC"]},
-        {"id": 22171, "display": "Benjamin Hudson", "clubs": ["HYC"]},
+        {"id": 22172, "display": "Harrison Hudson", "clubs": ["HYC"], "yob": 2016},
+        {"id": 22171, "display": "Benjamin Hudson", "clubs": ["HYC"], "yob": 2013},
         {"id": 6148, "display": "Tim Deversen", "clubs": ["HYC"]},
         {"id": 21496, "display": "Achmat February", "clubs": ["ZVYC", "ZVSC"]},
         {"id": 9286, "display": "Ashwin Davis", "clubs": ["ZVSC"]},
@@ -118,21 +129,52 @@ def test_fuzzy_and_pairing_resolver():
     assert mod.auto_sas_id("Jacqui Low", people, "HYC") == 3549
     assert mod.auto_sas_id("Julie Walton", people, "HYC") == 24649
     assert mod.auto_sas_id("Harry Hudson", people, "HYC") == 22172
+    assert mod.auto_sas_id("Harry Hudson", people, "HYC", {22172}) is None
     assert mod.auto_sas_id("Tim Deverson", people, "HYC") == 6148
     assert mod.auto_sas_id("Achmat Davis", people, "ZVSC") is None
     assert mod.auto_sas_id("Hellen Haering", people, "HYC") is None
     assert mod.auto_sas_id("Cheryl Deverson", people, "HYC") is None
-    assert mod.auto_sas_id("HarriBen Hudson", people, "HYC") == 22171
-    used = {22172}
-    assert (
-        mod.pairing_sas_id(
-            "HarriBen Hudson",
-            4976,
-            [{"helm_id": 4976, "crew_id": 22171, "crew_name": "Benjamin Hudson"}],
-            used,
-        )
-        == 22171
+    assert mod.auto_sas_id("HarriBen Hudson", people, "HYC") is None
+    kids = mod.split_compound_crew("HarriBen Hudson", people)
+    assert [p["id"] for p in kids] == [22171, 22172]
+    assert kids[0]["display"] == "Benjamin Hudson"
+    assert kids[1]["display"] == "Harrison Hudson"
+    assert kids[0]["yob"] < kids[1]["yob"]
+    sas_names = {p["id"]: p["display"] for p in people}
+    sas_names[4976] = "Roger Hudson"
+    sas_names[1640] = "David Rae"
+    prepared = mod._prepare_rows(
+        [
+            {
+                "helm": "David Rae",
+                "helm_id": 1640,
+                "crew": "Harry Hudson",
+                "crew_id": None,
+                "sail": "553",
+                "club": "HYC",
+                "boat": None,
+            },
+            {
+                "helm": "Roger Hudson",
+                "helm_id": 4976,
+                "crew": "HarriBen Hudson",
+                "crew_id": None,
+                "sail": "560",
+                "club": "HYC",
+                "boat": None,
+            },
+        ],
+        sas_names,
+        people=people,
+        prior_pairs=[],
     )
+    by_helm = {r["helm_name"]: r for r in prepared}
+    assert by_helm["Roger Hudson"]["crew_id"] == 22171
+    assert by_helm["Roger Hudson"]["crew2_id"] == 22172
+    assert by_helm["Roger Hudson"]["crew_name"] == "Benjamin Hudson"
+    assert by_helm["Roger Hudson"]["crew2_name"] == "Harrison Hudson"
+    assert by_helm["David Rae"]["crew_id"] is None
+    assert by_helm["David Rae"]["crew_name"] == "Harry Hudson"
     assert mod._display_name("Hellen Haering", None, {}) == "Helen Haering"
     assert mod._display_name("Cheryl Deverson", None, {}) == "Cheryl Deversen"
     assert mod.align_unmatched_crew_surname("Cheryl Deverson", "Tim Deversen") == "Cheryl Deversen"

@@ -20,7 +20,7 @@
     "Achmat Davis: no unique SAS row. Do not map to Achmat February 21496 (different surname) or Ashwin Davis.",
     "Emma Rocke is SAS Emma Dabbadie Rocke 26243.",
     "Jacqui Low is SAS Jacqueline Low 3549. Julie Walton is SAS Julia Walton 24649 (Sean Kavanagh 585 pairing).",
-    "Tim Deverson is SAS Tim Deversen 6148. Harry Hudson fuzzy+pairing → Harrison Hudson 22172 (David Rae). HarriBen Hudson fuzzy prefers Harrison, but 22172 is already on 553; Roger Hudson prior crew is Benjamin Hudson 22171.",
+    "Tim Deverson is SAS Tim Deversen 6148. Sheet HarriBen Hudson on Roger 560 is two sailors (Roger's kids): Benjamin Hudson 22171 YOB 2013 crew, Harrison Hudson 22172 YOB 2016 crew2 — same 3-up as 2025 Sonnet Nationals. David Rae 553 Harry Hudson stays unmatched; Harrison is not on two boats.",
     "Thomas Henshilwood helm of 570 uses 9612 (two SAS rows share the name; 9612 is the 570 helm in prior results).",
     "Sail 585 is on the sheet twice (Timothy Weaving / Sean Kavanagh) — both staged; needs a later correction.",
     "James Rae sail written Tba. Mornay Harding sail written ?. Mornay/Achmat flagged Development sailor on the sheet only.",
@@ -104,7 +104,7 @@
       "helm": "David Rae",
       "helm_id": 1640,
       "crew": "Harry Hudson",
-      "crew_id": 22172,
+      "crew_id": null,
       "sail": "553",
       "club": "HYC",
       "boat": null
@@ -121,8 +121,11 @@
     {
       "helm": "Roger Hudson",
       "helm_id": 4976,
-      "crew": "HarriBen Hudson",
+      "crew": "Benjamin Hudson",
       "crew_id": 22171,
+      "crew2": "Harrison Hudson",
+      "crew2_id": 22172,
+      "sheet_crew": "HarriBen Hudson",
       "sail": "560",
       "club": "HYC",
       "boat": null
