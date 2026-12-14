@@ -350,7 +350,9 @@
 
   function headlineHtml(title) {
     // The headline leads with the event that has the most entries. That name is larger.
+    // Results lines (Day N / leads / Results) are one story, not an event list.
     var t = String(title || "").trim();
+    if (/day\s*\d|results|\bleads\b/i.test(t)) return htmlEscape(t);
     var comma = t.indexOf(",");
     if (comma < 1) return htmlEscape(t);
     var lead = t.slice(0, comma).trim();

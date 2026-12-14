@@ -75,6 +75,47 @@ def test_stamp_update_date_is_today_not_monday():
     assert out["articles"][0]["deck"] == "13 December 2026"
 
 
+def test_results_headline_not_event_name_list():
+    data = {
+        "title": "Live Event",
+        "edition_label": "Special",
+        "articles": [
+            {
+                "type": "feature",
+                "editorial_headline": "Mirror Nationals, SA Sailing Youth Nationals",
+            },
+            {
+                "type": "regatta_report",
+                "id": lee.MIRROR_SLUG,
+                "headline": "Ziptrak Mirror Nationals: Grant Ekermans leads after three races at Lake Deneys",
+                "result_status": "Provisional - Day 1 of 3",
+                "end_date": "2026-12-15",
+                "hero_image": {"url": "mirror.jpg"},
+                "week_fact": {
+                    "title": "Ziptrak Mirror Nationals",
+                    "winner": "Grant Ekermans",
+                    "slug": lee.MIRROR_SLUG,
+                    "status": "Provisional - Day 1 of 3",
+                },
+            },
+            {
+                "type": "regatta_report",
+                "id": lee.YOUTH_SLUG,
+                "headline": "SA Sailing Youth National Championship starts Wednesday",
+                "end_date": "2026-12-21",
+            },
+        ],
+    }
+    out = lee.apply_hero_from_lead_report(data)
+    headline = lee.results_editorial_headline(out)
+    assert "Grant Ekermans" in headline
+    assert "Day 1" in headline
+    assert "SA Sailing Youth" not in headline
+    html = lee.edition_headline_html(out)
+    assert "/sailor/grant-ekermans" in html
+    assert "after Day 1" in html
+
+
 def test_feed_fields_keep_special_not_weekly():
     fields = lee.feed_fields_for_live_event(
         {

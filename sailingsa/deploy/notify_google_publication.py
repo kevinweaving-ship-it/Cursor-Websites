@@ -162,6 +162,8 @@ def notify(urls: list[str], *, full_if_new: bool = True) -> dict:
         payload["section"] = gnp.build_hub(WEB)
         gnp.ensure_robots(WEB / "robots.txt")
         gnp.patch_homepage_jsonld(WEB / "index.html")
+        gnp.patch_homepage_live_news(WEB / "index.html")
+        gnp.patch_homepage_live_news(WEB / "blank.html")
     except Exception as exc:
         payload["section_error"] = f"{type(exc).__name__}: {exc}"[:400]
     for feed in RSS_FEEDS:

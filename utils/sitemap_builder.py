@@ -157,22 +157,55 @@ def _date_iso(d: Any) -> str:
     return out
 
 
+def _w3c_lastmod(d: Any) -> str:
+    """ISO-8601 lastmod so a same-day score upload is newer than the morning crawl."""
+    sast = ZoneInfo("Africa/Johannesburg")
+    now = datetime.now(sast)
+    dt: datetime | None = None
+    if d is None:
+        dt = datetime(2000, 1, 1, tzinfo=sast)
+    elif hasattr(d, "astimezone"):
+        raw = d
+        dt = raw.replace(tzinfo=timezone.utc) if raw.tzinfo is None else raw.astimezone(sast)
+        if dt.tzinfo is not None and dt.tzinfo != sast:
+            dt = dt.astimezone(sast)
+    else:
+        s = str(d).strip()
+        try:
+            if "T" in s:
+                parsed = datetime.fromisoformat(s.replace("Z", "+00:00"))
+                dt = parsed.replace(tzinfo=sast) if parsed.tzinfo is None else parsed.astimezone(sast)
+            elif len(s) >= 10:
+                dt = datetime.fromisoformat(s[:10] + "T12:00:00").replace(tzinfo=sast)
+        except ValueError:
+            dt = None
+    if dt is None:
+        dt = datetime(2000, 1, 1, tzinfo=sast)
+    if dt > now:
+        dt = now
+    return dt.isoformat(timespec="seconds")
+
+
 def _max_lastmod(entries: list[tuple[str, str]]) -> str:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    m = "2000-01-01"
+    m = "2000-01-01T00:00:00+02:00"
     for _p, lm in entries:
-        if lm and lm > m:
-            m = lm
-    return today if m > today else m
+        stamp = _w3c_lastmod(lm)
+        if stamp > m:
+            m = stamp
+    return m
 
 
 def _fetch_regattas(cur) -> list[tuple[str, str]]:
     cur.execute("""
         SELECT
             regatta_id,
-            GREATEST(updated_at::date, created_at::date,
-                     (SELECT MAX(GREATEST(r.created_at::date::text, substring(r.race_updated_at from '^[0-9]{4}-[0-9]{2}-[0-9]{2}')))::date
-                      FROM results r WHERE r.regatta_id = regattas.regatta_id)) AS lastmod
+            GREATEST(
+                COALESCE(updated_at, created_at, '-infinity'::timestamptz),
+                COALESCE((
+                    SELECT MAX(r.created_at)
+                    FROM results r WHERE r.regatta_id = regattas.regatta_id
+                ), '-infinity'::timestamptz)
+            ) AS lastmod
         FROM regattas
         WHERE regatta_id IS NOT NULL
           AND BTRIM(regatta_id::text) <> ''
@@ -195,7 +228,7 @@ def _fetch_regattas(cur) -> list[tuple[str, str]]:
         if not regatta_id or _is_reserved_public_slug(regatta_id) or _is_regatta_alias_id(regatta_id):
             continue
         lastmod = r.get("lastmod")
-        out.append((regatta_id, _date_iso(lastmod)))
+        out.append((regatta_id, _w3c_lastmod(lastmod)))
     return out
 
 
@@ -347,7 +380,7 @@ def _build_urlset_xml(base_url: str, entries: list[tuple[str, str]]) -> str:
         esc = _escape_loc(loc)
         lines.append("  <url>")
         lines.append(f"    <loc>{esc}</loc>")
-        lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append(f"    <lastmod>{_w3c_lastmod(lastmod)}</lastmod>")
         lines.append("    <changefreq>weekly</changefreq>")
         lines.append("  </url>")
     lines.append("</urlset>")
@@ -363,7 +396,7 @@ def _build_sitemap_index_xml(base_url: str, child_locs_lastmod: list[tuple[str, 
     for loc, lastmod in child_locs_lastmod:
         lines.append("  <sitemap>")
         lines.append(f"    <loc>{_escape_loc(loc)}</loc>")
-        lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append(f"    <lastmod>{_w3c_lastmod(lastmod)}</lastmod>")
         lines.append("  </sitemap>")
     lines.append("</sitemapindex>")
     return "\n".join(lines)
@@ -426,13 +459,15 @@ def _fetch_roundup_issue_items(out_dir: str) -> list[dict]:
                 continue
             seen.add(name)
             title = "South African Sailing — The Weekend Roundup"
-            lastmod = name
+            lastmod = datetime.fromtimestamp(os.path.getmtime(html_path), ZoneInfo("Africa/Johannesburg")).isoformat(timespec="seconds")
             if os.path.isfile(json_path):
                 try:
                     with open(json_path, encoding="utf-8") as fh:
                         data = json.load(fh)
                     title = (data.get("title") or title).strip()
-                    lastmod = (str(data.get("updated_at") or data.get("edition_date") or name))[:10]
+                    json_mod = str(data.get("updated_at") or "").strip()
+                    if "T" in json_mod:
+                        lastmod = json_mod
                 except Exception:
                     pass
             items.append(
@@ -1004,7 +1039,13 @@ def build_sitemap(
 
     core_paths = ["/", "/about", "/events", "/sailors", "/clubs", "/classes", "/yearly-events", "/stats", "/boats", "/guides/", "/sailing-calendar-2027"]
     core_lm = _max_lastmod(reg_entries + class_entries + club_entries + sailor_entries + boat_entries)
-    core_entries = [(path, core_lm) for path in core_paths]
+    home_html = os.path.join(out_dir, "index.html")
+    home_lm = (
+        _w3c_lastmod(datetime.fromtimestamp(os.path.getmtime(home_html), timezone.utc))
+        if os.path.isfile(home_html)
+        else core_lm
+    )
+    core_entries = [("/", home_lm)] + [(path, core_lm) for path in core_paths if path != "/"]
     for guide in sorted(glob.glob(os.path.join(out_dir, "guides", "*", "index.html"))):
         slug = os.path.basename(os.path.dirname(guide))
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):

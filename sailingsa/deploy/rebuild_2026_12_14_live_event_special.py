@@ -19,9 +19,9 @@ HERO = "media/2026-12-13-ldyc-mirror-nationals-hero.jpg"
 HERO_ABS = "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/" + HERO
 
 LEAD_HTML = """\
-<article class="story story-lead edition-lead" id="sailing-2026-12-14"><header class="story-heading"><h1>Live Event<span class="roundup-edition-no">Special</span></h1><h2 class="edition-headline"><a href="{mirror}">Mirror Nationals</a> and <a href="{youth}">SA Sailing Youth Nationals</a></h2><p class="deck">13 December 2026</p></header>
-<div class='photo-set hero-support'><figure data-role='hero'><img src="{hero}" alt="Ziptrak Mirror Nationals at Lake Deneys Yacht Club, 13 December 2026"><figcaption><a href="{mirror}">Ziptrak Mirror Nationals</a> at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, 13 December 2026.</figcaption></figure></div>
-<div class="copy"><p class='lede'>The <a href="https://www.ziptrak.co.za/">Ziptrak</a> <a href="{mirror}">Mirror Nationals</a> opened Sunday at <a href="/club/ldyc">Lake Deneys Yacht Club</a>. After three races with no discard, <a href="/sailor/grant-ekermans">Grant Ekermans</a> on Soul Surfer leads the 26-boat <a href="/class/mirror">Mirror</a> fleet on 4 points. <a href="/sailor/mark-hawksworth">Mark Hawksworth</a> is second on 7, <a href="/sailor/luke-liebrecht">Luke Liebrecht</a> third on 12. The <a href="{youth}">SA Sailing Youth National Championship</a> starts Wednesday 16 December at the same club.</p></div></article>
+<article class="story story-lead edition-lead" id="sailing-2026-12-14"><header class="story-heading"><h1>Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam</h1><h2 class="edition-headline"><a href="/sailor/grant-ekermans">Grant Ekermans</a> leads the <a href="{mirror}">2026 Mirror Nationals</a> after Day 1</h2><p class="deck">13 December 2026 · Deneysville, Vaal Dam</p></header>
+<div class='photo-set hero-support'><figure data-role='hero'><img src="{hero}" alt="Ziptrak Mirror Nationals at Lake Deneys Yacht Club, Deneysville, Vaal Dam, 13 December 2026"><figcaption><a href="{mirror}">Ziptrak Mirror Nationals</a> at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, Deneysville, Vaal Dam, 13 December 2026.</figcaption></figure></div>
+<div class="copy"><p class='lede'>The <a href="https://www.ziptrak.co.za/">Ziptrak</a> <a href="{mirror}">Mirror Nationals</a> opened Sunday at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, Deneysville, Vaal Dam. After three races with no discard, <a href="/sailor/grant-ekermans">Grant Ekermans</a> on Soul Surfer leads the 26-boat <a href="/class/mirror">Mirror</a> fleet on 4 points. <a href="/sailor/mark-hawksworth">Mark Hawksworth</a> is second on 7, <a href="/sailor/luke-liebrecht">Luke Liebrecht</a> third on 12. The <a href="{youth}">SA Sailing Youth National Championship</a> starts Wednesday 16 December at the same club.</p></div></article>
 """.format(mirror=MIRROR, youth=YOUTH, hero=HERO)
 
 MIRROR_HTML = """\
@@ -63,7 +63,7 @@ ISSUE = {
             "id": "sailing-2026-12-14",
             "type": "feature",
             "headline": "Live Event",
-            "editorial_headline": "Mirror Nationals, SA Sailing Youth Nationals",
+            "editorial_headline": "Grant Ekermans leads the 2026 Mirror Nationals after Day 1",
             "deck": "13 December 2026",
             "byline": "SailingSA",
             "kicker": "SPECIAL",
@@ -180,7 +180,7 @@ CARDS = [
 
 FEED_ITEM = {
     "title": "Live Event — Special",
-    "headline": "Mirror Nationals, SA Sailing Youth Nationals",
+    "headline": "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam",
     "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
     "excerpt": "The Ziptrak Mirror Nationals opened Sunday at Lake Deneys Yacht Club. After three races with no discard, Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points. The SA Sailing Youth National Championship starts Wednesday 16 December at the same club.",
     "published_at": "2026-12-13",
@@ -195,12 +195,15 @@ FEED_ITEM = {
     "pdf": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/edition.pdf",
 }
 
-DESC = "13–21 December 2026. Ziptrak Mirror Nationals: Grant Ekermans leads after three races at Lake Deneys — then Youth Nationals at the same club."
+ISSUE_TITLE = "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam | SailingSA"
+OG_TITLE = "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Vaal Dam"
+DESC = "Day 1 results, 13 December 2026 at Lake Deneys Yacht Club, Deneysville, Vaal Dam. Grant Ekermans leads the Ziptrak Mirror Nationals after three races. Mark Hawksworth second, Luke Liebrecht third."
 
 
 def build_html(template: str) -> str:
     html = template
-    html = html.replace("<title>Weekly Roundup — 2026-12-14</title>", "<title>Live Event — Special — 2026-12-14</title>")
+    html = html.replace("<title>Weekly Roundup — 2026-12-14</title>", f"<title>{ISSUE_TITLE}</title>")
+    html = html.replace("<title>Live Event — Special — 2026-12-14</title>", f"<title>{ISSUE_TITLE}</title>")
     html = re.sub(
         r'<meta name="description" content="[^"]*">',
         f'<meta name="description" content="{DESC}">',
@@ -209,7 +212,7 @@ def build_html(template: str) -> str:
     )
     html = re.sub(
         r'<meta property="og:title" content="[^"]*">',
-        '<meta property="og:title" content="Mirror Nationals, SA Sailing Youth Nationals — Live Event Special">',
+        f'<meta property="og:title" content="{OG_TITLE}">',
         html,
         count=1,
     )
@@ -221,7 +224,7 @@ def build_html(template: str) -> str:
     )
     html = re.sub(
         r'<meta name="twitter:title" content="[^"]*">',
-        '<meta name="twitter:title" content="Mirror Nationals, SA Sailing Youth Nationals — Live Event Special">',
+        f'<meta name="twitter:title" content="{OG_TITLE}">',
         html,
         count=1,
     )
@@ -237,26 +240,52 @@ def build_html(template: str) -> str:
         + json.dumps(
             {
                 "@context": "https://schema.org",
-                "@type": "NewsArticle",
-                "headline": "Mirror Nationals, SA Sailing Youth Nationals",
-                "datePublished": "2026-12-13",
-                "dateModified": "2026-12-13",
-                "author": {"@type": "Organization", "name": "SailingSA"},
-                "publisher": {
-                    "@type": "NewsMediaOrganization",
-                    "@id": "https://sailingsa.co.za/#organization",
-                    "name": "SailingSA",
-                    "url": "https://sailingsa.co.za/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": "https://sailingsa.co.za/assets/logos/sailingsa-logo.png",
+                "@graph": [
+                    {
+                        "@type": "NewsArticle",
+                        "headline": "2026 Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam",
+                        "datePublished": "2026-12-13T12:00:00+02:00",
+                        "dateModified": "2026-12-13T17:14:00+02:00",
+                        "author": {"@type": "Organization", "name": "SailingSA"},
+                        "publisher": {
+                            "@type": "NewsMediaOrganization",
+                            "@id": "https://sailingsa.co.za/#organization",
+                            "name": "SailingSA",
+                            "url": "https://sailingsa.co.za/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://sailingsa.co.za/assets/logos/sailingsa-logo.png",
+                            },
+                        },
+                        "image": [HERO_ABS],
+                        "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
+                        "isAccessibleForFree": True,
+                        "inLanguage": "en-ZA",
+                        "articleSection": "Sailing",
                     },
-                },
-                "image": [HERO_ABS],
-                "url": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/",
-                "isAccessibleForFree": True,
-                "inLanguage": "en-ZA",
-                "articleSection": "Sailing",
+                    {
+                        "@type": "SportsEvent",
+                        "name": "2026 Mirror Nationals",
+                        "sport": "Sailing",
+                        "startDate": "2026-12-13",
+                        "endDate": "2026-12-15",
+                        "eventStatus": "https://schema.org/EventScheduled",
+                        "url": "https://sailingsa.co.za/regatta/2026-12-13-ldyc-mirror-nationals",
+                        "location": {
+                            "@type": "Place",
+                            "name": "Lake Deneys Yacht Club, Vaal Dam",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "addressLocality": "Deneysville",
+                                "addressRegion": "Free State",
+                                "addressCountry": "ZA",
+                            },
+                        },
+                        "performer": [
+                            {"@type": "Person", "name": "Grant Ekermans", "url": "https://sailingsa.co.za/sailor/grant-ekermans"}
+                        ],
+                    },
+                ],
             },
             ensure_ascii=False,
         )
@@ -271,7 +300,7 @@ def build_html(template: str) -> str:
     )
     html = html.replace(
         "<h1>Weekly Roundup</h1>",
-        '<h1>Live Event<span class="roundup-edition-no">Special</span></h1>',
+        '<h1>Mirror Nationals Day 1 Results<span class="roundup-edition-no">13 Dec 2026</span></h1>',
     )
     start = html.find("<section class='edition-grid'>")
     end = html.find("</section>", start)

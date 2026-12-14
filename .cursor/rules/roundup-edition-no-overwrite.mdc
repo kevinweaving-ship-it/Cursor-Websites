@@ -1,0 +1,17 @@
+---
+description: Published roundup editions may only be patched with new scores or media
+alwaysApply: true
+---
+
+# Roundup editions — patch only, never replace
+
+If `/sailing-roundup/issues/YYYY-MM-DD/index.html` already has sailing copy, sailor names, or photos, **do not replace the file**.
+
+- Patch new scores into the boards already on the page.
+- Patch first-screen copy (gold h2, landing/feed headline) to Day N results. Never replace the file to do that.
+- Add new or larger media only.
+- Do not copy `.stage`, a weekly renderer, or `Weekly Roundup — DATE` over a Live Event Special or Day N results page.
+- Do not swap Live Event `issue.json` for a weekly/draft JSON.
+- Keep last-good. Ping Google after a real content update, not after a stub overwrite.
+
+14 Dec 2026 06:03 SAST overwrote Mirror Nationals Day 1 this way. Same class as the 7 Dec `.thin-*` clones. **`docs/ROUNDUP_PUBLIC_COPY_RULES.md`**.

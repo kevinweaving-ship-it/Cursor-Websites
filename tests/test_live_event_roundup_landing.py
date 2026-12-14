@@ -24,11 +24,12 @@ def test_landing_roundup_cards_keep_omit_hidden_and_show_live_event_special():
     assert "2026-12-09-hmyc-ussa-sailing-championships" in src
     assert "function editionBadge" in src
     assert 'item.series || item.category_label' in src
+    assert r"day\s*\d|results|" in src
     assert '"Special"' in src
     assert "aspect-ratio:16/9!important" in src
     assert "object-fit:cover!important" in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "landing-roundup-cards.js?v=hero16x920261213" in html
+    assert "landing-roundup-cards.js?v=day1copy20261214" in html
     assert "index-script-b6cfa28521.js?v=hidelive20261213" in html
     assert 'data-landing-omit="1"' in html
     assert "2026-12-13-ldyc-mirror-nationals" in html
@@ -38,9 +39,16 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     issue = (ROOT / "sailing-roundup/issues/2026-12-14/issue.json").read_text()
     html = (ROOT / "sailing-roundup/issues/2026-12-14/index.html").read_text()
     assert '"title": "Live Event"' in issue
-    assert "Special" in html
+    assert "Grant Ekermans leads the 2026 Mirror Nationals after Day 1" in issue
+    assert "Mirror Nationals, SA Sailing Youth Nationals" not in issue
+    assert "SPECIAL" in html or "Special" in html
     assert "13 December 2026" in html
-    assert "13–21 December 2026" in html or "13-21 December 2026" in html
+    assert (
+        "13–21 December 2026" in html
+        or "13-21 December 2026" in html
+        or "13–21 DECEMBER 2026" in html
+        or "13-21 DECEMBER 2026" in html
+    )
     assert "2026-12-13-ldyc-mirror-nationals" in html
     assert "2026-12-16-ldyc-sa-sailing-youth-national-championship" in html
     assert "ussa" not in html.lower()
@@ -48,6 +56,10 @@ def test_special_live_event_issue_spans_mirror_and_youth():
     assert "/sailor/grant-ekermans" in html
     assert "media/2026-12-13-ldyc-mirror-nationals-hero.jpg" in html
     lead = html.split('id="sailing-2026-12-14"', 1)[1].split("</article>", 1)[0]
+    h2 = lead.split('class="edition-headline">', 1)[1].split("</h2>", 1)[0]
+    assert "Grant Ekermans" in h2
+    assert "Day 1" in h2
+    assert "SA Sailing Youth Nationals" not in h2
     assert 'data-role=\'hero\'' in lead or 'data-role="hero"' in lead
     assert "Day 1 of 3" in html
     assert "Mirror · 26 entries" in html

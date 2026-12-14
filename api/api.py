@@ -29157,7 +29157,16 @@ def _regatta_standalone(request: Request, slug: str):
         from zvyc_cape_classic_2026 import add_default_site_header
         raw = resp.body
         html = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw or "")
-        return HTMLResponse(add_default_site_header(html), status_code=getattr(resp, "status_code", 200))
+        hdrs = {
+            k: v
+            for k, v in resp.headers.items()
+            if k.lower() not in ("content-length", "content-type")
+        }
+        return HTMLResponse(
+            add_default_site_header(html),
+            status_code=getattr(resp, "status_code", 200),
+            headers=hdrs,
+        )
     return resp
 
 
@@ -80162,7 +80171,7 @@ def _pass_b_build_page_bits(
     host_href = f"/club/{host_club_slug}" if host_club_slug else ""
     image_url = f"{base.rstrip('/')}/api/og/regatta/{regatta_id}.png"
     _xu, _rel = _pass_b_upcoming_extras(str(regatta_id), display_name)
-    return build_regatta_pass_b(
+    bits = build_regatta_pass_b(
         display_name=display_name,
         canonical_url=canonical_url,
         base_url=base,
@@ -80187,6 +80196,25 @@ def _pass_b_build_page_bits(
         news_items=list((globals().get("LATEST_NEWS_CACHE") or {}).get("items") or []),
         regatta_id=str(regatta_id or ""),
     )
+    try:
+        from sailingsa.backend.live_google_index import overlay_pass_b
+
+        bits = overlay_pass_b(
+            bits,
+            display_name=display_name,
+            start_date=start_d,
+            end_date=end_d,
+            as_at_time=as_at_time,
+            fleets=fleets,
+            host_club=host_club_text or "",
+            venue=venue,
+            province=host_club_province or "",
+            canonical_url=canonical_url,
+            regatta_id=str(regatta_id or ""),
+        )
+    except Exception as _lgi_err:
+        print(f"[live_google_index] overlay {_lgi_err}", flush=True)
+    return bits
 
 
 def serve_regatta_standalone(slug: str, request: Request):
@@ -80386,7 +80414,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             host_row += _wc_regatta_host_picker_fragment(str(regatta_id))
             host_row += _wc_regatta_fleet_picker_fragment(str(regatta_id))
         else:
-            name_html = f'<h1 class="regatta-name">{escaped_title}</h1>'
+            name_html = f'<h1 class="regatta-name">{html_module.escape(((_pass_b or {}).get("h1") or display_name))}</h1>'
             host_row = (
                 f'<div class="host-club">{_regatta_host_label(str(regatta_id))}: {host_club_html}</div>'
             )
@@ -80525,6 +80553,24 @@ def serve_regatta_standalone(slug: str, request: Request):
                 "name": host_club_text,
                 "address": address,
             }
+        try:
+            from sailingsa.backend.live_google_index import enrich_sports_event
+
+            json_ld = enrich_sports_event(
+                json_ld,
+                display_name=ev_name or event_name or display_name,
+                start_date=start_d,
+                end_date=end_d,
+                host_club=host_club_text or "",
+                venue=((_pass_b or {}).get("venue") or ""),
+                province=host_club_province or "",
+                regatta_id=str(regatta_id),
+                fleets=fleets,
+                as_at_time=as_at_time,
+                canonical_url=canonical_url,
+            )
+        except Exception:
+            pass
         _pass_b_ld_html = (_pass_b or {}).get("json_ld_html") or ""
         use_wc_cols = _regatta_slug_is_sa_pilot_standalone(str(regatta_id))
         use_col_prefs = bool(use_wc_cols) or str(regatta_id).strip() in (_midmar_cup_rid(), "2026-10-24-hmyc-dam-bottle-sprints")  # MIDMAR_SA_COLS_v1
@@ -80639,13 +80685,18 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
             )
         elif str(regatta_id) == "2026-12-13-ldyc-mirror-nationals":
-            mm_card = (
-                '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
-                + html_module.escape(str(regatta_id), quote=True)
-                + '"><h2 class="section-title">Leader Board</h2>'
-                '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
-                '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
-            )
+            try:
+                from sailingsa.backend.live_google_index import ssr_leaderboard_html
+
+                mm_card = ssr_leaderboard_html(str(regatta_id), fleets, as_at_time)
+            except Exception:
+                mm_card = (
+                    '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
+                    + html_module.escape(str(regatta_id), quote=True)
+                    + '"><h2 class="section-title">Leader Board</h2>'
+                    '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
+                    '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+                )
             mm_card_script = (
                 '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
                 '<script src="/js/midmar-leaderboard.js?v=mmlb28noboat" defer></script>'
@@ -80754,13 +80805,25 @@ def serve_regatta_standalone(slug: str, request: Request):
             )
             event_info_frag += section
         _upcoming_html = ((_pass_b or {}).get("upcoming_html") or "")
+        _roundup_a = ""
+        try:
+            from sailingsa.backend.live_google_index import roundup_link_html
+
+            _roundup_a = roundup_link_html(
+                str(regatta_id),
+                label=((_pass_b or {}).get("h1") or "") + " — Vaal Dam, 13 Dec 2026"
+                if str(regatta_id) == "2026-12-13-ldyc-mirror-nationals"
+                else ((_pass_b or {}).get("h1") or "Live event special"),
+            )
+        except Exception:
+            _roundup_a = ""
         _sponsor_strip = ""
         try:
             _sponsor_strip = _sponsor_profiles_deps()["sp"].regatta_results_sponsor_html(str(regatta_id), display_name or "")
         except Exception:
             _sponsor_strip = ""
         body_html = (
-            header_html + _upcoming_html + mm_card + banner_top + event_info_frag + sa_columns_frag + "\n"
+            header_html + _upcoming_html + mm_card + _roundup_a + banner_top + event_info_frag + sa_columns_frag + "\n"
             + fleet_joined + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
         )
         if str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
@@ -80811,7 +80874,12 @@ def serve_regatta_standalone(slug: str, request: Request):
             html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
             import facebook_og as _fb
             html = _fb.inject_facebook_head(html, _fb_lipton_head)
-            return HTMLResponse(html)
+            try:
+                from sailingsa.backend.live_google_index import html_cache_headers as _lgi_hdrs
+
+                return HTMLResponse(html, headers=_lgi_hdrs(as_at_time))
+            except Exception:
+                return HTMLResponse(html)
         _p_title = ((_pass_b or {}).get("title") or (f"{escaped_title} | SailingSA"))
         _p_desc = ((_pass_b or {}).get("description") or (f"Regatta results: {escaped_title}."))
         _p_ld = ((_pass_b or {}).get("json_ld_html") or f"<script type=\"application/ld+json\">{json.dumps(json_ld)}</script>")
@@ -80833,7 +80901,12 @@ def serve_regatta_standalone(slug: str, request: Request):
             f"{page_inner}"
             "</body></html>"
         )
-        return HTMLResponse(doc)
+        try:
+            from sailingsa.backend.live_google_index import html_cache_headers as _lgi_hdrs
+
+            return HTMLResponse(doc, headers=_lgi_hdrs(as_at_time))
+        except Exception:
+            return HTMLResponse(doc)
     except Exception as e:
         print(f"[serve_regatta_standalone] {e}", flush=True)
         return HTMLResponse(content=_HTML_SOFT_FAIL_200, status_code=200, media_type="text/html")

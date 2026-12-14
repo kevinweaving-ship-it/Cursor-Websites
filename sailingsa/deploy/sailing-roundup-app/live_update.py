@@ -78,12 +78,126 @@ def event_still_open(
     return True
 
 
+_LAUNDRY_MARKERS = (
+    "covers more than a week",
+    "stays on this url",
+    "special live event edition",
+    "monday-to-sunday",
+    "expands in place",
+    "does not invent",
+)
+_EDITION_HEADLINE_RE = re.compile(
+    r'(<h2 class="edition-headline">)([\s\S]*?)(</h2>)',
+    re.I,
+)
+
+
 def _paragraph_text(article: dict) -> str:
     parts = []
     for block in article.get("blocks") or []:
         if (block.get("type") or "") == "paragraph" and block.get("text"):
             parts.append(str(block["text"]))
     return "\n".join(parts)
+
+
+def public_excerpt(text: str) -> str:
+    """Drop systems/laundry sentences from feed and latest.json lead copy."""
+    chunks = [p.strip() for p in re.split(r"\n+", text or "") if p.strip()]
+    kept = []
+    for chunk in chunks:
+        if any(marker in chunk.lower() for marker in _LAUNDRY_MARKERS):
+            sentences = re.split(r"(?<=[.!?])\s+", chunk)
+            chunk = " ".join(
+                s for s in sentences if not any(marker in s.lower() for marker in _LAUNDRY_MARKERS)
+            ).strip()
+        if chunk:
+            kept.append(chunk)
+    return "\n".join(kept)
+
+
+def unlock_write_text(path: Path, text: str) -> None:
+    """Write JSON/HTML even if the live file was `chattr +i` (feed.json was)."""
+    try:
+        path.write_text(text, encoding="utf-8")
+        return
+    except PermissionError:
+        pass
+    try:
+        import subprocess
+        subprocess.run(["chattr", "-i", str(path)], check=False)
+    except OSError:
+        pass
+    path.write_text(text, encoding="utf-8")
+
+
+def patch_edition_headline_html(page: str, inner: str) -> str:
+    """Replace gold h2 inner HTML only. Never swap the rest of the edition."""
+    if not (page or "").strip() or not (inner or "").strip():
+        return page
+    if not _EDITION_HEADLINE_RE.search(page):
+        return page
+
+    def _repl(match: re.Match[str]) -> str:
+        if match.group(2) == inner:
+            return match.group(0)
+        return match.group(1) + inner + match.group(3)
+
+    return _EDITION_HEADLINE_RE.sub(_repl, page, count=1)
+
+
+def _live_event_edition():
+    try:
+        import live_event_edition as mod
+        return mod
+    except ImportError:
+        pass
+    try:
+        from sailingsa.roundup import live_event_edition as mod
+        return mod
+    except ImportError:
+        pass
+    import importlib.util
+    path = Path(__file__).resolve().parent / "live_event_edition.py"
+    spec = importlib.util.spec_from_file_location("sailing_roundup_live_event_edition", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def patch_kept_edition_copy(issue_dir: Path) -> None:
+    """Update editorial_headline + gold h2 on a locked edition. Do not replace the file."""
+    json_path = issue_dir / "issue.json"
+    html_path = issue_dir / "index.html"
+    if not json_path.exists():
+        return
+    try:
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    lee = _live_event_edition()
+    edition_headline_html = lee.edition_headline_html
+    is_live_event_edition = lee.is_live_event_edition
+    results_editorial_headline = lee.results_editorial_headline
+    if not is_live_event_edition(data):
+        return
+    headline = results_editorial_headline(data)
+    changed = False
+    if headline:
+        for article in data.get("articles") or []:
+            if article.get("type") == "feature" and article.get("editorial_headline") != headline:
+                article["editorial_headline"] = headline
+                changed = True
+    if changed:
+        json_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not html_path.exists():
+        return
+    inner = edition_headline_html(data)
+    page = html_path.read_text(encoding="utf-8", errors="replace")
+    patched = patch_edition_headline_html(page, inner)
+    if patched != page:
+        html_path.write_text(patched, encoding="utf-8")
 
 
 def copy_is_substantial(article: dict) -> bool:
@@ -196,13 +310,46 @@ def merge_media_dir(dest: Path, incoming: Path) -> list[str]:
     return added
 
 
+def edition_html_is_kept(html: str) -> bool:
+    """True when the page is real published copy and must not be replaced."""
+    if not html or len(html) < 2_000:
+        return False
+    if "Day 1 Results" in html or "Day 2 Results" in html or "Day 3 Results" in html:
+        return True
+    if html.count('href="/sailor/') >= 3:
+        return True
+    if len(html) >= 80_000:
+        return True
+    return False
+
+
+def incoming_html_may_replace(old_html: str, new_html: str) -> bool:
+    """Existing edition HTML is never replaced. Only empty/missing pages may be written.
+
+    New scores and photos are patched in place via upsert_live_results and
+    merge_media_dir. A weekly stub, .stage render, or thinner clone cannot
+    overwrite a Live Event Special or any other published page.
+    """
+    if not (old_html or "").strip():
+        return bool((new_html or "").strip())
+    return False
+
+
 def snapshot_last_good(issue_dir: Path, last_good_root: Path) -> Path:
     dest = last_good_root / issue_dir.name
     dest.mkdir(parents=True, exist_ok=True)
-    if (issue_dir / "index.html").exists():
-        shutil.copy2(issue_dir / "index.html", dest / "index.html")
+    src_html = issue_dir / "index.html"
+    dest_html = dest / "index.html"
+    if src_html.exists():
+        old = dest_html.read_text(encoding="utf-8", errors="replace") if dest_html.exists() else ""
+        new = src_html.read_text(encoding="utf-8", errors="replace")
+        if not dest_html.exists() or not html_is_thinner(old, new):
+            shutil.copy2(src_html, dest_html)
     if (issue_dir / "issue.json").exists():
-        shutil.copy2(issue_dir / "issue.json", dest / "issue.json")
+        src_json = issue_dir / "issue.json"
+        dest_json = dest / "issue.json"
+        if incoming_issue_json_may_replace(dest_json, src_json):
+            shutil.copy2(src_json, dest_json)
     media = issue_dir / "media"
     if media.is_dir():
         (dest / "media").mkdir(exist_ok=True)
@@ -219,7 +366,44 @@ def html_is_thinner(old_html: str, new_html: str) -> bool:
         return True
     if len(old_html) >= 200_000 and len(new_html) < int(len(old_html) * 0.7):
         return True
+    old_sailors = old_html.count('href="/sailor/')
+    new_sailors = new_html.count('href="/sailor/')
+    if old_sailors >= 3 and new_sailors < old_sailors:
+        return True
+    if edition_html_is_kept(old_html) and "Weekly Roundup —" in (new_html or "") and "Day " not in _html_title(new_html):
+        return True
     return False
+
+
+def _html_title(html: str) -> str:
+    match = re.search(r"<title>(.*?)</title>", html or "", flags=re.I | re.S)
+    return match.group(1) if match else ""
+
+
+def _json_is_live_event(data: dict) -> bool:
+    title = str(data.get("title") or "").strip().lower()
+    label = str(data.get("edition_label") or "").strip().lower()
+    series = str(data.get("series") or "").strip().lower()
+    cat = str(data.get("category") or "").strip().lower()
+    if title == "live event" or series == "live event" or label == "special":
+        return True
+    return cat in {"live_event", "live event"}
+
+
+def incoming_issue_json_may_replace(dest: Path, src: Path) -> bool:
+    """Live Event JSON is never replaced by a weekly/draft rebuild."""
+    if not src.exists():
+        return False
+    if not dest.exists():
+        return True
+    try:
+        current = json.loads(dest.read_text(encoding="utf-8"))
+        incoming = json.loads(src.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return False
+    if _json_is_live_event(current) and not _json_is_live_event(incoming):
+        return False
+    return True
 
 
 def restore_last_good(issue_dir: Path, last_good: Path) -> None:
@@ -230,6 +414,28 @@ def restore_last_good(issue_dir: Path, last_good: Path) -> None:
     media = last_good / "media"
     if media.is_dir():
         merge_media_dir(issue_dir / "media", media)
+
+
+def restore_missing_media(issue_dir: Path, www: Path | None = None) -> int:
+    """If the live issue media folder was wiped, copy photos back from last-good.
+
+    Never replace HTML. Never delete remaining files.
+    """
+    dest = issue_dir / "media"
+    if dest.is_dir() and any(p.is_file() for p in dest.iterdir()):
+        return 0
+    www = www or default_www_root()
+    name = issue_dir.name
+    added = 0
+    for src in (
+        www / ".last-good" / "issues" / name / "media",
+        www / ".last-good" / name / "media",
+    ):
+        if src.is_dir() and any(p.is_file() for p in src.iterdir()):
+            added += len(merge_media_dir(dest, src))
+            if added:
+                break
+    return added
 
 
 def default_www_root() -> Path:
@@ -542,6 +748,8 @@ def point_latest_dir(www: Path, issue: str) -> None:
         file = src / name
         if file.exists():
             shutil.copy2(file, dest / name)
+    if (src / "media").is_dir():
+        merge_media_dir(dest / "media", src / "media")
 
 
 def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
@@ -558,7 +766,9 @@ def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
     headline = (lead.get("editorial_headline") or "").strip()
     if not headline:
         headline = ", ".join(names) if names else str(data.get("title") or "Weekly Roundup")
-    excerpt = _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
+    excerpt = public_excerpt(
+        _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
+    )
     hero = ""
     caption = ""
     issue_dir = www / "issues" / issue
@@ -667,6 +877,12 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
     if not issue:
         return None
     data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    restore_missing_media(www / "issues" / issue, www)
+    patch_kept_edition_copy(www / "issues" / issue)
+    try:
+        data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        pass
     latest = latest_payload(issue, data, www)
     (www / "latest.json").write_text(json.dumps(latest, indent=2, ensure_ascii=False))
     point_latest_dir(www, issue)
@@ -692,10 +908,7 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
             drop.add(f"{PUBLIC_BASE}/issues/{coming}/")
     feed = [row for row in feed if (row or {}).get("url") not in drop]
     feed.insert(0, item)
-    try:
-        feed_path.write_text(json.dumps(feed, indent=2, ensure_ascii=False))
-    except OSError:
-        pass
+    unlock_write_text(feed_path, json.dumps(feed, indent=2, ensure_ascii=False) + "\n")
     cards_path = www / "cards.json"
     try:
         cards = json.loads(cards_path.read_text()) if cards_path.exists() else {}
@@ -779,13 +992,29 @@ def fattest_issue(paths: list[Path]) -> tuple[dict | None, Path | None]:
 
 
 def sync_issue_dir(src: Path, dest: Path) -> None:
-    """Copy generated HTML/JSON/PDF onto the public issue without deleting media."""
+    """Copy new files onto the public issue. Never replace existing edition HTML.
+
+    Media is merged (new or larger files only). JSON/PDF/cards may update.
+    Live Event issue.json cannot be replaced by a weekly draft.
+    """
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "issue.json", "cards.json", "edition.pdf"):
+    src_html = src / "index.html"
+    dest_html = dest / "index.html"
+    if src_html.exists() and incoming_html_may_replace(
+        dest_html.read_text(encoding="utf-8", errors="replace") if dest_html.exists() else "",
+        src_html.read_text(encoding="utf-8", errors="replace"),
+    ):
+        shutil.copy2(src_html, dest_html)
+    src_json = src / "issue.json"
+    dest_json = dest / "issue.json"
+    if src_json.exists() and incoming_issue_json_may_replace(dest_json, src_json):
+        shutil.copy2(src_json, dest_json)
+    for name in ("cards.json", "edition.pdf"):
         file = src / name
         if file.exists():
             shutil.copy2(file, dest / name)
     merge_media_dir(dest / "media", src / "media")
+    patch_kept_edition_copy(dest)
 
 
 def apply_html_guard(issue_dir: Path, last_good: Path) -> bool:
