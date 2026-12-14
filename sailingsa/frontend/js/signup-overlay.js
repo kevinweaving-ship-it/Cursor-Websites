@@ -121,7 +121,7 @@
         if (kind === 'signin') {
             return '/login.html?embed=1&v=20261128overlay&returnTo=' + encodeURIComponent(ret);
         }
-        var u = '/signup.html?signup=1&embed=1';
+        var u = '/signup.html?signup=1&embed=1&v=20261214claim';
         if (claim.sid) u += '&sas_id=' + encodeURIComponent(claim.sid);
         if (claim.name) u += '&name=' + encodeURIComponent(claim.name);
         u += '&returnTo=' + encodeURIComponent(ret);
