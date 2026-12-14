@@ -3710,3 +3710,26 @@ html[data-dbs-ready="1"] .fleet-section[data-block-id="2026-10-10-hmyc-dam-bottl
 
 /* Logged-in names in the shared site header. */
 .site-header :is(.user-center-row-name, .user-name, .user-name-value, #userNameDisplay), #adminV10SecondHeaderName { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* Hub / home SEO crumbs — Google-facing, same size as calendar/region footer. */
+#landing-dev1-home,
+#ssa-home-live-news,
+.ssa-seo-crumbs,
+.ssa-bottom-links {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #666;
+    margin: 1rem 0.75rem 0.4rem;
+    font-weight: 400;
+}
+#landing-dev1-home:empty {
+    display: none;
+}
+#landing-dev1-home a,
+#ssa-home-live-news a,
+.ssa-seo-crumbs a,
+.ssa-bottom-links a {
+    font-size: inherit;
+    font-weight: 400;
+}
