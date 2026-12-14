@@ -3635,15 +3635,38 @@ body.admin-dashboard-v10 .admin-v10-second-header__brand-link {
     }
 }
 
-/* Gold results host mark: desktop gold 180 cap. Square/stacked club marks (AYC) must read. */
-@media (min-width: 769px) {
-    .regatta-page .header:not(.header--lipton) .regatta-header-club-logo-img {
-        max-height: min(34vw, 180px) !important;
-        max-width: min(62vw, 440px) !important;
+/* LOCK: event + host logos are the SAME 52px box on MP, ML, and desktop.
+   Do NOT restyle only the host at min-width:769px — iPhone landscape is ~844px
+   and that query is what blew the LDYC flag. docs/EVENT_HEADER_LOGO_SIZE.md */
+@media screen {
+    .regatta-page .header:not(.header--lipton),
+    .regatta-page .class-header--with-logos {
+        grid-template-columns: 72px minmax(0, 1fr) 72px !important;
+        column-gap: 8px !important;
     }
-    .regatta-page .class-header-club-logo-col .class-header-logo-img {
-        max-height: min(22vw, 120px) !important;
-        max-width: min(28vw, 160px) !important;
+    .regatta-page .header:not(.header--lipton) .regatta-header-logo-col,
+    .regatta-page .header:not(.header--lipton) .regatta-header-club-logo-col,
+    .regatta-page .class-header--with-logos .class-header-logo-col,
+    .regatta-page .class-header--with-logos .class-header-club-logo-col {
+        width: 72px !important;
+        min-width: 72px !important;
+        max-width: 72px !important;
+        height: 52px !important;
+        max-height: 52px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    .regatta-page .header:not(.header--lipton) img.regatta-header-logo-img,
+    .regatta-page .header:not(.header--lipton) img.regatta-header-left-logo-img,
+    .regatta-page .header:not(.header--lipton) img.regatta-header-club-logo-img,
+    .regatta-page .class-header--with-logos img.class-header-logo-img,
+    .regatta-page .class-header--with-logos .class-header-club-logo-col img {
+        max-height: 52px !important;
+        max-width: 72px !important;
+        height: auto !important;
+        width: auto !important;
+        object-fit: contain !important;
     }
 }
 

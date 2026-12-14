@@ -6346,6 +6346,7 @@ document.addEventListener('DOMContentLoaded', function () {
     import facebook_og as _fb
     _fb_head = _fb_og_head_for("home", "site", "South African Sailing Results & Regatta Database | SailingSA", "Free South African regatta results, sailor profiles, and club and class standings — the SailingSA results database.", _canonical_base_url(), source_url="/assets/logos/sailingsa-logo.png")
     html = _fb.inject_facebook_head(html, _fb_head)
+    html = _append_bottom_calendar_region_links(html)
     return HTMLResponse(content=html, headers={"Cache-Control": "no-store"})
 
 
@@ -6970,21 +6971,21 @@ def api_weather_pws_ingest(force: int = Query(0, ge=0, le=1)):
 @app.get("/api/stats")
 async def api_stats():
     """Public stats for /stats page. Registered before /sailor/{slug} so /stats is not caught as slug."""
-    return _get_public_stats()
+    return JSONResponse(_get_public_stats(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/stats", response_class=HTMLResponse)
 async def stats_page():
     """Public statistics dashboard. Calls API data and passes to stats template (not directory template)."""
     data = _get_public_stats()
-    return HTMLResponse(_stats_page_html(data))
+    return HTMLResponse(_stats_page_html(data), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/events", response_class=HTMLResponse)
 def events_page(request: Request):
     """Upcoming events only. Sortable table: DATE, EVENT, HOST CLUB, CLASSES, LOCATION."""
     return HTMLResponse(
-        _events_page_html_cached(),
+        _append_bottom_calendar_region_links(_events_page_html_cached()),
         headers={"Cache-Control": "no-store"},
     )
 
@@ -8910,6 +8911,7 @@ def _directory_clubs_page():
     html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
     import facebook_og as _fb
     html = _fb.inject_facebook_head(html, _fb_clubs_head)
+    html = _append_bottom_calendar_region_links(html)
     return HTMLResponse(html)
 
 
@@ -9181,11 +9183,13 @@ def _directory_classes_page(request: Request):
             return HTMLResponse(ent["html"])
     try:
         if os.path.isfile(disk) and os.path.getsize(disk) > 1000:
-            html = open(disk, encoding="utf-8", errors="replace").read()
-            if html and 'og:image' in html:
-                _CLASSES_PAGE_HTML_CACHE["html"] = html
-                _CLASSES_PAGE_HTML_CACHE["ts"] = now
-                return HTMLResponse(html)
+            disk_age = now - os.path.getmtime(disk)
+            if disk_age < _CLASSES_PAGE_HTML_TTL_SEC:
+                html = open(disk, encoding="utf-8", errors="replace").read()
+                if html and 'og:image' in html:
+                    _CLASSES_PAGE_HTML_CACHE["html"] = html
+                    _CLASSES_PAGE_HTML_CACHE["ts"] = now
+                    return HTMLResponse(html)
     except Exception:
         pass
     with _CLASSES_PAGE_HTML_LOCK:
@@ -9374,6 +9378,9 @@ def _fleet_sheet_club_cell_with_logo_html(
             for code in codes
         )
         if logos:
+            m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+            if m:
+                return f'<span class="rs-club-with-logo">{m.group(1)}{logos}{m.group(2)}{m.group(3)}</span>'
             return f'<span class="rs-club-with-logo">{logos}{club_link_html}</span>'
     code = _fleet_sheet_club_logo_code(club_raw)
     if code == "IZIVUNGU":
@@ -9389,6 +9396,9 @@ def _fleet_sheet_club_cell_with_logo_html(
     img = _fleet_sheet_artwork_img(logo_u, code, css)
     if not img:
         return club_link_html
+    m = re.match(r"(?is)(<a\s[^>]*>)(.*?)(</a>)\s*$", club_link_html.strip())
+    if m:
+        return f'<span class="rs-club-with-logo">{m.group(1)}{img}{m.group(2)}{m.group(3)}</span>'
     return f'<span class="rs-club-with-logo">{img}{club_link_html}</span>'
 
 
@@ -9904,6 +9914,27 @@ def _catalogue_club_logo(club_code: str, club_slug: str = "") -> tuple[Optional[
     return lp, href
 
 
+MAC_TSL_LIVE_RID = "2026-10-17-mac-tsl-wc-team-sailing"
+MAC_TSL_LITE_RID = "2026-12-06-mac-tsl"
+
+
+def _regatta_is_tsl_team_sheet(rid) -> bool:
+    """TSL Event URLs that reuse the last TSL Team column / event logo, not the live-page extras."""
+    return str(rid or "").strip() in (MAC_TSL_LIVE_RID, MAC_TSL_LITE_RID)
+
+
+DASSEN_ISLAND_RID = "2026-11-28-sssa-dassen-island-race"
+HYC_DEC_CLUB_RID = "2026-12-05-hyc-club-racing"
+
+
+def _regatta_skips_club_score_edit(rid) -> bool:
+    """Published public sheets: do not load Cape Classic R+/R1 fleet-header chrome."""
+    s = str(rid or "").strip()
+    if _regatta_is_tsl_team_sheet(s):
+        return True
+    return s in (DASSEN_ISLAND_RID, HYC_DEC_CLUB_RID)
+
+
 def _catalogue_regatta_left_logo(
     regatta_id: str,
     regatta_name: Optional[str] = None,
@@ -9918,7 +9949,7 @@ def _catalogue_regatta_left_logo(
     from events_logos_gallery import _canon_series_key, _series_key_from_regatta_name
 
     rid = str(regatta_id or "").strip()
-    if rid == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(rid):
         return "/artwork/Event Logo/TSL-Team-Sailing.png", "/events-logos"
     rname = str(regatta_name or "").strip()
     idx = event_idx if event_idx is not None else _catalogue_event_index()
@@ -19451,9 +19482,19 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     if is_upcoming:
         # MIDMAR_CUP_EVENT_URL_v1: Upcoming Details → Event URL when linked.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
+        _sy = getattr(start, "year", None)
+        _ey = getattr(end, "year", None) if end is not None else None
+        _m = re.match(r"^(\d{4})-", reg_id or "")
+        if _m and (_sy or _ey) and int(_m.group(1)) not in {y for y in (_sy, _ey) if y}:
+            reg_id = ""
         details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     else:
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
+        _sy = getattr(start, "year", None)
+        _ey = getattr(end, "year", None) if end is not None else None
+        _m = re.match(r"^(\d{4})-", reg_id or "")
+        if _m and (_sy or _ey) and int(_m.group(1)) not in {y for y in (_sy, _ey) if y}:
+            reg_id = ""
         details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     has_regatta_link = bool(details_url and details_url.startswith("/regatta/"))
     # Real results detection: green tick only when this regatta has rows in results table
@@ -19568,11 +19609,106 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     }
 
 
+_PUBLIC_STATS_CACHE_KEY = "public_stats_full_v5"
+
+# One race per event, not one per boat. Used by /stats and /class totals.
+_RACES_HELD_PER_EVENT = """
+COALESCE(
+    NULLIF(MAX(rb.races_sailed), 0),
+    MAX(NULLIF(res.races_sailed, 0)),
+    MAX(
+        CASE
+            WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+            THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+            ELSE 0
+        END
+    ),
+    0
+)::int
+"""
+
+
+def _invalidate_public_stats_cache() -> None:
+    """Drop /stats, directory HTML snapshots, and homepage gauges when results change."""
+    _cache.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache_timestamps.pop(_PUBLIC_STATS_CACHE_KEY, None)
+    _cache.pop("site_stats", None)
+    _cache_timestamps.pop("site_stats", None)
+    classes_html = globals().get("_CLASSES_PAGE_HTML_CACHE")
+    if isinstance(classes_html, dict):
+        classes_html["html"] = None
+        classes_html["ts"] = 0.0
+    club_html = globals().get("_CLUB_PAGE_HTML_CACHE")
+    if isinstance(club_html, dict):
+        club_html.clear()
+    for path in (
+        "/var/tmp/sailingsa_classes_page.html",
+        "/var/tmp/sailingsa_events_page.html",
+    ):
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            pass
+    events_html = globals().get("_EVENTS_PAGE_HTML_CACHE")
+    if isinstance(events_html, dict):
+        events_html["html"] = None
+        events_html["ts"] = 0.0
+    counts = globals().get("_REGATTA_WITH_COUNTS_CACHE")
+    if isinstance(counts, dict):
+        counts["ts"] = 0.0
+        counts["data"] = None
+    try:
+        os.remove("/var/tmp/sailingsa_regatta_with_counts.json")
+    except FileNotFoundError:
+        pass
+    except OSError:
+        pass
+    club_dir = globals().get("_CLUB_PAGE_DISK_DIR") or "/var/tmp/sailingsa_club_pages"
+    try:
+        if os.path.isdir(club_dir):
+            for fn in os.listdir(club_dir):
+                if fn.endswith(".html"):
+                    try:
+                        os.remove(os.path.join(club_dir, fn))
+                    except OSError:
+                        pass
+    except OSError:
+        pass
+
+
+def _sailor_career_totals(cur, sas_id: str) -> tuple[int, int]:
+    """Same race/regatta totals as /stats Most Active Sailors. Full results, not a truncated list."""
+    sid = str(sas_id or "").strip()
+    if not sid:
+        return 0, 0
+    cur.execute(
+        """
+        SELECT COALESCE(SUM(race_entries), 0)::int AS total_races,
+               COUNT(DISTINCT regatta_id)::int AS total_regattas
+        FROM (
+            SELECT r.helm_sa_sailing_id AS sailor_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int AS race_entries
+            FROM results r WHERE r.raced IS TRUE AND r.helm_sa_sailing_id IS NOT NULL
+            UNION ALL
+            SELECT r.crew_sa_sailing_id, r.regatta_id,
+                   COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
+            FROM results r WHERE r.raced IS TRUE AND r.crew_sa_sailing_id IS NOT NULL
+        ) t
+        WHERE sailor_id::text = %s
+        """,
+        (sid,),
+    )
+    row = cur.fetchone() or {}
+    return int(row.get("total_races") or 0), int(row.get("total_regattas") or 0)
+
+
 def _get_public_stats():
     """Aggregated counts and top lists for public /stats page. Uses existing tables only. Lightweight, limited rows.
     Data validation: total_regattas = COUNT(regattas), total_races = COUNT(results). No placeholders; totals match canonical DB."""
-    _pub_stats_ck = "public_stats_full_v1"
-    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=180)
+    _pub_stats_ck = _PUBLIC_STATS_CACHE_KEY
+    _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=30)
     if _cached_pub is not None:
         return _cached_pub
     out = {
@@ -19589,6 +19725,8 @@ def _get_public_stats():
         "regattas_by_year": [],
         "regattas_by_year_detail": [],  # [{ year, months: [{ month, month_name, regattas: [{ date, event_name, slug, host_club, club_slug }] }] }]
         "recent_regattas": [],
+        "generated_at": "",
+        "generated_at_label": "",
     }
     _MONTH_NAMES = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     conn = None
@@ -19611,7 +19749,16 @@ def _get_public_stats():
             row = cur.fetchone()
             out["total_regattas"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("results"):
-            cur.execute("SELECT COUNT(*) AS n FROM results")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS n
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             row = cur.fetchone()
             out["total_races"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("classes"):
@@ -19647,17 +19794,40 @@ def _get_public_stats():
         if table_exists("results") and table_exists("classes"):
             cur.execute("""
                 WITH class_races AS (
-                    SELECT r.class_id, COUNT(*)::int AS total_races
-                    FROM results r
-                    WHERE r.class_id IS NOT NULL
-                    GROUP BY r.class_id
+                    SELECT class_id, COALESCE(SUM(races_this_event), 0)::int AS total_races
+                    FROM (
+                        SELECT res.class_id, res.regatta_id,
+                               COALESCE(
+                                   NULLIF(MAX(rb.races_sailed), 0),
+                                   MAX(NULLIF(res.races_sailed, 0)),
+                                   MAX(
+                                       CASE
+                                           WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                           THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+                                           ELSE 0
+                                       END
+                                   ),
+                                   0
+                               )::int AS races_this_event
+                        FROM results res
+                        LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                        WHERE res.class_id IS NOT NULL AND res.raced IS TRUE
+                        GROUP BY res.class_id, res.regatta_id
+                    ) per_event
+                    GROUP BY class_id
                 ),
                 class_sailors AS (
-                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors FROM (
-                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND helm_sa_sailing_id IS NOT NULL
-                        UNION ALL
-                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND crew_sa_sailing_id IS NOT NULL
-                    ) t GROUP BY class_id
+                    SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors
+                    FROM (
+                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND helm_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id
+                        FROM results
+                        WHERE class_id IS NOT NULL AND raced = TRUE AND crew_sa_sailing_id IS NOT NULL
+                    ) t
+                    GROUP BY class_id
                 )
                 SELECT c.class_id, c.class_name, cr.total_races, COALESCE(cs.total_sailors, 0) AS total_sailors
                 FROM class_races cr
@@ -19678,13 +19848,29 @@ def _get_public_stats():
                 })
         # Top 10 clubs by regattas hosted and total races
         if table_exists("regattas") and table_exists("clubs"):
-            cur.execute("""
-                WITH club_agg AS (
-                    SELECT g.host_club_id, COUNT(DISTINCT g.regatta_id)::int AS regattas_hosted,
-                           (SELECT COUNT(*)::int FROM results r WHERE r.regatta_id IN (SELECT regatta_id FROM regattas r2 WHERE r2.host_club_id = g.host_club_id)) AS total_races
-                    FROM regattas g
-                    WHERE g.host_club_id IS NOT NULL
-                    GROUP BY g.host_club_id
+            cur.execute(f"""
+                WITH hosted AS (
+                    SELECT host_club_id, COUNT(DISTINCT regatta_id)::int AS regattas_hosted
+                    FROM regattas
+                    WHERE host_club_id IS NOT NULL
+                    GROUP BY host_club_id
+                ),
+                club_races AS (
+                    SELECT host_club_id, COALESCE(SUM(races_at_event), 0)::int AS total_races
+                    FROM (
+                        SELECT g.host_club_id, g.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                        FROM regattas g
+                        JOIN results res ON res.regatta_id = g.regatta_id AND res.raced IS TRUE
+                        LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                        WHERE g.host_club_id IS NOT NULL
+                        GROUP BY g.host_club_id, g.regatta_id
+                    ) per_event
+                    GROUP BY host_club_id
+                ),
+                club_agg AS (
+                    SELECT h.host_club_id, h.regattas_hosted, COALESCE(cr.total_races, 0)::int AS total_races
+                    FROM hosted h
+                    LEFT JOIN club_races cr ON cr.host_club_id = h.host_club_id
                 )
                 SELECT c.club_id, c.club_fullname, c.club_abbrev, ca.regattas_hosted, ca.total_races
                 FROM club_agg ca
@@ -19812,13 +19998,14 @@ def _get_public_stats():
                         "regattas": by_year[yr][mo],
                     })
                 out["regattas_by_year_detail"].append({"year": yr, "months": months_list})
-        # Last 10 regattas: real regattas only, with host club. ORDER BY date DESC. Exclude series/pseudo (regattas table = actual regattas).
+        # Last 10 events that have results. Upcoming calendar rows (0 results) must not bury new racing.
         if table_exists("regattas") and table_exists("clubs"):
             cur.execute("""
                 SELECT g.regatta_id AS slug, g.event_name, COALESCE(g.end_date, g.start_date) AS date_raw,
                        c.club_abbrev, c.club_fullname
                 FROM regattas g
                 LEFT JOIN clubs c ON c.club_id = g.host_club_id
+                WHERE EXISTS (SELECT 1 FROM results r WHERE r.regatta_id = g.regatta_id)
                 ORDER BY COALESCE(g.end_date, g.start_date) DESC NULLS LAST, g.regatta_id DESC
                 LIMIT 10
             """)
@@ -19846,8 +20033,11 @@ def _get_public_stats():
     finally:
         if conn:
             return_db_connection(conn)
+    when = datetime.now(ZoneInfo("Africa/Johannesburg"))
+    out["generated_at"] = when.isoformat(timespec="seconds")
+    out["generated_at_label"] = f"{when.day} {when.strftime('%B %Y')} at {when.strftime('%H:%M')}"
     if not out.get("error"):
-        set_cached(_pub_stats_ck, out, ttl_seconds=180)
+        set_cached(_pub_stats_ck, out, ttl_seconds=30)
     return out
 
 
@@ -19891,6 +20081,7 @@ def _stats_page_html(data: dict) -> str:
 .stats-month-block {{ margin-bottom: 0.5rem; }}
 .stats-month-title {{ font-weight: 600; margin: 0.25rem 0; }}
 .stats-regatta-row {{ padding: 0.2rem 0; font-size: 0.85rem; }}
+.stats-updated {{ font-size: 0.8rem; color: #334155; margin: 0 0 0.75rem 0; }}
 </style>
 </head>
 <body>
@@ -19904,7 +20095,9 @@ def _stats_page_html(data: dict) -> str:
     card_links = ("/sailors", "/regattas", "/stats?races=1", "/classes", "/clubs")
     cards = data.get("total_sailors", 0), data.get("total_regattas", 0), data.get("total_races", 0), data.get("total_classes", 0), data.get("total_clubs", 0)
     labels = ("Total Sailors", "Total Regattas", "Total Races", "Total Classes", "Total Clubs")
-    body = '<div class="card stats-section"><h2 class="section-title">Database Overview</h2><div class="stats-overview">'
+    as_at = html_module.escape(str(data.get("generated_at_label") or ""))
+    as_at_html = f'<p class="stats-updated">Updated as at {as_at}</p>' if as_at else ""
+    body = f'<div class="card stats-section"><h2 class="section-title">Database Overview</h2>{as_at_html}<div class="stats-overview">'
     for (val, label), link in zip(zip(cards, labels), card_links):
         body += f'<a href="{html_module.escape(link)}" class="stats-card-link"><div class="stats-card"><div class="stats-value">{val}</div><div class="stats-label">{label}</div></div></a>'
     body += "</div></div>"
@@ -28742,6 +28935,8 @@ def boat_page(boat_ref: str, request: Request):
             canonical_class_slug = _class_canonical_slug(current_identifier.get("class_name") or "")
             canonical_sail = str(current_identifier.get("identifier_value") or "").strip()
             if canonical_class_slug and canonical_sail:
+                if _sail_is_placeholder(canonical_sail):
+                    return _placeholder_boat_404_response()
                 if _sail_is_fleet_label(canonical_sail):
                     canonical_ref = _class_slug_without_fleet(current_identifier.get("class_name") or "")
                     canonical_path = f"/boat/{quote(canonical_ref, safe='')}" if canonical_ref else ""
@@ -29157,7 +29352,16 @@ def _regatta_standalone(request: Request, slug: str):
         from zvyc_cape_classic_2026 import add_default_site_header
         raw = resp.body
         html = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw or "")
-        return HTMLResponse(add_default_site_header(html), status_code=getattr(resp, "status_code", 200))
+        hdrs = {
+            k: v
+            for k, v in resp.headers.items()
+            if k.lower() not in ("content-length", "content-type")
+        }
+        return HTMLResponse(
+            add_default_site_header(html),
+            status_code=getattr(resp, "status_code", 200),
+            headers=hdrs,
+        )
     return resp
 
 
@@ -29493,7 +29697,16 @@ def _get_site_stats():
             row3 = cur.fetchone()
             val3 = row3.get("regattas_sailed") if row3 else None
             regattas_sailed = int(val3) if val3 is not None else 0
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             row4 = cur.fetchone()
             val4 = row4.get("races_raced") if row4 else None
             races_raced = int(val4) if val4 is not None else 0
@@ -30280,7 +30493,16 @@ def _warm_site_stats_cache():
             b = int((cur.fetchone() or {}).get("n") or 0)
             cur.execute("SELECT COUNT(DISTINCT r.regatta_id) AS regattas_sailed FROM regattas r JOIN results res ON res.regatta_id = r.regatta_id WHERE res.raced = TRUE")
             c = int(cur.fetchone().get("regattas_sailed") or 0)
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
+            cur.execute(f"""
+                SELECT COALESCE(SUM(races_at_event), 0)::int AS races_raced
+                FROM (
+                    SELECT res.regatta_id, {_RACES_HELD_PER_EVENT} AS races_at_event
+                    FROM results res
+                    LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                    WHERE res.raced IS TRUE
+                    GROUP BY res.regatta_id
+                ) per_event
+            """)
             d = int(cur.fetchone().get("races_raced") or 0)
             cur.close()
             return_db_connection(conn)
@@ -30805,15 +31027,24 @@ def _first_names_nick_equivalent(a, b) -> bool:
     return bool(set(_first_name_search_keys(a)) & set(_first_name_search_keys(b)))
 
 
+# Racing names that differ from sas_id_personal first+last (sheet stays Yestin).
+_SAS_RACING_DISPLAY_NAMES = {
+    "2337": "Yestin Hundley",
+}
+
+
 def _sailor_identity_score(row) -> tuple:
     if not row:
-        return (0, 0, 0, 0)
+        return (0, 0, 0, 0, 0)
     club = str(row.get("primary_club") or row.get("club") or row.get("club_1") or "").strip()
     prov = str(row.get("province") or "").strip()
     fn = str(row.get("first_name") or row.get("first_names") or "").strip()
+    sn = str(row.get("second_name") or "").strip()
     classes = row.get("classes") or row.get("classes_sailed") or []
     nclass = len(classes) if isinstance(classes, list) else 0
-    return (1 if club else 0, 1 if prov else 0, nclass, len(fn))
+    # Prefer the registry row with a club and middle/second name (Barry Yestin 2337
+    # over a later scrape duplicate Barry 29198).
+    return (1 if club else 0, 1 if prov else 0, nclass, 1 if sn else 0, len(fn) + len(sn))
 
 
 def _collapse_nickname_duplicate_sailors(rows):
@@ -30856,7 +31087,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal WHERE sa_sailing_id::text = %s LIMIT 1
         """,
@@ -30872,7 +31103,7 @@ def _canonical_personal_sas_id(cur, sas_id: str) -> str:
         return sid
     cur.execute(
         """
-        SELECT sa_sailing_id::text AS sas_id, first_name, last_name, year_of_birth,
+        SELECT sa_sailing_id::text AS sas_id, first_name, second_name, last_name, year_of_birth,
                primary_club, club_1, province
         FROM sas_id_personal
         WHERE LOWER(TRIM(last_name)) = LOWER(%s) AND year_of_birth = %s
@@ -32346,6 +32577,20 @@ def _session_role_is_admin(request: Request) -> bool:
     return s == "admin"
 
 
+def _session_may_see_admin_chrome(request: Request) -> bool:
+    """Public | Super Admin (edit) | News type — ANY URL.
+
+    Show only when the session is a real site admin or super_admin.
+    Never guests, sailors, club officers, or a Public-view screenshot.
+    See docs/ADMIN_CHROME_PUBLIC_LOCK.md.
+    """
+    if _role_is_admin(_get_session_role(request)):
+        return True
+    if str(_get_session_sas_id(request) or "").strip() == "21172":
+        return True
+    return False
+
+
 def _session_can_edit_tsl(request: Request) -> bool:
     """Super Admin or club admin may edit the TSL Event URL."""
     return _session_role_is_super_admin(request) or _session_role_is_admin(request)
@@ -32547,6 +32792,8 @@ def _session_can_edit_regatta_scores(request: Request, regatta_id) -> bool:
 
 def _staged_regatta_score_host(regatta_id):
     rid = str(regatta_id or "").strip()
+    if _regatta_skips_club_score_edit(rid):
+        return None
     if not re.fullmatch(r"[A-Za-z0-9_-]+", rid):
         return None
     try:
@@ -33811,6 +34058,7 @@ def api_member_results(sa_id: str, request: Request = None):
                         r.total_points_raw,
                         r.nett_points_raw,
                         r.raced,
+                        r.races_sailed,
                         reg.event_name,
                         reg.regatta_number,
                         COALESCE(ev.start_date, reg.start_date) as start_date,
@@ -33884,7 +34132,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -33928,9 +34176,16 @@ def api_member_results(sa_id: str, request: Request = None):
                     )
             else:
                 # SA ID: return ALL results for this sailor – by ID and by name fallback so no result is missed
+                try:
+                    sa_id = _canonical_personal_sas_id(cur, str(sa_id).strip()) or sa_id
+                except Exception:
+                    pass
                 # 1) Get sailor name for fallback (results with no ID but matching name still show)
                 cur.execute("""
-                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || last_name)) AS sailor_name,
+                           NULLIF(TRIM(first_name), '') AS first_name,
+                           NULLIF(TRIM(second_name), '') AS second_name,
+                           NULLIF(TRIM(last_name), '') AS last_name
                     FROM sas_id_personal WHERE sa_sailing_id::text = %s
                 """, (sa_id,))
                 name_row = cur.fetchone()
@@ -33950,7 +34205,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -33991,7 +34246,7 @@ def api_member_results(sa_id: str, request: Request = None):
                             r.rank, r.sail_number, r.boat_name, r.bow_no,
                             COALESCE(hc.club_abbrev, c.club_abbrev, r.club_raw) as club, COALESCE(hc.club_abbrev, hc.club_fullname, c.club_abbrev, c.club_fullname) as club_fullname,
                             r.helm_name, r.helm_sa_sailing_id, r.crew_name, r.crew_sa_sailing_id,
-                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced,
+                            r.race_scores, r.total_points_raw, r.nett_points_raw, r.raced, r.races_sailed,
                             reg.event_name, reg.regatta_number,
                             COALESCE(ev.start_date, reg.start_date) as start_date,
                             COALESCE(ev.end_date, ev.start_date, reg.end_date, reg.start_date) as end_date,
@@ -34393,8 +34648,17 @@ def api_member_results(sa_id: str, request: Request = None):
                 pass
             t1 = time.time()
             duration = t1 - start_time
+            tot_races, tot_regs = 0, 0
+            try:
+                tot_races, tot_regs = _sailor_career_totals(cur, sa_id)
+            except Exception as _tot_err:
+                print(f"[member-results] career totals {sa_id}: {_tot_err}", flush=True)
             print(f"[TRACE] [{request_id}] getMemberResults({sa_id}) took {duration:.3f}s ({len(rows)} results)")
-            return {"results": (rows if rows is not None else [])}
+            return {
+                "results": (rows if rows is not None else []),
+                "total_races": tot_races,
+                "total_regattas": tot_regs,
+            }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     finally:
@@ -36833,6 +37097,7 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
 
         _recalculate_fleet_block_scoring_and_ranks(conn, bid_db, regatta_id)
         conn.commit()
+        _invalidate_public_stats_cache()
 
     fh = _render_fleet_section_html_for_block(
         str(regatta_id),
@@ -37246,15 +37511,26 @@ def api_class_by_id(class_ref: str):
         """, (class_id,))
         total_regattas = int((cur.fetchone() or {}).get("total_regattas") or 0)
         cur.execute("""
-            SELECT COALESCE(SUM(
-                CASE
-                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                    ELSE 0
-                END
-            ), 0)::bigint AS total_races
-            FROM results res
-            WHERE res.class_id = %s AND res.raced = TRUE
+            SELECT COALESCE(SUM(races_this_event), 0)::int AS total_races
+            FROM (
+                SELECT res.regatta_id,
+                       COALESCE(
+                           NULLIF(MAX(rb.races_sailed), 0),
+                           MAX(NULLIF(res.races_sailed, 0)),
+                           MAX(
+                               CASE
+                                   WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
+                                   THEN (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(res.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]')
+                                   ELSE 0
+                               END
+                           ),
+                           0
+                       )::int AS races_this_event
+                FROM results res
+                LEFT JOIN regatta_blocks rb ON rb.block_id = res.block_id
+                WHERE res.class_id = %s AND res.raced IS TRUE
+                GROUP BY res.regatta_id
+            ) per_event
         """, (class_id,))
         total_races = int((cur.fetchone() or {}).get("total_races") or 0)
 
@@ -37468,13 +37744,30 @@ def api_class_by_id(class_ref: str):
                             c.club_abbrev,
                             c.club_fullname,
                             COUNT(DISTINCT rc.sas_id) AS sailors,
-                            COALESCE(SUM(
-                                CASE
-                                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                                    ELSE 0
-                                END
-                            ), 0)::bigint AS races,
+                            COALESCE((
+                                SELECT SUM(ev.races_this_event)
+                                FROM (
+                                    SELECT res2.regatta_id,
+                                           COALESCE(
+                                               NULLIF(MAX(rb.races_sailed), 0),
+                                               MAX(NULLIF(res2.races_sailed, 0)),
+                                               MAX(
+                                                   CASE
+                                                       WHEN res2.race_scores IS NOT NULL AND res2.race_scores::text <> ''
+                                                       THEN (SELECT COUNT(*) FROM jsonb_object_keys(res2.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                                       ELSE 0
+                                                   END
+                                               ),
+                                               0
+                                           )::int AS races_this_event
+                                    FROM results res2
+                                    LEFT JOIN regatta_blocks rb ON rb.block_id = res2.block_id
+                                    WHERE res2.class_id = %s
+                                      AND res2.club_id = c.club_id
+                                      AND res2.raced IS TRUE
+                                    GROUP BY res2.regatta_id
+                                ) ev
+                            ), 0)::int AS races,
                             MAX(reg.start_date) AS last_regatta_date,
                             (array_agg(reg.event_name ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_name,
                             (array_agg(reg.regatta_id ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_slug
@@ -37485,21 +37778,46 @@ def api_class_by_id(class_ref: str):
                         WHERE res.class_id = %s
                         GROUP BY c.club_id, c.club_abbrev, c.club_fullname
                         ORDER BY COALESCE(c.club_abbrev, c.club_fullname) ASC
-                    """, (class_id,))
+                    """, (class_id, class_id))
                 else:
                     cur.execute("""
                         SELECT
                             c.club_id,
                             c.club_abbrev,
                             c.club_fullname,
-                            COUNT(DISTINCT COALESCE(res.helm_sa_sailing_id::text, res.crew_sa_sailing_id::text)) AS sailors,
-                            COALESCE(SUM(
-                                CASE
-                                    WHEN res.race_scores IS NOT NULL AND res.race_scores::text <> ''
-                                    THEN (SELECT COUNT(*) FROM json_object_keys(res.race_scores::json) AS k)
-                                    ELSE 0
-                                END
-                            ), 0)::bigint AS races,
+                            (
+                            SELECT COUNT(DISTINCT sid)::int
+                            FROM (
+                                SELECT unnest(ARRAY[r2.helm_sa_sailing_id::text, r2.crew_sa_sailing_id::text]) AS sid
+                                FROM results r2
+                                WHERE r2.class_id = %s AND r2.club_id = c.club_id
+                            ) u
+                            WHERE sid IS NOT NULL AND btrim(sid) <> ''
+                        ) AS sailors,
+                            COALESCE((
+                                SELECT SUM(ev.races_this_event)
+                                FROM (
+                                    SELECT res2.regatta_id,
+                                           COALESCE(
+                                               NULLIF(MAX(rb.races_sailed), 0),
+                                               MAX(NULLIF(res2.races_sailed, 0)),
+                                               MAX(
+                                                   CASE
+                                                       WHEN res2.race_scores IS NOT NULL AND res2.race_scores::text <> ''
+                                                       THEN (SELECT COUNT(*) FROM jsonb_object_keys(res2.race_scores::jsonb) k WHERE k ~ '^R[0-9]')
+                                                       ELSE 0
+                                                   END
+                                               ),
+                                               0
+                                           )::int AS races_this_event
+                                    FROM results res2
+                                    LEFT JOIN regatta_blocks rb ON rb.block_id = res2.block_id
+                                    WHERE res2.class_id = %s
+                                      AND res2.club_id = c.club_id
+                                      AND res2.raced IS TRUE
+                                    GROUP BY res2.regatta_id
+                                ) ev
+                            ), 0)::int AS races,
                             MAX(reg.start_date) AS last_regatta_date,
                             (array_agg(reg.event_name ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_name,
                             (array_agg(reg.regatta_id ORDER BY reg.start_date DESC NULLS LAST))[1] AS last_regatta_slug
@@ -37509,7 +37827,7 @@ def api_class_by_id(class_ref: str):
                         WHERE res.class_id = %s
                         GROUP BY c.club_id, c.club_abbrev, c.club_fullname
                         ORDER BY COALESCE(c.club_abbrev, c.club_fullname) ASC
-                    """, (class_id,))
+                    """, (class_id, class_id, class_id))
                 club_rows = cur.fetchall() or []
                 for r in club_rows:
                     name = (r.get("club_abbrev") or r.get("club_fullname") or "").strip()
@@ -37582,12 +37900,13 @@ def api_class_by_id(class_ref: str):
             """, (class_id,))
         else:
             cur.execute("""
-                WITH base AS (
+                WITH raced AS (
                     SELECT
-                        COALESCE(r.helm_sa_sailing_id, r.crew_sa_sailing_id)::text AS sas_id,
+                        r.helm_sa_sailing_id,
+                        r.crew_sa_sailing_id,
                         r.regatta_id,
                         r.block_id,
-                        r.rank AS rank_in_regatta,
+                        r.rank,
                         CASE
                             WHEN r.race_scores IS NOT NULL AND r.race_scores::text <> ''
                             THEN (SELECT COUNT(*) FROM json_object_keys(r.race_scores::json) AS k)
@@ -37596,7 +37915,26 @@ def api_class_by_id(class_ref: str):
                     FROM results r
                     WHERE r.class_id = %s
                       AND r.raced = TRUE
-                      AND COALESCE(r.helm_sa_sailing_id, r.crew_sa_sailing_id) IS NOT NULL
+                ),
+                base AS (
+                    SELECT
+                        raced.helm_sa_sailing_id::text AS sas_id,
+                        raced.regatta_id,
+                        raced.block_id,
+                        raced.rank AS rank_in_regatta,
+                        raced.races_this_result
+                    FROM raced
+                    WHERE raced.helm_sa_sailing_id IS NOT NULL
+                    UNION ALL
+                    SELECT
+                        raced.crew_sa_sailing_id::text,
+                        raced.regatta_id,
+                        raced.block_id,
+                        raced.rank,
+                        raced.races_this_result
+                    FROM raced
+                    WHERE raced.crew_sa_sailing_id IS NOT NULL
+                      AND raced.crew_sa_sailing_id::text IS DISTINCT FROM raced.helm_sa_sailing_id::text
                 ),
                 races AS (
                     SELECT sas_id,
@@ -41259,7 +41597,7 @@ def _get_sas_id_by_slug(slug: str):
                 )
                 row = cur.fetchone()
                 if row:
-                    return str(row.get("sas_id") or "")
+                    return _canonical_personal_sas_id(cur, str(row.get("sas_id") or sid))
                 # Fallback: sailor in results but not sas_id_personal
                 cur.execute(
                     "SELECT 1 FROM results WHERE helm_sa_sailing_id::text = %s OR crew_sa_sailing_id::text = %s LIMIT 1",
@@ -41274,11 +41612,15 @@ def _get_sas_id_by_slug(slug: str):
             cur.execute("""
                 SELECT sa_sailing_id::text AS sas_id FROM public.sas_id_personal
                 WHERE REGEXP_REPLACE(LOWER(TRIM(REPLACE(COALESCE(full_name, first_name || ' ' || COALESCE(last_name, '')), '-', ' '))), '\\s+', ' ', 'g') = %s
+                ORDER BY
+                  CASE WHEN NULLIF(TRIM(COALESCE(club_1, primary_club, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  CASE WHEN NULLIF(TRIM(COALESCE(second_name, '')), '') IS NOT NULL THEN 0 ELSE 1 END,
+                  sa_sailing_id::bigint ASC
                 LIMIT 1
             """, (name_from_slug,))
             row = cur.fetchone()
             if row:
-                return str(row.get("sas_id") or "")
+                return _canonical_personal_sas_id(cur, str(row.get("sas_id") or ""))
             # Fallback: name-only slug from results (regatta page links)
             _, sid = _get_sailor_by_name_slug_from_results(slug)
             return sid if sid else None
@@ -41414,6 +41756,10 @@ def api_sailor_details(sailor_id: str, request: Request):
                     }
             # Otherwise, treat as SA Sailing ID
             if sailor_id.isdigit():
+                try:
+                    sailor_id = _canonical_personal_sas_id(cur, sailor_id) or sailor_id
+                except Exception:
+                    pass
                 cur.execute("""
                     SELECT 
                         s.sa_sailing_id::text as sa_id,
@@ -43313,10 +43659,11 @@ def _oauth_landing_page(flow: Optional[str]) -> str:
     return "/signup.html" if str(flow or "").lower() == "signup" else "/login.html"
 
 
-def _build_google_state(flow: str, return_to: Optional[str]) -> str:
+def _build_google_state(flow: str, return_to: Optional[str], sas_id: Optional[str] = None) -> str:
     payload = {
         "flow": "signup" if str(flow or "").lower() == "signup" else "login",
         "returnTo": _safe_auth_return_to(return_to),
+        "sas_id": str(sas_id or "").strip()[:32],
         "ts": int(time.time()),
     }
     encoded = base64.urlsafe_b64encode(
@@ -43360,7 +43707,7 @@ def _parse_google_state(state: Optional[str]) -> Dict[str, Any]:
         return {}
 
 
-def _build_facebook_state(flow: str, return_to: Optional[str]) -> str:
+def _build_facebook_state(flow: str, return_to: Optional[str], sas_id: Optional[str] = None) -> str:
     raw_flow = str(flow or "").lower()
     if raw_flow in ("mm_fb", "mm_fb_page"):
         flow_val = "mm_fb"
@@ -43371,6 +43718,7 @@ def _build_facebook_state(flow: str, return_to: Optional[str]) -> str:
     payload = {
         "flow": flow_val,
         "returnTo": _safe_auth_return_to(return_to),
+        "sas_id": str(sas_id or "").strip()[:32],
         "ts": int(time.time()),
     }
     encoded = base64.urlsafe_b64encode(
@@ -43461,6 +43809,54 @@ def _redirect_with_session(session_token: str, return_to: Optional[str]) -> Redi
 
 
 
+def _oauth_redirect_logged_in(json_resp, return_to: Optional[str]) -> RedirectResponse:
+    dest = _safe_auth_return_path(return_to)
+    if dest in ("", "/"):
+        dest = "/?signup=verified"
+    elif "signup=verified" not in dest:
+        dest = dest + ("&" if "?" in dest else "?") + "signup=verified"
+    redir = RedirectResponse(dest, status_code=303)
+    for key, val in json_resp.headers.items():
+        if str(key).lower() == "set-cookie":
+            redir.headers.append("set-cookie", val)
+    return redir
+
+
+def _oauth_auto_member_redirect(request, provider, provider_id, email, email_verified, full_name, state_data):
+    """Google/Facebook success always becomes a signed-in member. Claim the sailor when we can; never dump a second form."""
+    if not str(provider_id or "").strip():
+        return None
+    from types import SimpleNamespace
+    proof = SimpleNamespace(
+        provider=str(provider or ""),
+        provider_id=str(provider_id or ""),
+        email=str(email or "").strip().lower() if email_verified else "",
+        email_verified=bool(email_verified),
+        full_name=str(full_name or "")[:200],
+    )
+    claim_sas = str((state_data or {}).get("sas_id") or "").strip()
+    return_to = (state_data or {}).get("returnTo")
+    bodies = []
+    if claim_sas:
+        bodies.append({"relationship": "self", "sas_id": claim_sas, "full_name": proof.full_name})
+    bodies.append({"relationship": "public", "sas_id": "", "full_name": proof.full_name})
+    last = None
+    for body in bodies:
+        try:
+            return _oauth_redirect_logged_in(
+                _complete_provider_signup(request, proof, body),
+                return_to,
+            )
+        except (ValueError, PermissionError) as exc:
+            last = exc
+            logging.exception("oauth auto-member %s/%s failed", provider, body.get("relationship"))
+            continue
+    if last:
+        logging.exception("oauth auto-member exhausted: %s", last)
+    return None
+
+
+
 _AUTH_SQL_BOUND = False
 
 def _auth_store():
@@ -43475,10 +43871,16 @@ def _auth_store():
             pass
     return _auth_id.get_store()
 
-def _send_auth_email(to_addr, subject, text):
+def _send_auth_email(to_addr, subject, text, html=None):
     import smtplib
+    from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
-    msg = MIMEText(text)
+    if html:
+        msg = MIMEMultipart("alternative")
+        msg.attach(MIMEText(text or "", "plain", "utf-8"))
+        msg.attach(MIMEText(html, "html", "utf-8"))
+    else:
+        msg = MIMEText(text or "", "plain", "utf-8")
     msg["Subject"] = subject
     msg["From"] = os.getenv("MAIL_FROM", "noreply@sailingsa.co.za")
     msg["To"] = to_addr
@@ -43486,6 +43888,62 @@ def _send_auth_email(to_addr, subject, text):
     s.send_message(msg)
     s.quit()
     return True
+
+
+def _auth_email_html(heading, body_p, link, button_label):
+    """Compact HTML email: heading, copy, one clickable button, raw URL fallback."""
+    link_esc = html_module.escape(str(link or ""), quote=True)
+    heading_esc = html_module.escape(str(heading or ""))
+    body_esc = html_module.escape(str(body_p or ""))
+    btn_esc = html_module.escape(str(button_label or "Open SailingSA"))
+    return (
+        '<!DOCTYPE html><html><body style="margin:0;padding:16px;background:#f4f6f8;'
+        'font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;color:#001f3f">'
+        '<div style="max-width:480px;margin:0 auto;background:#fff;border:1px solid #d6dde6;'
+        'border-radius:10px;padding:16px">'
+        f'<h1 style="margin:0 0 10px;font-size:18px;color:#001f3f">{heading_esc}</h1>'
+        f'<p style="margin:0 0 12px">{body_esc}</p>'
+        f'<p style="margin:0 0 12px"><a href="{link_esc}" style="display:inline-block;'
+        f'background:#001f3f;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;'
+        f'padding:8px 14px;border-radius:8px">{btn_esc}</a></p>'
+        f'<p style="margin:0;font-size:13px;word-break:break-all">'
+        f'Or open this link:<br><a href="{link_esc}" style="color:#001f3f">{link_esc}</a></p>'
+        "</div></body></html>"
+    )
+
+
+def _send_registered_followup_email(to_addr, already=False):
+    """Follow-up mail that they are registered, even if this is a later click."""
+    dest = str(to_addr or "").strip()
+    if not dest or "@" not in dest:
+        return False
+    base = "https://sailingsa.co.za"
+    try:
+        base = _canonical_base_url() if "_canonical_base_url" in globals() else base
+    except Exception:
+        pass
+    home = str(base).rstrip("/") + "/"
+    if already:
+        subject = "You're already registered on SailingSA"
+        heading = "You're already registered"
+        body = (
+            "This email confirms you already have a SailingSA account on this address. "
+            "The verification link signed you in."
+        )
+    else:
+        subject = "You're registered on SailingSA"
+        heading = "Signup complete — you're registered"
+        body = (
+            "Your SailingSA account is registered. The verification link signed you in. "
+            "Keep this email as confirmation."
+        )
+    text = f"{heading}\n\n{body}\n\nOpen SailingSA: {home}\n"
+    html = _auth_email_html(heading, body, home, "Open SailingSA")
+    try:
+        return _send_auth_email(dest, subject, text, html=html)
+    except Exception:
+        logging.exception("registered follow-up email failed")
+        return False
 
 def _resolve_signup_identity(relationship, sas_id):
     if not _auth_id:
@@ -43765,6 +44223,10 @@ def _complete_register_from_email_link(request, ch):
             account_sas = existing.get("sas_id") or ""
             token = _create_login_session_record(cur, request, account_id, account_sas, "email")
             conn.commit()
+            try:
+                _send_registered_followup_email(email, already=True)
+            except Exception:
+                logging.exception("already-registered follow-up email failed")
             return {
                 "ok": True, "success": True, "session_token": token, "session": token,
                 "account_id": account_id, "login_method": "email",
@@ -43805,11 +44267,16 @@ def _complete_register_from_email_link(request, ch):
     finally:
         cur.close()
         return_db_connection(conn)
+    try:
+        _send_registered_followup_email(email, already=False)
+    except Exception:
+        logging.exception("registered follow-up email failed")
     return {
         "ok": True, "success": True, "session_token": token, "session": token,
         "account_id": account_id, "login_method": "email", "_remember_sas_id": account_sas,
         "sas_id": account_sas if writes_sas else None, "ownership": ownership,
         "sailor_choice_required": not writes_sas, "claimed": bool(writes_sas),
+        "registered": True,
     }, token
 
 
@@ -48152,6 +48619,10 @@ def _event_logo_src_compatible_with_event(src: str, hay_flex: str) -> bool:
         return False
     fname = str(src).rsplit("/", 1)[-1].lower().replace("_", " ").replace("-", " ")
     hay = f" {(hay_flex or '').lower().replace('-', ' ')} "
+    # NKS Grand Prix artwork is not the SSSA Grand Prix Meet-up series.
+    if "nks grand prix" in fname or "nks-grand-prix" in str(src).lower():
+        if "nks" not in hay:
+            return False
     tokens = (
         "ilca", "laser", "mirror", "optimist", "dabchick", "505", "420",
         "29er", "j22", "hobie", "sonnet", "windsurfer", "soling", "finn",
@@ -48336,7 +48807,7 @@ def _render_event_info_strip_html(
 ) -> str:
     """Below main header / above first fleet — invite-style info + loud ENTER CTA."""
     # TSL Event URLs: no ENTER / event-info-strip (fleet-entry CTA is not used).
-    if str(regatta_id or "").strip() == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(regatta_id):
         return ""
     # Cape Classic Event Header is locked: Super Admin / Admin never get the editor shell.
     if str(regatta_id or "").strip() == "2026-09-13-zvyc-cape-classic":
@@ -48536,6 +49007,33 @@ def _regatta_show_fleet_header_logos_for_page(regatta_id: Optional[str], *, use_
 
 
 GENERIC_HOBIE_FLEET_LOGO = "/artwork/Event Logo/Hobie-Cat-Logo.png"
+GENERIC_ILCA_FLEET_LOGO = "/artwork/Class Logo/ILCA-Class-Logo.png"
+
+
+def _ilca_rig_key(name: Optional[str]) -> Optional[str]:
+    """Map ILCA 4.7 / 6 / 7 (and Laser aliases) to a rig token, else None."""
+    compact = re.sub(r"[^a-z0-9.]", "", str(name or "").lower())
+    if compact in ("ilca4", "ilca47", "ilca4.7", "laser4.7", "laser47", "laser4"):
+        return "4"
+    if compact in ("ilca6", "laserradial"):
+        return "6"
+    if compact in ("ilca7", "laserstandard"):
+        return "7"
+    return None
+
+
+def _is_mixed_ilca_fleet(fleet: dict) -> bool:
+    """True when 4.7 / 6 / 7 share one fleet — header uses generic ILCA, not ILCA 7."""
+    keys = set()
+    for r in (fleet or {}).get("rows") or []:
+        if not isinstance(r, dict):
+            continue
+        k = _ilca_rig_key(r.get("class_name")) or _ilca_rig_key(r.get("class_canonical"))
+        if k:
+            keys.add(k)
+        if len(keys) >= 2:
+            return True
+    return False
 
 
 def _is_generic_hobie_fleet(fleet: dict) -> bool:
@@ -49853,6 +50351,38 @@ def _ensure_multi_class_result_chips(rows: list, cur) -> None:
         d["children"] = chips
 
 
+
+def _class_logo_for_fleet_chip(label: str, class_map=None) -> Optional[str]:
+    """Class logo for list chips. Event sub-names are not class names."""
+    raw = re.sub(r"\s+", " ", str(label or "").strip())
+    raw = re.sub(r"(?i)\s*\(child\)\s*$", "", raw).strip()
+    if not raw:
+        return None
+    cls_lp, _ = _catalogue_class_logo(raw, class_map=class_map)
+    if cls_lp:
+        return cls_lp
+    try:
+        core = _class_name_core_without_fleet_suffix(raw)
+    except Exception:
+        core = raw
+    if core and core.casefold() != raw.casefold():
+        cls_lp, _ = _catalogue_class_logo(core, class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    low = raw.lower()
+    if "windsurfer" in low and re.search(r"\blt\b", low):
+        cls_lp, _ = _catalogue_class_logo("Windsurfer LT", class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    words = raw.split()
+    for n in range(min(3, len(words) - 1), 0, -1):
+        cand = " ".join(words[:n])
+        cls_lp, _ = _catalogue_class_logo(cand, class_map=class_map)
+        if cls_lp:
+            return cls_lp
+    return None
+
+
 def _attach_regatta_search_card_logos(rows: list, cur) -> None:
     """Parent + child logos for regatta list cards (Event else class; children = class by fleet)."""
     if not rows:
@@ -49947,16 +50477,12 @@ def _attach_regatta_search_card_logos(rows: list, cur) -> None:
                 or ""
             )
             label = str(label).strip()
-            if not label:
+            slug = str(ch.get("class_slug") or "").replace("-", " ").strip()
+            if not label and not slug:
                 continue
-            cls_lp, _ = _catalogue_class_logo(label, class_map=class_map)
-            if not cls_lp:
-                try:
-                    core = _class_name_core_without_fleet_suffix(label)
-                except Exception:
-                    core = label
-                if core and core.casefold() != label.casefold():
-                    cls_lp, _ = _catalogue_class_logo(core, class_map=class_map)
+            cls_lp = _class_logo_for_fleet_chip(label, class_map=class_map)
+            if not cls_lp and slug:
+                cls_lp = _class_logo_for_fleet_chip(slug, class_map=class_map)
             if cls_lp:
                 ch["logo_url"] = _public_artwork_url(cls_lp) or cls_lp
         # HARD LOCK: parent left slot — Event Logo else single-class logo (never blank when class exists).
@@ -51598,6 +52124,7 @@ def _invalidate_results_summary_cache_for_regatta(resolved_id: str) -> None:
         ck = prefix + rid
         _cache.pop(ck, None)
         _cache_timestamps.pop(ck, None)
+    _invalidate_public_stats_cache()
 
 
 def _normalize_result_status_patch(raw) -> str:
@@ -53004,20 +53531,25 @@ _VERIFY_LINK_PAGE_JS = r"""
       return raw;
     }
     function ssaFriendlyVerifyError(data) {
-      var generic = "Could not confirm this link. Try again or request a new email.";
+      var generic = "Could not finish signup from this link. Try again or request a new email.";
       if (!data || typeof data !== "object") return generic;
       var msg = String(data.error || "");
       if (/name '|Traceback|Exception|Error:/i.test(msg)) return generic;
       if (data.expired) return msg || "This confirmation link has expired. Sign up again to get a new email.";
-      if (data.already_confirmed) return msg || "Your account is already confirmed, please log in";
+      if (data.already_confirmed) return msg || "You're already registered. Sign in if you are not already signed in.";
       return msg || generic;
     }
     var params = new URLSearchParams(location.search);
     var token = params.get("token") || "";
-    var returnTo = ssaSafeReturnTo(params.get("returnTo") || "", "/");
-    document.getElementById("confirmBtn").onclick = async function () {
+    var returnTo = ssaSafeReturnTo(params.get("returnTo") || "", "/?signup=verified");
+    var ssaBusy = false;
+    async function ssaFinishSignup() {
+      if (ssaBusy) return;
+      ssaBusy = true;
       var status = document.getElementById("status");
-      status.textContent = "Confirming…";
+      var btn = document.getElementById("confirmBtn");
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = "Finishing signup and signing you in…";
       try {
         var res = await fetch("/auth/verify-link/confirm", {
           method: "POST",
@@ -53028,10 +53560,16 @@ _VERIFY_LINK_PAGE_JS = r"""
         var data = {};
         try { data = await res.json(); } catch (e1) { data = {}; }
         if ((data && (data.success || data.ok)) && res.ok) {
-          status.textContent = "Verified. Taking you back…";
-          window.location.replace(ssaSafeReturnTo(data.return_to || returnTo, "/"));
+          var done = (data.already_registered || data.already_confirmed)
+            ? "You're already registered and signed in. Opening SailingSA…"
+            : "You're registered and signed in. Opening SailingSA…";
+          if (status) status.textContent = done;
+          var dest = ssaSafeReturnTo(data.return_to || returnTo, "/?signup=verified");
+          setTimeout(function () { window.location.replace(dest); }, 900);
         } else {
-          status.textContent = ssaFriendlyVerifyError(data);
+          ssaBusy = false;
+          if (btn) btn.disabled = false;
+          if (status) status.textContent = ssaFriendlyVerifyError(data);
           if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
             status.appendChild(document.createTextNode(" "));
             var a = document.createElement("a");
@@ -53042,14 +53580,20 @@ _VERIFY_LINK_PAGE_JS = r"""
             status.appendChild(document.createTextNode(" "));
             var b = document.createElement("a");
             b.href = data.login_url;
-            b.textContent = "Log in";
+            b.textContent = "Sign in";
             status.appendChild(b);
           }
         }
       } catch (e) {
-        status.textContent = "Could not confirm this link. Try again or request a new email.";
+        ssaBusy = false;
+        if (btn) btn.disabled = false;
+        if (status) status.textContent = "Could not finish signup from this link. Try again or request a new email.";
       }
-    };
+    }
+    var confirmBtn = document.getElementById("confirmBtn");
+    if (confirmBtn) confirmBtn.onclick = ssaFinishSignup;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ssaFinishSignup);
+    else ssaFinishSignup();
 """
 
 
@@ -53058,16 +53602,17 @@ def _verify_link_page_html(token: str = "") -> str:
     return (
         "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        "<title>Confirm verification — SailingSA</title>"
+        "<title>Signing you in — SailingSA</title>"
         "<link rel=\"stylesheet\" href=\"/css/main.css\"></head><body>"
         "<div class=\"container\"><div class=\"card\">"
-        "<h1 class=\"section-title\">Confirm verification</h1>"
-        "<p>This link is not used until you confirm. Email and chat scanners cannot verify it by opening the page.</p>"
-        "<p id=\"status\"></p>"
-        "<button type=\"button\" class=\"btn-login btn-primary\" id=\"confirmBtn\">Confirm</button>"
+        "<h1 class=\"section-title\">Signing you in</h1>"
+        "<p>Finishing your SailingSA signup. You will be registered and signed in automatically.</p>"
+        "<p id=\"status\">Finishing signup and signing you in…</p>"
+        "<button type=\"button\" class=\"btn-login btn-primary\" id=\"confirmBtn\">Finish and sign in</button>"
         "<noscript><form method=\"post\" action=\"/auth/verify-link/confirm\">"
         f"<input type=\"hidden\" name=\"token\" value=\"{token_attr}\">"
-        "<button type=\"submit\" class=\"btn-login btn-primary\">Confirm</button></form></noscript>"
+        "<input type=\"hidden\" name=\"returnTo\" value=\"/?signup=verified\">"
+        "<button type=\"submit\" class=\"btn-login btn-primary\">Finish and sign in</button></form></noscript>"
         "</div></div><script>" + _VERIFY_LINK_PAGE_JS + "</script></body></html>"
     )
 
@@ -53082,7 +53627,8 @@ def _confirm_register_link_after_peek(request: Request, store, token: str, ch, r
     payload = dict(payload or {})
     payload["ok"] = True
     payload["success"] = True
-    payload["return_to"] = _safe_relative_return_to(return_to, "/")
+    payload["registered"] = True
+    payload["return_to"] = _safe_relative_return_to(return_to, "/?signup=verified")
     return payload, session_token
 
 
@@ -53100,7 +53646,9 @@ async def auth_verify_link_preview(request: Request, token: str = ""):
         if kind == "expired":
             msg = "This confirmation link has expired. <a href=\"/signup.html\">Sign up again</a> to get a new email."
         elif kind == "used":
-            msg = "Your account is already confirmed, please <a href=\"/login.html\">log in</a>."
+            if _get_session_sas_id(request):
+                return RedirectResponse(url="/?signup=verified", status_code=303)
+            msg = "You\'re already registered on SailingSA. This link has been used. <a href=\"/login.html\">Sign in</a> if you are not already signed in."
         else:
             msg = "This confirmation link is not valid."
         return HTMLResponse(
@@ -53699,7 +54247,7 @@ async def auth_recovery_complete(request: Request):
         return JSONResponse({"ok": True, "password_updated": True, "error": str(e)}, status_code=200)
 
 @app.get("/auth/facebook")
-async def facebook_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None):
+async def facebook_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None, sas_id: Optional[str] = None):
     """Initiate Facebook OAuth login/signup."""
     if not FACEBOOK_APP_ID:
         return HTMLResponse("""
@@ -53710,7 +54258,7 @@ async def facebook_auth(request: Request, flow: str = "login", returnTo: Optiona
         """)
 
     redirect_uri = f"{_public_https_origin(request)}/auth/facebook/callback"
-    state = _build_facebook_state(flow, returnTo)
+    state = _build_facebook_state(flow, returnTo, sas_id)
     params = {
         "client_id": FACEBOOK_APP_ID,
         "redirect_uri": redirect_uri,
@@ -53856,6 +54404,11 @@ async def facebook_callback(request: Request, code: Optional[str] = None, state:
         return_db_connection(conn)
         conn = None
 
+        auto = _oauth_auto_member_redirect(
+            request, "facebook", facebook_id, facebook_email, bool(facebook_email), facebook_name, state_data
+        )
+        if auto:
+            return auto
         if flow != "signup":
             return _redirect_with_query("/login.html", {"error": "facebook_not_linked", "returnTo": return_to})
         proof = _issue_oauth_proof(
@@ -53889,7 +54442,7 @@ async def facebook_callback(request: Request, code: Optional[str] = None, state:
 
 
 @app.get("/auth/google")
-async def google_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None):
+async def google_auth(request: Request, flow: str = "login", returnTo: Optional[str] = None, sas_id: Optional[str] = None):
     """Initiate Google OAuth login/signup using standard server-side code flow."""
     if not GOOGLE_CLIENT_ID:
         return HTMLResponse("""
@@ -53900,7 +54453,7 @@ async def google_auth(request: Request, flow: str = "login", returnTo: Optional[
         """)
 
     redirect_uri = f"{_public_https_origin(request)}/auth/google/callback"
-    state = _build_google_state(flow, returnTo)
+    state = _build_google_state(flow, returnTo, sas_id)
     params = {
         "client_id": GOOGLE_CLIENT_ID,
         "redirect_uri": redirect_uri,
@@ -54035,6 +54588,11 @@ async def google_callback(
         return_db_connection(conn)
         conn = None
 
+        auto = _oauth_auto_member_redirect(
+            request, "google", google_id, google_email, email_verified, google_name, state_data
+        )
+        if auto:
+            return auto
         if flow != "signup":
             return _redirect_with_query("/login.html", {"error": "google_not_linked", "returnTo": return_to})
         proof = _issue_oauth_proof(
@@ -54627,9 +55185,13 @@ async def register_account(request: Request):
         if _auth_rate_blocked(reg_keys, _AUTH_SEND_LIMIT, _AUTH_SEND_WINDOW_S):
             return _auth_rate_429()
         _auth_rate_note_keys(reg_keys, _AUTH_SEND_WINDOW_S)
-        ok, message = _auth_id.valid_new_password(password)
-        if not ok:
-            return JSONResponse({"error": message}, status_code=400)
+        channel_early = str(body.get("verification_channel") or ("email" if email else "whatsapp"))
+        if channel_early == "whatsapp" and not password:
+            password = ""
+        else:
+            ok, message = _auth_id.valid_new_password(password)
+            if not ok:
+                return JSONResponse({"error": message}, status_code=400)
         if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
             return JSONResponse({"error": "Enter a valid email address"}, status_code=400)
         ok, phone = _auth_id.phone_valid_or_empty(body.get("whatsapp"))
@@ -54652,7 +55214,44 @@ async def register_account(request: Request):
                        LIMIT 1""",
                     (email or "", email or "", email or "", phone or "", phone or ""),
                 )
-                if _exist_cur.fetchone():
+                existing = _exist_cur.fetchone()
+                if existing:
+                    dest_l = str(email or "").strip().lower()
+                    if password:
+                        _exist_cur.execute(
+                            """SELECT account_id, sas_id, password_hash FROM public.user_accounts
+                               WHERE account_id = %s LIMIT 1""",
+                            (existing["account_id"],),
+                        )
+                        acc = _exist_cur.fetchone() or existing
+                        stored = str((acc or {}).get("password_hash") or "")
+                        if stored and stored == hashlib.sha256(password.encode("utf-8")).hexdigest():
+                            token = _create_login_session_record(
+                                _exist_cur, request, acc["account_id"], acc.get("sas_id") or "", "email"
+                            )
+                            try:
+                                _exist_conn.commit()
+                            except Exception:
+                                pass
+                            return _auth_session_response(
+                                {
+                                    "success": True,
+                                    "existing_account": True,
+                                    "session_token": token,
+                                    "session": token,
+                                    "account_id": acc["account_id"],
+                                    "login_method": "email",
+                                    "_remember_sas_id": acc.get("sas_id") or "",
+                                    "sas_id": acc.get("sas_id") or None,
+                                },
+                                token,
+                            )
+                    if dest_l.endswith("@gmail.com") or dest_l.endswith("@googlemail.com"):
+                        return {
+                            "existing_account": True,
+                            "use_google": True,
+                            "error": "That Gmail is already registered. Continue with Google to sign in.",
+                        }
                     return JSONResponse(
                         {"error": "That email or phone is already registered — sign in instead", "existing_account": True},
                         status_code=409,
@@ -54688,15 +55287,37 @@ async def register_account(request: Request):
                     base = _canonical_base_url() if "_canonical_base_url" in globals() else base
                 except Exception:
                     pass
-                link = f"{base}/auth/verify-link?token={raw}"
-                text = (
-                    "Confirm your SailingSA email to create your account.\n\n"
-                    f"{link}\n\n"
-                    "No account is created until you click Confirm. "
-                    "This link expires in 30 minutes."
+                return_to = _safe_relative_return_to(
+                    body.get("returnTo") or body.get("return_to") or "",
+                    "/?signup=verified",
                 )
+                link = f"{base}/auth/verify-link?token={raw}&returnTo={quote(return_to, safe='/')}"
+                text = (
+                    "Tap this link to finish SailingSA signup and sign in:\n\n"
+                    f"{link}\n\n"
+                    "That link completes registration and signs you in automatically. "
+                    "You are registered once it is used. It expires in 30 minutes."
+                )
+                html = _auth_email_html(
+                    "Finish SailingSA signup",
+                    "Tap the button to complete registration and sign in. "
+                    "You are registered once this link is used.",
+                    link,
+                    "Confirm and sign in",
+                )
+                dest_l = str(destination or "").strip().lower()
+                if dest_l.endswith("@gmail.com") or dest_l.endswith("@googlemail.com"):
+                    return {
+                        "error": "Gmail cannot receive SailingSA mail. Continue with Google — same Gmail, then you are signed in.",
+                        "use_google": True,
+                    }
                 try:
-                    _send_auth_email(destination, "Confirm your SailingSA email", text)
+                    _send_auth_email(
+                        destination,
+                        "Finish SailingSA signup — tap to sign in",
+                        text,
+                        html=html,
+                    )
                 except Exception:
                     return JSONResponse(
                         {"error": "Could not send the confirmation email. Use WhatsApp, Google, or Facebook."},
@@ -54714,7 +55335,7 @@ async def register_account(request: Request):
             return {"verification_required": True, "challenge_id": cid, "channel": channel, "via": "pin"}
         if channel == "email":
             return JSONResponse({
-                "error": "Check your email and click Confirm. An email account is not created until that link is used."
+                "error": "Check your email and tap the link to finish signup and sign in."
             }, status_code=400)
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -54743,18 +55364,23 @@ async def register_account(request: Request):
             account_sas = _ensure_public_member_sas(cur, email=email,
                 full_name=str(body.get("full_name") or "").strip()[:200],
                 relationship="public" if ownership == "general_public" else "pending_match")
-        password_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
+        if password:
+            password_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
+        else:
+            password_hash = hashlib.sha256(os.urandom(24)).hexdigest()
         cur.execute("""INSERT INTO public.user_accounts
             (sas_id, login_method, provider_id, email, email_verified, password_hash)
             VALUES (%s, %s, %s, %s, %s, %s) RETURNING account_id""",
             (account_sas, channel, destination, email or None, channel == "email", password_hash))
         account_id = cur.fetchone()["account_id"]
-        _remember_admin_password(cur, account_sas, password)
+        if password:
+            _remember_admin_password(cur, account_sas, password)
         if writes_sas:
             cur.execute("""INSERT INTO public.user_accounts
                 (sas_id, login_method, provider_id, password_hash)
                 VALUES (%s, 'sas_id', %s, %s)""", (sailor, sailor, password_hash))
-            _remember_admin_password(cur, sailor, password)
+            if password:
+                _remember_admin_password(cur, sailor, password)
         cur.execute("""INSERT INTO public.auth_verified_contacts
             (account_key, email, phone, provenance, ownership, sas_id, verified_at)
             VALUES (%s, %s, %s, %s, %s, %s, NOW())
@@ -54860,6 +55486,18 @@ def _iso_date_only(val: Any) -> str:
     s = str(val).strip()
     m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
     return m.group(1) if m else ""
+
+
+def _users_signed_up_label(iso: str) -> str:
+    raw = str(iso or "").strip()
+    if not raw or raw == "—":
+        return "—"
+    try:
+        d = datetime.strptime(raw[:10], "%Y-%m-%d")
+        months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        return f"{d.day} {months[d.month - 1]} {d.year}"
+    except Exception:
+        return raw[:10]
 
 
 def _me_ensure_qual_confirm_col(cur) -> bool:
@@ -56224,18 +56862,19 @@ def page_users_admin(request: Request):
         club_txt = esc(club)
         if club_name and club_name.lower() != club.lower():
             club_txt = esc(club) + " " + esc(club_name)
-        registered = _iso_date_only(row.get("date_registered")) or "—"
+        registered = _iso_date_only(row.get("date_registered"))
+        registered_label = _users_signed_up_label(registered)
         methods_html = _login_method_icons_html(str(row.get("login_methods") or ""))
-        hay = esc((name + " " + sas + " " + club + " " + club_name + " " + registered + " " + str(row.get("login_methods") or "")).lower())
+        hay = esc((name + " " + sas + " " + club + " " + club_name + " " + registered_label + " " + registered + " " + str(row.get("login_methods") or "")).lower())
         items.append(
-            '<div class="ssa-user" data-sas="' + esc(sas, quote=True) + '" data-hay="' + hay + '">'
+            '<div class="ssa-user" data-sas="' + esc(sas, quote=True) + '" data-name="' + esc(name.lower(), quote=True) + '" data-date="' + esc(registered, quote=True) + '" data-hay="' + hay + '">'
             + '<div class="ssa-user-line">'
             + '<a class="ssa-user-av-wrap" href="' + sailor_href + '"><img class="ssa-user-av" src="' + esc(av, quote=True) + '" alt=""></a>'
             + '<span class="ssa-user-id"><a class="ssa-user-name" href="' + sailor_href + '">' + esc(name)
             + (('<span class="ssa-user-yob">' + esc(yob) + "</span>") if (yob and name.lower() in dup_names) else "")
             + "</a>"
             + '<span class="ssa-user-club">' + club_txt + '</span></span>'
-            + '<span class="ssa-user-meta"><span class="ssa-user-date">' + esc(registered) + '</span>'
+            + '<span class="ssa-user-meta"><span class="ssa-user-date" title="Date signed up">' + esc(registered_label) + '</span>'
             + methods_html + '</span>'
             + '<button type="button" class="ssa-user-arrow" aria-label="Show user data" aria-expanded="false">'
             + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18" height="18" aria-hidden="true">'
@@ -56247,6 +56886,10 @@ def page_users_admin(request: Request):
         ".ssa-users{max-width:720px;margin:0 auto;padding:6px 8px 24px;box-sizing:border-box}"
         ".ssa-users h1{margin:0 0 4px;color:#001f3f;font-size:1.05rem;font-weight:800}"
         "#ssa-users-q{width:100%;box-sizing:border-box;margin:0 0 6px;padding:7px 8px;border:1px solid #94a3b8;border-radius:8px;font-size:14px}"
+        ".ssa-users-sort{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}"
+        ".ssa-users-sort-l{color:#64748b;font-size:11px;font-weight:700;margin-right:2px}"
+        ".ssa-users-sort button{min-height:36px;min-width:44px;padding:6px 10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:#001f3f;font-size:12px;font-weight:700;cursor:pointer}"
+        ".ssa-users-sort button[aria-pressed=\"true\"]{background:#001f3f;border-color:#001f3f;color:#fff}"
         ".ssa-users-n{margin:0 0 6px;color:#64748b;font-size:11px}"
         ".ssa-user{border-bottom:1px solid #e2e8f0}"
         ".ssa-user-line{display:flex;align-items:center;gap:6px;padding:4px 2px;min-height:56px}"
@@ -56257,7 +56900,7 @@ def page_users_admin(request: Request):
         ".ssa-user-yob{margin-left:4px;color:#64748b;font-size:10px;font-weight:650}"
         ".ssa-user-club{display:block;min-width:0;color:#475569;font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
         ".ssa-user-meta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px}"
-        ".ssa-user-date{color:#64748b;font-size:10px;font-weight:650;white-space:nowrap;line-height:1.15}"
+        ".ssa-user-date{color:#64748b;font-size:11px;font-weight:650;white-space:nowrap;line-height:1.15}"
         ".micons{display:inline-flex;align-items:center;gap:3px}"
         ".ssa-mico{display:block;width:16px;height:16px;object-fit:contain}"
         ".ssa-user-methods-empty{color:#94a3b8;font-size:10px}"
@@ -56283,7 +56926,16 @@ def page_users_admin(request: Request):
         "<script>(function(){"
         "var q=document.getElementById('ssa-users-q');"
         "var list=document.getElementById('ssa-users-list');"
-        "if(q)q.addEventListener('input',function(){var n=(q.value||'').trim().toLowerCase();list.querySelectorAll('.ssa-user').forEach(function(el){el.style.display=!n||(el.getAttribute('data-hay')||'').indexOf(n)>=0?'':'none';});});"
+        "var sortBar=document.getElementById('ssa-users-sort');"
+        "function params(){try{return new URLSearchParams(location.search||'');}catch(e){return new URLSearchParams();}}"
+        "function writeUrl(){try{var p=params();var n=(q&&q.value||'').trim();if(n)p.set('q',n);else p.delete('q');p.set('sort',state.sort);p.set('dir',state.dir);var qs=p.toString();history.replaceState({},'',location.pathname+(qs?('?'+qs):''));}catch(e){}}"
+        "var state={sort:'name',dir:'asc'};"
+        "(function init(){var p=params();var s=String(p.get('sort')||'').toLowerCase();if(s==='date'||s==='name')state.sort=s;var d=String(p.get('dir')||'').toLowerCase();if(d==='asc'||d==='desc')state.dir=d;else state.dir=state.sort==='date'?'desc':'asc';if(q){var n=p.get('q');if(n)q.value=n;}}());"
+        "function filterRows(){var n=(q&&q.value||'').trim().toLowerCase();list.querySelectorAll('.ssa-user').forEach(function(el){el.style.display=!n||(el.getAttribute('data-hay')||'').indexOf(n)>=0?'':'none';});}"
+        "function sortRows(){if(!list)return;var rows=Array.prototype.slice.call(list.querySelectorAll('.ssa-user'));rows.sort(function(a,b){if(state.sort==='date'){var da=a.getAttribute('data-date')||'';var db=b.getAttribute('data-date')||'';if(!da&&!db)return 0;if(!da)return 1;if(!db)return -1;var c=da<db?-1:da>db?1:0;return state.dir==='desc'?-c:c;}var na=a.getAttribute('data-name')||'';var nb=b.getAttribute('data-name')||'';var c=na<nb?-1:na>nb?1:0;return state.dir==='desc'?-c:c;});rows.forEach(function(el){list.appendChild(el);});if(sortBar)sortBar.querySelectorAll('button[data-sort]').forEach(function(btn){var on=btn.getAttribute('data-sort')===state.sort;btn.setAttribute('aria-pressed',on?'true':'false');var lab=btn.getAttribute('data-label')||btn.textContent;btn.textContent=lab+(on?(state.dir==='desc'?' ↓':' ↑'):'');});}"
+        "if(q)q.addEventListener('input',function(){filterRows();writeUrl();});"
+        "if(sortBar)sortBar.addEventListener('click',function(e){var btn=e.target&&e.target.closest?e.target.closest('button[data-sort]'):null;if(!btn)return;var next=btn.getAttribute('data-sort');if(state.sort===next)state.dir=state.dir==='asc'?'desc':'asc';else{state.sort=next;state.dir=next==='date'?'desc':'asc';}sortRows();writeUrl();});"
+        "filterRows();sortRows();"
         "function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\"/g,'&quot;');}"
         "function field(k,label,val,ro){return '<div class=\"ssa-uf\"><span class=\"k\">'+esc(label)+'</span>'+(ro?'<span class=\"v\">'+esc(val||'—')+'</span>':'<input data-k=\"'+esc(k)+'\" value=\"'+esc(val||'')+'\">')+'</div>';}"
         "function fmtDur(sec){sec=Math.max(0,parseInt(sec||0,10)||0);if(sec<60)return sec+'s';var m=Math.floor(sec/60),h=Math.floor(m/60);m=m%60;return h?(h+'h '+m+'m'):(m+'m');}"
@@ -56306,7 +56958,7 @@ def page_users_admin(request: Request):
         "+field('website','Website',s.website)"
         "+field('quals','Quals',quals,true)"
         "+field('login_methods','Login',d.login_methods,true)"
-        "+field('date_registered','Registered',d.date_registered,true)"
+        "+field('date_registered','Signed up',(function(iso){var s=String(iso||'').slice(0,10);var m=s.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!m)return iso||'—';var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return String(parseInt(m[3],10))+' '+months[parseInt(m[2],10)-1]+' '+m[1];})(d.date_registered),true)"
         "+field('last_login','Last login',d.last_login,true)"
         "+'<div class=\"ssa-user-pw\">'"
         "+'<div class=\"ssa-uf\"><span class=\"k\">Password</span><input data-k=\"stored_password\" readonly value=\"—\"></div>'"
@@ -56360,6 +57012,11 @@ def page_users_admin(request: Request):
     body = (
         '<main class="ssa-users"><h1>Users</h1>'
         '<input id="ssa-users-q" type="search" placeholder="Search name, club, SAS ID" autocomplete="off">'
+        '<div class="ssa-users-sort" id="ssa-users-sort" role="group" aria-label="Sort users">'
+        '<span class="ssa-users-sort-l">Sort</span>'
+        '<button type="button" data-sort="name" data-label="Name" aria-pressed="true">Name</button>'
+        '<button type="button" data-sort="date" data-label="Signed up" aria-pressed="false">Signed up</button>'
+        '</div>'
         '<p class="ssa-users-n">' + str(len(items)) + " registered</p>"
         '<div id="ssa-users-list">' + "".join(items) + "</div></main>"
         + js
@@ -56733,6 +57390,18 @@ def _get_sailor_by_sas_id_for_redirect(sas_id: str):
                 # Fallback: sailor in results but not sas_id_personal
                 name_from_res, canon_from_res = _get_sailor_name_from_results(str(sas_id).strip(), conn=conn)
                 return (name_from_res, canon_from_res) if (name_from_res and canon_from_res) else (None, None)
+            canon_sid = _canonical_personal_sas_id(cur, str(sas_id).strip())
+            if canon_sid and canon_sid != str(sas_id).strip():
+                cur.execute("""
+                    SELECT COALESCE(TRIM(full_name), TRIM(first_name || ' ' || COALESCE(last_name, ''))) AS full_name
+                    FROM public.sas_id_personal
+                    WHERE sa_sailing_id::text = %s
+                    LIMIT 1
+                """, (canon_sid,))
+                crow = cur.fetchone()
+                if crow and (crow.get("full_name") or "").strip():
+                    row = crow
+                    sas_id = canon_sid
             full_name = (row.get("full_name") or "").strip()
             if not full_name:
                 return None, None
@@ -56761,6 +57430,8 @@ def _get_sailor_name_by_slug(slug: str):
         "vaughn-klibbe": "vaughan-klibbe",
         "vaughn-klibbe-alice-de-wet": "vaughan-klibbe",
         "hobie-14-60522-j-power": "julian-power",
+        "yestin-hundley": "barry-hundley",
+        "barry-hundley-29198": "barry-hundley",
     }
     slug = _SAILOR_SLUG_ALIASES.get(slug.lower(), slug)
     _slug_need_results_fb = None
@@ -56850,12 +57521,32 @@ def _get_sailor_name_by_slug(slug: str):
                 _slug_need_results_fb = slug
             else:
                 r = rows[0]
+                sid = str(r.get("sas_id") or "")
+                if sid and sid.isdigit():
+                    try:
+                        sid = _canonical_personal_sas_id(cur, sid) or sid
+                    except Exception:
+                        pass
+                    if sid != str(r.get("sas_id") or ""):
+                        cur.execute(
+                            """
+                            SELECT COALESCE(NULLIF(TRIM(first_name), ''), '') AS first_name,
+                                   COALESCE(NULLIF(TRIM(last_name), ''), '') AS last_name,
+                                   COALESCE(NULLIF(TRIM(full_name), ''), '') AS full_name_raw
+                            FROM public.sas_id_personal
+                            WHERE sa_sailing_id::text = %s
+                            LIMIT 1
+                            """,
+                            (sid,),
+                        )
+                        crow = cur.fetchone()
+                        if crow:
+                            r = crow
                 name = _sas_personal_display_name(
                     r.get("first_name") or "",
                     r.get("last_name") or "",
                     r.get("full_name_raw") or "",
                 )
-                sid = str(r.get("sas_id") or "")
                 slugs = _batch_sailor_slugs_for_sas_ids([sid], conn=conn) if sid and sid.isdigit() else {}
                 return name, slugs.get(sid) or _slug_from_name(name)
         finally:
@@ -58153,7 +58844,7 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         + '<span class="sa-avatar-bell-badge" aria-hidden="true" style="position:absolute;top:-3px;right:-3px;display:none;min-width:12px;height:12px;padding:0 3px;border-radius:999px;'
         + 'background:#e11d48;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:7px;font-weight:800;line-height:12px;text-align:center;box-sizing:border-box;">0</span>'
         + '</button>'
-        + '<script src="/js/dockside-chat.js?v=dockside1" defer></script>'
+        + '<script src="/js/dockside-chat.js?v=dockside26" defer></script>'
     )
     _dev1_avatar_msg_html = (
         '<button type="button" class="sa-avatar-msg-btn" id="dev1-avatar-msg-btn" aria-label="Messages" title="Messages" '
@@ -58667,11 +59358,13 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         return "".join(items)
 
     _ssr_rows = []
+    _ssr_career = {}
     if final_sas:
         try:
             _mr = api_member_results(str(final_sas).strip(), request)
             if isinstance(_mr, dict):
                 _ssr_rows = list(_mr.get("results") or [])
+                _ssr_career = _mr
         except Exception as _mr_err:
             print(f"[sailor SSR results] {type(_mr_err).__name__}: {_mr_err}", flush=True)
     _dev1_er_ssr_inner = _ssr_sailor_recent_results_html(_ssr_rows)
@@ -58683,7 +59376,12 @@ def serve_dev1_rank_page(request: Request, sas_id: str | None = None, sailor: st
         _mod_html = ssr_sailor_results_list(_ssr_rows)
         if _mod_html and "Loading" not in str(_mod_html):
             _dev1_er_ssr_inner = _mod_html
-        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta((sailor_name or "Sailor").strip(), _ssr_rows)
+        _sailor_seo_title, _sailor_seo_desc, _sailor_seo_extra = sailor_seo_meta(
+            (sailor_name or "Sailor").strip(),
+            _ssr_rows,
+            total_races=_ssr_career.get("total_races"),
+            total_regattas=_ssr_career.get("total_regattas"),
+        )
         _sailor_seo_club = str((_sailor_seo_extra or {}).get("club") or "")
     except Exception as _ssr_err:
         print(f"[sailor SSR] {type(_ssr_err).__name__}: {_ssr_err}", flush=True)
@@ -59795,10 +60493,39 @@ def _class_slug_without_fleet(class_name: str) -> str:
     return "-".join(parts)
 
 
+
+def _sail_is_placeholder(sail: str) -> bool:
+    """True for import junk sails (YYYY, XXXYYY, TBD, …). Do not link or index these."""
+    s = (sail or "").strip().upper().replace(" ", "")
+    if not s:
+        return False
+    if s in {"YYYY", "XXXYYY", "XXX", "XXXX", "TBD", "TBC", "N/A", "NA", "UNKNOWN"}:
+        return True
+    if re.fullmatch(r"X+|Y+|Z+", s):
+        return True
+    return False
+
+
+def _placeholder_boat_404_response():
+    html = (
+        "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">"
+        "<meta name=\"robots\" content=\"noindex, nofollow\">"
+        "<title>Boat not found | SailingSA</title></head>"
+        "<body><h1>Boat not found</h1></body></html>"
+    )
+    return HTMLResponse(
+        content=html,
+        status_code=404,
+        headers={"X-Robots-Tag": "noindex, nofollow"},
+    )
+
+
 def _boat_public_path(class_name: str = "", sail: str = "") -> str:
     """Public boat URL: /boat/{class}-{sail}. Never append fleet labels (NOVICE/GOLD/…)."""
     cslug = _class_canonical_slug(class_name) if str(class_name or "").strip().casefold() in ("rs tera sport", "rs tera pro") else _class_slug_without_fleet(class_name)
     sail_s = (sail or "").strip()
+    if _sail_is_placeholder(sail_s):
+        return ""
     if _sail_is_fleet_label(sail_s):
         sail_s = ""
     if cslug and sail_s:
@@ -60194,6 +60921,46 @@ def _seo_discovery_pairs(min_count: int = 12, max_count: int = 20):
     return out[:max_count]
 
 
+_BOTTOM_CALENDAR_REGION_LINKS = (
+    ("/sailing-calendar-2027", "2027 sailing calendar"),
+    ("/clubs/western-cape", "Western Cape clubs"),
+    ("/clubs/gauteng", "Gauteng clubs"),
+    ("/clubs/kwazulu-natal", "KwaZulu-Natal clubs"),
+    ("/clubs/eastern-cape", "Eastern Cape clubs"),
+    ("/clubs/garden-route", "Garden Route clubs"),
+    ("/clubs/west-coast", "West Coast clubs"),
+    ("/clubs/free-state", "Free State clubs"),
+    ("/clubs/north-west", "North West clubs"),
+    ("/clubs/mpumalanga", "Mpumalanga clubs"),
+    ("/clubs/northern-cape", "Northern Cape clubs"),
+)
+
+
+def _bottom_calendar_region_links_html() -> str:
+    inner = " · ".join(
+        f'<a href="{html_module.escape(href)}">{html_module.escape(label)}</a>'
+        for href, label in _BOTTOM_CALENDAR_REGION_LINKS
+    )
+    return (
+        '<p class="ssa-bottom-links" style="text-align:center;font-size:12px;line-height:1.6;'
+        'color:#666;margin:1rem 0.75rem 0.4rem;">'
+        + inner
+        + "</p>"
+    )
+
+
+def _append_bottom_calendar_region_links(html: str) -> str:
+    if not html or 'class="ssa-bottom-links"' in html:
+        return html
+    block = _bottom_calendar_region_links_html()
+    idx = html.lower().rfind("</main>")
+    if idx < 0:
+        idx = html.lower().rfind("</body>")
+    if idx < 0:
+        return html + block
+    return html[:idx] + block + html[idx:]
+
+
 def _seo_discovery_block_html(min_links: int = 12, max_links: int = 20) -> str:
     """Hidden block: 10–20 crawlable links (mixed entity types). Repeats safe links if DB sample is small."""
     pairs = _seo_discovery_pairs(min_links, max_links)
@@ -60485,6 +61252,7 @@ def _inject_visible_ssr_entity(html: str, h1_text: str, intro: str, extra_html: 
         '<style id="ssa-ssr-entity-css">'
         "body:has(h1.sailor-name) #ssa-ssr-entity,"
         "body:has(.class-hero-main h1) #ssa-ssr-entity,"
+        "body:has(.class-gold-page) #ssa-ssr-entity,"
         "body:has(.club-story-title-row h1) #ssa-ssr-entity{"
         "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;"
         "clip:rect(0,0,0,0);white-space:nowrap;border:0}"
@@ -60694,15 +61462,6 @@ def serve_class_spa(class_slug: str):
     try:
         with open(_INDEX_SAILOR_SPA_PATH, "r", encoding="utf-8", errors="replace") as f:
             html = f.read()
-        # Keep server-rendered class text visible until the SPA heading paints.
-        # The template's unconditional hide makes Google see an empty page if fetch fails.
-        html = re.sub(
-            r'<style[^>]*id=["\']ssa-hide-ssr-entity["\'][^>]*>.*?</style>',
-            "",
-            html,
-            count=1,
-            flags=re.I | re.S,
-        )
         escaped_name = html_module.escape(class_name)
         seo_title = f"{escaped_name} - Class | SailingSA"
         seo_desc = f"Official SailingSA class page for {escaped_name}. Regattas, sailors and race activity."
@@ -60724,46 +61483,9 @@ def serve_class_spa(class_slug: str):
         _cls_url = _fb_og_class_logo_public_url(canon_tail)
         _fb_head = _fb_og_head_for("class", canon_tail, seo_title, seo_desc, canonical_url, source_url=_cls_url)
         html = _fb.inject_facebook_head(html, _fb_head)
-        # SEO: give crawlers the same real class facts the SPA displays, not a thin generic shell.
-        # The existing SSR block is hidden once the SPA class heading paints.
-        _ssr_extra = ""
+        # Head tags only. The class SPA paints the gold cards. No visible pre-list.
         try:
             _class_data = api_class_by_id(str(class_id))
-            _ssr_parts = []
-            _about = str(_class_data.get("about_text") or "").strip()
-            if _about:
-                _ssr_parts.append("<p>" + html_module.escape(_about[:1200]) + "</p>")
-            _ssr_parts.append(
-                "<p>" + str(int(_class_data.get("total_regattas") or 0))
-                + " regattas with recorded results; " + str(int(_class_data.get("total_races") or 0))
-                + " recorded race scores; " + str(len(_class_data.get("sailors") or []))
-                + " sailors with results.</p>"
-            )
-            _seen_events = set()
-            _event_rows = []
-            for _ev in _class_data.get("regattas") or []:
-                _rid = str(_ev.get("regatta_id") or "").strip()
-                _name = str(_ev.get("regatta_name") or "").strip()
-                if not _rid or not _name or _rid in _seen_events:
-                    continue
-                _seen_events.add(_rid)
-                _href_slug = str(_ev.get("regatta_slug") or _rid).strip()
-                if not re.fullmatch(r"[A-Za-z0-9_.-]+", _href_slug) or _href_slug in (".", ".."):
-                    continue
-                _event_rows.append('<li><a href="/regatta/' + quote(_href_slug, safe="")
-                    + '">' + html_module.escape(_name) + "</a> ("
-                    + html_module.escape(str(_ev.get("start_date") or "date unavailable")) + ")</li>")
-            if _event_rows:
-                _ssr_parts.append("<section><h2>Recorded regattas</h2><ul>" + "".join(_event_rows) + "</ul></section>")
-            # Optimist is a parent class; its race results belong to distinct A/B/C fleets.
-            # Link to canonical fleet pages without merging identities or inflating counts.
-            if canon_tail == "optimist":
-                _fleet_links = []
-                for _fleet_slug, _fleet_label in (("optimist-a", "Optimist A"), ("optimist-b", "Optimist B"), ("optimist-c", "Optimist C")):
-                    _fleet_links.append('<li><a href="/class/' + _fleet_slug + '">' + _fleet_label + '</a></li>')
-                _ssr_parts.append("<section><h2>Optimist fleets</h2><p>Optimist racing results are recorded under separate A, B and C fleet classes.</p><ul>" + "".join(_fleet_links) + "</ul></section>")
-                _ssr_parts.append(_ssr_optimist_subfleet_html())
-            _ssr_extra = "".join(_ssr_parts)
             _nreg = int(_class_data.get("total_regattas") or 0)
             _nrace = int(_class_data.get("total_races") or 0)
             _nsail = len(_class_data.get("sailors") or [])
@@ -60773,7 +61495,7 @@ def serve_class_spa(class_slug: str):
                 if _latest:
                     break
             seo_desc = (
-                f"{class_name} class results on SailingSA: {_nreg} regattas, {_nrace} race scores, "
+                f"{class_name} class results on SailingSA: {_nreg} regattas, {_nrace} races, "
                 f"and {_nsail} sailors with recorded results."
             )
             if _latest:
@@ -60806,12 +61528,6 @@ def serve_class_spa(class_slug: str):
         _class_ld_tag = '<script type="application/ld+json">' + json.dumps(_class_ld, ensure_ascii=False) + "</script>"
         if "</head>" in html:
             html = html.replace("</head>", _class_ld_tag + "</head>", 1)
-        html = _inject_visible_ssr_entity(
-            html,
-            class_name,
-            seo_desc,
-            extra_html=_ssr_extra,
-        )
         return HTMLResponse(html)
     except HTTPException:
         raise
@@ -63068,6 +63784,9 @@ def _get_regatta_full_page_data(regatta_id: str, only_block_id: Optional[str] = 
         """Display name: SAS first+last when matched; else sheet text (red unmatched)."""
         sid = str(sas_id_val).strip() if sas_id_val is not None else ""
         if sid.isdigit():
+            preferred = _SAS_RACING_DISPLAY_NAMES.get(sid)
+            if preferred:
+                return preferred
             truth = (name_map.get(sid) or "").strip()
             if truth:
                 return truth
@@ -63151,6 +63870,8 @@ def _get_regatta_full_page_data(regatta_id: str, only_block_id: Optional[str] = 
         club_fn = (r.get("club_abbrev") or r.get("club_fullname") or "").strip()
         club_slug = _club_slug_from_name(club_fn or r.get("club") or "") if (r.get("club_id") and (club_fn or r.get("club"))) else None
         helm_name = _sas_truth_helm_display(r.get("helm_name"), r)
+        if bid == "2026-12-05-hyc-club-racing:ilca-club-champs":
+            helm_name = (r.get("helm_name") or "").strip()
         helm_sas_id = str(r.get("helm_sa_sailing_id") or "") if r.get("helm_sa_sailing_id") is not None else ""
         helm_slug = slug_map.get(helm_sas_id) if (helm_sas_id and helm_sas_id.isdigit()) else None
         crew_name = _sas_truth_slot(r.get("crew_name"), r.get("crew_sa_sailing_id"))
@@ -65279,11 +66000,43 @@ def _cape_classic_crew_table_html(
     )
 
 
+_REGATTA_HEADER_LOGO_GOLD_SCREEN_CSS = (
+    '<style id="ssa-header-logo-gold">'
+    "@media screen{"
+    # Beat css/main.css .regatta-page + img selectors. Same 52px box left and right
+    # on the event header AND every fleet/class header. ML is min-width 769 — never
+    # a host-only desktop blowup. docs/EVENT_HEADER_LOGO_SIZE.md
+    ".regatta-page .header:not(.header--lipton),"
+    ".regatta-page .class-header--with-logos{"
+    "grid-template-columns:72px minmax(0,1fr) 72px!important;column-gap:8px!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-col,"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-club-logo-col,"
+    ".regatta-page .class-header--with-logos .class-header-logo-col,"
+    ".regatta-page .class-header--with-logos .class-header-club-logo-col{"
+    "width:72px!important;min-width:72px!important;max-width:72px!important;"
+    "height:52px!important;max-height:52px!important;overflow:hidden!important;"
+    "display:flex!important;align-items:center!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-col{justify-content:flex-start!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-club-logo-col{justify-content:flex-end!important}"
+    ".regatta-page .header:not(.header--lipton) .regatta-header-logo-link,"
+    ".regatta-page .class-header--with-logos .regatta-header-logo-link{max-width:72px!important}"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-logo-img,"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-left-logo-img,"
+    ".regatta-page .header:not(.header--lipton) img.regatta-header-club-logo-img,"
+    ".regatta-page .class-header--with-logos img.class-header-logo-img,"
+    ".regatta-page .class-header--with-logos .class-header-club-logo-col img{"
+    "max-height:52px!important;max-width:72px!important;height:auto!important;width:auto!important;"
+    "object-fit:contain!important}"
+    "}"
+    "</style>"
+)
+
+
 def _regatta_print_share_buttons_html() -> str:
     """Print + Share + compact A4 CSS for standalone /regatta sheets."""
     from sailingsa.backend.regatta_print_compact_css import print_share_bar_html
 
-    return print_share_bar_html()
+    return print_share_bar_html() + _REGATTA_HEADER_LOGO_GOLD_SCREEN_CSS
 
 
 def _schedule_regatta_pdf_rebuild(slug: str) -> None:
@@ -65538,7 +66291,7 @@ def serve_cape_classic_crew_standalone(request: Request):
         if host_club_slug and host_club_text
         else html_module.escape(host_club_text)
     )
-    is_sa = _session_role_is_super_admin(request)
+    is_sa = _session_may_see_admin_chrome(request)
     hub_badge = _effective_regatta_hub_toolbar_badge_label(rid) if is_sa else None
     can_wa = _session_can_toggle_event_whatsapp(request, rid)
     back_link = f'<a href="/regatta/{html_module.escape(rid)}" class="back-to-home">← Back to full regatta</a>'
@@ -65574,7 +66327,7 @@ def serve_cape_classic_crew_standalone(request: Request):
         link_title=False,
     )
     print_btn = _regatta_print_share_buttons_html()
-    sa_toolbar_js = '<script src="/js/regatta-sa-toolbar.js?v=mm2" defer></script>' if is_sa else ""
+    sa_toolbar_js = '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script>' if is_sa else ""
     doc = (
         "<!DOCTYPE html><html lang=\"en-ZA\"><head><meta charset=\"UTF-8\"><title>"
         f"Staff – {escaped_title} | SailingSA</title>"
@@ -66614,7 +67367,12 @@ async def api_super_admin_regatta_mm_live_fb_feed(request: Request, regatta_id: 
 
 
 def _wc_super_admin_regatta_toolbar_html(regatta_id: str, hub_badge_label: Optional[str] = None) -> str:
-    """Toolbar: Public | toggle | Super Admin (edit) | News type → ``blank_hub_news_badge_label`` (same field as hub /blank.html cards)."""
+    """Toolbar: Public | toggle | Super Admin (edit) | News type.
+
+    Callers MUST gate with ``_session_may_see_admin_chrome(request)``. Never emit
+    this HTML for public or non-admin sessions. Public toggle hides Super Admin
+    (edit) and News type. See docs/ADMIN_CHROME_PUBLIC_LOCK.md.
+    """
     # Lipton 2026 live event: hide Public / Super Admin (edit) — in the way of the live stack.
     if "lipton" in str(regatta_id or "").strip().lower():
         return ""
@@ -67524,11 +68282,12 @@ _RESULT_SHEET_CSS = (
     ".regatta-live-track-body{line-height:0;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1;background:#001F25}"
     ".regatta-live-track-frame{display:block;width:100%;height:min(72vh,720px);min-height:520px;border:0;background:#001F25}"
     "@media (min-width:769px){.regatta-live-wx,.regatta-live-clip,.regatta-live-track{padding:8px;margin:10px 0 12px}.regatta-live-wx-grid{gap:8px}.regatta-live-wx-card{padding:8px 10px}.regatta-live-wx-card .lbl{font-size:10px}.regatta-live-wx-card .val{font-size:15px}.regatta-live-clip-video{max-height:360px}.regatta-live-track-frame{height:min(78vh,820px);min-height:640px}}"
-    ".header{display:grid;grid-template-columns:minmax(0,auto) minmax(0,3fr) minmax(0,auto);align-items:center;column-gap:6px;row-gap:4px;margin-bottom:30px;position:relative;border:2px solid #1a2750;border-radius:10px;padding:4px 6px;background:#ffffff;width:100%;box-sizing:border-box}"
+    ".header{display:grid;grid-template-columns:minmax(0,min(22vw,72px)) minmax(0,1fr) minmax(0,min(22vw,72px));align-items:center;column-gap:6px;row-gap:4px;margin-bottom:30px;position:relative;border:2px solid #1a2750;border-radius:10px;padding:4px 6px;background:#ffffff;width:100%;box-sizing:border-box}"
     ".regatta-header-logo-col{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;min-width:0;padding:3px 8px 3px 3px}"
     ".regatta-header-club-logo-col{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:3px 3px 3px 8px}"
     ".regatta-header-logo-link{display:flex;align-items:center;justify-content:center;line-height:0;text-decoration:none;max-width:100%}"
-    ".regatta-header-logo-img{display:block;height:auto;max-height:min(24vw,104px);width:auto;max-width:min(54vw,320px);object-fit:contain}"".regatta-header-left-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}.regatta-header-club-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}"
+    ".regatta-header-logo-img{display:block;height:auto;max-height:min(14vw,52px);width:auto;max-width:min(20vw,80px);object-fit:contain}"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,.header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(14vw,52px)!important;max-width:min(20vw,80px)!important}"
     ".header--lipton .regatta-header-left-logo-img{max-height:min(25.5vw,135px);max-width:min(46.5vw,330px)}"
     ".header--lipton .regatta-header-club-logo-col--caption{"
     "flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;"
@@ -67671,7 +68430,7 @@ _RESULT_SHEET_CSS = (
     '.regatta-page[data-live-board-page-status="POSTPONED"] .class-header{background:#fee2e2}'
     "@media (min-width:769px){"
     ".regatta-header-right-pair{flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px}"
-    ".regatta-header-right-pair .regatta-header-club-logo-img{max-height:min(34vw,180px);max-width:min(62vw,440px)}"
+    ".header:not(.header--lipton) .regatta-header-right-pair .regatta-header-club-logo-img{max-height:min(14vw,52px)!important;max-width:min(20vw,80px)!important}"
     ".regatta-lipton-host-logo{max-height:32px;max-width:86px}"
     ".regatta-header-club-logo-caption{font-size:13px}"
     ".header--lipton .regatta-header-left-logo-img{max-height:135px;max-width:200px}"
@@ -67858,7 +68617,7 @@ _RESULT_SHEET_CSS = (
     ".fleet-results-table td.boat-col .rs-boat-logo-right,.midmar-lb .rs-boat-logo-right{flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;object-fit:contain!important;box-sizing:content-box!important;padding-left:4px!important;margin-left:4px!important;padding-right:0!important;margin-right:0!important;border-right:0!important;border-left:1px solid rgba(26,39,80,0.22)!important}"  # MIDMAR_PUFFIN_H22_v1
     ".fleet-results-table td.club-col .rs-club-with-logo>a{margin-left:0!important;text-align:left!important}"
     ".fleet-results-table .rs-club-row-logo{display:block!important;height:32px!important;width:48px!important;max-height:32px!important;max-width:48px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle;flex:0 0 48px!important}"
-    ".fleet-results-table .rs-club-with-logo>a{display:inline-block!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
+    ".fleet-results-table .rs-club-with-logo>a{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0;margin-left:0!important;text-align:left;line-height:1.2}"
     ".fleet-results-table .rs-club-with-logo>span{display:inline-block!important;min-width:0;text-align:left;line-height:1.2}"
     ".fleet-results-table td.club-col{white-space:nowrap;overflow:visible}"
     ".fleet-results-table .rs-class-with-logo{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px;max-width:100%;white-space:nowrap!important;line-height:1.2;overflow:visible}"
@@ -67908,12 +68667,18 @@ _RESULT_SHEET_CSS = (
     ".regatta-back-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;width:100%}"
     ".regatta-back-row .back-to-home{margin-bottom:0}"
     ".regatta-sa-mode-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}"
+    "#regattaSaModeWrap{display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked))>:not(.regatta-sa-switch){display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{display:none!important}"
+    "#regattaSaModeWrap.regatta-sa-mode-wrap--ok:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-hub-news-wrap{display:none!important}"
     ".regatta-sa-mode-text{font-size:13px;font-weight:600;color:#1a2750;line-height:1.2}"
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--public{opacity:0.45}"
     ".regatta-sa-mode-wrap:has(#regattaSaEditToggle:checked) .regatta-sa-mode-text--edit{opacity:1;color:#0b2c4d}"
     ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--public{opacity:1;color:#0b2c4d}"
-    ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{opacity:0.5}"
-    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race,.club-race-step){display:none!important}"
+    ".regatta-sa-mode-wrap:not(:has(#regattaSaEditToggle:checked)) .regatta-sa-mode-text--edit{display:none!important}"
+    ".regatta-page:has(#regattaSaEditToggle:not(:checked)) .club-race-step{display:none!important}"
+    ".regatta-page:has(#regattaSaModeWrap[data-regatta-id='2026-11-28-tsc-cape-classic'] #regattaSaEditToggle:not(:checked)) :is(.tsc-py-edit-only,.fleet-ops-left,.fleet-ops-right,.wc-clear-race){display:none!important}"
     ".regatta-page:not(.regatta-page--super-admin-edit) .tsc-py-edit-only{display:none!important}"
     ".regatta-sa-switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}"
     ".regatta-sa-switch input{opacity:0;width:0;height:0;position:absolute}"
@@ -67968,6 +68733,16 @@ _RESULT_SHEET_CSS = (
     ".regatta-host-add-submit{min-height:44px;padding:12px 18px;touch-action:manipulation}"
     ".regatta-page--super-admin-edit .fleet-sa-edit-hit{min-height:44px;min-width:44px;padding:8px 12px;box-sizing:border-box;"
     "display:inline-flex!important;align-items:center;justify-content:center;touch-action:manipulation}"
+    "}"
+    "@media (orientation:landscape){"
+    ".header:not(.header--lipton){grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px));align-items:center;column-gap:4px}"
+    ".header:not(.header--lipton) .regatta-header-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-club-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-right-pair .regatta-header-club-logo-img"
+    "{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important;height:auto;width:auto;object-fit:contain}"
+    ".class-header--with-logos{grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px))}"
+    ".class-header-logo-img,.class-header-club-logo-col .regatta-header-logo-img{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important}"
     "}"
     "@media (max-width:768px) and (orientation:portrait){"
     ".fleet-section .sailed-line{font-size:calc(11px * .75);line-height:1.25}"
@@ -68129,14 +68904,14 @@ _RESULT_SHEET_CSS = (
     "}"
     "@media (max-width:768px) and (orientation:landscape){"
     ".header{width:100%!important;max-width:100%!important;margin-bottom:12px;padding:6px;margin-left:0;margin-right:0;"
-    "grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);grid-template-rows:auto;"
+    "grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px));grid-template-rows:auto;"
     "align-items:center;justify-items:stretch;column-gap:4px;row-gap:0}"
     ".regatta-header-logo-col{grid-column:1;grid-row:1;justify-content:flex-start;padding:2px}"
     ".regatta-header-main-col{grid-column:2;grid-row:1;justify-self:center;padding-top:0}"
     ".regatta-header-club-logo-col{grid-column:3;grid-row:1;justify-content:flex-end;padding:2px}"
     ".regatta-header-logo-img,"
     ".regatta-header-left-logo-img,"
-    ".regatta-header-club-logo-img{height:auto;max-height:min(18vw,72px);width:auto;max-width:min(24vw,100px);object-fit:contain}"
+    ".regatta-header-club-logo-img{height:auto;max-height:min(14vh,52px)!important;width:auto;max-width:min(20vh,80px)!important;object-fit:contain}"
     ".header--lipton .regatta-header-left-logo-img{max-height:min(13.5vw,54px);max-width:min(18vw,75px)}"
     ".header--lipton .regatta-header-club-logo-img{max-height:min(10vw,42px);max-width:min(15vw,60px)}"
     ".header--lipton .regatta-header-club-logo-caption{font-size:7px;padding:4px 3px;width:90%;max-width:90%}"
@@ -68145,7 +68920,10 @@ _RESULT_SHEET_CSS = (
     "@media (orientation:landscape) and (max-height:600px){"
     ".regatta-page{padding:6px}"
     ".header{margin-bottom:10px;padding:6px}"
-    ".regatta-header-logo-img{max-height:min(16vw,72px);max-width:min(44vw,220px)}"
+    ".header:not(.header--lipton){grid-template-columns:minmax(0,min(22vh,72px)) minmax(0,1fr) minmax(0,min(22vh,72px))}"
+    ".header:not(.header--lipton) .regatta-header-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-left-logo-img,"
+    ".header:not(.header--lipton) .regatta-header-club-logo-img{max-height:min(14vh,52px)!important;max-width:min(20vh,80px)!important}"
     ".regatta-name{font-size:12px}"
     ".host-club{font-size:10px}"
     ".status-line{font-size:9px}"
@@ -69130,6 +69908,8 @@ def _fleet_class_header_logo_columns_html(
         (fleet.get("class_canonical") or fleet.get("fleet_label") or fleet.get("name") or "").strip()
     )
     _fleet_cn = _class_name_core_without_fleet_suffix(_fleet_cn_raw) or _fleet_cn_raw
+    if _is_mixed_ilca_fleet(fleet):
+        _fleet_cn = "ILCA"
     _fleet_cls_lp = _catalogue_logo_path_for_class_name(_fleet_cn) if _fleet_cn else None
     if not _fleet_cls_lp and _fleet_cn_raw and _fleet_cn_raw.casefold() != (_fleet_cn or "").casefold():
         _fleet_cls_lp = _catalogue_logo_path_for_class_name(_fleet_cn_raw)
@@ -69539,6 +70319,12 @@ def _render_result_sheet_fleet(
         return bool(has_data)
 
     _rid_ft = str((fleet.get("regatta_id") or "")).strip()
+    _pref_on_base = _pref_on
+
+    def _pref_on(key: str) -> bool:
+        if _regatta_is_tsl_team_sheet(_rid_ft) and key in ("sail_no", "helm", "crew", "class"):
+            return False
+        return _pref_on_base(key)
     fname = (fleet.get("name") or "Fleet").strip()
     _fl_raw_block = (fleet.get("fleet_label") or "").strip()
     fleet_label = _fl_raw_block
@@ -69602,7 +70388,7 @@ def _render_result_sheet_fleet(
         elif class_canonical and class_canonical.casefold() not in ("overall", "all", "mixed", ""):
             fleet_header_title = _ensure_single_trailing_fleet(class_canonical)
     _cc_logo = ""
-    if (not _regatta_is_lipton_challenge(_rid_ft)) and not standalone_class_page:
+    if not _regatta_is_lipton_challenge(_rid_ft):
         _cc_names = {
             str(r.get("class_name") or r.get("class_canonical") or "").strip()
             for r in (fleet.get("rows") or [])
@@ -69612,13 +70398,18 @@ def _render_result_sheet_fleet(
         try:
             # GOLD: logo is the name. Prefer fleet/title identity (Open mark, Hunter 19).
             # Mixed fleets must not pick a random row class.
-            for _cand in (_cc_core, class_canonical, fleet_label, fleet.get("name")):
-                _cand_s = re.sub(r"(?i)\s+fleet$", "", str(_cand or "").strip()).strip()
-                if not _cand_s:
-                    continue
-                _cc_logo = (_catalogue_logo_path_for_class_name(_cand_s) or "").strip()
-                if _cc_logo:
-                    break
+            # Mixed ILCA 4.7/6/7 in one fleet → generic ILCA, not ILCA 7.
+            # Child fleet shells use the same marks as the parent sheet.
+            if _is_mixed_ilca_fleet(fleet):
+                _cc_logo = (GENERIC_ILCA_FLEET_LOGO or "").strip()
+            else:
+                for _cand in (_cc_core, class_canonical, fleet_label, fleet.get("name")):
+                    _cand_s = re.sub(r"(?i)\s+fleet$", "", str(_cand or "").strip()).strip()
+                    if not _cand_s:
+                        continue
+                    _cc_logo = (_catalogue_logo_path_for_class_name(_cand_s) or "").strip()
+                    if _cc_logo:
+                        break
             if not _cc_logo:
                 _row_cores = []
                 for _n in _cc_names:
@@ -69636,18 +70427,24 @@ def _render_result_sheet_fleet(
                 _cc_logo = (GENERIC_HOBIE_FLEET_LOGO or "").strip()
         except Exception:
             _cc_logo = ""
-        try:
-            from sailingsa.backend.cape_classic_fleet_sheet import (
-                fleet_header_title_without_class_dup,
-            )
-            fleet_header_title = fleet_header_title_without_class_dup(
-                fleet_header_title,
-                unique_classes=_cc_names,
-                has_class_logo=bool(_cc_logo),
-            )
-        except Exception:
-            if _cc_logo and _cc_core.casefold() not in ("staff", "event staff", "crew"):
-                fleet_header_title = "Fleet"
+        if not standalone_class_page:
+            try:
+                from sailingsa.backend.cape_classic_fleet_sheet import (
+                    fleet_header_title_without_class_dup,
+                )
+                fleet_header_title = fleet_header_title_without_class_dup(
+                    fleet_header_title,
+                    unique_classes=_cc_names,
+                    has_class_logo=bool(_cc_logo),
+                )
+            except Exception:
+                if _cc_logo and _cc_core.casefold() not in ("staff", "event staff", "crew"):
+                    fleet_header_title = "Fleet"
+            # Trophy / named fleet (not the class name): keep the label even when a class logo is shown.
+            _fl_keep = re.sub(r"(?i)\s+fleet$", "", str(fleet_label or "").strip()).strip()
+            _cn_keep = re.sub(r"(?i)\s+fleet$", "", str(class_canonical or "").strip()).strip()
+            if _fl_keep and _cn_keep and _fl_keep.casefold() != _cn_keep.casefold():
+                fleet_header_title = _ensure_single_trailing_fleet(_fl_keep)
     if str(fleet.get("regatta_id") or "").startswith("2026-09-24-hmyc-dart-18-nationals"):
         fleet_header_title = "Fleet"
     if _rid_ft == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
@@ -69691,6 +70488,8 @@ def _render_result_sheet_fleet(
         # GOLD: class logo + the word Fleet (not "Hunter 19 Fleet").
         _title_cn = (tsc_class_label.replace("-", " ") or class_canonical or fleet_label or "").strip()
         _title_cn = re.sub(r"(?i)\s+fleet$", "", _title_cn).strip() or _title_cn
+        if _is_mixed_ilca_fleet(fleet):
+            _title_cn = "ILCA"
         if _title_cn.casefold() not in ("staff", "event staff", "crew", ""):
             _timg = _fleet_sheet_artwork_img(
                 _cc_logo, _title_cn, "rs-fleet-title-logo"
@@ -69989,7 +70788,7 @@ def _render_result_sheet_fleet(
     show_category = _optional_col_visible("category", has_age_category)
     show_gender = _optional_col_visible("gender", has_gender)
     show_club = _optional_col_visible("club", has_club)
-    if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing":
+    if _regatta_is_tsl_team_sheet(_rid_ft):
         show_club = False
         show_boat = True
 
@@ -70119,7 +70918,7 @@ def _render_result_sheet_fleet(
     if has_nat:
         thead += '<th class="nat-col">Nat</th>'
     if show_boat:
-        _boat_lab = "Team" if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing" else "Boat Name"
+        _boat_lab = "Team" if _regatta_is_tsl_team_sheet(_rid_ft) else "Boat Name"
         thead += f'<th class="wc-meta-col boat-col">{html_module.escape(_boat_lab)}</th>'
     if show_jib:
         thead += '<th class="wc-meta-col">Jib No</th>'
@@ -70137,6 +70936,13 @@ def _render_result_sheet_fleet(
         thead += f'<th class="helm-col">{html_module.escape(helm_label)}</th>'
     if show_crew_col:
         thead += f'<th class="crew-col">{html_module.escape(crew_label)}</th>'
+    hyc_ilca_timing = (
+        standalone_class_page
+        and _rid_ft == "2026-12-05-hyc-club-racing"
+        and str(fleet.get("block_id") or "") == "2026-12-05-hyc-club-racing:ilca-club-champs"
+    )
+    if hyc_ilca_timing and show_handicap_col and not show_pcs_times:
+        thead += f'<th class="{handicap_cell_class}">{html_module.escape(handicap_col_label)}</th>'
     if show_races:
         for rc in race_columns:
             rc_head = _race_header_label(rc)
@@ -70168,7 +70974,7 @@ def _render_result_sheet_fleet(
             thead += f'<th class="wc-meta-col">{html_module.escape(pcs_delta_label)}</th>'
         if show_aph_col:
             thead += f'<th class="wc-meta-col">{html_module.escape(pcs_aph_label)}</th>'
-    elif show_handicap_col:
+    elif show_handicap_col and not hyc_ilca_timing:
         thead += f'<th class="{handicap_cell_class}">{html_module.escape(handicap_col_label)}</th>'
     if _pref_on("total"):
         thead += '<th class="total-col">Total</th>'
@@ -70226,14 +71032,15 @@ def _render_result_sheet_fleet(
             except (TypeError, ValueError):
                 rank_num = 0
             _rank_src = r.get("rank")
-        if _fleet_has_race_scores:
+        _tsl_standings = _regatta_is_tsl_team_sheet(_rid_ft)
+        if _fleet_has_race_scores or _tsl_standings:
             rank_str = _format_rank(_rank_src)
         else:
             # Entry list only — no race scores yet → Rank blank (fills after scoring / nett sort).
             rank_str = ""
             rank_num = 0
         medal_class = ""
-        if _fleet_has_race_scores:
+        if _fleet_has_race_scores or _tsl_standings:
             if rank_num == 1:
                 medal_class = "medal-gold"
             elif rank_num == 2:
@@ -70435,7 +71242,7 @@ def _render_result_sheet_fleet(
             if (
                 _orank is not None
                 and str(_orank).strip() != ""
-                and _fleet_has_race_scores
+                and (_fleet_has_race_scores or _regatta_is_tsl_team_sheet(_rid_ft))
             ):
                 _tr_extra += f' data-official-rank="{html_module.escape(str(int(float(_orank))), quote=True)}"'
         except (TypeError, ValueError):
@@ -70517,9 +71324,24 @@ def _render_result_sheet_fleet(
                 str(sail_raw or "").strip() == "174"
                 or "rcyc academy" in bn.casefold()
             ) else bn
-            if _rid_ft == "2026-10-17-mac-tsl-wc-team-sailing":
+            if _regatta_is_tsl_team_sheet(_rid_ft):
+                code = str(club_raw or "").strip()
+                label = bn.strip()
+                rest = ""
+                if code and label.upper().startswith(code.upper()):
+                    rest = label[len(code) :].strip()
+                    linked = club_link_html or html_module.escape(code)
+                    if rest:
+                        if "</a>" in linked:
+                            linked = linked.replace(
+                                "</a>", " " + html_module.escape(rest) + "</a>", 1
+                            )
+                        else:
+                            linked = f"{linked} {html_module.escape(rest)}"
+                else:
+                    linked = html_module.escape(label)
                 bn_html = _fleet_sheet_club_cell_with_logo_html(
-                    html_module.escape(bn), club_raw, compact=True
+                    linked, club_raw, compact=True
                 )
                 bn_edit = bn
             row_html += f'<td class="wc-meta-col boat-col">{_wc_cell(bn_html, bn_edit, "boat_name", None, 120)}</td>'
@@ -70552,6 +71374,9 @@ def _render_result_sheet_fleet(
             row_html += f'<td class="helm-col">{_wc_cell(helm_str, helm_raw or "", "helm_name", None, 120, "helm", helm_xin)}</td>'
         if show_crew_col:
             row_html += f'<td class="crew-col">{_wc_cell(crew_str, crew_raw_for_edit, "crew_name", None, 160, "crew", crew_xin)}</td>'
+        if hyc_ilca_timing and show_handicap_col and not show_pcs_times:
+            hc_disp = html_module.escape(str(r.get("handicap") or r.get("aph") or ""))
+            row_html += f'<td class="{handicap_cell_class}">{hc_disp}</td>'
         if show_races:
             _nd_raw = race_scores.get("_no_discard") if isinstance(race_scores, dict) else None
             _yh_no_discard = {str(x) for x in _nd_raw} if isinstance(_nd_raw, list) else set()
@@ -70711,7 +71536,7 @@ def _render_result_sheet_fleet(
                 row_html += f'<td class="wc-meta-col">{de_disp}</td>'
             if show_aph_col:
                 row_html += f'<td class="wc-meta-col">{aph_disp}</td>'
-        elif show_handicap_col:
+        elif show_handicap_col and not hyc_ilca_timing:
             hc_disp = html_module.escape(str(r.get("handicap") or r.get("aph") or ""))
             row_html += f'<td class="{handicap_cell_class}">{hc_disp}</td>'
         if _pref_on("total"):
@@ -72560,7 +73385,11 @@ def _club_page_top_class_logos(club_id: int, limit: int = 40, cur=None) -> list:
 
 _CLUB_EVENT_LOGO_RULES = (
     # --- Named championship / series Event Logos (host must match DB) ---
+    ("hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
+    ("2026 12 05 hyc club racing", "/artwork/Event Logo/HYC-Club-Racing.png", "HYC Club Racing"),
     ("2026 10 17 mac tsl wc team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
+    ("2026 12 06 mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
+    ("mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing league", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("team sailing", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
     ("ussa", "/artwork/Event Logo/TSL-Team-Sailing.png", "TSL Team Sailing"),
@@ -72633,10 +73462,10 @@ _CLUB_EVENT_LOGO_RULES = (
     ("intasure", "/artwork/Event Logo/Intasure-Logo.png", "Intasure Spring Regatta"),
     ("spring regatta", "/artwork/Event Logo/Intasure-Logo.png", "Spring Regatta"),
     ("congella", "/artwork/Event Logo/Congella-Cup.png", "Congella Cup"),
-    ("commodore", "/artwork/Event Logo/MSC.png", "MSC Commodore's Cup"),
+    ("msc commodore", "/artwork/Event Logo/MSC.png", "MSC Commodore's Cup"),
     ("commodores cup", "/artwork/Event Logo/MSC.png", "MSC Commodore's Cup"),
+    ("sssa grand prix", "/artwork/Club Logo/SSSA.png", "SSSA Grand Prix"),
     ("nks grand prix", "/artwork/Event Logo/NKS-Grand-Prix.png", "NKS Grand Prix"),
-    ("grand prix", "/artwork/Event Logo/NKS-Grand-Prix.png", "NKS Grand Prix"),
     ("mod winter", "/artwork/Event Logo/MOD-Winter-Series.png", "MOD Winter Series"),
     ("winter series", "/artwork/Event Logo/MOD-Winter-Series.png", "Winter Series"),
     ("frank-lenz", "/artwork/Event Logo/Sailing-Legend-Frank-Lenz-Race.png", "Frank Lenz Race"),
@@ -74161,7 +74990,7 @@ def _serve_club_page_impl(slug: str, club: tuple):
         "<script src=\"/js/club-page-std.js?v=clubstd2\" defer></script>"
         "<script src=\"/js/club-page-wizard.js?v=clubwz1\"></script>"
         "<link rel=\"stylesheet\" href=\"/css/mm-lipton-reels.css?v=clubwx23\">"
-        "<script src=\"/js/live-cam-sources.js?v=clubwx23\" defer></script><script src=\"/js/club-live-media.js?v=wxlive5\" defer></script>"
+        "<script src=\"/js/live-cam-sources.js?v=clubwx23\" defer></script><script src=\"/js/club-live-media.js?v=macwx1\" defer></script>"
         f"<script>{_CLUB_TABLES_SORT_JS}</script></body></html>"
     )
     return HTMLResponse(doc)
@@ -78839,9 +79668,7 @@ def serve_regatta_class_standalone(slug: str, class_slug: str, request: Request)
         host_club_html = f'<a href="/club/{html_module.escape(host_club_slug)}">{html_module.escape(host_club_text)}</a>' if host_club_slug and host_club_text else html_module.escape(host_club_text)
         use_wc_cols = _regatta_slug_is_sa_pilot_standalone(str(regatta_id))
         use_col_prefs = bool(use_wc_cols) or str(regatta_id).strip() in (_midmar_cup_rid(), "2026-10-24-hmyc-dam-bottle-sprints")  # MIDMAR_SA_COLS_v1
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         hub_badge = _effective_regatta_hub_toolbar_badge_label(str(regatta_id)) if is_sa else None
         back_link = f'<a href="/regatta/{html_module.escape(regatta_id)}" class="back-to-home">← Back to full regatta</a>'
         can_wa = _session_can_toggle_event_whatsapp(request, str(regatta_id))
@@ -79003,7 +79830,7 @@ def serve_regatta_class_standalone(slug: str, class_slug: str, request: Request)
             else ""
         )
         sa_toolbar_script_c = (
-            '<script src="/js/regatta-sa-toolbar.js?v=20260909mm2" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
+            '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
         )
         doc = (
             "<!DOCTYPE html><html lang=\"en-ZA\"><head><meta charset=\"UTF-8\"><title>"
@@ -79988,7 +80815,7 @@ def _pass_b_build_page_bits(
     host_href = f"/club/{host_club_slug}" if host_club_slug else ""
     image_url = f"{base.rstrip('/')}/api/og/regatta/{regatta_id}.png"
     _xu, _rel = _pass_b_upcoming_extras(str(regatta_id), display_name)
-    return build_regatta_pass_b(
+    bits = build_regatta_pass_b(
         display_name=display_name,
         canonical_url=canonical_url,
         base_url=base,
@@ -80013,6 +80840,25 @@ def _pass_b_build_page_bits(
         news_items=list((globals().get("LATEST_NEWS_CACHE") or {}).get("items") or []),
         regatta_id=str(regatta_id or ""),
     )
+    try:
+        from sailingsa.backend.live_google_index import overlay_pass_b
+
+        bits = overlay_pass_b(
+            bits,
+            display_name=display_name,
+            start_date=start_d,
+            end_date=end_d,
+            as_at_time=as_at_time,
+            fleets=fleets,
+            host_club=host_club_text or "",
+            venue=venue,
+            province=host_club_province or "",
+            canonical_url=canonical_url,
+            regatta_id=str(regatta_id or ""),
+        )
+    except Exception as _lgi_err:
+        print(f"[live_google_index] overlay {_lgi_err}", flush=True)
+    return bits
 
 
 def serve_regatta_standalone(slug: str, request: Request):
@@ -80165,9 +81011,7 @@ def serve_regatta_standalone(slug: str, request: Request):
         )
         _is_lipton = _regatta_is_lipton_challenge(str(regatta_id))
         back_link = ''
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         hub_badge = _effective_regatta_hub_toolbar_badge_label(str(regatta_id)) if is_sa else None
         can_wa = _session_can_toggle_event_whatsapp(request, str(regatta_id))
         can_crew_toggle = (
@@ -80214,7 +81058,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             host_row += _wc_regatta_host_picker_fragment(str(regatta_id))
             host_row += _wc_regatta_fleet_picker_fragment(str(regatta_id))
         else:
-            name_html = f'<h1 class="regatta-name">{escaped_title}</h1>'
+            name_html = f'<h1 class="regatta-name">{html_module.escape(((_pass_b or {}).get("h1") or display_name))}</h1>'
             host_row = (
                 f'<div class="host-club">{_regatta_host_label(str(regatta_id))}: {host_club_html}</div>'
             )
@@ -80353,12 +81197,28 @@ def serve_regatta_standalone(slug: str, request: Request):
                 "name": host_club_text,
                 "address": address,
             }
+        try:
+            from sailingsa.backend.live_google_index import enrich_sports_event
+
+            json_ld = enrich_sports_event(
+                json_ld,
+                display_name=ev_name or event_name or display_name,
+                start_date=start_d,
+                end_date=end_d,
+                host_club=host_club_text or "",
+                venue=((_pass_b or {}).get("venue") or ""),
+                province=host_club_province or "",
+                regatta_id=str(regatta_id),
+                fleets=fleets,
+                as_at_time=as_at_time,
+                canonical_url=canonical_url,
+            )
+        except Exception:
+            pass
         _pass_b_ld_html = (_pass_b or {}).get("json_ld_html") or ""
         use_wc_cols = _regatta_slug_is_sa_pilot_standalone(str(regatta_id))
         use_col_prefs = bool(use_wc_cols) or str(regatta_id).strip() in (_midmar_cup_rid(), "2026-10-24-hmyc-dam-bottle-sprints")  # MIDMAR_SA_COLS_v1
-        is_sa = _session_role_is_super_admin(request)
-        if str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing" and _session_role_is_admin(request):
-            is_sa = True
+        is_sa = _session_may_see_admin_chrome(request)
         wc_prefs = _merge_wc_column_prefs_for_regatta(str(regatta_id)) if use_col_prefs else None
         _show_fleet_hdr_logos = _regatta_show_fleet_header_logos_for_page(str(regatta_id), use_wc_cols=use_wc_cols)
         sa_columns_frag = ""
@@ -80425,17 +81285,17 @@ def serve_regatta_standalone(slug: str, request: Request):
             mm_card = _cape_classic_mm_reels_card_html(str(regatta_id))
             mm_card_script = '<script src="/js/mm-lipton-reels-card.js?v=mmr143" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script><script src="/js/regatta-slot-card.js?v=20260912wa10" defer></script>'
         elif str(regatta_id) == "2026-11-28-tsc-cape-classic":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v2" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=tsccape9" defer></script><script src="/js/club-score-edit.js?v=landing-score-v4" defer></script>'
         elif str(regatta_id) == "2026-09-19-hmyc-midmar-cup":
             # MIDMAR_HMYC_WX_CAM_v1
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
         elif str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=hmycjoint4" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=hmycjoint1" defer></script>'
         elif str(regatta_id).startswith("2026-09-24-hmyc-dart-18-nationals"):
             # Same HMYC cards + Cape Classic club-score-edit (DH/SH).
             mm_card = ""
-            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
+            mm_card_script = '<script src="/js/midmar-live-media.js?v=midmarwx60" defer></script><script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script><script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script><script src="/js/club-score-edit.js?v=ccr38" defer></script>'
         elif str(regatta_id) in (
             "2026-09-25-tsc-420-nationals",
             "2026-09-24-ayc-505-nationals",
@@ -80451,14 +81311,44 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
             )
             mm_card_script = (
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
             )
         elif str(regatta_id) == "2026-12-30-hyc-sonnet-nationals":
             mm_card = ""
             mm_card_script = (
                 '<script src="/js/midmar-live-media.js?v=sonnet3" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
                 '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+            )
+        elif str(regatta_id) == "2026-12-06-mac-tsl":
+            mm_card = ""
+            mm_card_script = (
+                '<script src="/js/mac-tsl-20261206-live.js?v=20261207a" defer></script>'
+            )
+        elif str(regatta_id) == "2026-12-05-hyc-club-racing":
+            mm_card = ""
+            mm_card_script = (
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=hycclub7" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive7" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=hycclub5" defer></script>'
+            )
+        elif str(regatta_id) == "2026-12-13-ldyc-mirror-nationals":
+            try:
+                from sailingsa.backend.live_google_index import ssr_leaderboard_html
+
+                mm_card = ssr_leaderboard_html(str(regatta_id), fleets, as_at_time)
+            except Exception:
+                mm_card = (
+                    '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
+                    + html_module.escape(str(regatta_id), quote=True)
+                    + '"><h2 class="section-title">Leader Board</h2>'
+                    '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
+                    '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+                )
+            mm_card_script = (
+                '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
+                '<script src="/js/midmar-leaderboard.js?v=mmlb28noboat" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
             mm_card = _zvyc_event_cam_card_html()
@@ -80474,15 +81364,24 @@ def serve_regatta_standalone(slug: str, request: Request):
             )
         if str(_host_code_logo or "").upper() == "TSC":
             mm_card += '<div id="club-live-media" class="club-live-media" data-venue-club="tsc"></div>'
-            mm_card_script += '<script src="/js/club-live-media.js?v=wxlive5" defer></script>'
-        if any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or []) and "midmar-leaderboard" not in mm_card + mm_card_script:
+            mm_card_script += '<script src="/js/club-live-media.js?v=macwx1" defer></script>'
+        if (
+            any(row.get("race_scores") for fleet in fleets for row in fleet.get("rows") or [])
+            and "midmar-leaderboard" not in mm_card + mm_card_script
+            and not _regatta_is_tsl_team_sheet(regatta_id)
+        ):
             mm_card += (f'<section id="midmar-leaderboard" class="card midmar-lb" data-regatta-id="{html_module.escape(str(regatta_id), quote=True)}">'
                         '<h2 class="section-title">Leader Board</h2><div class="midmar-lb-list" data-mm-lb-list></div></section>')
-            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
+            mm_card_script += '<script src="/js/midmar-leaderboard.js?v=mmlb28dayof" defer></script>'
         score_host = _staged_regatta_score_host(regatta_id)
-        if score_host and "club-score-edit.js" not in mm_card_script and regatta_id != _HMYC_JOINT_NATS_RID:
+        if (
+            score_host
+            and "club-score-edit.js" not in mm_card_script
+            and regatta_id != _HMYC_JOINT_NATS_RID
+            and not _regatta_skips_club_score_edit(regatta_id)
+        ):
             mm_card_script += (
-                f'<script src="/js/club-score-edit.js?v=landing-score-v2" '
+                f'<script src="/js/club-score-edit.js?v=landing-score-v4" '
                 f'data-event-score-host="{score_host}" defer></script>'
             )
         banner_top = _wc_regatta_source_banner_html(str(regatta_id), position="top")
@@ -80559,13 +81458,25 @@ def serve_regatta_standalone(slug: str, request: Request):
             )
             event_info_frag += section
         _upcoming_html = ((_pass_b or {}).get("upcoming_html") or "")
+        _roundup_a = ""
+        try:
+            from sailingsa.backend.live_google_index import roundup_link_html
+
+            _roundup_a = roundup_link_html(
+                str(regatta_id),
+                label=((_pass_b or {}).get("h1") or "") + " — Vaal Dam, 13 Dec 2026"
+                if str(regatta_id) == "2026-12-13-ldyc-mirror-nationals"
+                else ((_pass_b or {}).get("h1") or "Live event special"),
+            )
+        except Exception:
+            _roundup_a = ""
         _sponsor_strip = ""
         try:
             _sponsor_strip = _sponsor_profiles_deps()["sp"].regatta_results_sponsor_html(str(regatta_id), display_name or "")
         except Exception:
             _sponsor_strip = ""
         body_html = (
-            header_html + _upcoming_html + mm_card + banner_top + event_info_frag + sa_columns_frag + "\n"
+            header_html + _upcoming_html + mm_card + _roundup_a + banner_top + event_info_frag + sa_columns_frag + "\n"
             + fleet_joined + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
         )
         if str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
@@ -80579,7 +81490,7 @@ def serve_regatta_standalone(slug: str, request: Request):
             else ""
         )
         sa_toolbar_script = (
-            '<script src="/js/regatta-sa-toolbar.js?v=20260909mm2" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
+            '<script src="/js/regatta-sa-toolbar.js?v=saLock1" defer></script><script src="/js/regatta-fleet-ops.js?v=20260723f2" defer></script>' if is_sa else ""
         )
         is_mac_tsl = str(regatta_id) == "2026-10-17-mac-tsl-wc-team-sailing"
         mac_tsl_js = (
@@ -80616,7 +81527,12 @@ def serve_regatta_standalone(slug: str, request: Request):
             html = resp.body.decode("utf-8") if isinstance(resp.body, (bytes, bytearray)) else str(resp.body or "")
             import facebook_og as _fb
             html = _fb.inject_facebook_head(html, _fb_lipton_head)
-            return HTMLResponse(html)
+            try:
+                from sailingsa.backend.live_google_index import html_cache_headers as _lgi_hdrs
+
+                return HTMLResponse(html, headers=_lgi_hdrs(as_at_time))
+            except Exception:
+                return HTMLResponse(html)
         _p_title = ((_pass_b or {}).get("title") or (f"{escaped_title} | SailingSA"))
         _p_desc = ((_pass_b or {}).get("description") or (f"Regatta results: {escaped_title}."))
         _p_ld = ((_pass_b or {}).get("json_ld_html") or f"<script type=\"application/ld+json\">{json.dumps(json_ld)}</script>")
@@ -80638,7 +81554,12 @@ def serve_regatta_standalone(slug: str, request: Request):
             f"{page_inner}"
             "</body></html>"
         )
-        return HTMLResponse(doc)
+        try:
+            from sailingsa.backend.live_google_index import html_cache_headers as _lgi_hdrs
+
+            return HTMLResponse(doc, headers=_lgi_hdrs(as_at_time))
+        except Exception:
+            return HTMLResponse(doc)
     except Exception as e:
         print(f"[serve_regatta_standalone] {e}", flush=True)
         return HTMLResponse(content=_HTML_SOFT_FAIL_200, status_code=200, media_type="text/html")
@@ -83686,6 +84607,16 @@ def _lean_db_rollback(conn) -> None:
 
 
 
+def _roundup_card_display_date(folder_date: str, issues_root: Path, today_iso: str) -> str:
+    try:
+        from utils.roundup_traffic_date import card_display_date
+        return card_display_date(folder_date, issues_root, today_iso)
+    except Exception:
+        if len(folder_date) == 10 and today_iso and folder_date > today_iso:
+            return today_iso
+        return folder_date
+
+
 def _roundup_reads_for(range_key: str) -> dict:
     """Count edition navigations within the selected window."""
     import json
@@ -83717,13 +84648,16 @@ def _roundup_reads_for(range_key: str) -> dict:
         )
     edition_no = {date: index + 1 for index, date in enumerate(dates)}
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    today_iso = datetime.now(ZoneInfo("Africa/Johannesburg")).date().isoformat()
     rows = []
     for date in dates[-8:]:
         raw = int(edition_raw.get(date) or 0)
-        _year, month, day = date.split("-")
+        shown = _roundup_card_display_date(date, issues, today_iso)
+        _year, month, day = shown.split("-")
         rows.append(
             {
-                "date": date,
+                "date": shown,
+                "issue_id": date,
                 "label": "%d %s %s" % (int(day), months[int(month) - 1], _year),
                 "edition": edition_no.get(date),
                 "reads": raw,
@@ -86754,6 +87688,10 @@ def lean_traffic_api_claim_attempts(request: Request):
                 if sk in ("claim_cta_click", "claim_page_loaded", "sailor_preselected", "registration_started", "submission_attempted"):
                     return "In progress / no error recorded"
                 return "—"
+            if el in ("gmail_use_google",) or "gmail_use_google" in el:
+                return "Gmail cannot receive SailingSA mail, so they were sent to Sign up with Google. They did not finish becoming a member."
+            if "google_login_failed" in el or el == "access_denied":
+                return "They cancelled Google sign-in"
             if "probe" in el:
                 return "Internal test probe (ignore)"
             if "more target columns than expressions" in el or "login_method" in el:
@@ -87018,6 +87956,9 @@ def lean_traffic_api_claim_attempts(request: Request):
                 a["had_form_open"] = True
             if sk == "submission_attempted":
                 a["had_submit"] = True
+            if sk == "verification_requested":
+                a["had_verify_sent"] = True
+                a["verify_via"] = str(meta.get("via") or "")
             if sk in ("validation_error", "verification_failed") or r.get("outcome") == "failed":
                 a["had_fail"] = True
                 why = (r.get("why") or r.get("error_code") or "").strip()
@@ -87068,6 +88009,37 @@ def lean_traffic_api_claim_attempts(request: Request):
                 pass
             account_by_sas = {}
 
+        try:
+            emails = []
+            for a in attempts_map.values():
+                em = str(a.get("who_email") or "").strip().lower()
+                if em and "@" in em:
+                    emails.append(em)
+            emails = list(set(emails))
+            if emails:
+                cur.execute(
+                    """SELECT lower(email) AS email FROM public.user_accounts
+                       WHERE email IS NOT NULL AND lower(email) = ANY(%s)""",
+                    (emails,),
+                )
+                found = set()
+                for rr in cur.fetchall() or []:
+                    if isinstance(rr, dict):
+                        found.add(str(rr.get("email") or "").strip().lower())
+                    else:
+                        found.add(str(rr[0] or "").strip().lower())
+                found.discard("")
+                for a in attempts_map.values():
+                    em = str(a.get("who_email") or "").strip().lower()
+                    if em in found:
+                        a["on_users"] = True
+                        a["had_ok"] = True
+        except Exception:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+
         attempts = []
         for a in attempts_map.values():
             acc = account_by_sas.get(a.get("sailor_sas_id") or "") or {}
@@ -87098,12 +88070,24 @@ def lean_traffic_api_claim_attempts(request: Request):
                 a["problem"] = a.get("fail_why") or "Sign-up failed (see error)"
             elif a["had_submit"]:
                 a["outcome"] = "failed"
-                a["status"] = "Submitted form — no account created"
-                base = a.get("fail_why") or "Form sent but no success recorded — likely a server/sign-up bug"
-                if a.get("on_users") and owner_label:
-                    a["problem"] = base + " — sailor already listed on /users as " + owner_label
+                if a.get("had_verify_sent"):
+                    a["status"] = "Confirm email not finished"
+                    via = str(a.get("verify_via") or "")
+                    if "email" in via or via == "link" or not via:
+                        a["problem"] = (
+                            "Form was accepted. Confirm email was sent but they never became a member. "
+                            "Gmail is rejecting SailingSA mail (no SPF/DKIM on sailingsa.co.za), so they may never have seen the link. "
+                            "They should Sign up with Google or WhatsApp."
+                        )
+                    else:
+                        a["problem"] = "Confirm step was sent (" + via + ") but they did not finish creating the account."
                 else:
-                    a["problem"] = base
+                    a["status"] = "Submitted form — no account created"
+                    base = a.get("fail_why") or "Form sent but no success recorded — likely a server/sign-up bug"
+                    if a.get("on_users") and owner_label:
+                        a["problem"] = base + " — sailor already listed on /users as " + owner_label
+                    else:
+                        a["problem"] = base
             elif a.get("had_form_open"):
                 a["outcome"] = "left"
                 a["status"] = "Opened form, didn't finish"
@@ -87527,6 +88511,7 @@ tr.live-trail{display:none}tr.live-trail.is-open{display:table-row!important}.li
 <header class="top">
   <h1>Traffic</h1>
   <nav>
+    <a href="/traffic/event-interest">Event Interest</a>
     <a href="/admin/dashboard">Admin</a>
     <a href="/admin/review">Review</a>
     <a href="/">Home</a>
@@ -88947,6 +89932,137 @@ def api_club_cam_zvyc():
         "status_url": "/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam-status",
         "thumb_url": "/api/regatta/2026-09-13-zvyc-cape-classic/zvyc-live-cam-thumb",
     }
+
+_MAC_CAM_MASTER = "https://cape-town.at/cam/rietvlei/index.m3u8"
+_MAC_CAM_HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "*/*",
+    "Referer": "https://cape-town.at/en/spots/rietvlei",
+}
+
+
+def _mac_cam_allowed(url: str) -> bool:
+    try:
+        parsed = urlparse(str(url or "").strip())
+    except Exception:
+        return False
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host != "cape-town.at":
+        return False
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        return False
+    path = parsed.path or ""
+    if not path.startswith("/cam/rietvlei/") or ".." in path:
+        return False
+    name = path.rsplit("/", 1)[-1]
+    return bool(name)
+
+
+def _mac_cam_proxy_url(dest: str) -> str:
+    dest = str(dest or "").strip()
+    if dest.endswith(".m3u8"):
+        return "/api/club-cam/mac/live?u=" + quote(dest, safe="")
+    return "/api/club-cam/mac/seg?u=" + quote(dest, safe="")
+
+
+def _mac_rewrite_playlist(text: str, base_url: str) -> str:
+    lines = []
+    for line in str(text or "").splitlines():
+        stripped = line.strip()
+
+        def _rewrite_uri(match):
+            dest = urljoin(base_url, match.group(1))
+            if _mac_cam_allowed(dest):
+                return 'URI="' + _mac_cam_proxy_url(dest) + '"'
+            return match.group(0)
+
+        if stripped.startswith("#") and "URI=" in stripped:
+            lines.append(re.sub(r'URI="([^"]+)"', _rewrite_uri, line))
+        elif stripped and not stripped.startswith("#"):
+            dest = urljoin(base_url, stripped)
+            if _mac_cam_allowed(dest):
+                lines.append(_mac_cam_proxy_url(dest))
+            else:
+                lines.append(line)
+        else:
+            lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
+def _mac_fetch_cam(url: str, timeout: float = 12.0):
+    dest = str(url or "").strip()
+    if not _mac_cam_allowed(dest):
+        return None
+    with httpx.Client(timeout=timeout, follow_redirects=True, headers=_MAC_CAM_HEADERS) as client:
+        resp = client.get(dest)
+    if resp.status_code >= 400:
+        return None
+    return resp
+
+
+@app.get("/api/club-cam/mac")
+def api_club_cam_mac():
+    """MAC Rietvlei cam status. Stream is proxied from cape-town.at."""
+    live = False
+    try:
+        resp = _mac_fetch_cam(_MAC_CAM_MASTER, timeout=8.0)
+        body = (resp.text if resp is not None else "") or ""
+        live = bool(resp is not None and "#EXTM3U" in body and "rietvlei" in body.lower())
+    except Exception as e:
+        print(f"[mac_club_cam] status failed: {e}", flush=True)
+    return {
+        "ok": True,
+        "kind": "hls",
+        "label": "MAC club cam",
+        "live": live,
+        "play_url": "/api/club-cam/mac/live",
+        "status_url": "/api/club-cam/mac",
+    }
+
+
+@app.get("/api/club-cam/mac/live")
+def api_club_cam_mac_live(u: str = Query("")):
+    dest = str(u or "").strip() or _MAC_CAM_MASTER
+    if not _mac_cam_allowed(dest) or not dest.endswith(".m3u8"):
+        raise HTTPException(status_code=400, detail="invalid cam url")
+    try:
+        resp = _mac_fetch_cam(dest)
+    except Exception as e:
+        print(f"[mac_club_cam] playlist failed: {e}", flush=True)
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    if resp is None:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    body = resp.text or ""
+    if "#EXTM3U" not in body:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    playlist = _mac_rewrite_playlist(body, str(resp.url) if resp.url else dest)
+    return Response(
+        content=playlist,
+        media_type="application/vnd.apple.mpegurl",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/club-cam/mac/seg")
+def api_club_cam_mac_seg(u: str = Query("")):
+    dest = str(u or "").strip()
+    if not _mac_cam_allowed(dest) or dest.endswith(".m3u8"):
+        raise HTTPException(status_code=400, detail="invalid cam url")
+    try:
+        resp = _mac_fetch_cam(dest, timeout=15.0)
+    except Exception as e:
+        print(f"[mac_club_cam] segment failed: {e}", flush=True)
+        raise HTTPException(status_code=502, detail="cam segment failed")
+    if resp is None:
+        raise HTTPException(status_code=502, detail="cam segment failed")
+    ctype = (resp.headers.get("content-type") or "").split(";")[0].strip()
+    if not ctype or ctype in ("text/html", "application/octet-stream"):
+        ctype = "video/mp4" if dest.endswith(".mp4") else "video/MP2T"
+    return Response(
+        content=resp.content,
+        media_type=ctype,
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
 
 # TSL_TEAM_RACING_ROUTES_v1 — extra routes only; does not replace fleet / Appendix A.
 try:

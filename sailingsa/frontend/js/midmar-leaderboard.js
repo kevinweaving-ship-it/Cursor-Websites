@@ -12,7 +12,7 @@
   var RID = '2026-09-19-hmyc-midmar-cup';
   var CARD_ID = 'midmar-leaderboard';
   var HOST_ID = 'midmar-lb-host';
-  var CSS_ID = 'midmar-leaderboard-css-v13';
+  var CSS_ID = 'midmar-leaderboard-css-v14';
   var POLL_MS = 15000;
   /* Historical Hunter names, temp until confirmed. 2013 Essex Girl + 442 Scout confirmed. */
   var TEMP_BOATS = {
@@ -46,8 +46,27 @@
   function onMidmar() {
     if (document.getElementById(CARD_ID)) return true;
     var rid = currentRid();
-    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
+    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-12-13-ldyc-mirror-nationals' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
   }
+
+  function isHycClubRacing() {
+    return currentRid() === '2026-12-05-hyc-club-racing';
+  }
+
+  function isMirrorNats() {
+    return currentRid() === '2026-12-13-ldyc-mirror-nationals';
+  }
+
+  var HYC_CLUB_FLEET_ORDER = ['carioca', 'optimist', 'ilca-club-champs', 'sonnet', 'hobie', 'lt-windsurfer', 'dabchick'];
+  var HYC_CLUB_FLEET_TITLES = {
+    carioca: 'Carioca Schultz Single Handed',
+    optimist: 'Optimist',
+    'ilca-club-champs': 'ILCA Club Champs',
+    sonnet: 'Sonnet',
+    hobie: 'Hobie 16',
+    'lt-windsurfer': 'LT Windsurfer',
+    dabchick: 'Dabchick'
+  };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -142,6 +161,8 @@
   }
 
   function boatHtml(row) {
+    /* Mirror dinghies: no boat name on the compact board. Overlap with sail no is a bug. */
+    if (isMirrorNats()) return '';
     var bn = String(row.boat_name || '').trim();
     if (!bn) return '';
     var href = boatHref(row);
@@ -237,7 +258,7 @@
   }
 
   function injectCss() {
-    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11'].forEach(function (id) {
+    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11', 'midmar-leaderboard-css-v12', 'midmar-leaderboard-css-v13'].forEach(function (id) {
       var prev = document.getElementById(id);
       if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
     });
@@ -291,12 +312,14 @@
       '.midmar-lb-list{margin:0;padding:0;}' +
       /* MP first: wrap. A rank may use two lines (meta + helm/crew). */
       '.midmar-lb-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;' +
-      'padding:4px 0;border-bottom:1px solid #000;font-size:0.85rem;line-height:1.25;color:#1e293b;}' +
+      'padding:4px 0;border-bottom:1px solid #000;font-size:0.85rem;line-height:1.25;color:#1e293b;' +
+      'overflow:hidden;min-width:0;}' +
       '.midmar-lb-row:last-child{border-bottom:0;}' +
       '.midmar-lb-rank{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#001f3f;white-space:nowrap;}' +
       '.midmar-lb-nett{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
       '.midmar-lb-medal{font-size:1rem;line-height:1;}' +
-      '.midmar-lb-boat{flex:0 1 auto;font-weight:700;color:#001f3f;min-width:0;}' +
+      '.midmar-lb-boat{flex:0 1 auto;font-weight:700;color:#001f3f;min-width:0;max-width:9em;' +
+      'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
       '.midmar-lb-boat-temp,.midmar-lb-boat-temp a,.fleet-results-table td.midmar-boat-temp,' +
       '.fleet-results-table td.midmar-boat-temp a{color:#94a3b8!important;font-weight:600;text-decoration:underline;}' +
       '.midmar-lb-sail{flex:0 0 auto;font-weight:800;color:#001f3f;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
@@ -317,9 +340,11 @@
       'border-right:1px solid rgba(26,39,80,0.22);}' +
       '.midmar-lb-people{flex:1 1 100%;min-width:0;white-space:normal;}' +
       '@media screen and (orientation:portrait) and (max-width:767px){' +
-      '.midmar-lb-row{flex-wrap:nowrap;gap:3px;padding:3px 0;font-size:clamp(9px,2.7vw,12px);white-space:nowrap;}' +
+      '.midmar-lb-row{flex-wrap:nowrap;gap:3px;padding:3px 0;font-size:clamp(9px,2.7vw,12px);white-space:nowrap;overflow:hidden;}' +
       '.midmar-lb-rank{gap:2px;}.midmar-lb-medal{font-size:0.8em;}' +
-      '.midmar-lb-sep{margin:0;}.midmar-lb-people{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.midmar-lb-boat{max-width:6.5em;overflow:hidden;text-overflow:ellipsis;}' +
+      '.midmar-lb-sail{flex:0 0 auto;}' +
+      '.midmar-lb-sep{margin:0;}.midmar-lb-people{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '.midmar-lb .rs-club-row-logo-sm{flex-basis:12px;width:12px;max-width:12px;max-height:11px;padding-right:2px;margin-right:2px;}' +
       '}' +
       '.midmar-lb-empty{margin:0;font-size:0.8rem;color:#334155;}' +
@@ -479,10 +504,35 @@
     return diff + 1;
   }
 
-  function titleAfter(n, day) {
+  function eventDays(rows) {
+    var start = '';
+    var end = '';
+    (rows || []).some(function (r) {
+      if (!start) start = ymdSlice(r.start_date || r.startDate);
+      if (!end) end = ymdSlice(r.end_date || r.endDate);
+      return !!start && !!end;
+    });
+    if (!start || !end) return 0;
+    var d0 = new Date(start + 'T12:00:00');
+    var d1 = new Date(end + 'T12:00:00');
+    if (isNaN(d0.getTime()) || isNaN(d1.getTime())) return 0;
+    var diff = Math.round((d1.getTime() - d0.getTime()) / 86400000);
+    if (diff < 0) return 0;
+    return diff + 1;
+  }
+
+  function dayOfLabel(day, days) {
+    if (day < 1) return '';
+    var t = 'Day ' + day;
+    if (days > 1) t += ' of ' + days;
+    return t;
+  }
+
+  function titleAfter(n, day, days) {
     if (n < 1) return 'Leader Board';
     var t = 'Leader Board after ' + n + (n === 1 ? ' Race' : ' Races');
-    if (day >= 1) t += ' on Day ' + day;
+    var dayBit = dayOfLabel(day, days);
+    if (dayBit) t += ' on ' + dayBit;
     return t;
   }
 
@@ -562,6 +612,10 @@
   }
 
   function fleetLabelOf(r) {
+    if (isHycClubRacing()) {
+      var tail = String((r && r.block_id) || '').split(':').pop();
+      if (HYC_CLUB_FLEET_TITLES[tail]) return HYC_CLUB_FLEET_TITLES[tail];
+    }
     return String((r && (r.fleet_label || r.class_canonical || r.class_name)) || 'Fleet').trim() || 'Fleet';
   }
 
@@ -584,6 +638,15 @@
       groups[key].rows.push(r);
     });
     order.sort(function (a, b) {
+      if (isHycClubRacing()) {
+        function idx(k) {
+          var tail = String(k).split(':').pop();
+          var i = HYC_CLUB_FLEET_ORDER.indexOf(tail);
+          return i < 0 ? 99 : i;
+        }
+        var d = idx(a) - idx(b);
+        if (d) return d;
+      }
       var al = groups[a].label.toLowerCase();
       var bl = groups[b].label.toLowerCase();
       return al < bl ? -1 : al > bl ? 1 : 0;
@@ -733,16 +796,23 @@
       board = d.board;
       var dayN = eventDay(fleet.rows) || 0;
       if (d.through) note = 'after ' + d.through + (d.through === 1 ? ' race' : ' races');
-      if (dayN) note += (note ? ' · ' : '') + 'day ' + dayN;
+      if (dayN && !isHycClubRacing()) {
+        var dartDay = dayOfLabel(dayN, eventDays(fleet.rows));
+        if (dartDay) note += (note ? ' · ' : '') + dartDay;
+      }
     } else {
       board = podiumRows(fleet.rows);
       var n = racesAfter(fleet.rows);
       var day = eventDay(fleet.rows);
       if (n >= 1) note = 'after ' + n + (n === 1 ? ' race' : ' races');
-      if (day >= 1) note += (note ? ' · ' : '') + 'day ' + day;
+      if (day >= 1 && !isHycClubRacing()) {
+        var fleetDay = dayOfLabel(day, eventDays(fleet.rows));
+        if (fleetDay) note += (note ? ' · ' : '') + fleetDay;
+      }
     }
+    if (!board.length) note = '';
     if (many) setCardTitle(card, fleet.label, note);
-    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), eventDay(fleet.rows)), '');
+    else setCardTitle(card, titleAfter(racesAfter(fleet.rows), isHycClubRacing() ? 0 : eventDay(fleet.rows), eventDays(fleet.rows)), '');
     card.setAttribute('data-mm-lb-fleet', fleet.key);
     if (!board.length) {
       list.innerHTML = '<p class="midmar-lb-empty">Waiting for race scores</p>';
@@ -760,10 +830,12 @@
     var host = ensureHost(anchor);
     var dart = isDartLb();
     var all = groupFleets(rows);
-    var groups = all.filter(function (g) {
-      if (dart) return dartPodium(g.rows).board.length > 0;
-      return podiumRows(g.rows).length > 0;
-    });
+    var groups = isHycClubRacing()
+      ? all
+      : all.filter(function (g) {
+          if (dart) return dartPodium(g.rows).board.length > 0;
+          return podiumRows(g.rows).length > 0;
+        });
     var cards = hostCards(host);
     var i;
     for (i = groups.length; i < cards.length; i++) cards[i].remove();

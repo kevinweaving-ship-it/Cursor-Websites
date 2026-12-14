@@ -317,12 +317,14 @@
             }
 
             function regattaChipMasterClassLogo(label) {
-                var key = String(label || '').trim().toLowerCase().replace(/\s+fleet$/i, '').replace(/\s+class$/i, '').trim();
+                var key = String(label || '').trim().toLowerCase().replace(/\s*\(child\)\s*$/i, '').replace(/\s+fleet$/i, '').replace(/\s+class$/i, '').trim();
                 var fileMap = {
                     'ilca 4': '/artwork/Class Logo/ILCA-4.7-Class-Logo.png',
                     'ilca 4.7': '/artwork/Class Logo/ILCA-4.7-Class-Logo.png',
                     'ilca 6': '/artwork/Class Logo/ILCA-6-Class-Logo.png',
                     'ilca 7': '/artwork/Class Logo/ILCA-7-Class-Logo.png',
+                    'ilca': '/artwork/Class Logo/ILCA-Class-Logo.png',
+                    'carioca': '/artwork/Class Logo/Carioca-Class-Logo.png',
                     'optimist a': '/artwork/Class Logo/Optimist-A-Class-Logo.png',
                     'optimist b': '/artwork/Class Logo/Optimist-B-Class-Logo.png',
                     'optimist c': '/artwork/Class Logo/Optimist-C-Class-Logo.png',
@@ -341,11 +343,75 @@
                     'rs tera sport': '/artwork/Class Logo/RS-Tera-Sport-Class-Logo.png',
                     'df95': '/artwork/Class Logo/DF95-Class-Logo.png',
                     'j22': '/artwork/Class Logo/J22-Class-Logo.png',
-                    'hunter 19': '/artwork/Class Logo/Hunter-19-Class-Logo.png'
+                    'hunter 19': '/artwork/Class Logo/Hunter-19-Class-Logo.png',
+                    '505': '/artwork/Class Logo/505-Class-Logo.png',
+                    'topaz': '/artwork/Class Logo/Topaz-Class-Logo.png',
+                    'laser 4.7': '/artwork/Class Logo/ILCA-4.7-Class-Logo.png',
+                    'laser radial': '/artwork/Class Logo/ILCA-6-Class-Logo.png',
+                    'laser standard': '/artwork/Class Logo/ILCA-7-Class-Logo.png',
+                    'lt windsurfer': '/artwork/Class Logo/Windsurfer-LT-Class-Logo.png',
+                    'windsurfer lt': '/artwork/Class Logo/Windsurfer-LT-Class-Logo.png'
                 };
-                return fileMap[key] || '';
+                if (fileMap[key]) return fileMap[key];
+                var compact = key.replace(/[^a-z0-9.]/g, '');
+                var compactMap = {
+                    'ilca4': fileMap['ilca 4'],
+                    'ilca47': fileMap['ilca 4.7'],
+                    'ilca4.7': fileMap['ilca 4.7'],
+                    'laser47': fileMap['laser 4.7'],
+                    'laser4.7': fileMap['laser 4.7'],
+                    'ilca6': fileMap['ilca 6'],
+                    'laserradial': fileMap['laser radial'],
+                    'ilca7': fileMap['ilca 7'],
+                    'laserstandard': fileMap['laser standard'],
+                    'ilca': fileMap['ilca'],
+                    'carioca': fileMap['carioca'],
+                    'hobie16': fileMap['hobie 16'],
+                    'hobie14': fileMap['hobie 14'],
+                    'dart18': fileMap['dart 18'],
+                    'optimista': fileMap['optimist a'],
+                    'optimistb': fileMap['optimist b'],
+                    'optimistc': fileMap['optimist c'],
+                    '505': fileMap['505'],
+                    'topaz': fileMap['topaz'],
+                    'ltwindsurfer': fileMap['windsurfer lt'],
+                    'windsurferlt': fileMap['windsurfer lt']
+                };
+                if (compactMap[compact]) return compactMap[compact];
+                if (/\blt\b/.test(key) && /windsurfer/.test(key)) return fileMap['windsurfer lt'] || '';
+                var words = key.split(/\s+/);
+                for (var n = Math.min(3, words.length - 1); n >= 1; n--) {
+                    var cand = words.slice(0, n).join(' ');
+                    if (fileMap[cand]) return fileMap[cand];
+                    var cc = cand.replace(/[^a-z0-9.]/g, '');
+                    if (compactMap[cc]) return compactMap[cc];
+                }
+                return '';
             }
 
+            function fleetChipClassDisplayName(name) {
+                var s = fleetChipTextName(name);
+                var key = String(s || '').trim().toLowerCase().replace(/\s*\(child\)\s*$/i, '').replace(/\s+fleet$/i, '').replace(/\s+class$/i, '').trim();
+                var sub = {
+                    'carioca schultz single handed': 'Carioca',
+                    'ilca club champs': 'ILCA',
+                    'ilca club championships': 'ILCA',
+                    'lt windsurfer': 'Windsurfer LT',
+                    'windsurfer lt': 'Windsurfer LT'
+                };
+                if (sub[key]) return sub[key];
+                if (/\blt\b/.test(key) && /windsurfer/.test(key)) return 'Windsurfer LT';
+                if (regattaChipMasterClassLogo(key)) return s;
+                var words = key.split(/\s+/);
+                for (var n = 1; n < words.length; n++) {
+                    var cand = words.slice(0, n).join(' ');
+                    if (regattaChipMasterClassLogo(cand)) {
+                        if (cand === 'ilca') return 'ILCA';
+                        return cand.replace(/\b([a-z])/g, function(_, c) { return c.toUpperCase(); });
+                    }
+                }
+                return s;
+            }
             function resolveChildClassLogoFromRegattaPage(regattaId, forceRefresh) {
                 var rid = String(regattaId || '').trim();
                 if (!rid) return Promise.resolve(null);
@@ -742,10 +808,10 @@
                     kids.forEach(function(ch) {
                         var childId = (ch.regatta_id != null ? ch.regatta_id : ch.id) + '';
                         if (!childId) return;
-                        var childLabel = renderChildLabel(ch.search_label || ch.fleet_label || ch.event_name || ch.name, parentLabel);
+                        var childLabel = renderChildLabel(ch.fleet_label || ch.search_label || ch.event_name || ch.name, parentLabel);
                         var chipParts = getChipLabelParts(childLabel);
                         var chipName = chipParts.text || renderChipLabel(childLabel);
-                        var textName = fleetChipTextName(chipName);
+                        var textName = fleetChipClassDisplayName(chipName);
                         var masterChipLogo = regattaChipMasterClassLogo(chipName) || regattaChipMasterClassLogo(textName);
                         var logoSrc = masterChipLogo || (ch.logo_url || '');
                         var childEntries = ch.entries_count != null ? ch.entries_count : (ch.total_entries != null ? ch.total_entries : null);
