@@ -61260,8 +61260,19 @@ def _bottom_calendar_region_links_html() -> str:
         f'<a href="{html_module.escape(href)}">{html_module.escape(label)}</a>'
         for href, label in _BOTTOM_CALENDAR_REGION_LINKS
     )
+    css = (
+        '<style id="ssa-bottom-links-css">'
+        "#landing-dev1-home,#ssa-home-live-news,.ssa-seo-crumbs,.ssa-bottom-links{"
+        "text-align:center;font-size:12px;line-height:1.6;color:#666;"
+        "margin:1rem 0.75rem 0.4rem;font-weight:400}"
+        "#landing-dev1-home:empty{display:none}"
+        "#landing-dev1-home a,#ssa-home-live-news a,.ssa-seo-crumbs a,.ssa-bottom-links a{"
+        "font-size:inherit;font-weight:400}"
+        "</style>"
+    )
     return (
-        '<p class="ssa-bottom-links" style="text-align:center;font-size:12px;line-height:1.6;'
+        css
+        + '<p class="ssa-bottom-links" style="text-align:center;font-size:12px;line-height:1.6;'
         'color:#666;margin:1rem 0.75rem 0.4rem;">'
         + inner
         + "</p>"
