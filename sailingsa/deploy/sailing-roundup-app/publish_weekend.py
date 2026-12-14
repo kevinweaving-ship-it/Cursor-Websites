@@ -32,6 +32,7 @@ from live_update import (
     article_from_event_meta,
     copy_is_substantial,
     default_www_root,
+    edition_html_is_kept,
     event_still_open,
     events_for_live_issue,
     fattest_issue,
@@ -427,9 +428,14 @@ def _render_and_publish(issue: str, data: dict | None = None) -> None:
     www_issue = WWW / "issues" / issue
     last_good_root = WWW / ".last-good" if WWW.exists() else ROOT / ".last-good"
     html_path = www_issue / "index.html"
+    existing_html = (
+        html_path.read_text(encoding="utf-8", errors="replace") if html_path.exists() else ""
+    )
     desk_locked = (www_issue / ".desk-lock").exists() or (
         data is not None and issue_is_desk_locked(data)
-    ) or (html_path.exists() and html_path.stat().st_size > 100_000)
+    ) or (html_path.exists() and html_path.stat().st_size > 100_000) or edition_html_is_kept(
+        existing_html
+    )
     if www_issue.exists() and html_path.exists():
         snapshot_last_good(www_issue, last_good_root)
     if desk_locked and html_path.exists():

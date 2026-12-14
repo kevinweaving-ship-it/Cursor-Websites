@@ -196,13 +196,46 @@ def merge_media_dir(dest: Path, incoming: Path) -> list[str]:
     return added
 
 
+def edition_html_is_kept(html: str) -> bool:
+    """True when the page is real published copy and must not be replaced."""
+    if not html or len(html) < 2_000:
+        return False
+    if "Day 1 Results" in html or "Day 2 Results" in html or "Day 3 Results" in html:
+        return True
+    if html.count('href="/sailor/') >= 3:
+        return True
+    if len(html) >= 80_000:
+        return True
+    return False
+
+
+def incoming_html_may_replace(old_html: str, new_html: str) -> bool:
+    """Existing edition HTML is never replaced. Only empty/missing pages may be written.
+
+    New scores and photos are patched in place via upsert_live_results and
+    merge_media_dir. A weekly stub, .stage render, or thinner clone cannot
+    overwrite a Live Event Special or any other published page.
+    """
+    if not (old_html or "").strip():
+        return bool((new_html or "").strip())
+    return False
+
+
 def snapshot_last_good(issue_dir: Path, last_good_root: Path) -> Path:
     dest = last_good_root / issue_dir.name
     dest.mkdir(parents=True, exist_ok=True)
-    if (issue_dir / "index.html").exists():
-        shutil.copy2(issue_dir / "index.html", dest / "index.html")
+    src_html = issue_dir / "index.html"
+    dest_html = dest / "index.html"
+    if src_html.exists():
+        old = dest_html.read_text(encoding="utf-8", errors="replace") if dest_html.exists() else ""
+        new = src_html.read_text(encoding="utf-8", errors="replace")
+        if not dest_html.exists() or not html_is_thinner(old, new):
+            shutil.copy2(src_html, dest_html)
     if (issue_dir / "issue.json").exists():
-        shutil.copy2(issue_dir / "issue.json", dest / "issue.json")
+        src_json = issue_dir / "issue.json"
+        dest_json = dest / "issue.json"
+        if incoming_issue_json_may_replace(dest_json, src_json):
+            shutil.copy2(src_json, dest_json)
     media = issue_dir / "media"
     if media.is_dir():
         (dest / "media").mkdir(exist_ok=True)
@@ -219,7 +252,44 @@ def html_is_thinner(old_html: str, new_html: str) -> bool:
         return True
     if len(old_html) >= 200_000 and len(new_html) < int(len(old_html) * 0.7):
         return True
+    old_sailors = old_html.count('href="/sailor/')
+    new_sailors = new_html.count('href="/sailor/')
+    if old_sailors >= 3 and new_sailors < old_sailors:
+        return True
+    if edition_html_is_kept(old_html) and "Weekly Roundup —" in (new_html or "") and "Day " not in _html_title(new_html):
+        return True
     return False
+
+
+def _html_title(html: str) -> str:
+    match = re.search(r"<title>(.*?)</title>", html or "", flags=re.I | re.S)
+    return match.group(1) if match else ""
+
+
+def _json_is_live_event(data: dict) -> bool:
+    title = str(data.get("title") or "").strip().lower()
+    label = str(data.get("edition_label") or "").strip().lower()
+    series = str(data.get("series") or "").strip().lower()
+    cat = str(data.get("category") or "").strip().lower()
+    if title == "live event" or series == "live event" or label == "special":
+        return True
+    return cat in {"live_event", "live event"}
+
+
+def incoming_issue_json_may_replace(dest: Path, src: Path) -> bool:
+    """Live Event JSON is never replaced by a weekly/draft rebuild."""
+    if not src.exists():
+        return False
+    if not dest.exists():
+        return True
+    try:
+        current = json.loads(dest.read_text(encoding="utf-8"))
+        incoming = json.loads(src.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return False
+    if _json_is_live_event(current) and not _json_is_live_event(incoming):
+        return False
+    return True
 
 
 def restore_last_good(issue_dir: Path, last_good: Path) -> None:
@@ -779,9 +849,24 @@ def fattest_issue(paths: list[Path]) -> tuple[dict | None, Path | None]:
 
 
 def sync_issue_dir(src: Path, dest: Path) -> None:
-    """Copy generated HTML/JSON/PDF onto the public issue without deleting media."""
+    """Copy new files onto the public issue. Never replace existing edition HTML.
+
+    Media is merged (new or larger files only). JSON/PDF/cards may update.
+    Live Event issue.json cannot be replaced by a weekly draft.
+    """
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "issue.json", "cards.json", "edition.pdf"):
+    src_html = src / "index.html"
+    dest_html = dest / "index.html"
+    if src_html.exists() and incoming_html_may_replace(
+        dest_html.read_text(encoding="utf-8", errors="replace") if dest_html.exists() else "",
+        src_html.read_text(encoding="utf-8", errors="replace"),
+    ):
+        shutil.copy2(src_html, dest_html)
+    src_json = src / "issue.json"
+    dest_json = dest / "issue.json"
+    if src_json.exists() and incoming_issue_json_may_replace(dest_json, src_json):
+        shutil.copy2(src_json, dest_json)
+    for name in ("cards.json", "edition.pdf"):
         file = src / name
         if file.exists():
             shutil.copy2(file, dest / name)

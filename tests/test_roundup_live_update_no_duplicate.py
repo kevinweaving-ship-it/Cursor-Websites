@@ -1,4 +1,6 @@
 """Live roundup injector must not duplicate a class board or empty table."""
+from pathlib import Path
+
 from sailingsa.deploy.sailing_roundup_app_import import load
 
 lu = load("live_update")
@@ -60,3 +62,39 @@ def test_upsert_skips_when_class_board_already_exists():
     assert out == page
     assert out.count("<div class='board'") == 1
     assert "Live standings" not in out
+
+
+DAY1 = (
+    "<title>2026 Mirror Nationals Day 1 Results (13 Dec 2026)</title>"
+    '<a href="/sailor/grant-ekermans">Grant Ekermans</a>'
+    '<a href="/sailor/mark-hawksworth">Mark Hawksworth</a>'
+    '<a href="/sailor/luke-liebrecht">Luke Liebrecht</a>'
+    + ("x" * 90_000)
+)
+WEEKLY = "<title>Weekly Roundup — 2026-12-14</title><h1>Weekly Roundup</h1>" + ("y" * 80_000)
+
+
+def test_existing_day1_html_is_never_replaced():
+    assert lu.edition_html_is_kept(DAY1)
+    assert not lu.incoming_html_may_replace(DAY1, WEEKLY)
+    assert lu.html_is_thinner(DAY1, WEEKLY)
+
+
+def test_sync_issue_dir_keeps_existing_html(tmp_path: Path):
+    src = tmp_path / "stage"
+    dest = tmp_path / "live"
+    src.mkdir()
+    dest.mkdir()
+    (src / "index.html").write_text(WEEKLY)
+    (dest / "index.html").write_text(DAY1)
+    (src / "issue.json").write_text('{"title": "Weekly Roundup", "status": "draft"}')
+    (dest / "issue.json").write_text(
+        '{"title": "Live Event", "edition_label": "Special", "status": "live"}'
+    )
+    (src / "photo.jpg").write_bytes(b"new")
+    (src / "media").mkdir()
+    (src / "media" / "extra.jpg").write_bytes(b"extra-photo")
+    lu.sync_issue_dir(src, dest)
+    assert (dest / "index.html").read_text() == DAY1
+    assert "Live Event" in (dest / "issue.json").read_text()
+    assert (dest / "media" / "extra.jpg").read_bytes() == b"extra-photo"
