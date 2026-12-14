@@ -15,7 +15,7 @@
   var WX_ID = 'ssa-regatta-slot-card';
   var MM_ID = 'mmLiptonReels';
   var CSS_ID = 'club-live-media-css';
-  var JS_VER = 'wxlive5';
+  var JS_VER = 'wxlive10';
   var HYC_CAM_ID = 'hyc-club-cam';
   var HMYC_CAM_ID = 'hmyc-club-cam';
   var TSC_CAM_ID = 'tsc-club-cam';
@@ -493,6 +493,7 @@
     }
     host.setAttribute('data-club-live-ready', '1');
     mountSaCamToggle(host, club);
+    if (club.livePass && isSaDom()) applyCamPublic(host, { visible: false, can_toggle: true }, true);
     if (club.livePass) startHycGo2rtc();
     if (club.still) startHmycStill();
     if (club.code === 'TSC' && club.hlsPlay && window.SSATscClubCam && typeof window.SSATscClubCam.start === 'function') {
@@ -504,11 +505,16 @@
   }
 
   function orderCards(host) {
-    if (host && host.querySelector('#midmar-mm-row, .midmar-mm-row')) return host;
     var wx = document.getElementById(WX_ID);
     var cam = camEl();
-    if (host && wx && cam && wx.parentNode === host && cam.parentNode === host && wx.nextSibling !== cam) {
-      host.insertBefore(wx, cam);
+    var media = host && (host.querySelector('#midmar-mm-row, .midmar-mm-row') || document.getElementById(MM_ID));
+    if (host && wx && wx.parentNode === host) {
+      if (cam && cam.parentNode === host) {
+        if (wx.nextSibling !== cam) host.insertBefore(cam, wx.nextSibling);
+        if (media && media.parentNode === host && cam.nextSibling !== media) host.insertBefore(media, cam.nextSibling);
+      } else if (media && media.parentNode === host && wx.nextSibling !== media) {
+        host.insertBefore(media, wx.nextSibling);
+      }
     }
     return host;
   }
@@ -577,7 +583,17 @@
     btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
   }
 
+  function isSaDom() {
+    return !!(
+      (document.body && document.body.classList.contains('super-admin')) ||
+      document.querySelector('.admin-v10-second-header') ||
+      document.getElementById('adminV10SecondHeaderName') ||
+      document.querySelector('.regatta-page--super-admin-edit')
+    );
+  }
+
   function isSaSession(session) {
+    if (isSaDom()) return true;
     if (typeof window.sailingSessionIsSuperAdmin === 'function') {
       return !!window.sailingSessionIsSuperAdmin(session);
     }
@@ -595,7 +611,7 @@
   function applyCamPublic(host, data, sa) {
     if (!host) return;
     var visible = !(data && data.visible === false);
-    var can = !!(sa || (data && data.can_toggle));
+    var can = !!(sa || (data && data.can_toggle) || isSaDom());
     host.classList.toggle('club-live-media--sa', can);
     host.classList.toggle('club-live-media--cam-off', !visible);
     var cam = camEl();
@@ -654,7 +670,12 @@
           }),
       ]).then(function (pair) {
         var data = pair[0];
-        var sa = !!(data && data.can_toggle) || isSaSession(pair[1]);
+        var session = pair[1];
+        var sa = !!(data && data.can_toggle) || isSaSession(session);
+        if (!sa && session == null) {
+          applyCamPublic(host, { visible: true, can_toggle: false }, false);
+          return data;
+        }
         applyCamPublic(host, data, sa);
         return data;
       });
@@ -682,6 +703,16 @@
         });
     });
     refresh().catch(function () {});
+    [300, 800, 2000].forEach(function (ms) {
+      window.setTimeout(function () {
+        refresh().catch(function () {});
+      }, ms);
+    });
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(function () {
+        if (isSaDom()) applyCamPublic(host, { visible: false, can_toggle: true }, true);
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
     window.setInterval(function () {
       refresh().catch(function () {});
     }, 20000);

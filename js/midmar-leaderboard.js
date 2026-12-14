@@ -12,7 +12,7 @@
   var RID = '2026-09-19-hmyc-midmar-cup';
   var CARD_ID = 'midmar-leaderboard';
   var HOST_ID = 'midmar-lb-host';
-  var CSS_ID = 'midmar-leaderboard-css-v13';
+  var CSS_ID = 'midmar-leaderboard-css-v14';
   var POLL_MS = 15000;
   /* Historical Hunter names, temp until confirmed. 2013 Essex Girl + 442 Scout confirmed. */
   var TEMP_BOATS = {
@@ -44,9 +44,10 @@
     return fromDom || '';
   }
   function onMidmar() {
-    if (document.getElementById(CARD_ID)) return true;
     var rid = currentRid();
-    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
+    if (rid === '2026-12-30-hyc-sonnet-nationals') return !!document.getElementById(CARD_ID);
+    if (document.getElementById(CARD_ID)) return true;
+    return rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals' || rid === RID || rid === '2026-09-24-hmyc-dart-18-nationals' || rid === '2026-12-05-hyc-club-racing' || rid === '2026-10-10-hmyc-dam-bottle-sprints' || rid === '2026-10-24-hmyc-dam-bottle-sprints';
   }
 
   function isHycClubRacing() {
@@ -252,7 +253,7 @@
   }
 
   function injectCss() {
-    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11'].forEach(function (id) {
+    ['midmar-leaderboard-css', 'midmar-leaderboard-css-v4', 'midmar-leaderboard-css-v5', 'midmar-leaderboard-css-v6', 'midmar-leaderboard-css-v7', 'midmar-leaderboard-css-v8', 'midmar-leaderboard-css-v9', 'midmar-leaderboard-css-v10', 'midmar-leaderboard-css-v11', 'midmar-leaderboard-css-v12', 'midmar-leaderboard-css-v13'].forEach(function (id) {
       var prev = document.getElementById(id);
       if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
     });
@@ -338,6 +339,7 @@
       '.midmar-lb .rs-club-row-logo-sm{flex-basis:12px;width:12px;max-width:12px;max-height:11px;padding-right:2px;margin-right:2px;}' +
       '}' +
       '.midmar-lb-empty{margin:0;font-size:0.8rem;color:#334155;}' +
+      '#midmar-lb-host[hidden],.midmar-lb[hidden]{display:none!important}' +
       '@media screen and (orientation:landscape) and (min-width:768px){' +
       '.midmar-lb-people{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '}' +
@@ -376,6 +378,7 @@
     } else if (page) {
       page.insertBefore(card, page.firstChild);
     }
+    if (!card.hasAttribute('data-mm-lb-ready')) card.setAttribute('hidden', '');
     return card;
   }
 
@@ -785,6 +788,22 @@
       .join('');
   }
 
+  function setBoardVisible(host, on) {
+    if (host) {
+      if (on) host.removeAttribute('hidden');
+      else host.setAttribute('hidden', '');
+    }
+    document.querySelectorAll('.midmar-lb').forEach(function (el) {
+      if (on) {
+        el.removeAttribute('hidden');
+        el.setAttribute('data-mm-lb-ready', '1');
+      } else {
+        el.setAttribute('hidden', '');
+        el.removeAttribute('data-mm-lb-ready');
+      }
+    });
+  }
+
   function paintFleets(anchor, rows) {
     var host = ensureHost(anchor);
     var dart = isDartLb();
@@ -799,13 +818,10 @@
     var i;
     for (i = groups.length; i < cards.length; i++) cards[i].remove();
     if (!groups.length) {
-      var empty = fleetCard(host, 0);
-      empty.id = CARD_ID;
-      setCardTitle(empty, 'Leader Board', '');
-      var list = empty.querySelector('[data-mm-lb-list]');
-      if (list) list.innerHTML = '<p class="midmar-lb-empty">Waiting for race scores</p>';
+      setBoardVisible(host, false);
       return;
     }
+    setBoardVisible(host, true);
     var many = groups.length > 1;
     groups.forEach(function (g, idx) {
       var card = fleetCard(host, idx);

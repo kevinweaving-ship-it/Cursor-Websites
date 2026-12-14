@@ -75947,16 +75947,15 @@ try{{
 
 
 def _hyc_sonnet_live_cards_html(regatta_id: str) -> str:
-    """HYC Sonnet Nationals: warning times, IOVERS2 card, leaderboard, media rail."""
+    """HYC Sonnet Nationals: weather + HYC cam (SA show/hide) + media. No leaderboard until races."""
     rid = html_module.escape(str(regatta_id).strip())
     return (
-        '<div class="midmar-live-media club-live-media" id="midmar-live-media" aria-label="Weather, leaderboard and media">'
-        '<section id="midmar-leaderboard" class="card midmar-lb" aria-label="Leader Board" data-regatta-id="'
-        + rid
-        + '"><h2 class="section-title">Leader Board</h2>'
-        '<p class="midmar-lb-sheet-note">Full Results sheet below on page</p>'
-        '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
+        '<div class="midmar-live-media club-live-media" id="midmar-live-media" data-venue-club="hyc" aria-label="Weather, camera and media">'
         '<section id="ssa-regatta-slot-card" class="card ssa-wx-card ssa-regatta-slot-card" data-weather-club="HYC" data-weather-station="pws-iovers2" data-weather-role="venue" aria-label="Hermanus Yacht Club IOVERS2"></section>'
+        '<section id="hyc-club-cam" class="card club-live-cam club-hyc-cam" aria-label="HYC club cam" data-live-cam="hyc" data-mm-cam-status="/api/club-cam/hyc">'
+        '<div class="cam-cell" data-cam="hyc"><span class="cam-cap">HYC</span></div>'
+        '<button type="button" class="club-cam-sa-toggle" data-club-cam-sa hidden>Show live cam to public</button>'
+        "</section>"
         '<section id="mmLiptonReels" class="card mm-lipton-reels mm-lipton-reels--compact" data-regatta-id="'
         + rid
         + '" data-mm-poll="1" data-mm-initial="{&quot;enabled&quot;:true,&quot;feed_source&quot;:&quot;event&quot;,&quot;videos&quot;:[]}">'
@@ -80498,11 +80497,11 @@ def serve_regatta_standalone(slug: str, request: Request):
                 '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
             )
         elif str(regatta_id) == "2026-12-30-hyc-sonnet-nationals":
-            mm_card = ""
+            mm_card = _hyc_sonnet_live_cards_html(str(regatta_id))
             mm_card_script = (
-                '<script src="/js/midmar-live-media.js?v=sonnet3" defer></script>'
-                '<script src="/js/midmar-leaderboard.js?v=mmlb27oneboard" defer></script>'
-                '<script src="/js/midmar-media-rotate.js?v=mmrot4" defer></script>'
+                '<script src="/js/live-cam-sources.js?v=clubwx23" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=sonnet5" defer></script>'
+                '<script src="/js/club-live-media.js?v=wxlive10" defer></script>'
             )
         elif str(regatta_id) == "2026-12-05-hyc-club-racing":
             mm_card = ""
