@@ -81666,7 +81666,7 @@ def serve_regatta_standalone(slug: str, request: Request):
                     '<div class="midmar-lb-list" data-mm-lb-list><p class="midmar-lb-empty">Waiting for race scores</p></div></section>'
                 )
             mm_card_script = (
-                '<script src="/js/midmar-live-media.js?v=mirrormm1" defer></script>'
+                '<script src="/js/midmar-live-media.js?v=mirrormm3" defer></script>'
                 '<script src="/js/midmar-leaderboard.js?v=mmlb28noboat" defer></script>'
             )
         elif _zvyc_event_wants_club_cam(str(regatta_id), _host_code_logo):
@@ -81799,12 +81799,12 @@ def serve_regatta_standalone(slug: str, request: Request):
             'Sailed this event? Find your name and '
             '<a href="/signup.html?signup=1&amp;entry=regatta_cta">'
             'claim your profile</a> — free, 30 seconds.</p>'
-            '<script src="/js/regatta-claim-cta.js?v=20261214b" defer></script>'
+            '<script src="/js/regatta-claim-cta.js?v=20261214d" defer></script>'
         )
         body_html = (
 
-            header_html + _upcoming_html + mm_card + _roundup_a + banner_top + event_info_frag + sa_columns_frag + "\n"
-            + fleet_joined + claim_cta + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
+            header_html + _upcoming_html + mm_card + banner_top + event_info_frag + sa_columns_frag + "\n"
+            + fleet_joined + _roundup_a + claim_cta + crew_frag + "\n" + banner_bottom + _midmar_yh_card_html(str(regatta_id)) + _sponsor_strip + print_btn
 
         )
         if str(regatta_id) == "2026-11-14-hmyc-flying-fifteen-soling-nationals":
