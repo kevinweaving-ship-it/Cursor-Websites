@@ -78,12 +78,111 @@ def event_still_open(
     return True
 
 
+_LAUNDRY_MARKERS = (
+    "covers more than a week",
+    "stays on this url",
+    "special live event edition",
+    "monday-to-sunday",
+    "expands in place",
+    "does not invent",
+)
+_EDITION_HEADLINE_RE = re.compile(
+    r'(<h2 class="edition-headline">)([\s\S]*?)(</h2>)',
+    re.I,
+)
+
+
 def _paragraph_text(article: dict) -> str:
     parts = []
     for block in article.get("blocks") or []:
         if (block.get("type") or "") == "paragraph" and block.get("text"):
             parts.append(str(block["text"]))
     return "\n".join(parts)
+
+
+def public_excerpt(text: str) -> str:
+    """Drop systems/laundry sentences from feed and latest.json lead copy."""
+    chunks = [p.strip() for p in re.split(r"\n+", text or "") if p.strip()]
+    kept = []
+    for chunk in chunks:
+        if any(marker in chunk.lower() for marker in _LAUNDRY_MARKERS):
+            sentences = re.split(r"(?<=[.!?])\s+", chunk)
+            chunk = " ".join(
+                s for s in sentences if not any(marker in s.lower() for marker in _LAUNDRY_MARKERS)
+            ).strip()
+        if chunk:
+            kept.append(chunk)
+    return "\n".join(kept)
+
+
+def patch_edition_headline_html(page: str, inner: str) -> str:
+    """Replace gold h2 inner HTML only. Never swap the rest of the edition."""
+    if not (page or "").strip() or not (inner or "").strip():
+        return page
+    if not _EDITION_HEADLINE_RE.search(page):
+        return page
+
+    def _repl(match: re.Match[str]) -> str:
+        if match.group(2) == inner:
+            return match.group(0)
+        return match.group(1) + inner + match.group(3)
+
+    return _EDITION_HEADLINE_RE.sub(_repl, page, count=1)
+
+
+def _live_event_edition():
+    try:
+        import live_event_edition as mod
+        return mod
+    except ImportError:
+        pass
+    try:
+        from sailingsa.roundup import live_event_edition as mod
+        return mod
+    except ImportError:
+        pass
+    import importlib.util
+    path = Path(__file__).resolve().parent / "live_event_edition.py"
+    spec = importlib.util.spec_from_file_location("sailing_roundup_live_event_edition", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def patch_kept_edition_copy(issue_dir: Path) -> None:
+    """Update editorial_headline + gold h2 on a locked edition. Do not replace the file."""
+    json_path = issue_dir / "issue.json"
+    html_path = issue_dir / "index.html"
+    if not json_path.exists():
+        return
+    try:
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    lee = _live_event_edition()
+    edition_headline_html = lee.edition_headline_html
+    is_live_event_edition = lee.is_live_event_edition
+    results_editorial_headline = lee.results_editorial_headline
+    if not is_live_event_edition(data):
+        return
+    headline = results_editorial_headline(data)
+    changed = False
+    if headline:
+        for article in data.get("articles") or []:
+            if article.get("type") == "feature" and article.get("editorial_headline") != headline:
+                article["editorial_headline"] = headline
+                changed = True
+    if changed:
+        json_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not html_path.exists():
+        return
+    inner = edition_headline_html(data)
+    page = html_path.read_text(encoding="utf-8", errors="replace")
+    patched = patch_edition_headline_html(page, inner)
+    if patched != page:
+        html_path.write_text(patched, encoding="utf-8")
 
 
 def copy_is_substantial(article: dict) -> bool:
@@ -628,7 +727,9 @@ def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
     headline = (lead.get("editorial_headline") or "").strip()
     if not headline:
         headline = ", ".join(names) if names else str(data.get("title") or "Weekly Roundup")
-    excerpt = _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
+    excerpt = public_excerpt(
+        _paragraph_text(lead) or _paragraph_text(reports[0] if reports else {})
+    )
     hero = ""
     caption = ""
     issue_dir = www / "issues" / issue
@@ -737,6 +838,11 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
     if not issue:
         return None
     data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    patch_kept_edition_copy(www / "issues" / issue)
+    try:
+        data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        pass
     latest = latest_payload(issue, data, www)
     (www / "latest.json").write_text(json.dumps(latest, indent=2, ensure_ascii=False))
     point_latest_dir(www, issue)
@@ -871,6 +977,7 @@ def sync_issue_dir(src: Path, dest: Path) -> None:
         if file.exists():
             shutil.copy2(file, dest / name)
     merge_media_dir(dest / "media", src / "media")
+    patch_kept_edition_copy(dest)
 
 
 def apply_html_guard(issue_dir: Path, last_good: Path) -> bool:

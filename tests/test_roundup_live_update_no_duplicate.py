@@ -80,6 +80,30 @@ def test_existing_day1_html_is_never_replaced():
     assert lu.html_is_thinner(DAY1, WEEKLY)
 
 
+def test_public_excerpt_drops_laundry():
+    raw = (
+        "This Special Live Event edition covers more than a week: the Ziptrak Mirror Nationals. "
+        "After three races with no discard, Grant Ekermans on Soul Surfer leads the 26-boat Mirror fleet on 4 points."
+    )
+    out = lu.public_excerpt(raw)
+    assert "covers more than a week" not in out
+    assert "Grant Ekermans" in out
+
+
+def test_patch_edition_headline_html_only_replaces_h2():
+    page = (
+        "<h1>Mirror Nationals Day 1 Results</h1>"
+        '<h2 class="edition-headline">Mirror Nationals and SA Sailing Youth Nationals</h2>'
+        "<p class='lede'>Grant Ekermans leads.</p>"
+    )
+    inner = '<a href="/sailor/grant-ekermans">Grant Ekermans</a> leads the 2026 Mirror Nationals after Day 1'
+    out = lu.patch_edition_headline_html(page, inner)
+    assert inner in out
+    assert "SA Sailing Youth Nationals" not in out
+    assert "<h1>Mirror Nationals Day 1 Results</h1>" in out
+    assert "Grant Ekermans leads." in out
+
+
 def test_sync_issue_dir_keeps_existing_html(tmp_path: Path):
     src = tmp_path / "stage"
     dest = tmp_path / "live"

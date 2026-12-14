@@ -9,6 +9,8 @@ owns the hero. Leaderboards update per class as results land.
 from __future__ import annotations
 
 import datetime as dt
+import html as html_lib
+import re
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -120,8 +122,79 @@ def sort_live_event_articles(
     return lead + reports
 
 
+def looks_like_results_copy(text: str) -> bool:
+    """True when the line is a sailing result, not a list of event names."""
+    t = f" {(text or '').lower()} "
+    return any(token in t for token in (" day ", "leads", " results", "won ", " winning ", " after "))
+
+
+def looks_like_event_name_list(text: str) -> bool:
+    raw = (text or "").strip()
+    if not raw or looks_like_results_copy(raw):
+        return False
+    return ("," in raw) or (" and " in raw.lower())
+
+
+def results_editorial_headline(data: dict) -> str:
+    """Landing and gold h2: leader + event + day. Never 'Event A, Event B'."""
+    articles = data.get("articles") or []
+    lead = next((a for a in articles if a.get("type") == "feature"), {})
+    existing = str((lead or {}).get("editorial_headline") or "").strip()
+    reports = [a for a in articles if a.get("type") == "regatta_report"]
+    live_reports = [a for a in reports if not report_has_ended(a)]
+    for article in live_reports or reports:
+        facts = article.get("week_fact") or {}
+        headline = str(article.get("headline") or "").strip()
+        winner = str(facts.get("winner") or "").strip()
+        title = str(facts.get("title") or headline).strip()
+        status = str(article.get("result_status") or facts.get("status") or "")
+        if winner and looks_like_results_copy(headline or status):
+            day = ""
+            match = re.search(r"Day\s+(\d+)", status, re.I)
+            if match:
+                day = f" after Day {match.group(1)}"
+            event = "2026 Mirror Nationals" if "mirror" in title.lower() else title.split(":")[0].strip()
+            if event:
+                return f"{winner} leads the {event}{day}".strip()
+        if looks_like_results_copy(headline):
+            return headline
+    if existing and not looks_like_event_name_list(existing):
+        return existing
+    return existing
+
+
+def edition_headline_html(data: dict) -> str:
+    """Linked gold h2 inner HTML for the kept edition page."""
+    text = results_editorial_headline(data)
+    if not text:
+        return ""
+    escaped = html_lib.escape(text)
+    reports = [a for a in (data.get("articles") or []) if a.get("type") == "regatta_report"]
+    pick = next((a for a in reports if str((a.get("week_fact") or {}).get("winner") or "") in text), None)
+    winner = str(((pick or {}).get("week_fact") or {}).get("winner") or "").strip()
+    slug = str(((pick or {}).get("week_fact") or {}).get("slug") or (pick or {}).get("id") or "").strip()
+    if winner:
+        sailor = re.sub(r"[^a-z0-9]+", "-", winner.lower()).strip("-")
+        escaped = escaped.replace(
+            html_lib.escape(winner),
+            f'<a href="/sailor/{sailor}">{html_lib.escape(winner)}</a>',
+            1,
+        )
+    if "2026 Mirror Nationals" in text:
+        href = f"/regatta/{slug}" if slug.startswith("20") else "/regatta/2026-12-13-ldyc-mirror-nationals"
+        escaped = escaped.replace(
+            html_lib.escape("2026 Mirror Nationals"),
+            f'<a href="{href}">2026 Mirror Nationals</a>',
+            1,
+        )
+    return escaped
+
+
 def apply_hero_from_lead_report(data: dict) -> dict:
-    """Hero follows the first live report with media (larger event once YN is racing)."""
+    """Hero follows the first live report with media (larger event once YN is racing).
+
+    Do not overwrite a results headline with a comma-joined event-name list.
+    """
     reports = [a for a in (data.get("articles") or []) if a.get("type") == "regatta_report"]
     live_reports = [a for a in reports if not report_has_ended(a)]
     pick = next((a for a in live_reports if report_has_media(a)), None)
@@ -130,18 +203,12 @@ def apply_hero_from_lead_report(data: dict) -> dict:
     if pick is None:
         return data
     hero = pick.get("hero_image") or {}
+    headline = results_editorial_headline(data)
     for article in data.get("articles") or []:
         if article.get("type") == "feature" and hero.get("url"):
             article["hero_image"] = hero
-            names = []
-            for report in live_reports or reports:
-                title = str((report.get("week_fact") or {}).get("title") or "")
-                if not title:
-                    title = str(report.get("headline") or "").split(":")[0].strip()
-                if title and title not in names:
-                    names.append(title)
-            if names:
-                article["editorial_headline"] = ", ".join(names[:6])
+            if headline:
+                article["editorial_headline"] = headline
             break
     return data
 
@@ -171,7 +238,9 @@ def feed_fields_for_live_event(data: dict, issue: str) -> dict:
     updated = str(data.get("updated_at") or today_jhb().isoformat())[:10]
     articles = data.get("articles") or []
     lead = next((a for a in articles if a.get("type") == "feature"), articles[0] if articles else {})
-    headline = str(lead.get("editorial_headline") or lead.get("headline") or "Live Event").strip()
+    headline = results_editorial_headline(data) or str(
+        lead.get("editorial_headline") or lead.get("headline") or "Live Event"
+    ).strip()
     return {
         "title": "Live Event — Special",
         "headline": headline,

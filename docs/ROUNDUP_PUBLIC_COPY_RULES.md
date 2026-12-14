@@ -33,9 +33,12 @@ Gold siblings: TSC Cape Classic `2026-11-30`, False Bay `2026-11-16`. One class 
 - Empty leaderboard rows / a second board when `.board` already exists.
 - Events that are not in the allowed live-event set (see `live_event_edition.py` `LIVE_EVENT_SLUGS`).
 
+First-screen copy (gold `h2.edition-headline`, landing card title, `feed.json` / `latest.json` headline) is the Day N result: sailor + event + day. Never a comma-joined event-name list (“Mirror Nationals, SA Sailing Youth Nationals”). Systems notes do not belong in the excerpt/lead.
+
 ## Do publish
 
 - Sailing sentences only (“is live…”, “starts at…”).
+- Gold headline and landing title: who is leading, which event, which day.
 - Hero photo of the event with the most entries, at the top of the edition lead.
 - Headline Sponsor: logo + public URL (same Ziptrak/Ranmore pattern as the event page).
 - Traffic / card date = Johannesburg **today** for a Live Event `updated_at`, never a future Monday folder date.

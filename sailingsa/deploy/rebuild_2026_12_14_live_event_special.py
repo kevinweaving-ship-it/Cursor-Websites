@@ -19,7 +19,7 @@ HERO = "media/2026-12-13-ldyc-mirror-nationals-hero.jpg"
 HERO_ABS = "https://sailingsa.co.za/sailing-roundup/issues/2026-12-14/" + HERO
 
 LEAD_HTML = """\
-<article class="story story-lead edition-lead" id="sailing-2026-12-14"><header class="story-heading"><h1>Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam</h1><h2 class="edition-headline"><a href="{mirror}">Mirror Nationals</a> and <a href="{youth}">SA Sailing Youth Nationals</a></h2><p class="deck">13 December 2026 · Deneysville, Vaal Dam</p></header>
+<article class="story story-lead edition-lead" id="sailing-2026-12-14"><header class="story-heading"><h1>Mirror Nationals Day 1 Results (13 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam</h1><h2 class="edition-headline"><a href="/sailor/grant-ekermans">Grant Ekermans</a> leads the <a href="{mirror}">2026 Mirror Nationals</a> after Day 1</h2><p class="deck">13 December 2026 · Deneysville, Vaal Dam</p></header>
 <div class='photo-set hero-support'><figure data-role='hero'><img src="{hero}" alt="Ziptrak Mirror Nationals at Lake Deneys Yacht Club, Deneysville, Vaal Dam, 13 December 2026"><figcaption><a href="{mirror}">Ziptrak Mirror Nationals</a> at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, Deneysville, Vaal Dam, 13 December 2026.</figcaption></figure></div>
 <div class="copy"><p class='lede'>The <a href="https://www.ziptrak.co.za/">Ziptrak</a> <a href="{mirror}">Mirror Nationals</a> opened Sunday at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, Deneysville, Vaal Dam. After three races with no discard, <a href="/sailor/grant-ekermans">Grant Ekermans</a> on Soul Surfer leads the 26-boat <a href="/class/mirror">Mirror</a> fleet on 4 points. <a href="/sailor/mark-hawksworth">Mark Hawksworth</a> is second on 7, <a href="/sailor/luke-liebrecht">Luke Liebrecht</a> third on 12. The <a href="{youth}">SA Sailing Youth National Championship</a> starts Wednesday 16 December at the same club.</p></div></article>
 """.format(mirror=MIRROR, youth=YOUTH, hero=HERO)
@@ -63,7 +63,7 @@ ISSUE = {
             "id": "sailing-2026-12-14",
             "type": "feature",
             "headline": "Live Event",
-            "editorial_headline": "Mirror Nationals, SA Sailing Youth Nationals",
+            "editorial_headline": "Grant Ekermans leads the 2026 Mirror Nationals after Day 1",
             "deck": "13 December 2026",
             "byline": "SailingSA",
             "kicker": "SPECIAL",
