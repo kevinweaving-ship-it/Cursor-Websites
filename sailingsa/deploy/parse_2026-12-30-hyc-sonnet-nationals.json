@@ -1,0 +1,184 @@
+{
+  "pass": "HYC Sonnet Nationals 2026 — pre-event entries",
+  "status": "Staged from Entries Sonnet Nationals 2026.xlsx for SAS matching and Day 1 scoring. More entries and corrections expected. No emails or phone numbers stored.",
+  "fleet": {
+    "tail": "sonnet",
+    "class_equals_fleet": "Sonnet",
+    "trophy": "Sonnet",
+    "sailed": 0,
+    "discards": 0,
+    "to_count": 0,
+    "entries": 17,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional"
+  },
+  "notes": [
+    "Source: club spreadsheet screenshot 14 Dec 2026. Contact columns omitted on purpose.",
+    "All 17 helms have a unique sas_id_personal match. Crew TBA/TBC left unmatched.",
+    "Hellen Haering, Cheryl Deverson, Achmat Davis: no unique SAS row — names kept, IDs null.",
+    "Emma Rocke is SAS Emma Dabbadie Rocke 26243.",
+    "Jacqui Low is SAS Jacqueline Low 3549. Julie Walton is SAS Julia Walton 24649 (Sean Kavanagh 585 pairing).",
+    "Tim Deverson is SAS Tim Deversen 6148. Harry Hudson is SAS Harrison Hudson 22172 (David Rae pairing). HarriBen Hudson is SAS Benjamin Hudson 22171 (Roger Hudson pairing).",
+    "Thomas Henshilwood helm of 570 uses 9612 (two SAS rows share the name; 9612 is the 570 helm in prior results).",
+    "Sail 585 is on the sheet twice (Timothy Weaving / Sean Kavanagh) — both staged; needs a later correction.",
+    "James Rae sail written Tba. Mornay Harding sail written ?. Mornay/Achmat flagged Development sailor on the sheet only.",
+    "Gordon Guthrie 589 boat name Groovy from prior HYC club racing / Cape Classic rows.",
+    "Club HYC = Hermanus Yacht Club. Zeekoevlei sailing centre = ZVSC."
+  ],
+  "rows": [
+    {
+      "helm": "Yann Dabbadie",
+      "helm_id": 6594,
+      "crew": "Emma Rocke",
+      "crew_id": 26243,
+      "sail": "518",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Malcolm Hall",
+      "helm_id": 9554,
+      "crew": "Hellen Haering",
+      "crew_id": null,
+      "sail": "559",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Dylan Hall",
+      "helm_id": 12583,
+      "crew": "TBC",
+      "crew_id": null,
+      "sail": "552",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Thomas Henshilwood",
+      "helm_id": 9612,
+      "crew": "Ben Henshilwood",
+      "crew_id": 18020,
+      "sail": "570",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Andrew Low",
+      "helm_id": 6412,
+      "crew": "Jacqui Low",
+      "crew_id": 3549,
+      "sail": "587",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Timothy Weaving",
+      "helm_id": 21172,
+      "crew": "Ben Madel",
+      "crew_id": 14506,
+      "sail": "585",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Tim Deverson",
+      "helm_id": 6148,
+      "crew": "Cheryl Deverson",
+      "crew_id": null,
+      "sail": "583",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Dale Rae",
+      "helm_id": 25,
+      "crew": "Hayley Rae",
+      "crew_id": 15738,
+      "sail": "55",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "David Rae",
+      "helm_id": 1640,
+      "crew": "Harry Hudson",
+      "crew_id": 22172,
+      "sail": "553",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "James Rae",
+      "helm_id": 15737,
+      "crew": "Scarlet Celliers",
+      "crew_id": 10368,
+      "sail": "TBA",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Roger Hudson",
+      "helm_id": 4976,
+      "crew": "HarriBen Hudson",
+      "crew_id": 22171,
+      "sail": "560",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Cal Tomlinson",
+      "helm_id": 3711,
+      "crew": "TBA",
+      "crew_id": null,
+      "sail": "571",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Robert Collingridge",
+      "helm_id": 2777,
+      "crew": "TBC",
+      "crew_id": null,
+      "sail": "586",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Amir Yaghya",
+      "helm_id": 8382,
+      "crew": "Vernon Stone",
+      "crew_id": 28490,
+      "sail": "57",
+      "club": "ZVSC",
+      "boat": null
+    },
+    {
+      "helm": "Mornay Harding",
+      "helm_id": 3985,
+      "crew": "Achmat Davis",
+      "crew_id": null,
+      "sail": "",
+      "club": "ZVSC",
+      "boat": null,
+      "sheet_note": "Development sailor; sail written ?"
+    },
+    {
+      "helm": "Sean Kavanagh",
+      "helm_id": 6804,
+      "crew": "Julie Walton",
+      "crew_id": 24649,
+      "sail": "585",
+      "club": "HYC",
+      "boat": null
+    },
+    {
+      "helm": "Gordon Guthrie",
+      "helm_id": 5820,
+      "crew": "Liam Geldenhuys",
+      "crew_id": 25653,
+      "sail": "589",
+      "club": "HYC",
+      "boat": "Groovy"
+    }
+  ]
+}
