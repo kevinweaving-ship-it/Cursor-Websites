@@ -1546,6 +1546,8 @@
                 border-top-color: rgba(255,255,255,0.25);
                 color: rgba(255,255,255,0.85);
             }
+            .ssa-auth-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.35; color: #64748b; text-align: center; }
+            .ssa-auth-privacy a { color: #1a365d; font-weight: 700; }
             .signup-splash-card .auth-page-switch a {
                 color: #fef08a;
             }
@@ -1666,6 +1668,7 @@
                         <span>Already registered?</span>
                         <a href="/login.html?v=20261028login" id="goToLoginLink" onclick="goToLogin(event)">Sign in</a>
                     </div>
+                    <p class="ssa-auth-privacy">By continuing you agree to the <a href="/privacy">Privacy Policy</a>.</p>
                     </div>
                 </div>
             </div>
@@ -1732,6 +1735,7 @@
                         <span>No account yet?</span>
                         <a href="/signup.html" onclick="showInitialChoice(); return false;">Sign up</a>
                     </div>
+                    <p class="ssa-auth-privacy">By continuing you agree to the <a href="/privacy">Privacy Policy</a>.</p>
                 </div>
             </div>
 
@@ -1916,11 +1920,14 @@
                             <input type="email" id="regEmail" name="email"
                                    autocomplete="email" inputmode="email" enterkeyhint="next"
                                    placeholder="your.email@example.com" tabindex="2"
-                                   oninput="validateRegistrationEmail()">
+                                   oninput="validateRegistrationEmail(); maybeGmailHint();">
                             <span class="reg-tick" id="tick-regEmail" aria-hidden="true">✓</span>
                         </div>
                         <div id="reg-email-error" style="margin-top: 0.4rem; font-size: 0.75rem; color: #dc3545; display: none;">
                             Not a valid email yet
+                        </div>
+                        <div id="regGmailHint" hidden style="margin-top: 0.4rem; font-size: 0.8rem; color: #1a365d; line-height: 1.35;">
+                            Gmail accounts can <a href="#" onclick="loginWithGoogle(); return false;">sign up with Google</a> in one tap. Email sign-up still works — we never force a redirect.
                         </div>
                     </div>
                     
@@ -2017,6 +2024,7 @@
                         </button>
                         <button type="button" class="btn-login btn-back" onclick="showConfirmProfile()" tabindex="9">Back</button>
                     </div>
+                    <p class="ssa-auth-privacy">Your date of birth is private (year of birth is public). See the <a href="/privacy">Privacy Policy</a>.</p>
                 </form>
                 </div>
             </div>
@@ -2050,17 +2058,18 @@
                 <div class="login-art-card signup-step-card">
                     <p id="sasChoiceError" role="alert"></p>
                     <div id="sasMembershipQuestion">
-                        <h2 id="sasMembershipTitle">Are you registered with SA Sailing (SAS)?</h2>
-                        <p>Your account is ready. Let’s link your sailing history if you have a profile.</p>
+                        <h2 id="sasMembershipTitle">Which sailor are you?</h2>
+                        <p>Your account is ready. Search your name — we’ll show year of birth, club and class so you can pick the right profile.</p>
                         <div class="sas-choice-actions">
-                            <button type="button" class="btn-login btn-primary" onclick="openSasProfileSearch()">Yes — find my profile</button>
-                            <button type="button" class="btn-login btn-secondary" onclick="submitSailorChoice('none')">No — continue without a SAS profile</button>
-                            <button type="button" class="btn-login btn-back" onclick="submitSailorChoice('unsure')">I’m not sure — do this later</button>
+                            <button type="button" class="btn-login btn-primary" onclick="openSasProfileSearch()">Find my profile</button>
+                            <button type="button" class="btn-login btn-secondary" onclick="submitSailorChoice('none')">None of these / I’m new</button>
+                            <button type="button" class="btn-login btn-back" onclick="submitSailorChoice('unsure')">Skip for now</button>
                         </div>
+                        <p class="ssa-auth-privacy">By continuing you agree to the <a href="/privacy">Privacy Policy</a>.</p>
                     </div>
                     <div id="sasMembershipSearch" hidden>
-                        <h2>Find your sailor profile</h2>
-                        <p>Search your name or SAS ID. Choose your profile, then confirm it is yours.</p>
+                        <h2>Which sailor are you?</h2>
+                        <p>Search your name or SAS ID. Each match shows year of birth, club and class.</p>
                         <form id="sailorMatchForm" onsubmit="handleSailorMatchSearch(event)">
                             <label for="sailorMatchInput">Name or SAS ID</label>
                             <input type="search" id="sailorMatchInput" placeholder="Name or SAS ID" autocomplete="name">
@@ -2068,7 +2077,8 @@
                         </form>
                         <div id="sailorMatchList" aria-live="polite"></div>
                         <div class="sas-choice-actions">
-                            <button type="button" class="btn-login btn-back" onclick="submitSailorChoice('unsure')">I can’t find my profile — do this later</button>
+                            <button type="button" class="btn-login btn-secondary" onclick="submitSailorChoice('none')">None of these / I’m new</button>
+                            <button type="button" class="btn-login btn-back" onclick="submitSailorChoice('unsure')">Skip for now</button>
                             <button type="button" class="btn-login btn-back" onclick="showSasMembershipChoice()">Back</button>
                         </div>
                     </div>
@@ -2167,8 +2177,17 @@
             // Check for explicit callback session only; don't hijack Sign Up entry.
             await checkExistingSession();
             try {
-                if (new URLSearchParams(window.location.search).get("login") === "1") {
+                var bootParams = new URLSearchParams(window.location.search);
+                if (bootParams.get("login") === "1") {
                     window.location.replace(buildLoginUrl());
+                    return;
+                }
+                if (bootParams.get('email_fallback') === '1' || /google_/i.test(bootParams.get('error') || '')) {
+                    showRegistrationForm();
+                    showError('Google sign-up did not finish. Continue with email below, or tap Sign up with Google again. We never force Gmail onto Google.');
+                }
+                if (bootParams.get('step') === 'sailor-choice') {
+                    showSasMembershipChoice();
                     return;
                 }
             } catch (eLogin) {}
@@ -2211,9 +2230,10 @@
                         if (picked) {
                             currentProfile = picked;
                             currentProfile.confirmed = true;
+                            registrationRelationship = 'self';
                             claimSailorName = profileGivenSurname(currentProfile) || claimSailorName;
                             trackClaimFunnel('sailor_preselected', currentProfile.sas_id || claimSelectedSasId, true, '', { sailor_name: claimSailorName, entry: claimEntry });
-                            displayProfileConfirmation(currentProfile);
+                            showRegistrationDataForm();
                         } else if (results && results.length) {
                             displayProfileResults(results);
                         } else {
@@ -2641,12 +2661,20 @@
                     if (!/^[0-9]+$/.test(id) || seen.has(id)) return false;
                     seen.add(id); return true;
                 });
-                if (!results.length) { list.textContent = 'No matching sailor found. Try another spelling or SAS ID, or do this later.'; return; }
+                if (!results.length) { list.textContent = 'No matching sailor found. Try another spelling or SAS ID, or choose none of these / I’m new.'; return; }
                 list.innerHTML = results.slice(0, 8).map(function(p) {
                     var name = p.full_name || [p.first_name,p.last_name].filter(Boolean).join(' ');
                     var id = String(p.sas_id || p.sasId);
-                    var club = p.club_name || p.club || '';
-                    return '<button type="button" class="btn-login btn-secondary sas-match-option" data-sas="' + escapeChoiceText(id) + '" data-name="' + escapeChoiceText(name) + '"><strong>' + escapeChoiceText(name) + '</strong><span>SAS ' + escapeChoiceText(id) + (club ? ' · ' + escapeChoiceText(club) : '') + '</span><span>Claim this profile</span></button>';
+                    var club = p.club_name || p.primary_club || p.club || '';
+                    var yob = p.year_of_birth || (p.date_of_birth ? String(p.date_of_birth).slice(0, 4) : '');
+                    var cls = p.class_name || p.class || '';
+                    if (!cls && p.classes && p.classes.length) {
+                        cls = (p.classes.map(function(c) { return c.class_name || c.name || c.class; }).filter(Boolean) || []).join(', ');
+                    }
+                    var meta = ['YOB ' + (yob || '—')];
+                    if (club) meta.push(club);
+                    if (cls) meta.push(cls);
+                    return '<button type="button" class="btn-login btn-secondary sas-match-option" data-sas="' + escapeChoiceText(id) + '" data-name="' + escapeChoiceText(name) + '"><strong>' + escapeChoiceText(name) + '</strong><span>' + escapeChoiceText(meta.join(' · ')) + '</span><span>This is me</span></button>';
                 }).join('');
                 list.querySelectorAll('button[data-sas]').forEach(function(button) {
                     button.onclick = function() {
@@ -3221,6 +3249,15 @@
             } catch (eTop) {}
             window.location.href = go;
         }
+        function ssaOpenAuthUrl(url) {
+            try {
+                if (window.top && window.top !== window) {
+                    window.top.location.href = url;
+                    return;
+                }
+            } catch (eTop) {}
+            window.location.href = url;
+        }
         function ssaOAuthSailorId() {
             try {
                 if (typeof currentProfile !== 'undefined' && currentProfile && (currentProfile.sas_id || currentProfile.sasId)) {
@@ -3234,6 +3271,7 @@
                 return new URLSearchParams(window.location.search).get('sas_id') || '';
             } catch (e3) {}
             return '';
+
         }
         function loginWithGoogle() {
             try {
@@ -3247,9 +3285,10 @@
                 var sas = ssaOAuthSailorId();
                 if (sas) oauthUrl.searchParams.set('sas_id', sas);
                 ssaOAuthGo(oauthUrl);
+
             } catch (error) {
                 console.error('[ERROR] Failed to start Google sign up:', error);
-                showError('Failed to start Google sign up. Please try again.');
+                showError('Failed to start Google sign up. Please try again. You can still use email below.');
             }
         }
 
@@ -3267,6 +3306,7 @@
                 if (sasFb) oauthUrl.searchParams.set('sas_id', sasFb);
                 console.log('[DEBUG] Redirecting to:', oauthUrl.toString());
                 ssaOAuthGo(oauthUrl);
+
             } catch (error) {
                 console.error('[ERROR] Failed to redirect:', error);
                 showError('Failed to start Facebook login. Please try again.');
@@ -3725,9 +3765,11 @@
                 trackClaimFunnel('registration_started', (currentProfile && currentProfile.sas_id) ? currentProfile.sas_id : (claimSelectedSasId || ''), true, '', {});
             } catch (e) {}
             
-            // Reset form
+            // Keep typed values on validation/API error. Reset only on a fresh open.
             const form = document.getElementById('regDataForm');
-            if (form) {
+            var keep = !!window.__keepRegFormValues;
+            window.__keepRegFormValues = false;
+            if (form && !keep) {
                 form.reset();
                 try { form.dataset.flowWired = ''; } catch (eRw) {}
             }
@@ -3981,6 +4023,7 @@
                 }
                 if (password.length < 7 && !(method === 'whatsapp' && phoneOk)) {
                     issues.push({ id: 'regPassword', msg: 'Password needs at least 7 characters' });
+
                 }
                 if (password.length >= 7 && password !== confirm) {
                     var confirmGroup = document.getElementById('regPasswordConfirmGroup');
@@ -4076,6 +4119,12 @@
             refreshRegFieldStatuses();
         }
 
+        function maybeGmailHint() {
+            var email = (document.getElementById('regEmail')?.value || '').trim().toLowerCase();
+            var hint = document.getElementById('regGmailHint');
+            if (!hint) return;
+            hint.hidden = !(/@(gmail|googlemail)\.com$/i.test(email));
+        }
         function validateRegistrationEmail() {
             const email = document.getElementById('regEmail')?.value || '';
             const errorDiv = document.getElementById('reg-email-error');
@@ -4345,6 +4394,7 @@
             try { signupMethod = sessionStorage.getItem('signup_method') || ''; } catch (eSm) {}
             var whatsappOnly = signupMethod === 'whatsapp' && whatsappDigits.length === 10 && whatsappDigits.charAt(0) === '0';
             if (!socialSignup && password.length < 7 && !whatsappOnly) {
+
                 try { trackClaimFunnel('validation_error', currentProfile.sas_id || claimSelectedSasId || '', false, 'password_requirements', {}); } catch (e1) {}
                 showRegIssuesAndFocus(collectRegFormIssues());
                 return;
@@ -4472,6 +4522,7 @@
                 
                 if (data.error || data.existing_account || response.status === 409) {
                     try { trackClaimFunnel('verification_failed', currentProfile.sas_id || claimSelectedSasId || '', false, String(data.existing_account ? 'existing_account' : (data.error || response.status) || '').slice(0, 120), {}); } catch (e6) {}
+                    window.__keepRegFormValues = true;
                     showSection('registrationDataForm');
                     showError(plainSignupError(data.error || 'That email or phone is already registered — sign in instead') + (data.existing_account || response.status === 409 ? ' <a href="/login.html">Sign in</a>' : ''));
                     return;

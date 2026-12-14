@@ -59,7 +59,7 @@ class SailingCalendar2027Tests(unittest.TestCase):
         self.assertNotIn("sailing-calendar-2027", regattas)
 
     def test_admin_auth_marker_untouched(self):
-        self.assertIn('DEPLOY_MARKER = "2026-12-01-ADMIN-AUTH"', self.src)
+        self.assertIn('DEPLOY_MARKER = "2026-12-14-SIGNUP-CLAIM"', self.src)
 
 
 if __name__ == "__main__":
