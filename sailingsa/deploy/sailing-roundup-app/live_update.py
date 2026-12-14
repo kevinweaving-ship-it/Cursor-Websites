@@ -416,6 +416,28 @@ def restore_last_good(issue_dir: Path, last_good: Path) -> None:
         merge_media_dir(issue_dir / "media", media)
 
 
+def restore_missing_media(issue_dir: Path, www: Path | None = None) -> int:
+    """If the live issue media folder was wiped, copy photos back from last-good.
+
+    Never replace HTML. Never delete remaining files.
+    """
+    dest = issue_dir / "media"
+    if dest.is_dir() and any(p.is_file() for p in dest.iterdir()):
+        return 0
+    www = www or default_www_root()
+    name = issue_dir.name
+    added = 0
+    for src in (
+        www / ".last-good" / "issues" / name / "media",
+        www / ".last-good" / name / "media",
+    ):
+        if src.is_dir() and any(p.is_file() for p in src.iterdir()):
+            added += len(merge_media_dir(dest, src))
+            if added:
+                break
+    return added
+
+
 def default_www_root() -> Path:
     return Path(os.environ.get("SAILINGSA_ROUNDUP_ROOT", "/var/www/sailingsa/sailing-roundup"))
 
@@ -726,6 +748,8 @@ def point_latest_dir(www: Path, issue: str) -> None:
         file = src / name
         if file.exists():
             shutil.copy2(file, dest / name)
+    if (src / "media").is_dir():
+        merge_media_dir(dest / "media", src / "media")
 
 
 def _feed_item_from_issue(issue: str, data: dict, www: Path) -> dict:
@@ -853,6 +877,7 @@ def promote_current_roundup(www: Path | None = None, today: dt.date | None = Non
     if not issue:
         return None
     data = json.loads((www / "issues" / issue / "issue.json").read_text())
+    restore_missing_media(www / "issues" / issue, www)
     patch_kept_edition_copy(www / "issues" / issue)
     try:
         data = json.loads((www / "issues" / issue / "issue.json").read_text())

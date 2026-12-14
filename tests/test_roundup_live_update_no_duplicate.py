@@ -80,6 +80,18 @@ def test_existing_day1_html_is_never_replaced():
     assert lu.html_is_thinner(DAY1, WEEKLY)
 
 
+def test_restore_missing_media_from_last_good(tmp_path: Path):
+    www = tmp_path / "www"
+    issue = www / "issues" / "2026-12-14"
+    good = www / ".last-good" / "issues" / "2026-12-14" / "media"
+    good.mkdir(parents=True)
+    (good / "hero.jpg").write_bytes(b"photo")
+    issue.mkdir(parents=True)
+    assert lu.restore_missing_media(issue, www) == 1
+    assert (issue / "media" / "hero.jpg").read_bytes() == b"photo"
+    assert lu.restore_missing_media(issue, www) == 0
+
+
 def test_public_excerpt_drops_laundry():
     raw = (
         "This Special Live Event edition covers more than a week: the Ziptrak Mirror Nationals. "
