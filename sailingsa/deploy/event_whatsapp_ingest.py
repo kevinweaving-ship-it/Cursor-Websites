@@ -5,7 +5,6 @@ Live copy: /opt/arial-whatsapp-poc/event_whatsapp_ingest.py
 (systemd event-whatsapp-ingest.service). During a live event, DMs to the
 event number must post onto that event's MM card immediately — same as
 Lipton / HMYC. Do not leave the else-branch pointing at a closed event.
-"""
 
 Kinds stored: text, voice, photo, video, audio, other, empty, group-list.
 Usage:
