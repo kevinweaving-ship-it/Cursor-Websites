@@ -3309,3 +3309,82 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
     color: #fff;
     animation: none;
 }
+
+/* Landing upcoming cards: same All Regattas tokens, even if a card leaked
+   out of #temp-landing-hero-image (extra </div> on the first card). Compact. */
+.landing-event-card.sa-home-regatta-card {
+    background: #fff;
+    border: 2px solid #8aa2c6;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(15, 23, 42, .06);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    color: #142c78;
+    position: relative;
+}
+.landing-event-card .sa-home-regatta-top {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) minmax(200px, 252px) auto;
+    grid-template-areas: "logo main host actions";
+    gap: 14px;
+    align-items: center;
+}
+.landing-event-card .sa-home-regatta-event-logo-link { grid-area: logo; }
+.landing-event-card .sa-home-regatta-top-main { grid-area: main; min-width: 0; }
+.landing-event-card .sa-home-regatta-host { grid-area: host; }
+.landing-event-card .sa-home-regatta-actions { grid-area: actions; }
+.landing-event-card .sa-home-regatta-event-logo {
+    display: block;
+    width: 78px;
+    height: 58px;
+    max-width: 78px;
+    max-height: 58px;
+    object-fit: contain;
+}
+.landing-event-card .sa-home-regatta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #a5d7de;
+    background: #f9ffff;
+    color: #0f6d7a;
+    font-weight: 900;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 126px;
+    box-sizing: border-box;
+}
+.landing-event-card .sa-home-regatta-btn--upcoming {
+    background: #c2410c;
+    border-color: #c2410c;
+    color: #fff;
+}
+.landing-event-card .sa-home-regatta-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #142c78;
+    line-height: 1.15;
+    margin: 0;
+}
+@media (max-width: 480px) {
+    .landing-event-card.sa-home-regatta-card { padding: 10px; }
+    .landing-event-card .sa-home-regatta-top {
+        grid-template-columns: 82px minmax(0, 1fr);
+        grid-template-areas: "logo main" "logo host" "actions actions";
+        gap: 8px 10px;
+        align-items: start;
+    }
+    .landing-event-card .sa-home-regatta-title { font-size: 14px; }
+    .landing-event-card .sa-home-regatta-actions { width: 100%; }
+    .landing-event-card .sa-home-regatta-btn { flex: 1; min-width: 0; padding: 9px 10px; }
+}

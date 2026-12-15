@@ -16456,7 +16456,10 @@ def api_regattas_with_counts(
 
 @app.get("/api/regatta/{regatta_id}/class-entries")
 def api_regatta_class_entries(regatta_id: str):
-    """Return class entry counts for a regatta (only raced=TRUE entries)"""
+    """Return class entry counts for a regatta.
+
+    Counts boats on the list, including unraced upcoming entries (raced=FALSE).
+    """
     t0 = time.time()
     print(f"[TRACE] getRegattaClassEntries({regatta_id}) START")
     rows = q("""
@@ -16464,7 +16467,7 @@ def api_regatta_class_entries(regatta_id: str):
             COALESCE(c.class_name, rb.class_canonical, rb.class_original) as class_name,
             COUNT(DISTINCT res.result_id) as entries
         FROM regatta_blocks rb
-        LEFT JOIN results res ON res.block_id = rb.block_id AND res.raced = TRUE
+        LEFT JOIN results res ON res.block_id = rb.block_id
         LEFT JOIN classes c ON c.class_id = rb.class_id
         WHERE rb.regatta_id = %s
         GROUP BY COALESCE(c.class_id, 0), COALESCE(c.class_name, rb.class_canonical, rb.class_original)
@@ -16481,7 +16484,29 @@ def api_regatta_class_entries(regatta_id: str):
             'name': class_name,
             'entries': entries
         }
-    
+    try:
+        from sailingsa.roundup.windsail import apply_windsail_count
+
+        results_url = ""
+        try:
+            if table_exists("events") and column_exists("events", "results_url") and column_exists("events", "regatta_id"):
+                url_rows = q(
+                    """
+                    SELECT results_url FROM events
+                    WHERE TRIM(regatta_id::text) = %s
+                      AND results_url IS NOT NULL AND TRIM(results_url) <> ''
+                    LIMIT 1
+                    """,
+                    (str(regatta_id),),
+                )
+                if url_rows and url_rows[0].get("results_url"):
+                    results_url = str(url_rows[0]["results_url"]).strip()
+        except Exception:
+            results_url = ""
+        result = apply_windsail_count(result, str(regatta_id), results_url)
+    except Exception:
+        pass
+
     t1 = time.time()
     print(f"[TRACE] getRegattaClassEntries({regatta_id}) took {t1-t0:.3f}s ({len(result)} classes)")
     return result
@@ -16569,7 +16594,7 @@ def _regatta_results_summary_payload(regatta_id: str) -> Optional[dict]:
             ):
                 cur.execute(
                     """
-                    SELECT COUNT(*)::int AS n FROM results WHERE regatta_id = %s AND raced IS TRUE
+                    SELECT COUNT(*)::int AS n FROM results WHERE regatta_id = %s
                     """,
                     (rid,),
                 )
@@ -16591,7 +16616,7 @@ def _regatta_results_summary_payload(regatta_id: str) -> Optional[dict]:
                         rb.class_id,
                         rb.fleet_label,
                         COALESCE(cls.class_name, rb.class_canonical, rb.class_original) AS class_name,
-                        COUNT(DISTINCT CASE WHEN res.raced IS TRUE THEN res.result_id END)::int AS entries
+                        COUNT(DISTINCT res.result_id)::int AS entries
                     FROM regatta_blocks rb
                     LEFT JOIN classes cls ON cls.class_id = rb.class_id
                     LEFT JOIN results res ON res.block_id = rb.block_id AND res.regatta_id = %s
@@ -22131,6 +22156,24 @@ print(f"[STATIC DEBUG] STATIC_DIR = {STATIC_DIR}")
 print(f"[STATIC DEBUG] INDEX_PATH = {_INDEX_HTML_PATH}")
 
 
+def _serve_index_html():
+    """Serve index.html, repairing the extra </div> on the first upcoming card."""
+    if not os.path.isfile(_INDEX_HTML_PATH):
+        raise HTTPException(status_code=404, detail="index.html not found")
+    try:
+        from sailingsa.roundup.landing_cards import repair_landing_event_card_html
+        with open(_INDEX_HTML_PATH, "r", encoding="utf-8", errors="replace") as f:
+            html = f.read()
+        repaired = repair_landing_event_card_html(html)
+        if repaired != html:
+            return HTMLResponse(repaired)
+    except HTTPException:
+        raise
+    except Exception:
+        pass
+    return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
+
+
 def _normalise_class_slug_for_lookup(slug: str) -> str:
     """Normalise URL slug for class_name lookup: lowercase, hyphen to space."""
     if not slug or not isinstance(slug, str):
@@ -22201,9 +22244,7 @@ def root_maybe_redirect_sas_id(
         if canonical_slug:
             return RedirectResponse(url=f"/sailor/{canonical_slug}", status_code=301)
         return RedirectResponse(url="/", status_code=302)
-    if os.path.isfile(_INDEX_HTML_PATH):
-        return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
-    raise HTTPException(status_code=404, detail="index.html not found")
+    return _serve_index_html()
 
 
 def index_html_maybe_redirect_sas_id(
@@ -22218,9 +22259,7 @@ def index_html_maybe_redirect_sas_id(
         if canonical_slug:
             return RedirectResponse(url=f"/sailor/{canonical_slug}", status_code=301)
         return RedirectResponse(url="/", status_code=302)
-    if os.path.isfile(_INDEX_HTML_PATH):
-        return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
-    raise HTTPException(status_code=404, detail="index.html not found")
+    return _serve_index_html()
 
 
 def _get_sailor_regattas_for_seo(sas_id: str, limit: int = 30):
