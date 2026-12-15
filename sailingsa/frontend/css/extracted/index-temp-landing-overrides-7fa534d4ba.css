@@ -486,7 +486,7 @@
     border: 1px solid #dbe3ef;
     border-radius: 4px;
     background: #fff;
-    overflow: hidden;
+    overflow: visible;
 }
 .temp-landing-hero-image .sa-home-regatta-children-head,
 .temp-landing-secondary-image .sa-home-regatta-children-head {
@@ -1630,9 +1630,11 @@ header.site-header #headerAuth button {
 #landing-event-hero-2 .sa-home-regatta-children-chip {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 5px;
+    flex: 0 0 auto;
+    min-width: 0;
     text-decoration: none;
-    color: #334155;
+    color: #142c78;
 }
 .temp-landing-hero-image .landing-event-card img.sa-home-regatta-chip-logo,
 .temp-landing-secondary-image .landing-event-card img.sa-home-regatta-chip-logo,
@@ -1647,9 +1649,20 @@ header.site-header #headerAuth button {
 .temp-landing-hero-image .sa-home-regatta-chip-n,
 .temp-landing-secondary-image .sa-home-regatta-chip-n,
 #landing-event-hero-2 .sa-home-regatta-chip-n {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 1px 5px;
+    border: 1px solid #8aa2c6;
+    border-radius: 4px;
+    background: #fff !important;
+    color: #142c78 !important;
     font-size: 11px;
     font-weight: 800;
-    color: #334155;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 .temp-landing-hero-image .sa-home-regatta-children-chip.has-logo .sa-home-regatta-chip-text,
 .temp-landing-secondary-image .sa-home-regatta-children-chip.has-logo .sa-home-regatta-chip-text,

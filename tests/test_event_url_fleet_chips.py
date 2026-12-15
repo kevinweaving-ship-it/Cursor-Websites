@@ -99,6 +99,16 @@ def test_list_css_does_not_restyle_landing_cards():
     yn = extra.split('data-event-id="46"', 1)[1].split("</article>", 1)[0]
     assert "sa-home-regatta-children" in yn.split("sa-home-regatta-top", 1)[1].split("landing-event-card-hit", 1)[0]
     assert "(19)" in yn and "(15)" in yn
+    assert 'data-entries="19"' in yn and 'data-entries="15"' in yn
+    assert "function _saCopyChipCountsFrom" in js
+    css = (ROOT / "sailingsa/frontend/css/extracted/index-temp-landing-overrides-7fa534d4ba.css").read_text(
+        encoding="utf-8"
+    )
+    chipn = css.split(".temp-landing-hero-image .sa-home-regatta-chip-n", 1)[1].split(
+        ".temp-landing-hero-image .sa-home-regatta-children-chip.has-logo", 1
+    )[0]
+    assert "color: #142c78 !important" in chipn
+    assert "background: #fff !important" in chipn
     ru = (ROOT / "sailingsa/frontend/js/landing-roundup-cards.js").read_text(encoding="utf-8")
     assert "card.hidden = true" not in ru
 

@@ -6667,6 +6667,46 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             hero.classList.add('landing-event-card');
             hero.classList.add('landing-event-card--' + state);
             _saPaintLandingUpcomingStd(hero);
+            _saCopyChipCountsFrom(hero, src);
+        }
+
+        function _saChipCountText(chip) {
+            if (!chip) return '';
+            var n = chip.querySelector('.sa-home-regatta-chip-n');
+            var raw = (n && String(n.textContent || '').replace(/[(),\s]/g, '')) ||
+                String(chip.getAttribute('data-entries') || '').trim() || '';
+            if (!raw) {
+                var m = String(chip.getAttribute('title') || chip.getAttribute('aria-label') || '').match(/\((\d+)(?:\s+entries)?\)/i);
+                raw = m ? m[1] : '';
+            }
+            if (!raw || !/^\d+$/.test(raw)) return '';
+            return '(' + Number(raw).toLocaleString() + ')';
+        }
+
+        function _saCopyChipCountsFrom(hero, src) {
+            if (!hero) return;
+            var byHref = {};
+            if (src) {
+                Array.prototype.forEach.call(src.querySelectorAll('.sa-home-regatta-children-chip'), function (chip) {
+                    var href = String(chip.getAttribute('href') || '').split('?')[0];
+                    var txt = _saChipCountText(chip);
+                    if (href && txt) byHref[href] = txt;
+                });
+            }
+            Array.prototype.forEach.call(hero.querySelectorAll('.sa-home-regatta-children-chip'), function (chip) {
+                var n = chip.querySelector('.sa-home-regatta-chip-n');
+                if (!n) {
+                    n = document.createElement('span');
+                    n.className = 'sa-home-regatta-chip-n';
+                    chip.appendChild(n);
+                }
+                var href = String(chip.getAttribute('href') || '').split('?')[0];
+                var txt = byHref[href] || _saChipCountText(chip);
+                if (txt) {
+                    n.textContent = txt;
+                    chip.setAttribute('data-entries', txt.replace(/[(),]/g, ''));
+                }
+            });
         }
 
         function _saPaintLandingUpcomingStd(hero) {
@@ -6729,6 +6769,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 logoImg.style.maxHeight = '58px';
                 logoImg.style.objectFit = 'contain';
             }
+            _saCopyChipCountsFrom(hero, null);
         }
 
         function _saMirrorLandingCards(listRoot) {
@@ -6812,6 +6853,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     var src = href ? byHref[href] : null;
                     if (src && _saBtnIsUpcoming(src)) {
                         _saPaintLandingUpcomingStd(hero);
+                        _saCopyChipCountsFrom(hero, src);
                         return;
                     }
                     var next = null;
