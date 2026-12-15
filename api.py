@@ -48929,6 +48929,23 @@ def _event_still_fluid(regatta_id: str = "", end_date=None, is_live=None) -> boo
         return False
 
 
+_EMPTY_FLEET_SHELL_RE = re.compile(r"(?i)^(overall|open(?:\s*fleet)?|open[12]?)$")
+
+
+def _keep_event_url_fleet_chip(display_name, entries) -> bool:
+    """Named Event URL fleets stay on the card even at 0 entries (staged upcoming)."""
+    name = str(display_name or "").strip()
+    try:
+        n = int(entries or 0)
+    except (TypeError, ValueError):
+        n = 0
+    if not name:
+        return n > 0
+    if _EMPTY_FLEET_SHELL_RE.fullmatch(name):
+        return n > 0
+    return True
+
+
 def _event_truth_fingerprint(regatta_id: str) -> str:
     """Scores, boats, fleets, and the Results-are line — anything Event URL shows."""
     rid = str(regatta_id or "").strip()
@@ -49068,8 +49085,6 @@ def _event_truth_for(regatta_id: str) -> dict:
     children = []
     for row in rows:
         entries = int(row.get("entries") or 0)
-        if entries <= 0:
-            continue
         bid = str(row.get("block_id") or "").strip()
         try:
             tail = _fleet_shell_public_tail(
@@ -49095,6 +49110,8 @@ def _event_truth_for(regatta_id: str) -> dict:
             or child_slug
         )
         display_name = re.sub(r"(?i)\s+fleet$", "", display_name).strip() or child_slug
+        if not _keep_event_url_fleet_chip(display_name, entries):
+            continue
         children.append(
             {
                 "regatta_id": f"{rid}-{tail or child_slug}",

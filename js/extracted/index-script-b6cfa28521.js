@@ -6587,6 +6587,65 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 });
             }
 
+        function _saCopyListCardOntoLanding(hero, src) {
+            if (!hero || !src) return;
+            var srcMeta = src.querySelector('.sa-home-regatta-meta');
+            var heroMeta = hero.querySelector('.sa-home-regatta-meta');
+            if (srcMeta && heroMeta) heroMeta.innerHTML = srcMeta.innerHTML;
+            var srcTitle = src.querySelector('.sa-home-regatta-title');
+            var heroTitle = hero.querySelector('.sa-home-regatta-title');
+            if (srcTitle && heroTitle) heroTitle.innerHTML = srcTitle.innerHTML;
+            var srcBtn = src.querySelector('.sa-home-regatta-btn');
+            var heroBtn = hero.querySelector('.sa-home-regatta-btn');
+            if (srcBtn && heroBtn) {
+                heroBtn.className = srcBtn.className;
+                heroBtn.innerHTML = srcBtn.innerHTML;
+                if (srcBtn.getAttribute('href')) heroBtn.setAttribute('href', srcBtn.getAttribute('href'));
+            }
+            var srcLogo = src.querySelector('.sa-home-regatta-event-logo');
+            var heroLogo = hero.querySelector('.sa-home-regatta-event-logo');
+            if (srcLogo && srcLogo.getAttribute('src')) {
+                if (heroLogo) {
+                    heroLogo.setAttribute('src', srcLogo.getAttribute('src'));
+                    if (srcLogo.getAttribute('alt')) heroLogo.setAttribute('alt', srcLogo.getAttribute('alt'));
+                    heroLogo.style.width = '78px';
+                    heroLogo.style.height = '58px';
+                    heroLogo.style.maxWidth = '78px';
+                    heroLogo.style.maxHeight = '58px';
+                    heroLogo.style.objectFit = 'contain';
+                    heroLogo.style.display = '';
+                } else {
+                    var srcLink = src.querySelector('.sa-home-regatta-event-logo-link');
+                    var heroTop = hero.querySelector('.sa-home-regatta-top');
+                    if (srcLink && heroTop) heroTop.insertBefore(srcLink.cloneNode(true), heroTop.firstChild);
+                }
+            }
+            var srcHost = src.querySelector('.sa-home-regatta-host');
+            var heroHost = hero.querySelector('.sa-home-regatta-host');
+            if (srcHost && heroHost && heroHost.parentNode) {
+                heroHost.parentNode.replaceChild(srcHost.cloneNode(true), heroHost);
+            }
+            var start = src.getAttribute('data-start') || src.getAttribute('data-start-date') || '';
+            if (start) hero.setAttribute('data-start', start);
+            var oldKids = hero.querySelector('.sa-home-regatta-children');
+            if (oldKids && oldKids.parentNode) oldKids.parentNode.removeChild(oldKids);
+            var srcKids = src.querySelector('.sa-home-regatta-children');
+            if (srcKids) {
+                var kidsClone = srcKids.cloneNode(true);
+                var hit = hero.querySelector('.landing-event-card-hit');
+                if (hit) hero.insertBefore(kidsClone, hit);
+                else hero.appendChild(kidsClone);
+            }
+            var label = ((heroBtn && heroBtn.textContent) || '').toLowerCase();
+            var state = 'results';
+            if (label.indexOf('live') !== -1 || label.indexOf('racing') !== -1 || label.indexOf('postponed') !== -1) state = 'live';
+            else if (label.indexOf('upcoming') !== -1) state = 'upcoming';
+            hero.setAttribute('data-state', state);
+            hero.classList.remove('landing-event-card--live', 'landing-event-card--racing', 'landing-event-card--postponed', 'landing-event-card--upcoming', 'landing-event-card--results');
+            hero.classList.add('landing-event-card');
+            hero.classList.add('landing-event-card--' + state);
+        }
+
         function _saMirrorLandingCards(listRoot) {
             try {
                 if (!listRoot) return;
@@ -6646,28 +6705,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     var href = link ? String(link.getAttribute("href") || "").split("?")[0] : "";
                     var src = byHref[href];
                     if (!src) return;
-                    var clone = src.cloneNode(true);
-                    clone.classList.add("landing-event-card");
-                    var eid = hero.getAttribute("data-event-id");
-                    var slot = hero.getAttribute("data-landing-event-slot");
-                    if (eid) clone.setAttribute("data-event-id", eid);
-                    if (slot) clone.setAttribute("data-landing-event-slot", slot);
-                    var btn = clone.querySelector(".sa-home-regatta-btn");
-                    var label = ((btn && btn.textContent) || "").toLowerCase();
-                    var state = "results";
-                    if (label.indexOf("live") !== -1 || label.indexOf("racing") !== -1 || label.indexOf("postponed") !== -1) state = "live";
-                    else if (label.indexOf("upcoming") !== -1) state = "upcoming";
-                    clone.setAttribute("data-state", state);
-                    clone.classList.add("landing-event-card--" + state);
-                    if (!clone.querySelector(".landing-event-card-hit")) {
-                        var hit = document.createElement("a");
-                        hit.className = "landing-event-card-hit";
-                        hit.href = href;
-                        hit.tabIndex = -1;
-                        hit.setAttribute("aria-hidden", "true");
-                        clone.appendChild(hit);
-                    }
-                    if (hero.parentNode) hero.parentNode.replaceChild(clone, hero);
+                    _saCopyListCardOntoLanding(hero, src);
                 });
                 if (window.EventInterest && window.EventInterest.mountAll) window.EventInterest.mountAll(document);
             } catch (err) {}

@@ -90,7 +90,8 @@ Once a results table exists, the classes and the entry counts are known. Show th
 
 - **Two or more classes:** one row, `Or view results by class/fleet:`, each class as its own logo and count. Same row on the landing card and the list.
 - **One class:** one chip beside the button. No multi-class row.
-- **No results yet** (upcoming, zero scored rows): no class row.
+- **Upcoming staged fleets** (Event URL already has child fleet shells, even at 0 entries): show those class logos on the landing card and the list. When GPT/club adds another fleet, the row updates from the Event URL. Do not wait for a scored race.
+- **No fleets staged and no results yet:** no class row.
 
 An event logo is not a class logo. A club logo is not a class logo. Never paint the event sail on a fleet chip.
 
@@ -104,9 +105,13 @@ Code: `_ensure_multi_class_result_chips` and `_open_fleet_class_chips` in `api.p
 
 ## Interested
 
-**+ Interested** is only for an event that has not started (`start_date` > today in Johannesburg).
+**+ Interested** is only for an event that is still open for interest: start is more than one Johannesburg day away, no Event URL fleets are staged yet, and the card still shows 0 entries.
 
-Once the event is live, or it has started, entries are closed. Hide the whole Interested control: the button, the count, and the class logos. A sailor cannot enter a live or started event.
+Hide the whole Interested control (button, count, interest logos) when:
+
+- The event has started, is live, or is about to go live (`start_date` is today or tomorrow in Johannesburg).
+- Registration is already happening (entries on the card, or `entry_open` closed).
+- Real Event URL classes/fleets are on the card. Those logos replace Interested.
 
 Interest logos are not the classes that sailed. They must not cover the entry count or stand in for the class row.
 

@@ -1,0 +1,64 @@
+"""Staged Event URL fleets stay on landing chips even at 0 entries."""
+from __future__ import annotations
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_keep():
+    src = (ROOT / "api.py").read_text(encoding="utf-8")
+    start = src.index("_EMPTY_FLEET_SHELL_RE = ")
+    end = src.index("\ndef _event_truth_fingerprint", start)
+    ns: dict = {}
+    exec("import re\n" + src[start:end], ns)
+    return ns["_keep_event_url_fleet_chip"]
+
+
+def test_named_fleet_zero_entries_kept():
+    keep = _load_keep()
+    assert keep("Optimist A", 0) is True
+    assert keep("Optimist B", 0) is True
+    assert keep("Dabchick", 0) is True
+    assert keep("ILCA 6", 12) is True
+
+
+def test_empty_overall_shell_skipped():
+    keep = _load_keep()
+    assert keep("Overall", 0) is False
+    assert keep("Open Fleet", 0) is False
+    assert keep("Open1", 0) is False
+    assert keep("", 0) is False
+
+
+def test_overall_with_boats_kept():
+    keep = _load_keep()
+    assert keep("Overall", 8) is True
+    assert keep("", 3) is True
+
+
+def test_event_truth_does_not_drop_zero_entry_named_fleets():
+    src = (ROOT / "api.py").read_text(encoding="utf-8")
+    fn = src.split("def _event_truth_for", 1)[1].split("def _event_child_slug_from_labels", 1)[0]
+    assert "if entries <= 0:" not in fn
+    assert "_keep_event_url_fleet_chip" in fn
+
+
+def test_landing_copy_keeps_compact_shell():
+    js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
+        encoding="utf-8"
+    )
+    fn = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
+    assert "_saCopyListCardOntoLanding(hero, src)" in fn
+    assert "hero.parentNode.replaceChild" not in fn
+    assert "function _saCopyListCardOntoLanding" in js
+    assert "hero.setAttribute('data-start'" in js
+
+
+def test_interest_closed_when_classes_or_about_to_go_live():
+    js = (ROOT / "sailingsa/frontend/js/event-interest.js").read_text(encoding="utf-8")
+    fn = js.split("function interestOpen(card)", 1)[1].split("function clearInterest", 1)[0]
+    assert "sa-home-regatta-children" in fn
+    assert "entries > 0" in fn
+    assert "days <= 1" in fn
+    assert "function eciDaysUntil" in js
