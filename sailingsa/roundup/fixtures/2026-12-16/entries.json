@@ -1,0 +1,210 @@
+{
+  "Optimist A": [
+    {
+      "helm": "Falken Marschall",
+      "slug": "falken-marschall",
+      "club": "VLC",
+      "sail": "1342"
+    },
+    {
+      "helm": "Cameron Starke",
+      "slug": "cameron-starke",
+      "club": "ZVYC",
+      "sail": "1365"
+    },
+    {
+      "helm": "Caesar Bill",
+      "slug": "caesar-bill",
+      "club": "LDYC",
+      "sail": "1381"
+    },
+    {
+      "helm": "Sebastian Fourie",
+      "slug": "sebastian-fourie",
+      "club": "ZVYC/MAC",
+      "sail": "1390"
+    },
+    {
+      "helm": "Jens Funke",
+      "slug": "jens-funke",
+      "club": "AEO",
+      "sail": "1392"
+    },
+    {
+      "helm": "Kai Law",
+      "slug": "kai-law",
+      "club": "ZYC",
+      "sail": "1410"
+    },
+    {
+      "helm": "Riley Doel",
+      "slug": "riley-doel",
+      "club": "LDYC",
+      "sail": "1426"
+    },
+    {
+      "helm": "Bazolele Mseswa",
+      "slug": "bazolele-mseswa",
+      "club": "HYC",
+      "sail": "1441"
+    },
+    {
+      "helm": "Luan Bester",
+      "slug": "luan-bester",
+      "club": "LDYC",
+      "sail": "1443"
+    },
+    {
+      "helm": "Maksimilian Strydom-Micic",
+      "slug": "maksi-strydom-micic",
+      "club": "KYC",
+      "sail": "1444"
+    },
+    {
+      "helm": "Liam Geldenhuys",
+      "slug": "liam-geldenhuys",
+      "club": "HYC",
+      "sail": "1445"
+    },
+    {
+      "helm": "Benjamin Hudson",
+      "slug": "benjamin-hudson",
+      "club": "HYC",
+      "sail": "1465"
+    },
+    {
+      "helm": "Harrison Hudson",
+      "slug": "harrison-hudson",
+      "club": "HYC",
+      "sail": "1466"
+    },
+    {
+      "helm": "Taylor Milln",
+      "slug": "taylor-milln",
+      "club": "LDYC",
+      "sail": "1477"
+    },
+    {
+      "helm": "Benjamin Fourie",
+      "slug": "benjamin-fourie",
+      "club": "ZVYC/HYC",
+      "sail": "1480"
+    },
+    {
+      "helm": "Ben Madel",
+      "slug": "ben-madel",
+      "club": "ZVYC/HYC",
+      "sail": "1489"
+    },
+    {
+      "helm": "James Tanner",
+      "slug": "james-tanner",
+      "club": "SYC",
+      "sail": "1490"
+    },
+    {
+      "helm": "Kai Funke",
+      "slug": "kai-funke",
+      "club": "PYC",
+      "sail": "1225"
+    },
+    {
+      "helm": "Ben Henshilwood",
+      "slug": "ben-henshilwood",
+      "club": "HYC",
+      "sail": "1444"
+    }
+  ],
+  "Optimist B": [
+    {
+      "helm": "Eli Kruger-Green",
+      "slug": "eli-kruger-green",
+      "club": "KYC",
+      "sail": "1262"
+    },
+    {
+      "helm": "Matthew Starke",
+      "slug": "matthew-starke",
+      "club": "ZVYC",
+      "sail": "1267"
+    },
+    {
+      "helm": "Kayden Gibbons",
+      "slug": "kayden-gibbons",
+      "club": "DAC",
+      "sail": "1280"
+    },
+    {
+      "helm": "Alexander Von Gruenewaldt",
+      "slug": "alexander-von-gruenewaldt",
+      "club": "PSC",
+      "sail": "1303"
+    },
+    {
+      "helm": "Matthew Peake",
+      "slug": "matthew-peake",
+      "club": "LDYC",
+      "sail": "1367"
+    },
+    {
+      "helm": "Alexander Tanner",
+      "slug": "alexander-tanner",
+      "club": "SYC",
+      "sail": "1379"
+    },
+    {
+      "helm": "Caroline Peake",
+      "slug": "caroline-peake",
+      "club": "LDYC",
+      "sail": "1385"
+    },
+    {
+      "helm": "Erin Gibbons",
+      "slug": "erin-gibbons",
+      "club": "DAC",
+      "sail": "1388"
+    },
+    {
+      "helm": "Ivan Doncaster-Tatnall",
+      "slug": "ivan-doncaster-tatnall",
+      "club": "VLC",
+      "sail": "1411"
+    },
+    {
+      "helm": "Ryan van der Merwe",
+      "slug": "ryan-van-der-merwe",
+      "club": "LDYC",
+      "sail": "29522"
+    },
+    {
+      "helm": "Amelia Henriques",
+      "slug": "amelia-henriques",
+      "club": "LDYC",
+      "sail": "29523"
+    },
+    {
+      "helm": "Danny Coetzer",
+      "slug": "danny-coetzer",
+      "club": "LDYC",
+      "sail": "TBC-1"
+    },
+    {
+      "helm": "Griffin Smuts",
+      "slug": "griffin-smuts",
+      "club": "ZVYC",
+      "sail": "TBC-2"
+    },
+    {
+      "helm": "Jemima Smuts",
+      "slug": "jemima-smuts",
+      "club": "ZVYC",
+      "sail": "TBC-3"
+    },
+    {
+      "helm": "Hanwen Lu",
+      "slug": "hanwen-lu",
+      "club": "ZVYC",
+      "sail": "TBC-4"
+    }
+  ]
+}
