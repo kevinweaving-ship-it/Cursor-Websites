@@ -84,6 +84,6 @@ def test_apply_sql_final_at_20h00():
         ],
     }
     sql = mod.apply_sql(series, as_at, final=True)
-    assert "result_status = 'Final'" in sql
+    assert "result_status = 'Final - Day 3 of 3'" in sql
     assert "as_at_time = '2026-12-15 20:00:00+02'" in sql
     assert "Provisional" not in sql

@@ -12,9 +12,9 @@ Does not put boat names onto the Leader Board (helm/crew only).
 Match rows by sail number.
 
 Poll every 2 hours (cron). From 20:00 Africa/Johannesburg on 15 Dec 2026
-the event is Final: status line is
-"Results are Final as at 15 December 2026 at 20:00" unless a later
-sheet change moves as_at. WhatsApp media look stays on its own 2-min cron.
+the line changes from "Results are Provisional - Day 3 of 3" to
+"Results are Final - Day 3 of 3". as_at is 20:00 unless a later sheet
+change. WhatsApp media look stays on its own 2-min cron.
 """
 from __future__ import annotations
 
@@ -145,7 +145,7 @@ def useful_name(v: str) -> bool:
 
 def result_status_for(series: dict, as_at: datetime, final: bool = False) -> str:
     if final or want_final(as_at):
-        return "Final"
+        return "Final - Day 3 of 3"
     if series["sailed"] >= 1 and as_at.date().isoformat() >= "2026-12-15":
         return "Provisional - Day 3 of 3"
     if series["sailed"] >= 4:

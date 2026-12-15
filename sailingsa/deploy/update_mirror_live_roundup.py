@@ -187,11 +187,11 @@ def ensure_leopard_hero(html: str) -> str:
 def result_label() -> str:
     try:
         if json.loads(WIND_STATE.read_text()).get("final"):
-            return "Final"
+            return "Final - Day 3 of 3"
     except Exception:
         pass
     if datetime.now(SAST) >= FINAL_AT:
-        return "Final"
+        return "Final - Day 3 of 3"
     return "Provisional - Day 3 of 3"
 
 
