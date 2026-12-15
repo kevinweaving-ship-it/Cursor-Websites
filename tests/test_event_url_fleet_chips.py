@@ -61,7 +61,9 @@ def test_class_chips_set_src_immediately_and_drop_view_results_label():
     )
     assert "Or view results by class/fleet:" not in js
     assert "if (logoSrc) {\n                            chipLogo.src = logoSrc;" in js
-    assert "if (notStarted) childEntries = null;" in js
+    assert "if (notStarted) childEntries = null;" not in js
+    assert "parentRow.appendChild(childrenWrap)" in js
+    assert "if (top) top.appendChild(kidsClone)" in js
     io = js.split("function loadRegattaCardLogos", 1)[1]
     assert "if (idx < 6) return;" in io
     assert "if (idx < 18) return;" not in io
@@ -94,6 +96,11 @@ def test_list_css_does_not_restyle_landing_cards():
     assert "mirror-nationals" not in extra.lower()
     assert "277068" not in html
     assert "id === '277068'" not in html
+    yn = extra.split('data-event-id="46"', 1)[1].split("</article>", 1)[0]
+    assert "sa-home-regatta-children" in yn.split("sa-home-regatta-top", 1)[1].split("landing-event-card-hit", 1)[0]
+    assert "(19)" in yn and "(15)" in yn
+    ru = (ROOT / "sailingsa/frontend/js/landing-roundup-cards.js").read_text(encoding="utf-8")
+    assert "card.hidden = true" not in ru
 
 
 def test_upcoming_always_orange_and_fills_empty_event_logo():

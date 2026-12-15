@@ -6650,9 +6650,13 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             var srcKids = src.querySelector('.sa-home-regatta-children');
             if (srcKids) {
                 var kidsClone = srcKids.cloneNode(true);
-                var hit = hero.querySelector('.landing-event-card-hit');
-                if (hit) hero.insertBefore(kidsClone, hit);
-                else hero.appendChild(kidsClone);
+                var top = hero.querySelector('.sa-home-regatta-top');
+                if (top) top.appendChild(kidsClone);
+                else {
+                    var hit = hero.querySelector('.landing-event-card-hit');
+                    if (hit) hero.insertBefore(kidsClone, hit);
+                    else hero.appendChild(kidsClone);
+                }
             }
             var label = ((heroBtn && heroBtn.textContent) || '').toLowerCase();
             var state = 'results';
@@ -7725,7 +7729,6 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         var logoSrc = masterChipLogo || (ch.logo_url || '');
                         if (logoSrc && (isEventLogoArtworkPath(logoSrc) || String(logoSrc).toLowerCase().indexOf('/artwork/club logo/') !== -1)) logoSrc = '';
                         var childEntries = ch.entries_count != null ? ch.entries_count : (ch.total_entries != null ? ch.total_entries : null);
-                        if (notStarted) childEntries = null;
                         var chip = document.createElement('a');
                         chip.className = 'sa-home-regatta-children-chip';
                         var childHref = String((ch && ch.href) || '').trim();
@@ -7777,7 +7780,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         setFleetChipLogoState(chip, !!logoSrc);
                         childrenChips.appendChild(chip);
                     });
-                    card.appendChild(childrenWrap);
+                    parentRow.appendChild(childrenWrap);
                 }
                 listEl.appendChild(card);
 

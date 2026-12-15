@@ -62,7 +62,7 @@
     }
     .landing-top-row > .temp-landing-hero-image .sa-home-regatta-top {
         grid-template-columns: 82px minmax(0, 1fr);
-        grid-template-areas: "logo main" "logo host" "actions actions";
+        grid-template-areas: "logo main" "logo host" "actions actions" "children children";
         gap: 8px 10px;
         align-items: start;
     }
@@ -266,9 +266,17 @@
 #landing-event-hero-2 .sa-home-regatta-top {
     display: grid;
     grid-template-columns: 82px minmax(0,1fr);
-    grid-template-areas: "logo main" "logo host" "actions actions";
+    grid-template-areas: "logo main" "logo host" "actions actions" "children children";
     gap: 8px 10px;
     align-items: start;
+}
+.temp-landing-hero-image .sa-home-regatta-top > .sa-home-regatta-children,
+.temp-landing-secondary-image .sa-home-regatta-top > .sa-home-regatta-children,
+#landing-event-hero-2 .sa-home-regatta-top > .sa-home-regatta-children {
+    grid-area: children;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
 }
 .temp-landing-hero-image .sa-home-regatta-event-logo-link,
 .temp-landing-secondary-image .sa-home-regatta-event-logo-link {
@@ -658,7 +666,7 @@
     .temp-landing-secondary-image .sa-home-regatta-top,
     #landing-event-hero-2 .sa-home-regatta-top {
         grid-template-columns: 82px minmax(0,1fr);
-        grid-template-areas: "logo main" "logo host" "actions actions";
+        grid-template-areas: "logo main" "logo host" "actions actions" "children children";
         gap: 8px 10px;
         align-items: start;
     }
