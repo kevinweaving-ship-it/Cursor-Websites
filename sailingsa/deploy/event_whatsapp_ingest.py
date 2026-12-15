@@ -235,7 +235,7 @@ INSERT INTO public.event_whatsapp_groups (
 )
 SELECT e.event_id, e.regatta_id, e.event_name,
        '{SAILING_BOX}', '{SAILING_BOX}',
-       e.start_date, e.end_date, true, true, 'auto live-event media'
+       LEAST(e.start_date, CURRENT_DATE), e.end_date, true, true, 'auto live-event media'
 FROM public.events e
 WHERE e.regatta_id IS NOT NULL
   AND e.start_date IS NOT NULL

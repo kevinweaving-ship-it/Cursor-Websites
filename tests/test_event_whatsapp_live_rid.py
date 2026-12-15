@@ -27,6 +27,7 @@ def test_direct_jid_detects_lid_and_not_groups():
 def test_subject_looks_live_includes_youth_nationals():
     mod = _load(LIVE, "look_live_event_whatsapp")
     assert mod.subject_looks_live("2026 SA Sailing Youth Nationals")
+    assert mod.subject_looks_live("Youth Nationals - LDYC 2026")
     assert mod.subject_looks_live("YN 2026 LDYC")
     assert mod.subject_looks_live("RSA mirror class")
     assert not mod.subject_looks_live("Sonnet Sailing")
