@@ -322,78 +322,23 @@ def scan_results() -> None:
 
 def main() -> int:
     now = now_sast()
-    try:
-        check_windsail()
-    except Exception as e:
-        print("windsail failed", type(e).__name__, e)
-    if not in_live_window(now):
-        print("Mirror live window closed (until 18:00 last day) — skip look", now.isoformat())
-        return 0
-    token = env_token()
-    if not wa_up():
-        print("WA not UP — skip look")
-        return 0
-    bound = already_bound()
-    if token:
+    if in_live_window(now):
         try:
-            out = refresh(token)
-            print("refresh", json.dumps({k: out.get(k) for k in ("ok", "count", "groups") if k in out} or {"ok": True}))
+            check_windsail()
         except Exception as e:
-            print("refresh failed", type(e).__name__)
-        time.sleep(HTTP_GAP_SEC)
-    found = []
-    print("groups:")
-    for g in groups():
-        name = g.get("subject") or ""
-        jid = g.get("jid") or ""
-        print(" ", name, jid)
-        if is_rsa_mirror_class(name) and jid:
-            found.append((jid, name))
-    jids = [j for j, _ in found]
-    for extra in (bound, RSA_JID, NATS_JID):
-        if extra and extra not in jids:
-            jids.append(extra)
-    for jid in jids:
-        if pin_allow(jid):
-            print("allow pinned", jid)
-        else:
-            print("allow already had", jid)
-    rsa = next(((j, n) for j, n in found if "rsa" in n.lower()), found[0] if found else None)
-    if rsa and not bound:
-        print("BIND", rsa)
-        bind(rsa[0], rsa[1])
-        print("bound")
-        bound = rsa[0]
-    elif bound:
-        print("already bound", bound)
-    if not found and not bound:
-        print("RSA Mirror Class not in participating groups")
-        return 0
-    pull = history_due()
-    if pull:
-        for i, jid in enumerate(jids):
-            if i:
-                time.sleep(HTTP_GAP_SEC)
-            if token:
-                try:
-                    hist = fetch_history(token, jid)
-                    print("history", json.dumps({k: hist.get(k) for k in ("ok", "jid", "err")}))
-                except Exception as e:
-                    print("history failed", jid, type(e).__name__)
-        time.sleep(8)
-        for i, jid in enumerate(jids):
-            if i:
-                time.sleep(HTTP_GAP_SEC)
-            try:
-                backfill(jid)
-                print("backfill done", jid)
-            except Exception as e:
-                print("backfill failed", jid, type(e).__name__)
-        touch_history_stamp()
-    else:
-        print("history throttle — skip fetch")
-    scan_results()
-    return 0
+            print("windsail failed", type(e).__name__, e)
+    # Always run the live-event look so YN (and the next event) keep
+    # history/backfill after the Mirror window closes.
+    try:
+        from look_live_event_whatsapp import main as live_main
+
+        rc = live_main()
+    except Exception as e:
+        print("live look failed", type(e).__name__, e)
+        rc = 1
+    if in_live_window(now):
+        scan_results()
+    return rc
 
 
 if __name__ == "__main__":

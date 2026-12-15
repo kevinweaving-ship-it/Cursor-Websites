@@ -2,14 +2,12 @@
 """Ingest event WhatsApp group inbox.jsonl into Postgres. Keep everything.
 
 Live copy: /opt/arial-whatsapp-poc/event_whatsapp_ingest.py
-(systemd event-whatsapp-ingest.service). During a live event, DMs to the
-event number must post onto that event's MM card immediately — same as
-Lipton / HMYC. Do not leave the else-branch pointing at a closed event.
+(systemd event-whatsapp-ingest.service). Clip onto whichever event is
+current in event_whatsapp_groups (valid_from/until). Do not hardcode
+Mirror/TSC/HMYC date windows — YN and the next event must just work.
 
-Group media (RSA mirror class, LDYC nats) is the same path: poc.js must
-decrypt LID ciphertext (placeholder resend + history with a real message
-id) so inbox.jsonl gets the photo/video and this watcher can clip it.
-A fake Date.now() history key never recovers those messages.
+Group media: poc.js decrypts LID ciphertext (placeholder resend + history
+with a real message id). A fake Date.now() history key never recovers it.
 
 Kinds stored: text, voice, photo, video, audio, other, empty, group-list.
 Usage:
@@ -110,10 +108,20 @@ def bind_group_to_live_event(jid: str, subject: str, force: bool = False) -> Non
         OR (lower({sql_str(subject)}) LIKE '%ldyc%' AND lower({sql_str(subject)}) LIKE '%mirror%')
       )
     ) OR (
+      g.regatta_id = '2026-12-16-ldyc-sa-sailing-youth-national-championship'
+      AND (
+        (lower({sql_str(subject)}) LIKE '%youth%' AND lower({sql_str(subject)}) LIKE '%national%')
+        OR lower({sql_str(subject)}) LIKE '%youth nats%'
+        OR lower({sql_str(subject)}) LIKE '%ynats%'
+        OR lower({sql_str(subject)}) LIKE '%yn 2026%'
+        OR (lower({sql_str(subject)}) LIKE '%ldyc%' AND lower({sql_str(subject)}) LIKE '%youth%')
+      )
+    ) OR (
       g.regatta_id <> '2026-10-10-hmyc-dam-bottle-sprints'
       AND g.regatta_id <> '2026-10-17-mac-tsl-wc-team-sailing'
       AND g.regatta_id <> '2026-12-06-mac-tsl'
       AND g.regatta_id <> '2026-12-13-ldyc-mirror-nationals'
+      AND g.regatta_id <> '2026-12-16-ldyc-sa-sailing-youth-national-championship'
       AND (
         lower({sql_str(subject)}) LIKE '%cape classic%'
         OR lower({sql_str(subject)}) LIKE '%zvyc%'
@@ -147,7 +155,8 @@ WHERE e.event_id = g.event_id
     '2026-10-10-hmyc-dam-bottle-sprints',
     '2026-10-17-mac-tsl-wc-team-sailing',
     '2026-12-06-mac-tsl',
-    '2026-12-13-ldyc-mirror-nationals'
+    '2026-12-13-ldyc-mirror-nationals',
+    '2026-12-16-ldyc-sa-sailing-youth-national-championship'
   )
   AND g.group_jid IS NOT NULL;
 """
@@ -170,10 +179,82 @@ FF_WA_RID = "2026-11-14-hmyc-flying-fifteen-soling-nationals"
 TSC_WA_RID = "2026-11-28-tsc-cape-classic"
 HYC_WA_RID = "2026-12-05-hyc-club-racing"
 MIRROR_WA_RID = "2026-12-13-ldyc-mirror-nationals"
+YN_WA_RID = "2026-12-16-ldyc-sa-sailing-youth-national-championship"
 MIRROR_WA_JIDS = (
     "27721416961-1634487911@g.us",  # RSA mirror class
     "120363428550172928@g.us",  # 2026 Mirror Nationals LDYC
 )
+SAILING_BOX = "27608560172"
+
+
+def is_direct_jid(jid: str, row: dict | None = None) -> bool:
+    j = str(jid or "")
+    if row and row.get("direct"):
+        return True
+    if j.endswith("@g.us"):
+        return False
+    return bool(j.endswith("@lid") or j.endswith("@s.whatsapp.net") or j)
+
+
+def resolve_clip_rid(o: dict) -> str:
+    """Clip onto the bound group event, else the current live event.
+
+    Do not hardcode Mirror/TSC/HMYC date windows. YN (and the next event)
+    must pick up automatically from event_whatsapp_groups.valid_from/until.
+    Newest valid_from wins for DMs when two events overlap.
+    """
+    jid = str(o.get("group_jid") or "")
+    if jid.endswith("@g.us"):
+        rid = psql(
+            f"""SELECT COALESCE(regatta_id,'') FROM public.event_whatsapp_groups
+                WHERE is_current AND group_jid = {sql_str(jid)}
+                ORDER BY (CURRENT_DATE BETWEEN valid_from AND valid_until) DESC,
+                         valid_from DESC
+                LIMIT 1;"""
+        ).strip()
+        if rid:
+            return rid
+    if is_direct_jid(jid, o):
+        return psql(
+            """SELECT COALESCE(regatta_id,'') FROM public.event_whatsapp_groups
+               WHERE is_current AND show_on_event
+                 AND CURRENT_DATE BETWEEN valid_from AND valid_until
+               ORDER BY valid_from DESC, event_whatsapp_id DESC
+               LIMIT 1;"""
+        ).strip()
+    return ""
+
+
+def ensure_live_event_rows() -> None:
+    """Open a WhatsApp slot for the next nationals so DMs/groups auto-bind."""
+    psql(
+        f"""
+INSERT INTO public.event_whatsapp_groups (
+  event_id, regatta_id, event_name_snapshot, display_number, monitor_number,
+  valid_from, valid_until, is_current, show_on_event, notes
+)
+SELECT e.event_id, e.regatta_id, e.event_name,
+       '{SAILING_BOX}', '{SAILING_BOX}',
+       e.start_date, e.end_date, true, true, 'auto live-event media'
+FROM public.events e
+WHERE e.regatta_id IS NOT NULL
+  AND e.start_date IS NOT NULL
+  AND e.end_date IS NOT NULL
+  AND e.start_date <= CURRENT_DATE + 2
+  AND e.end_date >= CURRENT_DATE
+  AND (
+    lower(e.event_name) LIKE '%national%'
+    OR lower(e.event_name) LIKE '%youth nats%'
+    OR e.regatta_id = '{YN_WA_RID}'
+    OR e.regatta_id = '{MIRROR_WA_RID}'
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM public.event_whatsapp_groups g
+    WHERE g.regatta_id = e.regatta_id AND g.is_current
+  );
+"""
+    )
+
 
 def maybe_post_midmar_mm_clip(o: dict) -> None:
     cap = str(o.get("caption") or o.get("body") or "")
@@ -186,123 +267,8 @@ def maybe_post_midmar_mm_clip(o: dict) -> None:
     kind = o.get("kind") or ""
     if kind not in ("photo", "video"):
         return
-    jid = str(o.get("group_jid") or "")
-    rid = psql(
-        f"""SELECT COALESCE(regatta_id,'') FROM public.event_whatsapp_groups
-            WHERE is_current AND group_jid = {sql_str(jid)} LIMIT 1;"""
-    ).strip()
-    # Direct chats to the new event number are not a group, so the lookup is blank.
-    # HMYC media is one group reused per event. During this nationals window, post it here.
-    _hmyc_media = jid == "120363412636485119@g.us"
-    _is_direct = bool(o.get("direct")) or str(jid).endswith("@lid")
-    if _hmyc_media:
-        rid = FF_WA_RID
-    if _is_direct:
-        _now_direct = _dt.now(_sast)
-        # Same as Lipton / HMYC: photos to the event number land on the live RID.
-        if _dt(2026, 12, 13, 0, 0, tzinfo=_sast) <= _now_direct <= _dt(2026, 12, 16, 23, 59, tzinfo=_sast):
-            rid = MIRROR_WA_RID
-        elif _dt(2026, 12, 5, 0, 0, tzinfo=_sast) <= _now_direct <= _dt(2026, 12, 6, 23, 59, tzinfo=_sast):
-            rid = HYC_WA_RID
-        elif _dt(2026, 12, 7, 0, 0, tzinfo=_sast) <= _now_direct <= _dt(2026, 12, 8, 23, 59, tzinfo=_sast):
-            rid = MAC_WA_RID
-        else:
-            rid = TSC_WA_RID
-    _is_dart = rid == DART_WA_RID or jid == DART_WA_JID
-    _is_dam = rid == DAM_WA_RID
-    _is_mm = rid == MM_RID
-    _is_mac = rid == MAC_WA_RID
-    _is_sonnet = rid == SONNET_WA_RID
-    _is_ff = rid == FF_WA_RID
-    _is_tsc = rid == TSC_WA_RID
-    _is_hyc = rid == HYC_WA_RID
-    _is_mirror = rid == MIRROR_WA_RID or jid in MIRROR_WA_JIDS
-    if _is_mirror:
-        rid = MIRROR_WA_RID
-    if not (_is_dart or _is_dam or _is_mm or _is_mac or _is_sonnet or _is_ff or _is_tsc or _is_hyc or _is_mirror):
-        return
-    _cutoff = _dt(2026, 9, 20, 18, 0, tzinfo=_sast)
-    _dart_open = _dt(2026, 9, 24, 0, 0, tzinfo=_sast)
-    _dart_close = _dt(2026, 9, 27, 23, 59, tzinfo=_sast)
-    _dam_open = _dt(2026, 10, 10, 0, 0, tzinfo=_sast)
-    _dam_close = _dt(2026, 10, 12, 23, 59, tzinfo=_sast)
-    _mac_open = _dt(2026, 12, 6, 0, 0, tzinfo=_sast)
-    _mac_close = _dt(2026, 12, 8, 23, 59, tzinfo=_sast)
-    _sonnet_open = _dt(2026, 12, 26, 0, 0, tzinfo=_sast)
-    _sonnet_close = _dt(2026, 12, 31, 23, 59, tzinfo=_sast)
-    # Nationals were 14-15 Nov. Media was sent to the new number after the weekend.
-    _ff_open = _dt(2026, 11, 14, 0, 0, tzinfo=_sast)
-    _ff_close = _dt(2026, 11, 30, 23, 59, tzinfo=_sast)
-    _tsc_open = _dt(2026, 11, 28, 0, 0, tzinfo=_sast)
-    _tsc_close = _dt(2026, 12, 2, 23, 59, tzinfo=_sast)
-    _hyc_open = _dt(2026, 12, 5, 0, 0, tzinfo=_sast)
-    _hyc_close = _dt(2026, 12, 6, 23, 59, tzinfo=_sast)
-    _mirror_open = _dt(2026, 12, 13, 0, 0, tzinfo=_sast)
-    _mirror_close = _dt(2026, 12, 16, 23, 59, tzinfo=_sast)
-    _now = _dt.now(_sast)
-    if _is_dart:
-        if _now < _dart_open or _now > _dart_close:
-            return
-    elif _is_dam:
-        if _now < _dam_open or _now > _dam_close:
-            return
-    elif _is_mac:
-        if _now < _mac_open or _now > _mac_close:
-            return
-    elif _is_sonnet:
-        if _now < _sonnet_open or _now > _sonnet_close:
-            return
-    elif _is_ff:
-        if _now < _ff_open or _now > _ff_close:
-            return
-    elif _is_tsc:
-        if _now < _tsc_open or _now > _tsc_close:
-            return
-    elif _is_hyc:
-        if _now < _hyc_open or _now > _hyc_close:
-            return
-    elif _is_mirror:
-        if _now < _mirror_open or _now > _mirror_close:
-            return
-    elif _now >= _cutoff:  # MIDMAR_DROP_1801_v1
-        return
-    _occ = o.get("occurred_at") or o.get("t")
-    try:
-        _ms = int(_occ)
-        if _ms < 10**12:
-            _ms *= 1000
-        _when = _dt.fromtimestamp(_ms / 1000, tz=_tz.utc).astimezone(_sast)
-        if _is_dart:
-            if _when < _dart_open or _when > _dart_close:
-                return
-        elif _is_dam:
-            if _when < _dam_open or _when > _dam_close:
-                return
-        elif _is_mac:
-            if _when < _mac_open or _when > _mac_close:
-                return
-        elif _is_sonnet:
-            if _when < _sonnet_open or _when > _sonnet_close:
-                return
-        elif _is_ff:
-            if _when < _ff_open or _when > _ff_close:
-                return
-        elif _is_tsc:
-            if _when < _tsc_open or _when > _tsc_close:
-                return
-        elif _is_hyc:
-            if _when < _hyc_open or _when > _hyc_close:
-                return
-        elif _is_mirror:
-            if _when < _mirror_open or _when > _mirror_close:
-                return
-        elif _when > _cutoff:
-            return
-    except Exception:
-        pass
-    if rid == DART_WA_RID or rid == DAM_WA_RID or rid == MAC_WA_RID or rid == SONNET_WA_RID or rid == FF_WA_RID or rid == TSC_WA_RID or rid == HYC_WA_RID or rid == MIRROR_WA_RID:
-        pass
-    elif rid != MM_RID:
+    rid = resolve_clip_rid(o)
+    if not rid:
         return
     fname = o.get("media_filename") or ""
     src = None
@@ -317,11 +283,8 @@ def maybe_post_midmar_mm_clip(o: dict) -> None:
     body = src.read_bytes()
     if not body:
         return
-    _fallback = "Mirror Nationals" if _is_mirror else ("HYC Club Racing" if _is_hyc else ("2026 TSC Cape Classic" if _is_tsc else ("Flying Fifteen & Soling Nationals" if _is_ff else ("Sonnet" if _is_sonnet else ("MAC Media" if _is_mac else ("Dam Bottle" if _is_dam else ("Dart 18" if _is_dart else "Midmar")))))))
-    if (_is_ff or _is_tsc) and not (str(o.get("caption") or "").strip() or str(o.get("body") or "").strip()):
-        label = _fallback
-    else:
-        label = (o.get("caption") or o.get("body") or o.get("sender_name") or _fallback).strip()[:120] or _fallback
+    _fallback = (o.get("sender_name") or "Event media").strip()[:120] or "Event media"
+    label = (o.get("caption") or o.get("body") or o.get("sender_name") or _fallback).strip()[:120] or _fallback
     occurred = o.get("occurred_at")
     started = ""
     try:
@@ -427,19 +390,15 @@ INSERT INTO public.event_whatsapp_messages (
     WHERE is_current AND group_jid = {sql_str(jid)} LIMIT 1),
   COALESCE(
     (SELECT regatta_id FROM public.event_whatsapp_groups
-      WHERE is_current AND group_jid = {sql_str(jid)} LIMIT 1),
-    (SELECT '{MIRROR_WA_RID}' WHERE {('true' if (o.get('direct') or str(jid).endswith('@lid')) else 'false')}
-      AND {occurred_sql} >= timestamptz '2026-12-13 00:00:00+02'
-      AND {occurred_sql} <= timestamptz '2026-12-16 23:59:59+02'),
-    (SELECT '{HYC_WA_RID}' WHERE {('true' if (o.get('direct') or str(jid).endswith('@lid')) else 'false')}
-      AND {occurred_sql} >= timestamptz '2026-12-05 00:00:00+02'
-      AND {occurred_sql} <= timestamptz '2026-12-06 23:59:59+02'),
-    (SELECT '{MAC_WA_RID}' WHERE {('true' if (o.get('direct') or str(jid).endswith('@lid')) else 'false')}
-      AND {occurred_sql} >= timestamptz '2026-12-07 00:00:00+02'
-      AND {occurred_sql} <= timestamptz '2026-12-08 23:59:59+02'),
-    (SELECT '{TSC_WA_RID}' WHERE {('true' if (o.get('direct') or str(jid).endswith('@lid')) else 'false')}
-      AND {occurred_sql} >= timestamptz '2026-11-28 00:00:00+02'
-      AND {occurred_sql} <= timestamptz '2026-12-02 23:59:59+02')
+      WHERE is_current AND group_jid = {sql_str(jid)}
+      ORDER BY (CURRENT_DATE BETWEEN valid_from AND valid_until) DESC, valid_from DESC
+      LIMIT 1),
+    (SELECT regatta_id FROM public.event_whatsapp_groups
+      WHERE is_current AND show_on_event
+        AND CURRENT_DATE BETWEEN valid_from AND valid_until
+        AND {('true' if is_direct_jid(jid, o) else 'false')}
+      ORDER BY valid_from DESC, event_whatsapp_id DESC
+      LIMIT 1)
   ),
   {sql_str(jid)}, {sql_str(mid)}, {('true' if o.get('from_me') else 'false')},
   {sql_str(o.get('sender_jid'))}, {sql_str(o.get('sender_name'))}, {sql_str(kind)},
@@ -596,6 +555,10 @@ def _drain(inbox: Path, offset_path: Path) -> int:
 
 def one_pass() -> int:
     ensure_ddl()
+    try:
+        ensure_live_event_rows()
+    except Exception as e:
+        print("ensure live events", e, file=sys.stderr, flush=True)
     maybe_bind_groups_file()
     n = 0
     n += _drain(INBOX, OFFSET)
