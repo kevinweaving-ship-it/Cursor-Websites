@@ -60,7 +60,8 @@ jobs:
     # from candidate-branch visual verification.
     name: Deployed Dockside mobile smoke
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # ubuntu-24.04: ubuntu-latest (26.04) flakes Chromium CDP before Dockside loads.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout

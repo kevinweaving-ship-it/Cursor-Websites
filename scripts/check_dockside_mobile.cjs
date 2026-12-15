@@ -21,14 +21,58 @@ const chromePath = process.env.CHROME_PATH ||
     ['/opt/chromium/chrome', '/usr/bin/chromium', '/usr/bin/google-chrome']
       .find(p => fs.existsSync(p));
 if (!chromePath) { console.error('FAIL: Chromium binary not found. Set CHROME_PATH.'); process.exit(2); }
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'dockside-cdp-'));
-const browser = spawn(chromePath, [
-  '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
-  '--remote-debugging-port=0', '--remote-allow-origins=*',
-  '--user-data-dir=' + profile, 'about:blank'
-], { stdio: 'ignore' });
 
 const sleep = t => new Promise(r => setTimeout(r,t));
+const CHROME_ARGS = [
+  '--headless=new', '--no-sandbox', '--disable-setuid-sandbox',
+  '--disable-gpu', '--disable-dev-shm-usage', '--disable-extensions',
+  '--remote-debugging-port=0', '--remote-allow-origins=*',
+];
+
+function launchChrome() {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'dockside-cdp-'));
+  const errPath = path.join(profile, 'chrome.err');
+  const errFd = fs.openSync(errPath, 'w');
+  const browser = spawn(chromePath, CHROME_ARGS.concat([
+    '--user-data-dir=' + profile, 'about:blank',
+  ]), { stdio: ['ignore', 'ignore', errFd] });
+  try { fs.closeSync(errFd); } catch (e) {}
+  return { browser, profile, errPath };
+}
+
+function chromeStderr(errPath) {
+  try {
+    return fs.readFileSync(errPath, 'utf8').trim().replace(/\s+/g, ' ').slice(0, 400);
+  } catch (e) {
+    return '';
+  }
+}
+
+async function waitForCdp(browser, profile, errPath) {
+  let endpoint;
+  for (let i = 0; i < 80; i++) {
+    if (browser.exitCode != null) {
+      throw new Error(
+        'Chromium exited ' + browser.exitCode +
+        (chromeStderr(errPath) ? ': ' + chromeStderr(errPath) : '')
+      );
+    }
+    try {
+      const port = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+      const tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json();
+      endpoint = tabs.find(x => x.type === 'page')?.webSocketDebuggerUrl;
+      if (endpoint) return endpoint;
+    } catch (e) {}
+    await sleep(150);
+  }
+  throw new Error(
+    'Chromium CDP startup failed' +
+    (chromeStderr(errPath) ? ': ' + chromeStderr(errPath) : '')
+  );
+}
+
+let browser;
+let profile;
 let ws;
 let count = 0;
 const pending = new Map();
@@ -41,19 +85,28 @@ async function rpc(method, params={}) {
   });
 }
 async function run(){
-  let endpoint;
-  for(let i=0;i<65;i++){
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const launched = launchChrome();
+    browser = launched.browser;
+    profile = launched.profile;
     try {
-      const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];
-      const tabs=await(await fetch('http://127.0.0.1:'+port+'/json')).json();
-      endpoint=tabs.find(x=>x.type==='page')?.webSocketDebuggerUrl;
-      if(endpoint) break;
-    } catch(e) {}
-    await sleep(150);
+      const endpoint = await waitForCdp(browser, profile, launched.errPath);
+      ws = new WebSocket(endpoint);
+      await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+      lastErr = null;
+      break;
+    } catch (e) {
+      lastErr = e;
+      try { if (browser.exitCode == null) browser.kill('SIGKILL'); } catch (k) {}
+      try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 100 }); } catch (r) {}
+      browser = null;
+      profile = null;
+      ws = null;
+      if (attempt < 3) await sleep(400 * attempt);
+    }
   }
-  if(!endpoint) throw new Error('Chromium CDP startup failed');
-  ws=new WebSocket(endpoint);
-  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+  if (lastErr) throw lastErr;
   ws.onmessage=e=>{
     const msg=JSON.parse(e.data);
     if(msg.id && pending.has(msg.id)){pending.get(msg.id)(msg);pending.delete(msg.id);}
