@@ -10,6 +10,11 @@ and helm/crew from the sheet (never overwrite with empty/'Tba').
 Entries follow the sheet: 21 boats, not leftover DNC shells.
 Does not put boat names onto the Leader Board (helm/crew only).
 Match rows by sail number.
+
+Poll every 2 hours (cron). From 20:00 Africa/Johannesburg on 15 Dec 2026
+the event is Final: status line is
+"Results are Final as at 15 December 2026 at 20:00" unless a later
+sheet change moves as_at. WhatsApp media look stays on its own 2-min cron.
 """
 from __future__ import annotations
 
@@ -36,12 +41,30 @@ ISSUE_ROOT = Path("/var/www/sailingsa/sailing-roundup/issues/2026-12-14")
 FEED = Path("/var/www/sailingsa/sailing-roundup/feed.json")
 CLIPS = Path("/var/www/sailingsa/assets/mm-clips/2026-12-13-ldyc-mirror-nationals")
 SAST = ZoneInfo("Africa/Johannesburg")
+FINAL_AT = datetime(2026, 12, 15, 20, 0, tzinfo=SAST)
 SKIP_CREW = {"", "tba", "tbc", "n/a", "-"}
 CELL_RE = re.compile(r"^\(?\s*(\d+(?:\.\d+)?)\s*([A-Za-z]{2,4})?\s*\)?$")
 
 
 def now_sast() -> datetime:
     return datetime.now(SAST)
+
+
+def want_final(when: datetime | None = None) -> bool:
+    return (when or now_sast()) >= FINAL_AT
+
+
+def read_state() -> dict:
+    if not STATE.is_file():
+        return {}
+    try:
+        return json.loads(STATE.read_text())
+    except Exception:
+        return {}
+
+
+def already_final() -> bool:
+    return bool(read_state().get("final"))
 
 
 def fetch_html(url: str = WINDSAIL_FETCH) -> str:
@@ -120,11 +143,19 @@ def useful_name(v: str) -> bool:
     return str(v or "").strip().lower() not in SKIP_CREW
 
 
-def apply_sql(series: dict, as_at: datetime) -> str:
-    as_at_sql = as_at.strftime("%Y-%m-%d %H:%M:%S")
-    status = "Provisional - Day 2 of 3" if series["sailed"] >= 4 else "Provisional - Day 1 of 3"
+def result_status_for(series: dict, as_at: datetime, final: bool = False) -> str:
+    if final or want_final(as_at):
+        return "Final"
     if series["sailed"] >= 1 and as_at.date().isoformat() >= "2026-12-15":
-        status = "Provisional - Day 3 of 3"
+        return "Provisional - Day 3 of 3"
+    if series["sailed"] >= 4:
+        return "Provisional - Day 2 of 3"
+    return "Provisional - Day 1 of 3"
+
+
+def apply_sql(series: dict, as_at: datetime, final: bool = False) -> str:
+    as_at_sql = as_at.strftime("%Y-%m-%d %H:%M:%S")
+    status = result_status_for(series, as_at, final=final)
     sails = [b["sail"] for b in series["boats"] if b.get("sail")]
     in_list = ", ".join(sql_str(s) for s in sails) or "NULL"
     lines = [
@@ -169,7 +200,7 @@ def apply_sql(series: dict, as_at: datetime) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_state(series: dict, as_at: datetime) -> None:
+def write_state(series: dict, as_at: datetime, final: bool = False) -> None:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(
         json.dumps(
@@ -180,6 +211,7 @@ def write_state(series: dict, as_at: datetime) -> None:
                 "discards": series["discards"],
                 "boats": len(series["boats"]),
                 "applied_at": as_at.isoformat(),
+                "final": bool(final or want_final(as_at)),
             },
             indent=2,
         )
@@ -210,7 +242,10 @@ def rebuild_roundup() -> None:
 
 
 def main() -> int:
-    force = "--force" in sys.argv
+    force = "--force" in sys.argv or "--final" in sys.argv
+    cli_final = "--final" in sys.argv
+    now = now_sast()
+    final = cli_final or want_final(now)
     html = fetch_html()
     series = parse_series(html)
     print(
@@ -222,21 +257,31 @@ def main() -> int:
         len(series["boats"]),
         "boats",
         series["sha256"][:12],
+        "final" if final else "provisional",
     )
-    if already_applied(series["sha256"]) and not force:
+    scores_same = already_applied(series["sha256"])
+    if scores_same and already_final() and not force:
         print("unchanged — skip apply")
         return 0
-    as_at = now_sast()
-    sql = apply_sql(series, as_at)
+    if scores_same and not final and not force:
+        print("unchanged — skip apply")
+        return 0
+    if final and scores_same and not already_final():
+        as_at = FINAL_AT
+    else:
+        as_at = now
+    sql = apply_sql(series, as_at, final=final)
     tmp = Path("/tmp/apply_mirror_windsail_572.sql")
     tmp.write_text(sql)
     subprocess.check_call(
         ["sudo", "-u", "postgres", "psql", "-d", "sailors_master", "-v", "ON_ERROR_STOP=1", "-f", str(tmp)]
     )
-    write_state(series, as_at)
+    write_state(series, as_at, final=final)
     print(
         "applied",
         as_at.isoformat(),
+        "status",
+        result_status_for(series, as_at, final=final),
         "leader",
         series["boats"][0]["helm"],
         series["boats"][0]["nett"],

@@ -49,6 +49,13 @@ def test_last_inbox_key_empty_inbox(tmp_path, monkeypatch):
     assert body["count"] == 80
 
 
+def test_two_minute_look_does_not_poll_windsail():
+    src = MOD.read_text()
+    main = src.split("def main()")[1]
+    assert 'if "--windsail" in sys.argv' in main
+    assert main.count("check_windsail()") == 1
+
+
 def test_window_covers_day3():
     mod = _load()
     from datetime import datetime

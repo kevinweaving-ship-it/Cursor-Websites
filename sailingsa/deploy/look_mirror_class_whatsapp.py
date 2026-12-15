@@ -8,6 +8,9 @@ Stay active through 16 Dec 2026 23:59 Africa/Johannesburg so Day 3 media
 keeps landing. History/backfill uses the last real inbox message id for
 each group (LID ciphertext does not decrypt from a fake Date.now() key).
 Space WhatsApp HTTP 2–3s.
+
+Windsail sid=572 is NOT this 2-minute job. apply_mirror_windsail_572.py
+polls every 2 hours and marks Final at 20:00 SAST on 15 Dec 2026.
 """
 from __future__ import annotations
 
@@ -266,7 +269,7 @@ def extract_results_urls(text: str) -> list[str]:
 
 
 def check_windsail() -> None:
-    """Always poll Windsail sid=572 for Mirror score updates (discards included)."""
+    """Manual Windsail apply. Live poll is the 2-hour apply_mirror_windsail_572 cron."""
     apply = APPLY_WINDSAIL if APPLY_WINDSAIL.is_file() else Path(__file__).resolve().with_name(
         "apply_mirror_windsail_572.py"
     )
@@ -322,11 +325,12 @@ def scan_results() -> None:
 
 def main() -> int:
     now = now_sast()
-    if in_live_window(now):
+    if "--windsail" in sys.argv:
         try:
             check_windsail()
         except Exception as e:
             print("windsail failed", type(e).__name__, e)
+            return 1
     # Always run the live-event look so YN (and the next event) keep
     # history/backfill after the Mirror window closes.
     try:

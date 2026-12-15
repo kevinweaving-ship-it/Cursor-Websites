@@ -11,10 +11,17 @@ from __future__ import annotations
 import json
 import re
 import shutil
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ISSUE_ID = "2026-12-14"
 RID = "2026-12-13-ldyc-mirror-nationals"
+SAST = ZoneInfo("Africa/Johannesburg")
+FINAL_AT = datetime(2026, 12, 15, 20, 0, tzinfo=SAST)
+WIND_STATE = Path(
+    "/var/www/sailingsa/data/regatta-pdfs/2026-12-13-ldyc-mirror-nationals/windsail-572.json"
+)
 HEADLINE_8 = "Ziptrak Mirror Nationals: Grant Ekermans leads after ten races at Lake Deneys"
 DECK_8 = "2026 Mirror Nationals @ Lake Deneys Yacht Club · 13–15 December · Day 3 of 3 · 10 races, 2 discards"
 H1_8 = "Mirror Nationals Day 3 Results (15 Dec 2026) – Lake Deneys Yacht Club, Vaal Dam"
@@ -177,6 +184,17 @@ def ensure_leopard_hero(html: str) -> str:
     return html[:a0] + art + html[a1:]
 
 
+def result_label() -> str:
+    try:
+        if json.loads(WIND_STATE.read_text()).get("final"):
+            return "Final"
+    except Exception:
+        pass
+    if datetime.now(SAST) >= FINAL_AT:
+        return "Final"
+    return "Provisional - Day 3 of 3"
+
+
 def patch_issue(iss: dict) -> dict:
     for art in iss.get("articles") or []:
         aid = art.get("id")
@@ -195,7 +213,7 @@ def patch_issue(iss: dict) -> dict:
             art["headline"] = HEADLINE_8
             art["deck"] = DECK_8
             art["races"] = 10
-            art["result_status"] = "Provisional - Day 3 of 3"
+            art["result_status"] = result_label()
             art["hero_image"] = {
                 "url": "media/2026-12-13-ldyc-mirror-nationals-11.jpg",
                 "caption": "Ziptrak Mirror Nationals — Day 2 on the water at Lake Deneys Yacht Club, 14 December 2026.",
@@ -227,7 +245,7 @@ def patch_issue(iss: dict) -> dict:
                         ["3", "Max Malan", "", "Aeollians", "32600", "28"],
                     ],
                     "as_of": "2026-12-15",
-                    "status": "Provisional - Day 3 of 3",
+                    "status": result_label(),
                 },
             ]
     iss["updated_at"] = "2026-12-14"
