@@ -6,6 +6,11 @@ Live copy: /opt/arial-whatsapp-poc/event_whatsapp_ingest.py
 event number must post onto that event's MM card immediately — same as
 Lipton / HMYC. Do not leave the else-branch pointing at a closed event.
 
+Group media (RSA mirror class, LDYC nats) is the same path: poc.js must
+decrypt LID ciphertext (placeholder resend + history with a real message
+id) so inbox.jsonl gets the photo/video and this watcher can clip it.
+A fake Date.now() history key never recovers those messages.
+
 Kinds stored: text, voice, photo, video, audio, other, empty, group-list.
 Usage:
   python3 event_whatsapp_ingest.py           # one pass
