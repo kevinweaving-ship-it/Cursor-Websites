@@ -1,6 +1,38 @@
 {
   "issues": [
     {
+      "issue_id": "2026-12-16",
+      "edition_date": "2026-12-16",
+      "html": "issues/2026-12-16/",
+      "pdf": "issues/2026-12-16/edition.pdf",
+      "cards": [
+        {
+          "id": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+          "headline": "SA Sailing Youth Nationals starts soon at Lake Deneys",
+          "deck": "2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · 16–21 December · 34 entries so far",
+          "kicker": "OPTIMIST A / OPTIMIST B  ·  LDYC",
+          "image": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-16/media/2026-sa-sailing-youth-nationals-poster.jpg",
+          "url": "issues/2026-12-16/#2026-12-16-ldyc-sa-sailing-youth-national-championship"
+        },
+        {
+          "id": "2026-12-16-cape-31-nationals",
+          "headline": "Cape 31 Nationals at Royal Cape",
+          "deck": "Cape 31 Nationals @ Royal Cape Yacht Club · 16–20 December",
+          "kicker": "CAPE 31  ·  RCYC",
+          "image": "",
+          "url": "issues/2026-12-16/#2026-12-16-cape-31-nationals"
+        },
+        {
+          "id": "2026-12-19-hmyc-soling-amp-flying-15-039-s-nationals-and-505-039-s-regionals",
+          "headline": "Soling & Flying 15 Nationals and 505 Regionals at Henley Midmar",
+          "deck": "Soling & Flying 15 Nationals and 505 Regionals @ Henley Midmar Yacht Club · 19–21 December",
+          "kicker": "SOLING / FLYING 15 / 505  ·  HMYC",
+          "image": "",
+          "url": "issues/2026-12-16/#2026-12-19-hmyc-soling-amp-flying-15-039-s-nationals-and-505-039-s-regionals"
+        }
+      ]
+    },
+    {
       "issue_id": "2026-11-30",
       "edition_date": "2026-11-30",
       "html": "issues/2026-11-30/",
