@@ -685,7 +685,7 @@ if (typeof module !== 'undefined' && module.exports) {
         if (!document.querySelector('.landing-event-card')) return;
         if (document.querySelector('script[data-ssa-landing-entries]')) return;
         var s = document.createElement('script');
-        s.src = '/js/landing-event-entries.js?v=ynent20261215b';
+        s.src = '/js/landing-event-entries.js?v=ynent20261215c';
         s.defer = true;
         s.setAttribute('data-ssa-landing-entries', '1');
         (document.head || document.documentElement).appendChild(s);

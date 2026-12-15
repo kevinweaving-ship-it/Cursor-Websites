@@ -22156,6 +22156,24 @@ print(f"[STATIC DEBUG] STATIC_DIR = {STATIC_DIR}")
 print(f"[STATIC DEBUG] INDEX_PATH = {_INDEX_HTML_PATH}")
 
 
+def _serve_index_html():
+    """Serve index.html, repairing the extra </div> on the first upcoming card."""
+    if not os.path.isfile(_INDEX_HTML_PATH):
+        raise HTTPException(status_code=404, detail="index.html not found")
+    try:
+        from sailingsa.roundup.landing_cards import repair_landing_event_card_html
+        with open(_INDEX_HTML_PATH, "r", encoding="utf-8", errors="replace") as f:
+            html = f.read()
+        repaired = repair_landing_event_card_html(html)
+        if repaired != html:
+            return HTMLResponse(repaired)
+    except HTTPException:
+        raise
+    except Exception:
+        pass
+    return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
+
+
 def _normalise_class_slug_for_lookup(slug: str) -> str:
     """Normalise URL slug for class_name lookup: lowercase, hyphen to space."""
     if not slug or not isinstance(slug, str):
@@ -22226,9 +22244,7 @@ def root_maybe_redirect_sas_id(
         if canonical_slug:
             return RedirectResponse(url=f"/sailor/{canonical_slug}", status_code=301)
         return RedirectResponse(url="/", status_code=302)
-    if os.path.isfile(_INDEX_HTML_PATH):
-        return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
-    raise HTTPException(status_code=404, detail="index.html not found")
+    return _serve_index_html()
 
 
 def index_html_maybe_redirect_sas_id(
@@ -22243,9 +22259,7 @@ def index_html_maybe_redirect_sas_id(
         if canonical_slug:
             return RedirectResponse(url=f"/sailor/{canonical_slug}", status_code=301)
         return RedirectResponse(url="/", status_code=302)
-    if os.path.isfile(_INDEX_HTML_PATH):
-        return FileResponse(_INDEX_HTML_PATH, media_type="text/html")
-    raise HTTPException(status_code=404, detail="index.html not found")
+    return _serve_index_html()
 
 
 def _get_sailor_regattas_for_seo(sas_id: str, limit: int = 30):

@@ -169,7 +169,17 @@
       .catch(function () {});
   }
 
+  function rehomeStrayCards() {
+    var hero = document.getElementById("temp-landing-hero-image");
+    if (!hero) return;
+    qsa(document, "article.landing-event-card, .landing-event-card[data-event-id]").forEach(function (card) {
+      if (hero.contains(card)) return;
+      hero.appendChild(card);
+    });
+  }
+
   function hydrate(root) {
+    rehomeStrayCards();
     qsa(root || document, "article.landing-event-card, .landing-event-card").forEach(hydrateCard);
   }
 
