@@ -6650,13 +6650,9 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             var srcKids = src.querySelector('.sa-home-regatta-children');
             if (srcKids) {
                 var kidsClone = srcKids.cloneNode(true);
-                var top = hero.querySelector('.sa-home-regatta-top');
-                if (top) top.appendChild(kidsClone);
-                else {
-                    var hit = hero.querySelector('.landing-event-card-hit');
-                    if (hit) hero.insertBefore(kidsClone, hit);
-                    else hero.appendChild(kidsClone);
-                }
+                var hit = hero.querySelector('.landing-event-card-hit');
+                if (hit) hero.insertBefore(kidsClone, hit);
+                else hero.appendChild(kidsClone);
             }
             var label = ((heroBtn && heroBtn.textContent) || '').toLowerCase();
             var state = 'results';
@@ -7822,7 +7818,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         setFleetChipLogoState(chip, !!logoSrc);
                         childrenChips.appendChild(chip);
                     });
-                    parentRow.appendChild(childrenWrap);
+                    card.appendChild(childrenWrap);
                 }
                 listEl.appendChild(card);
 

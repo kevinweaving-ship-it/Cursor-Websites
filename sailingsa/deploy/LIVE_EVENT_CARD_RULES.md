@@ -27,7 +27,7 @@ One event moves through these stages. The button and the word on the card must m
 
 The Upcoming button and days-to-go pill are always the orange `--upcoming` chrome. Do not paint a later upcoming card navy `--later` because it is more than 7 days out. POYC West Coast Cruise on the landing column is upcoming the same as Youth Nationals.
 
-Every upcoming / list card shows a host club logo. The event-logo slot is a named Event Logo, else the sole class logo, else the host club logo. Do not leave that slot empty. Class/fleet chips still only appear when fleets are staged or sailed. Those chips sit **inside** the card (the `children` row of `.sa-home-regatta-top`), never between cards, and show the per-fleet entry count next to the logo. Do not hide landing upcoming cards to fit the roundup column height.
+Every upcoming / list card shows a host club logo. The event-logo slot is a named Event Logo, else the sole class logo, else the host club logo. Do not leave that slot empty. Class/fleet chips still only appear when fleets are staged or sailed. Add that strip **below** the standard card chrome (logo / title / host / Upcoming), still inside the same card — do not restyle the rest of the card. Each chip is logo + `(n)` like All Regattas. Do not hide landing upcoming cards to fit the roundup column height.
 
 **Full Results** is the closed-event button whenever results are known. That includes a provisional sheet. Provisional describes the sheet, not the button. Do not put the event back to Live or Upcoming because the sheet is still provisional.
 
