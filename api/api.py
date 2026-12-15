@@ -16149,7 +16149,29 @@ def api_regatta_class_entries(regatta_id: str):
             'name': class_name,
             'entries': entries
         }
-    
+    try:
+        from sailingsa.roundup.windsail import apply_windsail_count
+
+        results_url = ""
+        try:
+            if table_exists("events") and column_exists("events", "results_url") and column_exists("events", "regatta_id"):
+                url_rows = q(
+                    """
+                    SELECT results_url FROM events
+                    WHERE TRIM(regatta_id::text) = %s
+                      AND results_url IS NOT NULL AND TRIM(results_url) <> ''
+                    LIMIT 1
+                    """,
+                    (str(regatta_id),),
+                )
+                if url_rows and url_rows[0].get("results_url"):
+                    results_url = str(url_rows[0]["results_url"]).strip()
+        except Exception:
+            results_url = ""
+        result = apply_windsail_count(result, str(regatta_id), results_url)
+    except Exception:
+        pass
+
     t1 = time.time()
     print(f"[TRACE] getRegattaClassEntries({regatta_id}) took {t1-t0:.3f}s ({len(result)} classes)")
     return result

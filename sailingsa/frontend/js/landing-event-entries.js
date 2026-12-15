@@ -65,7 +65,12 @@
       var name = String(row.name || k || "").trim();
       var n = Number(row.entries);
       if (!name || !n) return;
-      out.push({ name: name, entries: n, logo: classLogo(name) });
+      out.push({
+        name: name,
+        entries: n,
+        logo: classLogo(name),
+        windsail: String(row.windsail_url || "").trim(),
+      });
     });
     out.sort(function (a, b) {
       return a.name.localeCompare(b.name);
@@ -114,8 +119,9 @@
       var a = document.createElement("a");
       a.className = "sa-home-regatta-children-chip" + (c.logo ? " has-logo" : " no-logo");
       a.href = "/regatta/" + encodeURIComponent(rid);
-      a.title = c.name + " (" + c.entries + ")";
+      a.title = c.name + " (" + c.entries + ")" + (c.windsail ? " · Windsail" : "");
       a.setAttribute("aria-label", c.name + " (" + c.entries + " entries)");
+      if (c.windsail) a.setAttribute("data-windsail-url", c.windsail);
       if (c.logo) {
         var img = document.createElement("img");
         img.className = "sa-home-regatta-chip-logo";
@@ -140,12 +146,6 @@
     wrap.appendChild(head);
   }
 
-  function hideInterestClassLogos(card) {
-    qsa(card, ".eci-logos[data-eci-logos]").forEach(function (el) {
-      el.style.display = "none";
-    });
-  }
-
   function hydrateCard(card) {
     var rid = cardRegattaId(card);
     if (!rid) return;
@@ -165,14 +165,6 @@
         }, 0);
         setEntriesPill(card, total);
         paintChips(card, rid, classes);
-        hideInterestClassLogos(card);
-        if (!card.__ssaEntryWatch) {
-          card.__ssaEntryWatch = true;
-          var mo = new MutationObserver(function () {
-            if (card.querySelector("[data-ssa-entry-chips]")) hideInterestClassLogos(card);
-          });
-          mo.observe(card, { childList: true, subtree: true });
-        }
       })
       .catch(function () {});
   }
