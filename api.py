@@ -16456,7 +16456,10 @@ def api_regattas_with_counts(
 
 @app.get("/api/regatta/{regatta_id}/class-entries")
 def api_regatta_class_entries(regatta_id: str):
-    """Return class entry counts for a regatta (only raced=TRUE entries)"""
+    """Return class entry counts for a regatta.
+
+    Counts boats on the list, including unraced upcoming entries (raced=FALSE).
+    """
     t0 = time.time()
     print(f"[TRACE] getRegattaClassEntries({regatta_id}) START")
     rows = q("""
@@ -16464,7 +16467,7 @@ def api_regatta_class_entries(regatta_id: str):
             COALESCE(c.class_name, rb.class_canonical, rb.class_original) as class_name,
             COUNT(DISTINCT res.result_id) as entries
         FROM regatta_blocks rb
-        LEFT JOIN results res ON res.block_id = rb.block_id AND res.raced = TRUE
+        LEFT JOIN results res ON res.block_id = rb.block_id
         LEFT JOIN classes c ON c.class_id = rb.class_id
         WHERE rb.regatta_id = %s
         GROUP BY COALESCE(c.class_id, 0), COALESCE(c.class_name, rb.class_canonical, rb.class_original)
@@ -16569,7 +16572,7 @@ def _regatta_results_summary_payload(regatta_id: str) -> Optional[dict]:
             ):
                 cur.execute(
                     """
-                    SELECT COUNT(*)::int AS n FROM results WHERE regatta_id = %s AND raced IS TRUE
+                    SELECT COUNT(*)::int AS n FROM results WHERE regatta_id = %s
                     """,
                     (rid,),
                 )
@@ -16591,7 +16594,7 @@ def _regatta_results_summary_payload(regatta_id: str) -> Optional[dict]:
                         rb.class_id,
                         rb.fleet_label,
                         COALESCE(cls.class_name, rb.class_canonical, rb.class_original) AS class_name,
-                        COUNT(DISTINCT CASE WHEN res.raced IS TRUE THEN res.result_id END)::int AS entries
+                        COUNT(DISTINCT res.result_id)::int AS entries
                     FROM regatta_blocks rb
                     LEFT JOIN classes cls ON cls.class_id = rb.class_id
                     LEFT JOIN results res ON res.block_id = rb.block_id AND res.regatta_id = %s

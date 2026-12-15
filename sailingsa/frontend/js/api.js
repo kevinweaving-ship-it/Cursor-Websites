@@ -678,3 +678,18 @@ if (typeof module !== 'undefined' && module.exports) {
         loadRegattas
     };
 }
+
+(function loadLandingEventEntries() {
+    if (typeof document === 'undefined') return;
+    function boot() {
+        if (!document.querySelector('.landing-event-card')) return;
+        if (document.querySelector('script[data-ssa-landing-entries]')) return;
+        var s = document.createElement('script');
+        s.src = '/js/landing-event-entries.js?v=ynent20261215';
+        s.defer = true;
+        s.setAttribute('data-ssa-landing-entries', '1');
+        (document.head || document.documentElement).appendChild(s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();
