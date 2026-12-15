@@ -49,7 +49,7 @@ def test_landing_copy_keeps_compact_shell():
         encoding="utf-8"
     )
     fn = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
-    assert "_saCopyListCardOntoLanding(hero, src)" in fn
+    assert "_saCopyListCardOntoLanding(hero, next)" in fn
     assert "hero.parentNode.replaceChild" not in fn
     assert "function _saCopyListCardOntoLanding" in js
     assert "hero.setAttribute('data-start'" in js
@@ -78,6 +78,22 @@ def test_season_series_not_cloned_live_on_landing():
     assert "_saEventIsSeasonSeries(r)" in fn
     clone = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
     assert "_saLandingLiveCardTooLong(card)" in clone
+
+
+def test_list_css_does_not_restyle_landing_cards():
+    js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
+        encoding="utf-8"
+    )
+    fn = js.split("function ensureRegattaListCss", 1)[1].split("function dateShort", 1)[0]
+    assert ".sa-home-regatta-wrap .sa-home-regatta-" in fn or "sa-home-regatta-(?!wrap)" in fn
+    assert "css.replace(/(^|[},])(\\s*)\\.sa-home-regatta-(?!wrap)" in fn
+    assert "_saBtnIsUpcoming(src)" in js
+    html = (ROOT / "sailingsa/frontend/index.html").read_text(encoding="utf-8")
+    extra = html.split("LANDING_EXTRA_UPCOMING_BEGIN", 1)[1].split("LANDING_EXTRA_UPCOMING_END", 1)[0]
+    assert "ussa" not in extra.lower()
+    assert "mirror-nationals" not in extra.lower()
+    assert "277068" not in html
+    assert "id === '277068'" not in html
 
 
 def test_upcoming_always_orange_and_fills_empty_event_logo():

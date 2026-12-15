@@ -265,10 +265,10 @@
 .temp-landing-secondary-image .sa-home-regatta-top,
 #landing-event-hero-2 .sa-home-regatta-top {
     display: grid;
-    grid-template-columns: 104px minmax(0,1fr) minmax(200px,252px) auto;
-    grid-template-areas: "logo main host actions";
-    gap: 14px;
-    align-items: center;
+    grid-template-columns: 82px minmax(0,1fr);
+    grid-template-areas: "logo main" "logo host" "actions actions";
+    gap: 8px 10px;
+    align-items: start;
 }
 .temp-landing-hero-image .sa-home-regatta-event-logo-link,
 .temp-landing-secondary-image .sa-home-regatta-event-logo-link {

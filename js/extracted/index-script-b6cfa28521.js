@@ -6680,6 +6680,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 var last = p.lastChild;
                 if (!last || last.nodeType !== 3) return;
                 var t = String(last.nodeValue || '').trim();
+                if (t.indexOf('→') !== -1) return;
                 var m = t.match(/^(\d{1,2})[–-](\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
                 if (!m) return;
                 last.nodeValue = m[1] + ' ' + m[3] + ' ' + m[4] + ' → ' + m[2] + ' ' + m[3] + ' ' + m[4];
@@ -6780,13 +6781,45 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 }
                 var heroes = document.querySelectorAll(".landing-event-card[data-event-id]");
                 if (!heroes.length && !inner) return;
+                function _saBtnIsUpcoming(card) {
+                    var b = card && card.querySelector && card.querySelector(".sa-home-regatta-btn");
+                    return ((b && b.textContent) || "").toLowerCase().indexOf("upcoming") !== -1;
+                }
+                function _saCardHref(card) {
+                    var a = card && (card.querySelector("a.sa-home-regatta-btn") || card.querySelector("a.landing-event-card-hit") || card.querySelector("a[href]"));
+                    return a ? String(a.getAttribute("href") || "").split("?")[0] : "";
+                }
+                var upcomingSrc = [];
+                Array.prototype.forEach.call(listRoot.querySelectorAll(".sa-home-regatta-card"), function (card) {
+                    if (card.classList.contains("landing-event-card")) return;
+                    if (_saBtnIsUpcoming(card)) upcomingSrc.push(card);
+                });
+                upcomingSrc.sort(function (a, b) {
+                    return String(a.getAttribute("data-start") || "").localeCompare(String(b.getAttribute("data-start") || ""));
+                });
+                var usedHref = {};
+                Array.prototype.forEach.call(heroes, function (hero) {
+                    var href = _saCardHref(hero);
+                    if (href && byHref[href] && _saBtnIsUpcoming(byHref[href])) usedHref[href] = true;
+                });
                 Array.prototype.forEach.call(heroes, function (hero) {
                     if (hero.getAttribute("data-sa-live-clone") === "1") return;
-                    var link = hero.querySelector("a.sa-home-regatta-btn") || hero.querySelector("a.landing-event-card-hit");
-                    var href = link ? String(link.getAttribute("href") || "").split("?")[0] : "";
-                    var src = byHref[href];
-                    if (src) _saCopyListCardOntoLanding(hero, src);
-                    _saPaintLandingUpcomingStd(hero);
+                    var href = _saCardHref(hero);
+                    var src = href ? byHref[href] : null;
+                    if (src && _saBtnIsUpcoming(src)) {
+                        _saPaintLandingUpcomingStd(hero);
+                        return;
+                    }
+                    var next = null;
+                    for (var u = 0; u < upcomingSrc.length; u++) {
+                        var uh = _saCardHref(upcomingSrc[u]);
+                        if (uh && usedHref[uh]) continue;
+                        next = upcomingSrc[u];
+                        if (uh) usedHref[uh] = true;
+                        break;
+                    }
+                    if (next) _saCopyListCardOntoLanding(hero, next);
+                    else _saPaintLandingUpcomingStd(hero);
                 });
                 if (window.EventInterest && window.EventInterest.mountAll) window.EventInterest.mountAll(document);
             } catch (err) {}
@@ -6885,6 +6918,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     '.sa-home-regatta-chip-logo{width:42px;height:19px;max-width:42px;}' +
                     '.sa-home-regatta-chip-n{font-size:10px;}' +
                     '}';
+                css = css.replace(/a\.sa-home-regatta-host/g, '.sa-home-regatta-wrap a.sa-home-regatta-host');
+                css = css.replace(/(^|[},])(\s*)\.sa-home-regatta-(?!wrap)/g, '$1$2.sa-home-regatta-wrap .sa-home-regatta-');
                 var st = document.createElement('style');
                 st.id = 'sa-home-regatta-list-style';
                 st.textContent = css;

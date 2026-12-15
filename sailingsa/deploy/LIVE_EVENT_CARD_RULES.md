@@ -72,6 +72,8 @@ Code: `_event_in_live_window` / `_saEventLiveWindowClosed` in `api.py` and the h
 
 The landing featured card is a copy of the matching All Regattas card, drawn by `_saMirrorLandingCards` after the list renders.
 
+First paint in `index.html` must already be those four upcoming cards in compact chrome. Do not leave past events (USSA / Mirror) in the static slots as a fallback. Do not inject All Regattas 4-column 96px CSS onto landing cards — scope list CSS to `.sa-home-regatta-wrap`. If the static slot already matches an upcoming list card, do not rewrite its innerHTML (that flash is the double render). Replace a slot only when it is a past event.
+
 That copy includes:
 
 - Date line `28 Nov 2026 → 29 Nov 2026` (full start, arrow, full end). Not `28–29 Nov 2026`.
