@@ -55,6 +55,19 @@ def test_landing_copy_keeps_compact_shell():
     assert "hero.setAttribute('data-start'" in js
 
 
+def test_season_series_not_cloned_live_on_landing():
+    js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
+        encoding="utf-8"
+    )
+    assert "_saEventIsSeasonSeries" in js
+    assert "_saLandingLiveCardTooLong" in js
+    assert "_saEventSpanDays(startIso, endIso) > 14" in js
+    fn = js.split("function _saRegattaListingIsLive", 1)[1].split("function _sortRegattasNewestFirst", 1)[0]
+    assert "_saEventIsSeasonSeries(r)" in fn
+    clone = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
+    assert "_saLandingLiveCardTooLong(card)" in clone
+
+
 def test_interest_closed_when_classes_or_about_to_go_live():
     js = (ROOT / "sailingsa/frontend/js/event-interest.js").read_text(encoding="utf-8")
     fn = js.split("function interestOpen(card)", 1)[1].split("function clearInterest", 1)[0]

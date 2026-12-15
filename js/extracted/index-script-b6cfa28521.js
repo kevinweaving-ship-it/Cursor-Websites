@@ -6553,6 +6553,23 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 var p2 = function (n) { return n < 10 ? '0' + n : String(n); };
                 return now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
             }
+            function _saEventSpanDays(startIso, endIso) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(startIso) || !/^\d{4}-\d{2}-\d{2}$/.test(endIso)) return 0;
+                var a = startIso.split('-').map(Number);
+                var b = endIso.split('-').map(Number);
+                return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+            }
+            function _saEventIsSeasonSeries(r) {
+                var startIso = _saEventYmd(r && (r.start_date || r.end_date));
+                var endIso = _saEventYmd(r && (r.end_date || r.start_date));
+                return _saEventSpanDays(startIso, endIso) > 14;
+            }
+            function _saLandingLiveCardTooLong(card) {
+                if (!card) return false;
+                var startIso = String(card.getAttribute('data-start') || '').slice(0, 10);
+                var endIso = String(card.getAttribute('data-end') || '').slice(0, 10);
+                return _saEventSpanDays(startIso, endIso) > 14;
+            }
             function _saEventLiveWindowClosed(r) {
                 // Last day of the event: live ends at 18:30. After the end date it is closed.
                 var endIso = _saEventYmd(r && (r.end_date || r.start_date));
@@ -6569,6 +6586,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 if (!r) return false;
                 var rid = String(r.regatta_id != null ? r.regatta_id : (r.id || ''));
                 if (rid === '2026-10-10-hmyc-dam-bottle-sprints') return false;
+                if (_saEventIsSeasonSeries(r)) return false;
                 if (_saEventLiveWindowClosed(r)) return false;
                 var st = String(r.result_status || r.event_status || '').toLowerCase();
                 if (st === 'final' || st === 'completed') return false;
@@ -6671,6 +6689,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     var liveCards = [];
                     Array.prototype.forEach.call(listRoot.querySelectorAll(".sa-home-regatta-card--live, .sa-home-regatta-card--racing, .sa-home-regatta-card--postponed"), function (card) {
                         if (card.classList.contains("landing-event-card")) return;
+                        if (_saLandingLiveCardTooLong(card)) return;
                         var a = card.querySelector("a.sa-home-regatta-btn") || card.querySelector("a[href^='/regatta/']");
                         var href = a ? String(a.getAttribute("href") || "").split("?")[0] : "";
                         if (!href || existingHrefs[href]) return;
@@ -7338,7 +7357,9 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 var card = document.createElement('div');
                 card.className = 'sa-home-regatta-card';
                 var _saStart = String((r && r.start_date) || '').slice(0, 10);
+                var _saEnd = String((r && r.end_date) || r.start_date || '').slice(0, 10);
                 if (/^\d{4}-\d{2}-\d{2}$/.test(_saStart)) card.setAttribute('data-start', _saStart);
+                if (/^\d{4}-\d{2}-\d{2}$/.test(_saEnd)) card.setAttribute('data-end', _saEnd);
                 var boardSt = String(r.live_board_status || '').toUpperCase();
                 var isLiveWindow = _saRegattaListingIsLive(r);
                 if (isLiveWindow && boardSt === 'POSTPONED') card.classList.add('sa-home-regatta-card--postponed');
