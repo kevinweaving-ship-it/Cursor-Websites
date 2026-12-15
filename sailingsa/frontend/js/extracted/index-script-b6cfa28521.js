@@ -6793,7 +6793,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     '.sa-home-regatta-btn-ico{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;color:#0f6d7a;}' +
                     '.sa-home-regatta-children{margin:0;border:1px solid #dbe3ef;border-radius:4px;background:#fff;padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;}' +
                     '.sa-home-regatta-children-head{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;background:#eff5ff;border-bottom:none;}' +
-                    '.sa-home-regatta-children-note{color:#334155;font-size:11px;font-weight:700;white-space:nowrap;flex:0 0 auto;line-height:1.2;}' +
+                    '.sa-home-regatta-children-note{display:none !important;}' +
                     '.sa-home-regatta-children-chips{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;flex:1 1 auto;}' +
                     '.sa-home-regatta-children-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 1px;border:none;border-radius:0;background:transparent;text-decoration:none;line-height:1;min-width:0;min-height:0;color:#334155;}' +
                     '.sa-home-regatta-chip-logo{display:block;width:48px;height:22px;max-width:48px;object-fit:contain;border:none;border-radius:0;background:transparent;flex:0 0 auto;padding:0;}' +
@@ -6818,7 +6818,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     '.sa-home-regatta-single-class .sa-home-regatta-chip-logo{width:46px;height:24px;max-width:46px;}' +
                     '.sa-home-regatta-btn{flex:1;min-width:0;padding:9px 10px;}' +
                     '.sa-home-regatta-children-head{padding:6px 10px;gap:4px 6px;}' +
-                    '.sa-home-regatta-children-note{font-size:10px;}' +
+                    '.sa-home-regatta-children-note{display:none !important;}' +
                     '.sa-home-regatta-children-chips{gap:3px 5px;}' +
                     '.sa-home-regatta-chip-logo{width:42px;height:19px;max-width:42px;}' +
                     '.sa-home-regatta-chip-n{font-size:10px;}' +
@@ -7604,12 +7604,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 if (kids.length > 1) {
                     var childrenHead = document.createElement('div');
                     childrenHead.className = 'sa-home-regatta-children-head';
-                    var childrenNote = document.createElement('span');
-                    childrenNote.className = 'sa-home-regatta-children-note';
-                    childrenNote.textContent = 'Or view results by class/fleet:';
                     var childrenChips = document.createElement('div');
                     childrenChips.className = 'sa-home-regatta-children-chips';
-                    childrenHead.appendChild(childrenNote);
                     childrenHead.appendChild(childrenChips);
                     childrenWrap.appendChild(childrenHead);
 
@@ -7624,6 +7620,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         var logoSrc = masterChipLogo || (ch.logo_url || '');
                         if (logoSrc && (isEventLogoArtworkPath(logoSrc) || String(logoSrc).toLowerCase().indexOf('/artwork/club logo/') !== -1)) logoSrc = '';
                         var childEntries = ch.entries_count != null ? ch.entries_count : (ch.total_entries != null ? ch.total_entries : null);
+                        if (notStarted) childEntries = null;
                         var chip = document.createElement('a');
                         chip.className = 'sa-home-regatta-children-chip';
                         var childHref = String((ch && ch.href) || '').trim();
@@ -7632,10 +7629,8 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         chip.setAttribute('aria-label', textName + (childEntries != null ? (' (' + childEntries + ' entries)') : ' results'));
                         var chipLogo = document.createElement('img');
                         chipLogo.className = 'sa-home-regatta-chip-logo';
-                        chipLogo.loading = 'lazy';
                         chipLogo.decoding = 'async';
                         chipLogo.alt = textName;
-                        chipLogo.style.visibility = 'hidden';
                         chipLogo.dataset.saLogoRid = childId;
                         chipLogo.dataset.saLogoSrc = logoSrc;
                         chipLogo.dataset.saLogoRetry = '0';
@@ -7659,8 +7654,13 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                                 setFleetChipLogoState(chip, true);
                             } catch (_) {}
                         };
+                        if (logoSrc) {
+                            chipLogo.src = logoSrc;
+                            chipLogo.style.visibility = '';
+                        } else {
+                            chipLogo.style.visibility = 'hidden';
+                        }
                         chip.appendChild(chipLogo);
-                        // Logo 1st; text only when no class/fleet logo (name without "Fleet").
                         var chipText = document.createElement('span');
                         chipText.className = 'sa-home-regatta-chip-text';
                         chipText.textContent = textName;
@@ -7725,7 +7725,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                     });
                 }
                 var cards = Array.prototype.slice.call(listEl.querySelectorAll('.sa-home-regatta-card')) || [];
-                cards.filter(function(c) { return !c.__saLogoLoaded; }).slice(0, 6).forEach(loadCardLogo);
+                    cards.filter(function(c) { return !c.__saLogoLoaded; }).slice(0, 6).forEach(loadCardLogo);
                 if (!('IntersectionObserver' in window)) {
                     cards.forEach(loadCardLogo);
                     return;
@@ -7740,7 +7740,7 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                         });
                     }, { root: null, rootMargin: '400px 0px', threshold: 0.01 });
                     cards.forEach(function(c, idx) {
-                        if (idx < 18) return;
+                        if (idx < 6) return;
                         try { io.observe(c); } catch (_) {}
                     });
                 } catch (_) {}

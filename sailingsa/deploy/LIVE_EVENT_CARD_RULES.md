@@ -88,7 +88,7 @@ Extracted JS is cached for a year. After any edit, change the `?v=` on that scri
 
 Once a results table exists, the classes and the entry counts are known. Show them **even while the event is still live**, as soon as at least one race is scored. Do not wait for the final sheet.
 
-- **Two or more classes:** one row, `Or view results by class/fleet:`, each class as its own logo and count. Same row on the landing card and the list.
+- **Two or more classes:** one row inside the card, each class as its own logo with the entry count next to the logo. No “Or view results by class/fleet” label. Same row on the landing card and the list. Upcoming events show the parent total entries; do not invent per-class counts before those fleets have entries.
 - **One class:** one chip beside the button. No multi-class row.
 - **Upcoming staged fleets** (Event URL already has child fleet shells, even at 0 entries): show those class logos on the landing card and the list. When GPT/club adds another fleet, the row updates from the Event URL. Do not wait for a scored race.
 - **No fleets staged and no results yet:** no class row.

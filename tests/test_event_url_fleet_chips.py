@@ -55,6 +55,18 @@ def test_landing_copy_keeps_compact_shell():
     assert "hero.setAttribute('data-start'" in js
 
 
+def test_class_chips_set_src_immediately_and_drop_view_results_label():
+    js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
+        encoding="utf-8"
+    )
+    assert "Or view results by class/fleet:" not in js
+    assert "if (logoSrc) {\n                            chipLogo.src = logoSrc;" in js
+    assert "if (notStarted) childEntries = null;" in js
+    io = js.split("function loadRegattaCardLogos", 1)[1]
+    assert "if (idx < 6) return;" in io
+    assert "if (idx < 18) return;" not in io
+
+
 def test_season_series_not_cloned_live_on_landing():
     js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
         encoding="utf-8"
