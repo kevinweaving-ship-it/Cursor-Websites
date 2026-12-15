@@ -22350,6 +22350,99 @@ def _get_regatta_sailors_for_seo(regatta_id: str, limit: int = 150):
     return out
 
 
+_ROUNDUP_CARDS_CACHE = {"mtime": None, "path": "", "payload": None}
+
+
+def _roundup_cards_paths():
+    return [
+        Path("/var/www/sailingsa/sailing-roundup/cards.json"),
+        Path(STATIC_DIR) / "sailing-roundup" / "cards.json",
+        FRONTEND_DIR / "sailing-roundup" / "cards.json",
+        _API_DIR / "sailing-roundup" / "cards.json",
+        _API_DIR.parent / "sailing-roundup" / "cards.json",
+        _API_DIR / "artifacts" / "roundup" / "sailing-roundup" / "cards.json",
+        _API_DIR.parent / "artifacts" / "roundup" / "sailing-roundup" / "cards.json",
+        WEB_ROOT / "sailing-roundup" / "cards.json",
+    ]
+
+
+def _load_roundup_cards_payload():
+    path = next((p for p in _roundup_cards_paths() if p.is_file()), None)
+    if path is None:
+        return None
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return None
+    cache = _ROUNDUP_CARDS_CACHE
+    if cache["path"] == str(path) and cache["mtime"] == mtime:
+        return cache["payload"]
+    payload = None
+    try:
+        from sailingsa.roundup.event_link import load_cards_payload
+
+        payload = load_cards_payload([path])
+    except Exception:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            payload = None
+    cache["path"] = str(path)
+    cache["mtime"] = mtime
+    cache["payload"] = payload
+    return payload
+
+
+def _roundup_fill_script_inline(regatta_id: str) -> str:
+    rid = html_module.escape(str(regatta_id or ""), quote=True)
+    if not rid:
+        return ""
+    return (
+        '<script>(function(){var rid="' + rid + '";'
+        "if(!rid)return;"
+        'var box=document.querySelector(".action-buttons");'
+        'if(!box||box.querySelector("[data-roundup-event-link]"))return;'
+        'fetch("/sailing-roundup/cards.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(data){'
+        "if(!data)return;"
+        "var issues=Array.isArray(data)?data:(data.issues||[]);"
+        "for(var i=0;i<issues.length;i++){"
+        "var cards=issues[i].cards||[];"
+        "for(var j=0;j<cards.length;j++){"
+        'if(String(cards[j].id||"")!==rid)continue;'
+        'var u=String(cards[j].url||"");'
+        'if(!u){var hid=String(issues[i].issue_id||"");if(hid)u="issues/"+hid+"/#"+rid;}'
+        "if(!u)return;"
+        'if(/^https?:/.test(u)){try{var p=new URL(u);u=p.pathname+(p.hash||"");}catch(e){}}'
+        'else if(u.charAt(0)!=="/")u="/sailing-roundup/"+u;'
+        'var a=document.createElement("a");a.className="action-button";'
+        'a.setAttribute("data-roundup-event-link","1");a.href=u;a.textContent="Weekly Roundup";'
+        "box.insertBefore(a,box.firstChild);return;"
+        "}}})"
+        ".catch(function(){});})();</script>"
+    )
+
+
+def _regatta_action_buttons_html(regatta_id: str) -> str:
+    """Print + Weekly Roundup (when this event is in cards.json). Reuses .action-button."""
+    rid = str(regatta_id or "").strip()
+    anchor = ""
+    script = _roundup_fill_script_inline(rid)
+    try:
+        from sailingsa.roundup.event_link import event_roundup_anchor_html, roundup_fill_script
+
+        payload = _load_roundup_cards_payload()
+        if payload:
+            anchor = event_roundup_anchor_html(rid, payload)
+        script = roundup_fill_script(rid) or script
+    except Exception:
+        pass
+    return (
+        f'<div class="action-buttons">{anchor}'
+        '<button class="action-button" onclick="window.print()">Print</button></div>'
+        + script
+    )
+
+
 def _regatta_seo_sailors_nav_html(regatta_id: str) -> str:
     """Visually hidden sailor links for regatta standalone pages (crawlers)."""
     rows = _get_regatta_sailors_for_seo(regatta_id, 150)
@@ -24140,7 +24233,7 @@ _RESULT_SHEET_CSS = (
     ".host-club-sa-edit-hit{display:none!important}.host-club-wrap .host-club-public-nav{display:inline!important}"
     ".fleet-sa-edit-hit{display:none!important}.fleet-title-public-nav{display:inline!important}"
     ".regatta-host-picker{display:none!important}}"
-    ".action-button{padding:12px 24px;border:2px solid #1a2750;border-radius:6px;background:#ffffff;color:#1a2750;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,0.2);min-width:120px}"
+    ".action-button{display:inline-block;padding:12px 24px;border:2px solid #1a2750;border-radius:6px;background:#ffffff;color:#1a2750;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,0.2);min-width:120px;text-align:center;text-decoration:none;box-sizing:border-box}"
     ".action-button:hover{background:#1a2750;color:#ffffff}"
     ".regatta-header-wrap{width:100%}"
     ".regatta-back-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;width:100%}"
@@ -26381,7 +26474,7 @@ def serve_regatta_class_standalone(slug: str, class_slug: str, request: Request)
         fleet_picker_frag = ""
         if use_wc_cols and is_sa:
             fleet_picker_frag = _wc_regatta_fleet_picker_fragment(str(regatta_id))
-        print_btn = '<div class="action-buttons"><button class="action-button" onclick="window.print()">Print</button></div>'
+        print_btn = _regatta_action_buttons_html(str(regatta_id))
         body_html = header_html + sa_columns_frag + fleet_picker_frag + "\n".join(fleet_sections) + "\n" + print_btn
         seo_sailors = _regatta_seo_sailors_nav_html(str(regatta_id))
         seo_disc = _seo_discovery_block_html()
@@ -26729,7 +26822,7 @@ def serve_regatta_standalone(slug: str, request: Request):
                 'root.addEventListener("click",onCap,true);'
                 "})();</script>"
             )
-        print_btn = '<div class="action-buttons"><button class="action-button" onclick="window.print()">Print</button></div>'
+        print_btn = _regatta_action_buttons_html(str(regatta_id))
         body_html = header_html + sa_columns_frag + "\n" + fleet_joined + "\n" + print_btn
         seo_sailors = _regatta_seo_sailors_nav_html(str(regatta_id))
         seo_disc = _seo_discovery_block_html()

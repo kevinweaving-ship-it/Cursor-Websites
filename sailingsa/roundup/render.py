@@ -6,6 +6,7 @@ import html
 from datetime import date
 from pathlib import Path
 
+from sailingsa.roundup.event_link import event_results_footer_html
 from sailingsa.roundup.images import pick_image, write_text_card
 from sailingsa.roundup.models import content_hash, stable_json
 from sailingsa.roundup.write import attach_copy, edition_lead
@@ -201,18 +202,24 @@ def _event_article(sheet: dict) -> str:
         + "</div>"
         + _table(sheet)
         + _sources(sheet)
+        + event_results_footer_html(sheet.get("name") or "", sheet.get("event_url") or "")
         + "</article>"
     )
 
 
 def _awaiting_strip(sheet: dict) -> str:
     copy = sheet["copy"]
+    href = sheet.get("event_url")
+    event_link = ""
+    if href:
+        event_link = f"<p><a href='{esc(href)}'>{esc(sheet.get('name') or copy['headline'])} · Event page</a></p>"
     return (
         f"<aside class='awaiting-strip story' id='{esc(sheet['event_id'])}'>"
         f"<p class='kicker'>AWAITING RESULTS</p>"
         f"<h2>{esc(copy['headline'])}</h2>"
         f"<p class='deck'>{esc(copy['deck'])}</p>"
         f"<p>{esc(copy['paras'][0] if copy['paras'] else '')}</p>"
+        f"{event_link}"
         "</aside>"
     )
 
