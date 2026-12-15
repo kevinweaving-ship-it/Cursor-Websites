@@ -25,6 +25,10 @@ One event moves through these stages. The button and the word on the card must m
 
 **Upcoming is only for an event that has not started** (`start_date` > today). The moment the start date is today or earlier, it is never Upcoming again. A closed event is not an upcoming event.
 
+The Upcoming button and days-to-go pill are always the orange `--upcoming` chrome. Do not paint a later upcoming card navy `--later` because it is more than 7 days out. POYC West Coast Cruise on the landing column is upcoming the same as Youth Nationals.
+
+Every upcoming / list card shows a host club logo. The event-logo slot is a named Event Logo, else the sole class logo, else the host club logo. Do not leave that slot empty. Class/fleet chips still only appear when fleets are staged or sailed.
+
 **Full Results** is the closed-event button whenever results are known. That includes a provisional sheet. Provisional describes the sheet, not the button. Do not put the event back to Live or Upcoming because the sheet is still provisional.
 
 **Final** is a results-sheet status, not a reason to change the card shape. The card is still Full Results. The results page title and status line say Final only when the source sheet is final.

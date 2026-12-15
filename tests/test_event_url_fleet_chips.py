@@ -80,6 +80,17 @@ def test_season_series_not_cloned_live_on_landing():
     assert "_saLandingLiveCardTooLong(card)" in clone
 
 
+def test_upcoming_always_orange_and_fills_empty_event_logo():
+    js = (ROOT / "sailingsa/frontend/js/extracted/index-script-b6cfa28521.js").read_text(
+        encoding="utf-8"
+    )
+    assert "function _saPaintLandingUpcomingStd" in js
+    assert "_saPaintLandingUpcomingStd(hero)" in js
+    assert "sa-home-regatta-btn--later" not in js.split("else if (notStarted", 1)[1].split("if (isLiveWindow)", 1)[0]
+    assert "isClubLogoPath(hostLogo)" in js
+    assert "days-pill--later" not in js.split("if (daysLabel)", 1)[1].split("main.appendChild(meta)", 1)[0]
+
+
 def test_interest_closed_when_classes_or_about_to_go_live():
     js = (ROOT / "sailingsa/frontend/js/event-interest.js").read_text(encoding="utf-8")
     fn = js.split("function interestOpen(card)", 1)[1].split("function clearInterest", 1)[0]
