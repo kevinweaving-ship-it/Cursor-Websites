@@ -4,7 +4,7 @@
 
 The **All Regattas list card is the source of truth.** The landing card for the same event is that same card (same dates, entries, class row, button). Do not invent a second layout, a shorter date, or a different button on the landing page.
 
-The homepage column is the next **4** events that have not started, soonest start date first. Do not pin a later event above an earlier one. Each card shows the start–end date and the entries icon and count, including **0 Entries**. Do not strip that line when the count is zero. The days-to-go pill has left padding so the number is not against the pill edge. The host line is the club code, then the full club name on one line under that code, sized to fit. Do not ellipsize it to one letter and do not wrap it one word per line. Beside the roundup, show only as many cards as fit that card’s height.
+The homepage column is the next **4** events that have not started, soonest start date first. Do not clone a season series onto that column as Live because its `end_date` is months away. A landing live card is a race-week event (start to end **14 days or less**). Trophy Series / club series spanning months stay in All Regattas; they are not Live on the landing. Do not pin a later event above an earlier one. Each card shows the start–end date and the entries icon and count, including **0 Entries**. Do not strip that line when the count is zero. The days-to-go pill has left padding so the number is not against the pill edge. The host line is the club code, then the full club name on one line under that code, sized to fit. Do not ellipsize it to one letter and do not wrap it one word per line. Beside the roundup, show only as many cards as fit that card’s height.
 
 Timezone for every rule below is **Africa/Johannesburg (SAST, UTC+2)**.
 
@@ -24,6 +24,10 @@ One event moves through these stages. The button and the word on the card must m
 | **Final** | The issued sheet is the final sheet (`result_status` final / completed) | Full Results, and the results page says Final | Live, Upcoming, Provisional |
 
 **Upcoming is only for an event that has not started** (`start_date` > today). The moment the start date is today or earlier, it is never Upcoming again. A closed event is not an upcoming event.
+
+The Upcoming button and days-to-go pill are always the orange `--upcoming` chrome. Do not paint a later upcoming card navy `--later` because it is more than 7 days out. POYC West Coast Cruise on the landing column is upcoming the same as Youth Nationals.
+
+Every upcoming / list card shows a host club logo. The event-logo slot is a named Event Logo, else the sole class logo, else the host club logo. Do not leave that slot empty. Class/fleet chips still only appear when fleets are staged or sailed. Add that strip **below** the standard card chrome (logo / title / host / Upcoming), still inside the same card — do not restyle the rest of the card. Each chip is logo + `(n)` like All Regattas. Do not hide landing upcoming cards to fit the roundup column height.
 
 **Full Results** is the closed-event button whenever results are known. That includes a provisional sheet. Provisional describes the sheet, not the button. Do not put the event back to Live or Upcoming because the sheet is still provisional.
 
@@ -68,6 +72,8 @@ Code: `_event_in_live_window` / `_saEventLiveWindowClosed` in `api.py` and the h
 
 The landing featured card is a copy of the matching All Regattas card, drawn by `_saMirrorLandingCards` after the list renders.
 
+First paint in `index.html` must already be those four upcoming cards in compact chrome. Do not leave past events (USSA / Mirror) in the static slots as a fallback. Do not inject All Regattas 4-column 96px CSS onto landing cards — scope list CSS to `.sa-home-regatta-wrap`. If the static slot already matches an upcoming list card, do not rewrite its innerHTML (that flash is the double render). Replace a slot only when it is a past event.
+
 That copy includes:
 
 - Date line `28 Nov 2026 → 29 Nov 2026` (full start, arrow, full end). Not `28–29 Nov 2026`.
@@ -88,9 +94,10 @@ Extracted JS is cached for a year. After any edit, change the `?v=` on that scri
 
 Once a results table exists, the classes and the entry counts are known. Show them **even while the event is still live**, as soon as at least one race is scored. Do not wait for the final sheet.
 
-- **Two or more classes:** one row, `Or view results by class/fleet:`, each class as its own logo and count. Same row on the landing card and the list.
+- **Two or more classes:** one row inside the card, each class as its own logo with the entry count next to the logo. No “Or view results by class/fleet” label. Same row on the landing card and the list. Upcoming events show the parent total entries; do not invent per-class counts before those fleets have entries.
 - **One class:** one chip beside the button. No multi-class row.
-- **No results yet** (upcoming, zero scored rows): no class row.
+- **Upcoming staged fleets** (Event URL already has child fleet shells, even at 0 entries): show those class logos on the landing card and the list. When GPT/club adds another fleet, the row updates from the Event URL. Do not wait for a scored race.
+- **No fleets staged and no results yet:** no class row.
 
 An event logo is not a class logo. A club logo is not a class logo. Never paint the event sail on a fleet chip.
 
@@ -104,9 +111,13 @@ Code: `_ensure_multi_class_result_chips` and `_open_fleet_class_chips` in `api.p
 
 ## Interested
 
-**+ Interested** is only for an event that has not started (`start_date` > today in Johannesburg).
+**+ Interested** is only for an event that is still open for interest: start is more than one Johannesburg day away, no Event URL fleets are staged yet, and the card still shows 0 entries.
 
-Once the event is live, or it has started, entries are closed. Hide the whole Interested control: the button, the count, and the class logos. A sailor cannot enter a live or started event.
+Hide the whole Interested control (button, count, interest logos) when:
+
+- The event has started, is live, or is about to go live (`start_date` is today or tomorrow in Johannesburg).
+- Registration is already happening (entries on the card, or `entry_open` closed).
+- Real Event URL classes/fleets are on the card. Those logos replace Interested.
 
 Interest logos are not the classes that sailed. They must not cover the entry count or stand in for the class row.
 

@@ -398,9 +398,22 @@
 
   function interestOpen(card) {
     if (!card) return false;
+    // Real Event URL fleets replace Interested.
+    if (card.querySelector && card.querySelector(".sa-home-regatta-children")) return false;
+    var entries = 0;
+    qsa(card, ".sa-home-regatta-meta-pill").forEach(function (p) {
+      var m = String(p.textContent || "").replace(/,/g, "").match(/(\d+)\s*Entries/i);
+      if (m) entries = parseInt(m[1], 10) || 0;
+    });
+    // Registration already underway — entries closed, interest closed.
+    if (entries > 0) return false;
     var start = eciYmd(card.getAttribute("data-start") || card.getAttribute("data-start-date") || "");
-    // Once the event has started it is live or closed to entries. No more Interested.
-    if (/^\d{4}-\d{2}-\d{2}$/.test(start)) return start > eciTodaySast();
+    var today = eciTodaySast();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+      var days = eciDaysUntil(start, today);
+      // Started, or about to go live (today / tomorrow).
+      if (days != null && days <= 1) return false;
+    }
     var state = String(card.getAttribute("data-state") || "").toLowerCase();
     if (state && state !== "upcoming") return false;
     if (
@@ -534,6 +547,13 @@
       var d = t.getDate();
       return t.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
     }
+  }
+
+  function eciDaysUntil(startYmd, todayYmd) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(startYmd) || !/^\d{4}-\d{2}-\d{2}$/.test(todayYmd)) return null;
+    var a = startYmd.split("-").map(Number);
+    var b = todayYmd.split("-").map(Number);
+    return Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(b[0], b[1] - 1, b[2])) / 86400000);
   }
 
   function eciParseYmd(d) {

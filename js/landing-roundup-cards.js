@@ -81,16 +81,10 @@
       }
       var cards = Array.prototype.slice.call(col.querySelectorAll(".landing-event-card"));
       cards.forEach(function (card) { card.hidden = false; });
-      var sideBySide = window.matchMedia("(min-width:1024px), (orientation:landscape)").matches;
       if (inner) {
         inner.style.removeProperty("transform");
         inner.style.removeProperty("width");
       }
-      var used = 0;
-      var count = 0;
-      var budgetExhausted = false;
-      var parent = inner || col;
-      var gap = parseFloat(window.getComputedStyle(parent).rowGap) || 12;
       col.querySelectorAll(".sa-home-regatta-host-name").forEach(function (name) {
         if (name.clientWidth < 40) return;
         var size = 12;
@@ -102,15 +96,7 @@
           guard++;
         }
       });
-      cards.forEach(function (card, i) {
-        var cardHeight = card.getBoundingClientRect().height;
-        var next = used + (count ? gap : 0) + cardHeight;
-        var withinBudget = !sideBySide || height < 80 || next <= height + 2;
-        var fits = !budgetExhausted && withinBudget && count < 4;
-        if (fits) { used = next; count++; }
-        else { card.hidden = true; budgetExhausted = true; }
-      });
-      col.dataset.visibleCount = String(count);
+      col.dataset.visibleCount = String(cards.length);
       col.dataset.heightBudget = String(height);
       placeArrows();
     });
