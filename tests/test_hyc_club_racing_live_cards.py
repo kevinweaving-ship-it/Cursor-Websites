@@ -94,16 +94,31 @@ def test_public_view_hides_race_steppers():
     assert ".regatta-page:not(.regatta-page--super-admin-edit) .club-race-step{display:none!important}" in src
 
 
-def test_landing_prepends_live_list_cards():
+def test_landing_does_not_clone_list_cards_into_upcoming():
     src = (ROOT / "js/extracted/index-script-b6cfa28521.js").read_text()
-    fn = src.split("function _saMirrorLandingCards")[1].split("function renderRegattasTable")[0]
-    assert "data-sa-live-clone" in fn
-    assert "sa-home-regatta-card--live" in fn
-    assert "temp-landing-hero-image" in fn
-    assert "function _saBootLandingLiveCards" in src
-    assert "ssa-landing-live-src" in src
+    for banned in (
+        "_saCopyListCardOntoLanding",
+        "_saPaintLandingUpcomingStd",
+        "_saMirrorLandingCards",
+        "_saBootLandingLiveCards",
+        "_saCopyChipCountsFrom",
+        "ssa-landing-live-src",
+    ):
+        assert banned not in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "index-script-b6cfa28521.js?v=hyclive20261206b" in html
+    assert "index-script-b6cfa28521.js?v=orphankill20261216" in html
+    assert "landing-card-lock.js?v=orphankill20261216" in html
+    fit = html.split('id="landing-card-fit">')[1].split("</style>")[0]
+    assert "article.landing-event-card" in fit
+    assert "grid-template-columns:minmax(0,82px) minmax(0,1fr)" in fit
+    assert "max-height:58px" in fit
+    lock = (ROOT / "js/landing-card-lock.js").read_text()
+    assert "78" in lock and "__ssaLandingCardLock" in lock
+    assert "cloneNode" not in lock
+    assert "inner.appendChild(card)" in lock
+    rules = (ROOT / "sailingsa/deploy/LIVE_EVENT_CARD_RULES.md").read_text()
+    assert "Do not restore `_saMirrorLandingCards`" in rules
+    assert "drawn by `_saMirrorLandingCards`" not in rules
 
 
 def test_barry_jones_matched_by_yob():
