@@ -33,10 +33,18 @@ def test_2026_12_16_is_yn_live_special():
     assert "Mirror" in t and "(9)" in t
     assert "Optimist A" in t and "(19)" in t
     assert "Optimist B" in t and "(17)" in t
-    assert "92 entries" in t
+    assert "92 boats" in t
+    assert t.count("(26)") == 1
+    assert t.count("(19)") == 1
+    assert t.count("class='lede'") == 1
     assert "practice and setup" in t
     assert "Racing starts 17 December" in t
     assert "Day 1 of 6" not in t
+    assert "event URL" not in t
+    assert "as staged" not in t
+    assert "club loads" not in t
+    assert "event page" not in t.lower()
+    assert "already stands" not in t
     assert HERO.is_file() and HERO.stat().st_size > 1000
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     first = feed[0]

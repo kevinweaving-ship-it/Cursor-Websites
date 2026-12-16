@@ -121,7 +121,7 @@ def _fleet_sentence(fleets: list[tuple[str, int]]) -> str:
         href = _class_href(name)
         bits.append(f'<a href="{href}">{name}</a> ({n})')
     if not bits:
-        return "Fleets are on the event page."
+        return "the fleets are still filling"
     if len(bits) == 1:
         return bits[0]
     return ", ".join(bits[:-1]) + " and " + bits[-1]
@@ -137,7 +137,7 @@ def _kicker(fleets: list[tuple[str, int]]) -> str:
 
 
 def _desc(total: int, fleets: list[tuple[str, int]]) -> str:
-    fleet_txt = ", ".join(f"{name} {n}" for name, n in fleets) or "fleets on the event page"
+    fleet_txt = ", ".join(f"{name} {n}" for name, n in fleets) or "fleets still filling"
     return (
         f"SA Sailing Youth Nationals is live at Lake Deneys Yacht Club, 16–21 December 2026. "
         f"Today is practice and setup; racing starts 17 December. "
@@ -157,10 +157,9 @@ def _html(style: str, script: str, total: int, fleets: list[tuple[str, int]]) ->
         "</nav>"
     )
     body = f"""<body class="weekly-roundup-edition"><main class='paper'><header class='masthead'><a href='https://sailingsa.co.za/'><img class='ssa-logo' src='https://sailingsa.co.za/assets/logos/sailingsa-logo.png' alt='SailingSA'></a></header><div class='folio'><span>WEDNESDAY 16 DECEMBER 2026</span><span>South Africa</span></div>{nav}<section class='edition-grid'>
-<article class="story story-lead edition-lead" id="sailing-{ISSUE}"><header class="story-heading"><h1>Special Roundup<span class="roundup-edition-no">Live</span></h1><h2 class="edition-headline"><a href="{YN}">SA Sailing Youth Nationals</a></h2><p class="deck">16 December 2026</p></header><div class="copy"><p class='lede'>The <a href="{YN}">SA Sailing Youth National Championship</a> is live at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, 16–21 December. Today is practice and setup. Racing starts 17 December. <strong>{total} entries</strong> so far from the event page: {fleet_sentence}.</p></div></article>
-<article class="story story-photo-led event-story" id="{YN_RID}"><header class="story-heading"><p class="kicker">{kicker}</p><h2><a href="{YN}">SA Sailing Youth Nationals</a> live at <a href="/club/ldyc">Lake Deneys</a></h2><p class="deck"><a href="{YN}">2026 SA Sailing Youth National Championship</a> @ <a href="/club/ldyc">Lake Deneys Yacht Club</a> · Live · practice / setup · racing from 17 December · {total} entries so far</p><p><a href="{YN}">Youth Nationals · Event page</a></p></header>
-<div class='photo-set hero-support'><figure data-role='hero'><img src="media/{HERO_FILE}" alt="Lake Deneys Yacht Club grounds during SA Sailing Youth Nationals 2026"><figcaption><a href="{YN}">SA Sailing Youth Nationals 2026</a> at <a href="/club/ldyc">Lake Deneys Yacht Club</a>.</figcaption></figure></div>
-<div class="copy"><p class='lede'>Classes and entry counts are taken from the <a href="{YN}">event URL</a> as staged: {fleet_sentence}. Further fleets and scores follow as the club loads them. First championship races are 17 December.</p></div></article>
+<article class="story story-lead edition-lead" id="sailing-{ISSUE}"><header class="story-heading"><h1>Special Roundup<span class="roundup-edition-no">Live</span></h1><h2 class="edition-headline"><a href="{YN}">SA Sailing Youth Nationals</a></h2><p class="deck">16 December 2026</p></header><div class="copy"><p class='lede'>The <a href="{YN}">SA Sailing Youth National Championship</a> is underway at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, 16–21 December. Today is practice and setup. Racing starts 17 December. <strong>{total} boats</strong> so far: {fleet_sentence}.</p></div></article>
+<article class="story story-photo-led event-story" id="{YN_RID}"><header class="story-heading"><p class="kicker">{kicker}</p><h2><a href="{YN}">SA Sailing Youth Nationals</a> at <a href="/club/ldyc">Lake Deneys</a></h2></header>
+<div class='photo-set hero-support'><figure data-role='hero'><img src="media/{HERO_FILE}" alt="Lake Deneys Yacht Club grounds during SA Sailing Youth Nationals 2026"><figcaption>Lake Deneys Yacht Club, host of Youth Nationals 2026.</figcaption></figure></div></article>
 </section>{nav}</main>"""
     gsc = (
         f'<link rel="canonical" href="{CANON}">'
@@ -263,7 +262,7 @@ def _patch_cards(cards_path: Path, total: int, fleets: list[tuple[str, int]]) ->
         {
             "id": YN_RID,
             "headline": "SA Sailing Youth Nationals live at Lake Deneys",
-            "deck": f"2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · Live · practice / setup · racing from 17 December · {total} entries so far",
+            "deck": f"2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · practice and setup · racing from 17 December · {total} boats so far",
             "kicker": kicker_plain,
             "image": OG_IMG,
             "url": f"issues/{ISSUE}/#{YN_RID}",
