@@ -1303,7 +1303,10 @@
     }
     var src = advertPoster(v);
     if (src) {
-      return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+      var eager = arguments.length > 1 && arguments[1];
+      var dims = eager && v && v.width && v.height ? ' width="' + esc(String(v.width)) + '" height="' + esc(String(v.height)) + '"' : '';
+      var load = eager ? 'fetchpriority="high" decoding="async"' + dims : 'loading="lazy" decoding="async"';
+      return '<img src="' + esc(src) + '" alt="" ' + load + '>';
     }
     return '<span class="mm-lipton-reels-thumb-ph" aria-hidden="true"></span>';
   }
@@ -1746,7 +1749,7 @@
       '<div class="mm-lipton-reels-thumb mm-lipton-reels-thumb--latest" style="aspect-ratio:' +
       ratio +
       '">' +
-      posterHtml(v) +
+      posterHtml(v, !!arguments[3]) +
       extra +
       thumbWhenHtml(v) +
       play +
@@ -1776,7 +1779,7 @@
       '" aria-label="' +
       esc(label) +
       '">' +
-      latestThumbHtml(v, videos, true) +
+      latestThumbHtml(v, videos, true, !!isLatest) +
       '</button>'
     );
   }

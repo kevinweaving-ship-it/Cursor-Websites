@@ -68,3 +68,6 @@ def test_2026_12_16_is_yn_live_special():
     assert "isYnNats" in media
     assert "mmclip-c5a84e8fb624" in media
     assert "ynFirst" in media
+    assert "fetchpriority=\"high\"" in media
+    assert "mirrormm9" in media
+    assert "fetchpriority=\"high\"" in reels
