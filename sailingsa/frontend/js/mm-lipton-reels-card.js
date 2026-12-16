@@ -2776,11 +2776,12 @@
       }
     }
     var tscHeads = root.getAttribute('data-regatta-id') === '2026-11-28-tsc-cape-classic';
+    var ynNatsCard = root.getAttribute('data-regatta-id') === '2026-12-16-ldyc-sa-sailing-youth-national-championship';
     if (tscHeads) {
       var tscAcross = isMobilePortrait() ? 2 : (isMobileLandscape() ? (window.matchMedia('(min-width: 900px)').matches ? 5 : 4) : 5);
       nFit = Math.min(tscAcross, tileCount || 1);
     }
-    var hideBrand = singleCamRoot(root) || isMidmar() || tscHeads;
+    var hideBrand = singleCamRoot(root) || isMidmar() || tscHeads || ynNatsCard;
     var art = hideBrand ? 0 : ART_W / ART_H;
     if (isMidmar()) art = 9 / 16;
     var vid = VID_W / VID_H;

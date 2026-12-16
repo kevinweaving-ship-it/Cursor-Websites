@@ -63,3 +63,8 @@ def test_2026_12_16_is_yn_live_special():
     reels = (ROOT / "sailingsa/frontend/js/mm-lipton-reels-card.js").read_text(encoding="utf-8")
     assert "2026-12-16-ldyc-sa-sailing-youth-national-championship" in reels
     assert "ynNats" in reels
+    assert "ynNatsCard" in reels
+    media = (ROOT / "sailingsa/frontend/js/midmar-live-media.js").read_text()
+    assert "isYnNats" in media
+    assert "mmclip-c5a84e8fb624" in media
+    assert "ynFirst" in media
