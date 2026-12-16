@@ -108,7 +108,15 @@ def test_landing_does_not_clone_list_cards_into_upcoming():
     assert "ssa-landing-live-src" not in boot
     assert "renderRegattasTable" not in boot
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "index-script-b6cfa28521.js?v=noorphan20261216c" in html
+    assert "index-script-b6cfa28521.js?v=c31lock20261216c" in html
+    assert "landing-card-lock.js?v=c31lock20261216c" in html
+    fit = html.split('id="landing-card-fit">')[1].split("</style>")[0]
+    assert "grid-template-columns:minmax(0,82px) minmax(0,1fr)" in fit
+    assert "max-height:58px" in fit
+    lock = (ROOT / "js/landing-card-lock.js").read_text()
+    assert "78" in lock and "__ssaLandingCardLock" in lock
+    assert "cloneNode" not in lock
+    assert "inner.appendChild(card)" in lock
 
 
 def test_barry_jones_matched_by_yob():
