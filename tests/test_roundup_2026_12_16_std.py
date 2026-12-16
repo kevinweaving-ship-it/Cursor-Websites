@@ -55,6 +55,10 @@ def test_2026_12_16_is_yn_live_special():
     assert first["title"] == "Live Event — Special"
     assert first["headline"] == "SA Sailing Youth Nationals"
     assert "ldyc-youth-nationals-live-aerial.jpg" in first["image"]
+    issue_json = json.loads((ROOT / "sailing-roundup/issues/2026-12-16/issue.json").read_text(encoding="utf-8"))
+    assert issue_json["series"] == "Live Event"
+    assert "ldyc-youth-nationals-live-aerial.jpg" in (issue_json["articles"][0]["hero_image"]["url"])
+    assert issue_json["articles"][0]["editorial_headline"] == "SA Sailing Youth Nationals"
     assert "Cape 31" not in first["headline"]
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     issue = next(it for it in cards["issues"] if it["issue_id"] == "2026-12-16")

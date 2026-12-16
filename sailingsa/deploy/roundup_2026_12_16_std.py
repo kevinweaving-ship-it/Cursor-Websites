@@ -212,6 +212,73 @@ def _html(style: str, script: str, total: int, fleets: list[tuple[str, int]]) ->
     )
 
 
+def _issue_json(total: int, fleets: list[tuple[str, int]], desc: str) -> dict:
+    caption = "Lake Deneys Yacht Club, host of Youth Nationals 2026."
+    hero = {"url": f"media/{HERO_FILE}", "caption": caption}
+    return {
+        "schema_version": "1.0",
+        "issue_id": ISSUE,
+        "title": "Live Event",
+        "edition_label": "Special",
+        "edition_date": ISSUE,
+        "updated_at": ISSUE,
+        "span_start": ISSUE,
+        "span_end": "2026-12-21",
+        "status": "live",
+        "series": "Live Event",
+        "category": "live_event",
+        "articles": [
+            {
+                "id": f"sailing-{ISSUE}",
+                "type": "feature",
+                "headline": "Live Event",
+                "editorial_headline": HEADLINE,
+                "deck": "16 December 2026",
+                "byline": "SailingSA",
+                "kicker": "SPECIAL",
+                "published_at": ISSUE,
+                "event_id": f"sailing-{ISSUE}",
+                "layout": "lead",
+                "hero_image": hero,
+                "blocks": [{"type": "paragraph", "text": desc}],
+                "sources": [f"https://sailingsa.co.za{YN}"],
+                "review_status": "live",
+            },
+            {
+                "id": YN_RID,
+                "type": "regatta_report",
+                "headline": HEADLINE,
+                "deck": f"2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · practice and setup · racing from 17 December · {total} boats so far",
+                "byline": "SailingSA",
+                "kicker": "REGATTA  ·  LDYC",
+                "published_at": ISSUE,
+                "event_id": YN_RID,
+                "layout": "classic",
+                "club": "LDYC",
+                "club_name": "Lake Deneys Yacht Club",
+                "host_club_slug": "ldyc",
+                "start_date": ISSUE,
+                "end_date": "2026-12-21",
+                "entries": total,
+                "result_status": "Provisional",
+                "hero_image": hero,
+                "blocks": [{"type": "paragraph", "text": desc}],
+                "sources": [f"https://sailingsa.co.za{YN}"],
+                "review_status": "live",
+                "week_fact": {
+                    "slug": YN_RID,
+                    "title": "SA Sailing Youth National Championship",
+                    "club": "LDYC",
+                    "start": ISSUE,
+                    "end": "2026-12-21",
+                    "entries": total,
+                    "status": "Provisional",
+                },
+            },
+        ],
+    }
+
+
 def _feed_item(desc: str) -> dict:
     return {
         "title": "Live Event — Special",
@@ -327,14 +394,7 @@ def main() -> None:
     if dest.is_file():
         shutil.copy2(dest, dest.with_suffix(".html.bak-ynlive"))
     dest.write_text(html, encoding="utf-8")
-    issue = {
-        "schema_version": "1.0",
-        "issue_id": ISSUE,
-        "title": "Special Roundup",
-        "edition_date": ISSUE,
-        "status": "published",
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-    }
+    issue = _issue_json(total, fleets, desc)
     (dest_dir / "issue.json").write_text(json.dumps(issue, indent=2) + "\n", encoding="utf-8")
     _patch_feed(root / "feed.json", desc)
     _patch_cards(root / "cards.json", total, fleets)

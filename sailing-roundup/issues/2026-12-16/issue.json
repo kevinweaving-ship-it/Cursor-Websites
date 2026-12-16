@@ -1,8 +1,82 @@
 {
   "schema_version": "1.0",
   "issue_id": "2026-12-16",
-  "title": "Special Roundup",
+  "title": "Live Event",
+  "edition_label": "Special",
   "edition_date": "2026-12-16",
-  "status": "published",
-  "updated_at": "2026-12-16T08:29:40.163202+00:00"
+  "updated_at": "2026-12-16",
+  "span_start": "2026-12-16",
+  "span_end": "2026-12-21",
+  "status": "live",
+  "series": "Live Event",
+  "category": "live_event",
+  "articles": [
+    {
+      "id": "sailing-2026-12-16",
+      "type": "feature",
+      "headline": "Live Event",
+      "editorial_headline": "SA Sailing Youth Nationals",
+      "deck": "16 December 2026",
+      "byline": "SailingSA",
+      "kicker": "SPECIAL",
+      "published_at": "2026-12-16",
+      "event_id": "sailing-2026-12-16",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/ldyc-youth-nationals-live-aerial.jpg",
+        "caption": "Lake Deneys Yacht Club, host of Youth Nationals 2026."
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SA Sailing Youth Nationals is live at Lake Deneys Yacht Club, 16–21 December 2026. Today is practice and setup; racing starts 17 December. 92 entries so far: Dabchick 26, ILCA 4 5, ILCA 6 16, Mirror 9, Optimist A 19, Optimist B 17."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-12-16-ldyc-sa-sailing-youth-national-championship"
+      ],
+      "review_status": "live"
+    },
+    {
+      "id": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+      "type": "regatta_report",
+      "headline": "SA Sailing Youth Nationals",
+      "deck": "2026 SA Sailing Youth National Championship @ Lake Deneys Yacht Club · practice and setup · racing from 17 December · 92 boats so far",
+      "byline": "SailingSA",
+      "kicker": "REGATTA  ·  LDYC",
+      "published_at": "2026-12-16",
+      "event_id": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+      "layout": "classic",
+      "club": "LDYC",
+      "club_name": "Lake Deneys Yacht Club",
+      "host_club_slug": "ldyc",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-21",
+      "entries": 92,
+      "result_status": "Provisional",
+      "hero_image": {
+        "url": "media/ldyc-youth-nationals-live-aerial.jpg",
+        "caption": "Lake Deneys Yacht Club, host of Youth Nationals 2026."
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SA Sailing Youth Nationals is live at Lake Deneys Yacht Club, 16–21 December 2026. Today is practice and setup; racing starts 17 December. 92 entries so far: Dabchick 26, ILCA 4 5, ILCA 6 16, Mirror 9, Optimist A 19, Optimist B 17."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-12-16-ldyc-sa-sailing-youth-national-championship"
+      ],
+      "review_status": "live",
+      "week_fact": {
+        "slug": "2026-12-16-ldyc-sa-sailing-youth-national-championship",
+        "title": "SA Sailing Youth National Championship",
+        "club": "LDYC",
+        "start": "2026-12-16",
+        "end": "2026-12-21",
+        "entries": 92,
+        "status": "Provisional"
+      }
+    }
+  ]
 }
