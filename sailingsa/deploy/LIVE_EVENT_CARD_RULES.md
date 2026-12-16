@@ -70,9 +70,9 @@ Code: `_event_in_live_window` / `_saEventLiveWindowClosed` in `api.py` and the h
 
 ## Same card on the landing page and in the list
 
-The landing featured card is a copy of the matching All Regattas card, drawn by `_saMirrorLandingCards` after the list renders.
+The landing featured card is the compact landing shell. `_saMirrorLandingCards` copies dates, entries, host, button and chips from the matching All Regattas card **into that shell**. Do not `cloneNode` / `replaceChild` a list card onto the landing column, and do not prepend `data-sa-live-clone` orphans. That 4-column 96px list layout is not the landing format.
 
-First paint in `index.html` must already be those four upcoming cards in compact chrome. Do not leave past events (USSA / Mirror) in the static slots as a fallback. Do not inject All Regattas 4-column 96px CSS onto landing cards — scope list CSS to `.sa-home-regatta-wrap`. If the static slot already matches an upcoming list card, do not rewrite its innerHTML (that flash is the double render). Replace a slot only when it is a past event.
+First paint in `index.html` must already be those four cards in compact chrome. Do not leave past events (USSA / Mirror) in the static slots as a fallback. Do not inject All Regattas 4-column 96px CSS onto landing cards — scope list CSS to `.sa-home-regatta-wrap`. If the static slot already matches a list card, do not rewrite its innerHTML (that flash is the double render).
 
 That copy includes:
 

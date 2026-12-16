@@ -80,7 +80,10 @@
         col.appendChild(inner);
       }
       var cards = Array.prototype.slice.call(col.querySelectorAll(".landing-event-card"));
-      cards.forEach(function (card) { card.hidden = false; });
+      cards.forEach(function (card) {
+        card.hidden = false;
+        if (inner && card.parentNode !== inner) inner.appendChild(card);
+      });
       if (inner) {
         inner.style.removeProperty("transform");
         inner.style.removeProperty("width");
