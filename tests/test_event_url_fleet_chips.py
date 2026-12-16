@@ -49,9 +49,11 @@ def test_landing_copy_keeps_compact_shell():
         encoding="utf-8"
     )
     fn = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
-    assert "_saCopyListCardOntoLanding(hero, next)" in fn
+    assert "_saCopyListCardOntoLanding(hero, src)" in fn
+    assert "insertBefore(liveClone" not in fn
     assert "hero.parentNode.replaceChild" not in fn
     assert "function _saCopyListCardOntoLanding" in js
+    assert "heroTitle.innerHTML = srcTitle.innerHTML" not in js
     assert "hero.setAttribute('data-start'" in js
 
 
@@ -79,7 +81,7 @@ def test_season_series_not_cloned_live_on_landing():
     fn = js.split("function _saRegattaListingIsLive", 1)[1].split("function _sortRegattasNewestFirst", 1)[0]
     assert "_saEventIsSeasonSeries(r)" in fn
     clone = js.split("function _saMirrorLandingCards", 1)[1].split("function renderRegattasTable", 1)[0]
-    assert "_saLandingLiveCardTooLong(card)" in clone
+    assert "insertBefore(liveClone" not in clone
 
 
 def test_list_css_does_not_restyle_landing_cards():
@@ -89,7 +91,7 @@ def test_list_css_does_not_restyle_landing_cards():
     fn = js.split("function ensureRegattaListCss", 1)[1].split("function dateShort", 1)[0]
     assert ".sa-home-regatta-wrap .sa-home-regatta-" in fn or "sa-home-regatta-(?!wrap)" in fn
     assert "css.replace(/(^|[},])(\\s*)\\.sa-home-regatta-(?!wrap)" in fn
-    assert "_saBtnIsUpcoming(src)" in js
+    assert "_saCopyListCardOntoLanding(hero, src)" in js
     html = (ROOT / "sailingsa/frontend/index.html").read_text(encoding="utf-8")
     extra = html.split("LANDING_EXTRA_UPCOMING_BEGIN", 1)[1].split("LANDING_EXTRA_UPCOMING_END", 1)[0]
     assert "ussa" not in extra.lower()
@@ -101,6 +103,8 @@ def test_list_css_does_not_restyle_landing_cards():
     assert "</div></div><div class=\"sa-home-regatta-children\"" in yn
     assert "sa-home-regatta-children" not in cape
     assert "(19)" in yn and "(15)" in yn
+    assert "Live Event" in yn and "Live Event" in cape
+    assert "insertBefore(liveClone" not in js
     assert 'data-entries="19"' in yn and 'data-entries="15"' in yn
     assert "function _saCopyChipCountsFrom" in js
     css = (ROOT / "sailingsa/frontend/css/extracted/index-temp-landing-overrides-7fa534d4ba.css").read_text(

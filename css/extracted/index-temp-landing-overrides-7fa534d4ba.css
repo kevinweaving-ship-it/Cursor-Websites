@@ -444,7 +444,11 @@
 .temp-landing-hero-image .sa-home-regatta-btn--upcoming,
 .temp-landing-secondary-image .sa-home-regatta-btn--upcoming,
 #landing-event-hero-2 .sa-home-regatta-btn--upcoming,
-.sa-home-regatta-btn--upcoming {
+.sa-home-regatta-btn--upcoming,
+.temp-landing-hero-image .sa-home-regatta-btn--live,
+.temp-landing-secondary-image .sa-home-regatta-btn--live,
+#landing-event-hero-2 .sa-home-regatta-btn--live,
+.sa-home-regatta-btn--live {
     background: #c2410c;
     border-color: #c2410c;
     color: #fff;
@@ -452,7 +456,11 @@
 .temp-landing-hero-image .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
 .temp-landing-secondary-image .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
 #landing-event-hero-2 .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
-.sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico { color: #fff; }
+.sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
+.temp-landing-hero-image .sa-home-regatta-btn--live .sa-home-regatta-btn-ico,
+.temp-landing-secondary-image .sa-home-regatta-btn--live .sa-home-regatta-btn-ico,
+#landing-event-hero-2 .sa-home-regatta-btn--live .sa-home-regatta-btn-ico,
+.sa-home-regatta-btn--live .sa-home-regatta-btn-ico { color: #fff; }
 .temp-landing-hero-image .sa-home-regatta-days-pill,
 .temp-landing-secondary-image .sa-home-regatta-days-pill,
 #landing-event-hero-2 .sa-home-regatta-days-pill,

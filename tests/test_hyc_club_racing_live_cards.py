@@ -94,16 +94,16 @@ def test_public_view_hides_race_steppers():
     assert ".regatta-page:not(.regatta-page--super-admin-edit) .club-race-step{display:none!important}" in src
 
 
-def test_landing_prepends_live_list_cards():
+def test_landing_does_not_clone_list_cards():
     src = (ROOT / "js/extracted/index-script-b6cfa28521.js").read_text()
     fn = src.split("function _saMirrorLandingCards")[1].split("function renderRegattasTable")[0]
-    assert "data-sa-live-clone" in fn
-    assert "sa-home-regatta-card--live" in fn
+    assert "insertBefore(liveClone" not in fn
+    assert "hero.parentNode.replaceChild" not in fn
+    assert "_saCopyListCardOntoLanding(hero, src)" in fn
     assert "temp-landing-hero-image" in fn
     assert "function _saBootLandingLiveCards" in src
-    assert "ssa-landing-live-src" in src
     html = (ROOT / "sailingsa/frontend/index.html").read_text()
-    assert "index-script-b6cfa28521.js?v=hyclive20261206b" in html
+    assert "index-script-b6cfa28521.js?v=noorphan20261216b" in html
 
 
 def test_barry_jones_matched_by_yob():
