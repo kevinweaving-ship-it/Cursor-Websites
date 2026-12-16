@@ -20,7 +20,7 @@ ISSUE = "2026-12-16"
 CANON = f"https://sailingsa.co.za/sailing-roundup/issues/{ISSUE}/"
 YN_RID = "2026-12-16-ldyc-sa-sailing-youth-national-championship"
 YN = f"/regatta/{YN_RID}"
-HERO_FILE = "ldyc-youth-nationals-live-grounds.jpg"
+HERO_FILE = "ldyc-youth-nationals-live-aerial.jpg"
 OG_IMG = f"{CANON}media/{HERO_FILE}"
 HEADLINE = "SA Sailing Youth Nationals"
 TITLE = "Special Roundup — 2026-12-16"
@@ -159,7 +159,7 @@ def _html(style: str, script: str, total: int, fleets: list[tuple[str, int]]) ->
     body = f"""<body class="weekly-roundup-edition"><main class='paper'><header class='masthead'><a href='https://sailingsa.co.za/'><img class='ssa-logo' src='https://sailingsa.co.za/assets/logos/sailingsa-logo.png' alt='SailingSA'></a></header><div class='folio'><span>WEDNESDAY 16 DECEMBER 2026</span><span>South Africa</span></div>{nav}<section class='edition-grid'>
 <article class="story story-lead edition-lead" id="sailing-{ISSUE}"><header class="story-heading"><h1>Special Roundup<span class="roundup-edition-no">Live</span></h1><h2 class="edition-headline"><a href="{YN}">SA Sailing Youth Nationals</a></h2><p class="deck">16 December 2026</p></header><div class="copy"><p class='lede'>The <a href="{YN}">SA Sailing Youth National Championship</a> is underway at <a href="/club/ldyc">Lake Deneys Yacht Club</a>, 16–21 December. Today is practice and setup. Racing starts 17 December. <strong>{total} boats</strong> so far: {fleet_sentence}.</p></div></article>
 <article class="story story-photo-led event-story" id="{YN_RID}"><header class="story-heading"><p class="kicker">{kicker}</p><h2><a href="{YN}">SA Sailing Youth Nationals</a> at <a href="/club/ldyc">Lake Deneys</a></h2></header>
-<div class='photo-set hero-support'><figure data-role='hero'><img src="media/{HERO_FILE}" alt="Lake Deneys Yacht Club grounds during SA Sailing Youth Nationals 2026"><figcaption>Lake Deneys Yacht Club, host of Youth Nationals 2026.</figcaption></figure></div></article>
+<div class='photo-set hero-support'><figure data-role='hero'><img src="media/{HERO_FILE}" alt="Lake Deneys Yacht Club from the air at Youth Nationals 2026"><figcaption>Lake Deneys Yacht Club, host of Youth Nationals 2026.</figcaption></figure></div></article>
 </section>{nav}</main>"""
     gsc = (
         f'<link rel="canonical" href="{CANON}">'
@@ -289,6 +289,8 @@ def _copy_hero(dest_dir: Path) -> None:
     src_candidates = [
         dest,
         Path(__file__).resolve().parents[2] / f"sailing-roundup/issues/{ISSUE}/media/{HERO_FILE}",
+        Path(__file__).resolve().parents[2] / f"sailing-roundup/issues/{ISSUE}/media/{HERO_FILE}",
+        Path("/home/ubuntu/.cursor/projects/agent-repos-Cursor-Websites/assets/01a27df6-9ab8-7d82-a81a-2b1d31fe65c8.jpg"),
         Path("/home/ubuntu/.cursor/projects/agent-repos-Cursor-Websites/assets/9e82641a-1495-42d3-b899-bd25974bf774.png"),
     ]
     src = next((p for p in src_candidates if p.is_file()), None)

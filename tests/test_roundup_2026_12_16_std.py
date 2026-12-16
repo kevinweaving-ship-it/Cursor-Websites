@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "sailing-roundup/issues/2026-12-16/index.html"
 FEED = ROOT / "sailing-roundup/feed.json"
 CARDS = ROOT / "sailing-roundup/cards.json"
-HERO = ROOT / "sailing-roundup/issues/2026-12-16/media/ldyc-youth-nationals-live-grounds.jpg"
+HERO = ROOT / "sailing-roundup/issues/2026-12-16/media/ldyc-youth-nationals-live-aerial.jpg"
 
 
 def test_2026_12_16_is_yn_live_special():
@@ -18,7 +18,7 @@ def test_2026_12_16_is_yn_live_special():
     assert 'class="roundup-edition-no"' in t
     assert t.count("event-story") == 1
     assert "hero-support" in t
-    assert "ldyc-youth-nationals-live-grounds.jpg" in t
+    assert "ldyc-youth-nationals-live-aerial.jpg" in t
     assert "2026-sa-sailing-youth-nationals-poster.jpg" not in t
     assert "hero-poster" not in t
     assert "fonts.googleapis.com" not in t
@@ -46,14 +46,20 @@ def test_2026_12_16_is_yn_live_special():
     assert "event page" not in t.lower()
     assert "already stands" not in t
     assert HERO.is_file() and HERO.stat().st_size > 1000
+    from PIL import Image
+    w, h = Image.open(HERO).size
+    assert w > h
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     first = feed[0]
     assert first["url"].endswith("/issues/2026-12-16/")
     assert first["title"] == "Live Event — Special"
     assert first["headline"] == "SA Sailing Youth Nationals"
-    assert "ldyc-youth-nationals-live-grounds.jpg" in first["image"]
+    assert "ldyc-youth-nationals-live-aerial.jpg" in first["image"]
     assert "Cape 31" not in first["headline"]
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     issue = next(it for it in cards["issues"] if it["issue_id"] == "2026-12-16")
     assert len(issue["cards"]) == 1
     assert issue["cards"][0]["id"] == "2026-12-16-ldyc-sa-sailing-youth-national-championship"
+    reels = (ROOT / "sailingsa/frontend/js/mm-lipton-reels-card.js").read_text(encoding="utf-8")
+    assert "2026-12-16-ldyc-sa-sailing-youth-national-championship" in reels
+    assert "ynNats" in reels

@@ -2655,7 +2655,8 @@
     var jointNats = rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals';
     var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing';
     var tscCape = rid === '2026-11-28-tsc-cape-classic';
-    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape)
+    var ynNats = rid === '2026-12-16-ldyc-sa-sailing-youth-national-championship';
+    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || ynNats)
       ? '/api/regatta/' + encodeURIComponent(rid) + '/mm-clips'
       : '/api/regatta/' + encodeURIComponent(rid) + '/mm-live-fb-feed';
     function apply(data) {
@@ -2664,7 +2665,7 @@
       });
       var prev = (payload.videos || []).slice();
       var prevLive = firstMmFbLive(payload.videos);
-      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape) {
+      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || ynNats) {
         if (jointNats ? videoKey(videos) === videoKey(payload.videos) : clipIdKey(videos) === clipIdKey(payload.videos)) return;
         payload.videos = videos;
         syncBrand(root, videos);
@@ -2734,7 +2735,7 @@
     }
     var pollMs = 60000;
     try {
-      if (jointNats || sonnetNats || tscCape || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
+      if (jointNats || sonnetNats || tscCape || ynNats || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
       else if (isMidmar()) pollMs = 5000;
       else if ((payload.videos || []).length) pollMs = 300000;
     } catch (e1) {}
