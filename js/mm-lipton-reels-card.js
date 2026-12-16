@@ -1303,7 +1303,10 @@
     }
     var src = advertPoster(v);
     if (src) {
-      return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+      var eager = arguments.length > 1 && arguments[1];
+      var dims = eager && v && v.width && v.height ? ' width="' + esc(String(v.width)) + '" height="' + esc(String(v.height)) + '"' : '';
+      var load = eager ? 'fetchpriority="high" decoding="async"' + dims : 'loading="lazy" decoding="async"';
+      return '<img src="' + esc(src) + '" alt="" ' + load + '>';
     }
     return '<span class="mm-lipton-reels-thumb-ph" aria-hidden="true"></span>';
   }
@@ -1746,7 +1749,7 @@
       '<div class="mm-lipton-reels-thumb mm-lipton-reels-thumb--latest" style="aspect-ratio:' +
       ratio +
       '">' +
-      posterHtml(v) +
+      posterHtml(v, !!arguments[3]) +
       extra +
       thumbWhenHtml(v) +
       play +
@@ -1776,7 +1779,7 @@
       '" aria-label="' +
       esc(label) +
       '">' +
-      latestThumbHtml(v, videos, true) +
+      latestThumbHtml(v, videos, true, !!isLatest) +
       '</button>'
     );
   }
@@ -2655,7 +2658,8 @@
     var jointNats = rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals';
     var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing';
     var tscCape = rid === '2026-11-28-tsc-cape-classic';
-    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape)
+    var ynNats = rid === '2026-12-16-ldyc-sa-sailing-youth-national-championship';
+    var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || ynNats)
       ? '/api/regatta/' + encodeURIComponent(rid) + '/mm-clips'
       : '/api/regatta/' + encodeURIComponent(rid) + '/mm-live-fb-feed';
     function apply(data) {
@@ -2664,7 +2668,7 @@
       });
       var prev = (payload.videos || []).slice();
       var prevLive = firstMmFbLive(payload.videos);
-      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape) {
+      if (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape || ynNats) {
         if (jointNats ? videoKey(videos) === videoKey(payload.videos) : clipIdKey(videos) === clipIdKey(payload.videos)) return;
         payload.videos = videos;
         syncBrand(root, videos);
@@ -2734,7 +2738,7 @@
     }
     var pollMs = 60000;
     try {
-      if (jointNats || sonnetNats || tscCape || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
+      if (jointNats || sonnetNats || tscCape || ynNats || isCapeClassic() || isDartNats() || isDamBottle() || isMacTsl()) pollMs = 2000;
       else if (isMidmar()) pollMs = 5000;
       else if ((payload.videos || []).length) pollMs = 300000;
     } catch (e1) {}
@@ -2775,11 +2779,12 @@
       }
     }
     var tscHeads = root.getAttribute('data-regatta-id') === '2026-11-28-tsc-cape-classic';
+    var ynNatsCard = root.getAttribute('data-regatta-id') === '2026-12-16-ldyc-sa-sailing-youth-national-championship';
     if (tscHeads) {
       var tscAcross = isMobilePortrait() ? 2 : (isMobileLandscape() ? (window.matchMedia('(min-width: 900px)').matches ? 5 : 4) : 5);
       nFit = Math.min(tscAcross, tileCount || 1);
     }
-    var hideBrand = singleCamRoot(root) || isMidmar() || tscHeads;
+    var hideBrand = singleCamRoot(root) || isMidmar() || tscHeads || ynNatsCard;
     var art = hideBrand ? 0 : ART_W / ART_H;
     if (isMidmar()) art = 9 / 16;
     var vid = VID_W / VID_H;

@@ -45,7 +45,7 @@
   }
   function onMidmar() {
     var rid = currentRid();
-    return isTscCape() || rid === "2026-11-14-hmyc-flying-fifteen-soling-nationals" || rid === RID || rid === "2026-09-24-hmyc-dart-18-nationals" || isHycVenue() || (rid === "2026-10-10-hmyc-dam-bottle-sprints" || rid === "2026-10-24-hmyc-dam-bottle-sprints");
+    return isTscCape() || isYnNats() || rid === "2026-11-14-hmyc-flying-fifteen-soling-nationals" || rid === RID || rid === "2026-09-24-hmyc-dart-18-nationals" || isHycVenue() || (rid === "2026-10-10-hmyc-dam-bottle-sprints" || rid === "2026-10-24-hmyc-dam-bottle-sprints");
   }
   function isJointNatsMedia() { return currentRid() === "2026-11-14-hmyc-flying-fifteen-soling-nationals"; }
   function emptyMedia() {
@@ -61,6 +61,10 @@
 
   function isHycClubRacing() {
     return currentRid() === "2026-12-05-hyc-club-racing";
+  }
+
+  function isYnNats() {
+    return currentRid() === "2026-12-16-ldyc-sa-sailing-youth-national-championship";
   }
 
   function isHycVenue() {
@@ -197,6 +201,9 @@
       ".class-header .fleet-results-as-at,.class-header .fleet-results-as-at-time{margin-top:2px}",
     ].join("");
     if (isJointNatsMedia()) s.textContent += '.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"] .mm-lipton-reels-brand{display:block!important;cursor:pointer;flex:0 0 auto}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"] .mm-lipton-reels-brand img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:not(.mm-lipton-reels--expanded) .mm-lipton-reels-compact{display:flex!important}@media(min-width:769px){.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-brand{width:148.3px!important;height:100px!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-rail-wrap,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-rail,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-tile,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-thumb{height:100px!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-14-hmyc-flying-fifteen-soling-nationals"]:has([data-mm-count^=\':0:0:\']) .mm-lipton-reels-tile--slot{max-width:177.78px}}';
+    if (isYnNats()) {
+      s.textContent += '.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-16-ldyc-sa-sailing-youth-national-championship"] .mm-lipton-reels-thumb{background:#0b1c33!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-16-ldyc-sa-sailing-youth-national-championship"] .mm-lipton-reels-thumb img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:center center!important}';
+    }
     if (isTscCape() || isHycVenue()) {
       s.textContent += '.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"] .mm-lipton-reels-thumb,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"] .mm-lipton-reels-stage{background:#000!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"] .mm-lipton-reels-thumb img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:center center!important;background:#000!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"] .mm-lipton-reels-stage img,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"] .mm-lipton-reels-stage video{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;background:#000!important}@media (max-width:599px) and (orientation:portrait){body:has(.mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"].mm-lipton-reels--expanded) .site-header{display:none!important}.mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"].mm-lipton-reels--expanded .mm-lipton-reels-player-wrap{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100dvh!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;background:#000!important}.mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"].mm-lipton-reels--expanded .mm-lipton-reels-stage img,.mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"].mm-lipton-reels--expanded .mm-lipton-reels-stage video{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important;background:#000!important}.mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"].mm-lipton-reels--expanded .mm-lipton-reels-hide{position:fixed!important;top:8px!important;right:8px!important;z-index:2147483001!important;min-width:44px!important;min-height:44px!important;background:rgba(0,0,0,.55)!important;color:#fff!important}}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-11-28-tsc-cape-classic"]:not(.mm-lipton-reels--expanded) .mm-lipton-reels-compact{display:flex!important;min-height:64px}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-30-hyc-sonnet-nationals"] .mm-lipton-reels-brand{display:block!important;cursor:default;flex:0 0 96px;width:96px;height:64px}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-30-hyc-sonnet-nationals"] .mm-lipton-reels-brand img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#fff}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-30-hyc-sonnet-nationals"]:not(.mm-lipton-reels--expanded) .mm-lipton-reels-compact{display:flex!important;min-height:64px}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-brand{display:block!important;cursor:default;flex:0 0 96px;width:96px;height:64px}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-brand img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#fff}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"]:not(.mm-lipton-reels--expanded) .mm-lipton-reels-compact{display:flex!important;min-height:64px}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-stage{background:#000!important}.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-thumb img,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-stage img,.regatta-page > .midmar-live-media .mm-lipton-reels[data-regatta-id="2026-12-05-hyc-club-racing"] .mm-lipton-reels-stage video{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;background:#000!important}';
     }
@@ -655,27 +662,31 @@
     mm.className = "card mm-lipton-reels mm-lipton-reels--compact";
     mm.setAttribute("data-regatta-id", currentRid());
     mm.setAttribute("data-mm-poll", "1");
-    if (isJointNatsMedia() || isDartNats() || isHycVenue() || isTscCape() || (currentRid() === "2026-10-10-hmyc-dam-bottle-sprints" || currentRid() === "2026-10-24-hmyc-dam-bottle-sprints")) {
-      var sonnetReel = isHycVenue() || isTscCape();
-      var brandImg = isTscCape() ? "/artwork/Club%20Logo/TSC.png" : (isSonnetNats() ? "/artwork/Event%20Logo/Sonnet-Nationals-2025.jpg?v=20261019" : (isHycClubRacing() ? "/artwork/Event%20Logo/HYC-Club-Racing.png" : "/img/dart-event-reels.jpg?v=dartreel3"));
+    if (isJointNatsMedia() || isDartNats() || isHycVenue() || isTscCape() || isYnNats() || (currentRid() === "2026-10-10-hmyc-dam-bottle-sprints" || currentRid() === "2026-10-24-hmyc-dam-bottle-sprints")) {
+      var sonnetReel = isHycVenue() || isTscCape() || isYnNats();
+      var brandImg = isYnNats() ? "/artwork/Event%20Logo/Youth-Nationals-Logo.png" : (isTscCape() ? "/artwork/Club%20Logo/TSC.png" : (isSonnetNats() ? "/artwork/Event%20Logo/Sonnet-Nationals-2025.jpg?v=20261019" : (isHycClubRacing() ? "/artwork/Event%20Logo/HYC-Club-Racing.png" : "/img/dart-event-reels.jpg?v=dartreel3")));
+      var ynFirst = isYnNats() ? [{id:"mmclip-c5a84e8fb624",kind:"photo",title:"Lake Deneys Yacht Club",thumb:"/assets/mm-clips/2026-12-16-ldyc-sa-sailing-youth-national-championship/mmclip-c5a84e8fb624.jpg",play_url:"/assets/mm-clips/2026-12-16-ldyc-sa-sailing-youth-national-championship/mmclip-c5a84e8fb624.jpg",aspect:"1080 / 608",width:1080,height:608,pinned:true}] : [];
       mm.setAttribute(
         "data-mm-initial",
         JSON.stringify(sonnetReel
-          ? { enabled: true, feed_source: "event", videos: [] }
+          ? { enabled: true, feed_source: "event", videos: ynFirst }
           : { enabled: true, feed_source: "hmyc", fb_page: "henleymidmaryachtclub", videos: [] })
       );
       mm.innerHTML =
         '<div class="mm-lipton-reels-compact">' +
-        (isTscCape() ? '' :
+        (isTscCape() || isYnNats() ? '' :
         '<div class="mm-lipton-reels-brand" role="button" tabindex="0" aria-label="' + (sonnetReel ? "Event Reels" : "Play or pause Dart Nationals song") + '" aria-pressed="false">' +
         '<img src="' + brandImg + '" alt="Event Reels" width="320" height="213" decoding="async">' +
         '</div>') +
         '<div class="mm-lipton-reels-rail-wrap">' +
         '<button type="button" class="mm-lipton-reels-rail-btn mm-lipton-reels-rail-btn--prev" data-mm-rail-prev aria-label="Previous clips" hidden>‹</button>' +
-        '<div class="mm-lipton-reels-rail" data-mm-compact></div>' +
+        '<div class="mm-lipton-reels-rail" data-mm-compact>' +
+        (isYnNats() ? '<button type="button" class="mm-lipton-reels-tile mm-lipton-reels-tile--reel mm-lipton-reels-tile--latest" data-mm-vid="mmclip-c5a84e8fb624" aria-label="View photo"><div class="mm-lipton-reels-thumb mm-lipton-reels-thumb--latest" style="aspect-ratio:16 / 9"><img src="/assets/mm-clips/2026-12-16-ldyc-sa-sailing-youth-national-championship/mmclip-c5a84e8fb624.jpg" alt="Lake Deneys Yacht Club" width="1080" height="608" fetchpriority="high" decoding="async"></div></button>' : '') +
+        '</div>' +
         '<button type="button" class="mm-lipton-reels-rail-btn mm-lipton-reels-rail-btn--next" data-mm-rail-next aria-label="Next clips" hidden>›</button>' +
         "</div></div>";
-      if (isJointNatsMedia() || isHycVenue()) mm.querySelector(".mm-lipton-reels-brand").setAttribute("aria-label", "Event Reels");
+      var brandEl = mm.querySelector(".mm-lipton-reels-brand");
+      if (brandEl && (isJointNatsMedia() || isHycVenue() || isYnNats())) brandEl.setAttribute("aria-label", "Event Reels");
       return mm;
     }
     if (emptyMedia()) {
@@ -1233,7 +1244,7 @@
 
     var row = makeMmRow();
     var mm = makeMmCard();
-    var sa = isHycClubRacing() ? null : makeSaCard();
+    var sa = isHycClubRacing() || isYnNats() ? null : makeSaCard();
     if (hasWxCam()) {
       var wx = makeWx();
       if (wx.parentNode !== host) host.appendChild(wx);
@@ -1405,10 +1416,10 @@
     injectCss();
     injectFleetResultsStatus();
     if (!placeHost()) return;
-    if (isJointNatsMedia() || isDartNats() || isHycVenue() || isTscCape() || (currentRid() === "2026-10-10-hmyc-dam-bottle-sprints" || currentRid() === "2026-10-24-hmyc-dam-bottle-sprints")) {
+    if (isJointNatsMedia() || isDartNats() || isHycVenue() || isTscCape() || isYnNats() || (currentRid() === "2026-10-10-hmyc-dam-bottle-sprints" || currentRid() === "2026-10-24-hmyc-dam-bottle-sprints")) {
     if (isDartNats()) playDartTheme();
     loadCss("/css/mm-lipton-reels.css?v=hmycdbsmedia2");
-    loadScript(isTscCape() ? "/js/mm-lipton-reels-card.js?v=tsccape9" : (isJointNatsMedia() ? "/js/mm-lipton-reels-card.js?v=hmycjointmedia1" : (isHycVenue() ? "/js/mm-lipton-reels-card.js?v=sonnet5" : "/js/mm-lipton-reels-card.js?v=hmycdbsmedia2"))).then(function () {
+    loadScript(isTscCape() ? "/js/mm-lipton-reels-card.js?v=tsccape9" : (isJointNatsMedia() ? "/js/mm-lipton-reels-card.js?v=hmycjointmedia1" : (isYnNats() ? "/js/mm-lipton-reels-card.js?v=mirrormm9" : (isHycVenue() ? "/js/mm-lipton-reels-card.js?v=sonnet5" : "/js/mm-lipton-reels-card.js?v=hmycdbsmedia2")))).then(function () {
       if (typeof window.mmLiptonReelsInit === "function") window.mmLiptonReelsInit();
     });
     } else if (!emptyMedia()) {
@@ -1431,7 +1442,7 @@
     });
     }
     // MIDMAR_LEADERBOARD_v1: compact 1st/2nd/3rd between header and weather.
-    loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
+    if (!isYnNats()) loadScript("/js/midmar-leaderboard.js?v=mmlb18bottle");
     if (hasWxCam()) {
     if (!isHycClubRacing()) loadScript("/js/midmar-media-rotate.js?v=mmrot4");
     loadScript("/js/regatta-slot-card.js?v=" + JS_VER).then(function () {
