@@ -6587,16 +6587,6 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
                 });
             }
 
-        function _saMirrorLandingCards(listRoot) {
-            try {
-                var col = document.getElementById("temp-landing-hero-image");
-                if (!col) return;
-                Array.prototype.forEach.call(col.querySelectorAll(".landing-event-card[data-sa-live-clone='1']"), function (el) {
-                    if (el.parentNode) el.parentNode.removeChild(el);
-                });
-            } catch (err) {}
-        }
-
         function renderRegattasTable(regattas, searchQuery, targetEl) {
             var publicRegattasList = targetEl || document.getElementById('public-regattas-list');
             if (!publicRegattasList) return;
@@ -7617,7 +7607,6 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             wrap.appendChild(listEl);
             publicRegattasList.innerHTML = '';
             publicRegattasList.appendChild(wrap);
-            _saMirrorLandingCards(publicRegattasList);
             var moreRegattasButton = document.createElement('button');
             moreRegattasButton.type = 'button';
             moreRegattasButton.className = 'sa-home-regatta-load-more';
@@ -7836,18 +7825,6 @@ const normalizeClass = (s) => (s || '').trim().replace(/_/g, ' ').replace(/\s+Fl
             await applyRegattaFilter();
         }
 
-        function _saBootLandingLiveCards() {
-            try {
-                var col = document.getElementById("temp-landing-hero-image");
-                if (!col) return;
-                Array.prototype.forEach.call(col.querySelectorAll(".landing-event-card[data-sa-live-clone='1']"), function (el) {
-                    if (el.parentNode) el.parentNode.removeChild(el);
-                });
-            } catch (e1) {}
-        }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _saBootLandingLiveCards);
-        else _saBootLandingLiveCards();
-        
         /**
          * Show Sailor Stats Modal
          */

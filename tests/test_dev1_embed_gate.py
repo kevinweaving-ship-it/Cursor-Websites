@@ -30,7 +30,7 @@ BLANK_HTML = ROOT / "blank.html"
 FRONTEND_BLANK_HTML = ROOT / "sailingsa" / "frontend" / "blank.html"
 
 _JS_GUARD = "if (!r.ok || r.redirected || /login\\.html/.test(r.url || '')) throw new Error('dev1 ' + r.status);"
-_CACHE_BUSTER = "index-script-b6cfa28521.js?v=c31lock20261216c"
+_CACHE_BUSTER = "index-script-b6cfa28521.js?v=orphankill20261216"
 
 
 def _load_helpers():

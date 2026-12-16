@@ -2,7 +2,7 @@
 
 **Read this before changing a homepage card, the All Regattas list, Interested, or a results sheet on a new event.** These rules are general. Do not hardcode one regatta. TSC Cape Classic only proved them.
 
-The **All Regattas list card is the source of truth.** The landing card for the same event is that same card (same dates, entries, class row, button). Do not invent a second layout, a shorter date, or a different button on the landing page.
+The **All Regattas list card is the source of truth for data** (dates, entries, class row, button stage). The landing upcoming column uses the **compact YN shell** (`article.landing-event-card` in `#temp-landing-hero-image`). Do not clone or copy the fat list card onto landing. Do not restore `_saMirrorLandingCards`, `_saCopyListCardOntoLanding`, `_saPaintLandingUpcomingStd`, or `_saBootLandingLiveCards`.
 
 The homepage column is the next **4** events that have not started, soonest start date first. Do not pin a later event above an earlier one. Each card shows the start–end date and the entries icon and count, including **0 Entries**. Do not strip that line when the count is zero. The days-to-go pill has left padding so the number is not against the pill edge. The host line is the club code, then the full club name on one line under that code, sized to fit. Do not ellipsize it to one letter and do not wrap it one word per line. Beside the roundup, show only as many cards as fit that card’s height.
 
@@ -64,19 +64,21 @@ Code: `_event_in_live_window` / `_saEventLiveWindowClosed` in `api.py` and the h
 
 ---
 
-## Same card on the landing page and in the list
+## Landing upcoming cards — compact YN shell, not a list clone
 
-The landing featured card is a copy of the matching All Regattas card, drawn by `_saMirrorLandingCards` after the list renders.
+Landing cards stay as the static compact HTML in `#temp-landing-hero-image`. Compact CSS is on `article.landing-event-card` so it still applies if a card is moved. Keep all four cards inside that column (or `.landing-events-fit` inside it).
 
-That copy includes:
+**Do not** clone All-Regattas list cards onto landing. **Do not** copy list internals onto a landing hero. Those painters (`_saMirrorLandingCards`, `_saCopyListCardOntoLanding`, `_saPaintLandingUpcomingStd`, `_saBootLandingLiveCards`) are deleted. Do not put them back.
+
+Same *data* as the list card for that event:
 
 - Date line `28 Nov 2026 → 29 Nov 2026` (full start, arrow, full end). Not `28–29 Nov 2026`.
 - Entry count.
 - Host club.
 - The same button for the stage above.
-- The class/fleet row when more than one class has sailed.
+- Class/fleet chips **inside** the card, with the entry count next to each logo.
 
-Do not keep a second date format, a second button, or a second class row in the static hero. Do not move the club block up into the title to make room for Interested. That is what made the landing card stop matching the list.
+Do not invent a second button or a second class row. Do not move the club block up into the title to make room for Interested.
 
 The homepage list is `renderRegattasTable` in `js/extracted/index-script-b6cfa28521.js`. It is not `js/hub-regatta-list.js`. Editing the hub script does not change the phone list.
 

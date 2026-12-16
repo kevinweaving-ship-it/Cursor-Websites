@@ -1,6 +1,6 @@
 /**
  * Keep landing upcoming cards on the compact YN shell.
- * Do not clone All-Regattas list cards. Force event logos to 78x58.
+ * Rehome any card that left #temp-landing-hero-image. Do not clone list cards.
  */
 (function () {
   "use strict";
