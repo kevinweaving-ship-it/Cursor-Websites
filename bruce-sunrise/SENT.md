@@ -80,8 +80,9 @@ Times: **21 Nov 2026 ~02:21–02:22 Africa/Johannesburg** (SAST on the box).
 | **18 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **19 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **19 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
+| **20 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 
-Timer continues every 12h (~28 days since send; MX still empty). Dec 17 ticks were not delivered to this agent.
+Timer continues every 12h (~29 days since send; MX still empty). Dec 17 ticks were not delivered to this agent.
 
 ## DNS note (inbound)
 
