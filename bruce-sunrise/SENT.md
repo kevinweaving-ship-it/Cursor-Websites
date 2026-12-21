@@ -82,8 +82,9 @@ Times: **21 Nov 2026 ~02:21–02:22 Africa/Johannesburg** (SAST on the box).
 | **19 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **20 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada |
 | **20 Dec 2026 14:03** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot was **failed** since **08:45 SAST** after the box hit **No space left on device** (~08:40). Maildir still held only the France Cc NDR. Started `dovecot`; doveadm then confirmed INBOX **1** / Spam **0**. Disk now **92%** with **6.9G** free. |
+| **21 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot **active**; disk **91%** with **7.3G** free. |
 
-Timer continues every 12h (~29 days since send; MX still empty). Dec 17 ticks were not delivered to this agent.
+Timer continues every 12h (~30 days since send; MX still empty). Dec 17 ticks were not delivered to this agent.
 
 ## DNS note (inbound)
 
