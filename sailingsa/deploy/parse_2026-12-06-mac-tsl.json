@@ -3,12 +3,12 @@
   "status": "Round robin page 1: races 1–6 sailed, 7–12 blank, finalists empty.",
   "event_url": "https://sailingsa.co.za/regatta/2026-12-06-mac-tsl",
   "notes": [
-    "Lite sheet only: Rank / Team / Wins from the Entries Score+Position table.",
+    "Lite sheet: Rank / Team / R1–R6 W/L / Wins (Total+Nett). Official order is match wins, not SAS Low Point.",
     "Do not copy last TSL live-page extras (wind, media, admin, stored PDF, hidden fleet table).",
-    "Reuse last TSL portions: Team column, TSL class 148, TSL event logo, MAC host, Team Racing, empty race columns.",
+    "Reuse last TSL portions: Team column, TSL class 148, TSL event logo, MAC host, Team Racing.",
     "No sailor names on the sheet — leave helm unmatched.",
-    "SU → USYC 116; MAC A/B → MAC 58; UCT → UCT 67.",
-    "Match wins from races 1–6: SU beat UCT, MAC A, MAC B; MAC A beat MAC B and UCT; MAC B beat UCT."
+    "Team labels are real club codes: USYC (Stellenbosch) 116; MAC A/B → MAC 58; UCT 67.",
+    "Match wins from races 1–6: USYC beat UCT, MAC A, MAC B; MAC A beat MAC B and UCT; MAC B beat UCT."
   ],
   "fleet": {
     "tail": "tsl",
@@ -22,26 +22,27 @@
     "scoring_system": "Team Racing",
     "result_status": "Provisional",
     "as_at_time": "2026-12-06 15:10:00+02",
-    "race_column_labels": []
+    "race_column_labels": null
   },
   "races": [
     {"n": 1, "blue": "MAC A", "green": "MAC B", "winner": "MAC A", "score_w": 7, "score_l": 14},
-    {"n": 2, "blue": "UCT", "green": "SU", "winner": "SU", "score_w": 6, "score_l": 15},
-    {"n": 3, "blue": "SU", "green": "MAC A", "winner": "SU", "score_w": 9, "score_l": 12},
+    {"n": 2, "blue": "UCT", "green": "USYC", "winner": "USYC", "score_w": 6, "score_l": 15},
+    {"n": 3, "blue": "USYC", "green": "MAC A", "winner": "USYC", "score_w": 9, "score_l": 12},
     {"n": 4, "blue": "MAC B", "green": "UCT", "winner": "MAC B", "score_w": 9, "score_l": 12},
     {"n": 5, "blue": "MAC A", "green": "UCT", "winner": "MAC A", "score_w": 8, "score_l": 13},
-    {"n": 6, "blue": "SU", "green": "MAC B", "winner": "SU", "score_w": 7, "score_l": 14}
+    {"n": 6, "blue": "USYC", "green": "MAC B", "winner": "USYC", "score_w": 7, "score_l": 14}
   ],
   "rows": [
     {
       "rank": 1,
       "ordinal": "1st",
-      "boat": "SU",
+      "boat": "USYC",
       "club": "USYC",
       "wins": 3,
       "losses": 0,
       "total": 3.0,
-      "nett": 3.0
+      "nett": 3.0,
+      "race_scores": {"R2": "W", "R3": "W", "R6": "W"}
     },
     {
       "rank": 2,
@@ -51,7 +52,8 @@
       "wins": 2,
       "losses": 1,
       "total": 2.0,
-      "nett": 2.0
+      "nett": 2.0,
+      "race_scores": {"R1": "W", "R3": "L", "R5": "W"}
     },
     {
       "rank": 3,
@@ -61,7 +63,8 @@
       "wins": 1,
       "losses": 2,
       "total": 1.0,
-      "nett": 1.0
+      "nett": 1.0,
+      "race_scores": {"R1": "L", "R4": "W", "R6": "L"}
     },
     {
       "rank": 4,
@@ -71,7 +74,8 @@
       "wins": 0,
       "losses": 3,
       "total": 0.0,
-      "nett": 0.0
+      "nett": 0.0,
+      "race_scores": {"R2": "L", "R4": "L", "R5": "L"}
     }
   ]
 }

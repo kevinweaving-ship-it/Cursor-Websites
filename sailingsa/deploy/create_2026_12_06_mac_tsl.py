@@ -57,20 +57,38 @@ def _parse_as_at(raw: str):
     return datetime.fromisoformat(raw).astimezone(TZ).replace(microsecond=0)
 
 
+def _row_race_scores(boat: str, races: list) -> dict:
+    out = {}
+    for race in races:
+        n = int(race["n"])
+        key = "R%d" % n
+        if boat == race.get("winner"):
+            out[key] = "W"
+        elif boat in (race.get("blue"), race.get("green")):
+            out[key] = "L"
+    return out
+
+
 def _load():
     data = json.loads(PARSE_JSON.read_text(encoding="utf-8"))
     fleet = data["fleet"]
     as_at = _parse_as_at(fleet.get("as_at_time"))
+    races = data.get("races") or []
     rows = []
     for r in data["rows"]:
+        boat = (r.get("boat") or "").strip()
+        scores = r.get("race_scores") if isinstance(r.get("race_scores"), dict) else None
+        if not scores:
+            scores = _row_race_scores(boat, races)
         rows.append(
             {
                 "rank": int(r["rank"]),
                 "ordinal": r.get("ordinal") or "",
-                "boat_name": (r.get("boat") or "").strip(),
+                "boat_name": boat,
                 "club": (r.get("club") or HOST_CLUB_CODE).strip(),
                 "total": float(r["total"]),
                 "nett": float(r["nett"]),
+                "race_scores": scores,
             }
         )
     return fleet, rows, as_at, data
@@ -236,12 +254,14 @@ def main() -> int:
             (
                 bid, RID, "TSL", "TSL", TSL_CLASS_ID,
                 fleet["sailed"], fleet["discards"], fleet["to_count"], "Team Racing",
-                "TSL", fleet["entries"], json.dumps([]),
+                "TSL", fleet["entries"], None,
             ),
         )
         cur.execute("DELETE FROM public.results WHERE regatta_id=%s", (RID,))
         for r in rows:
             club_id = CLUB_IDS.get(r["club"].upper())
+            scores = r.get("race_scores") or {}
+            n_sailed = len(scores)
             cur.execute(
                 """
                 INSERT INTO public.results (
@@ -265,8 +285,8 @@ def main() -> int:
                 (
                     RID, bid, r["rank"], "TSL", "TSL", TSL_CLASS_ID,
                     r["boat_name"], r["club"], club_id, "",
-                    3, 0, 3, True,
-                    json.dumps({}), r["total"], r["nett"],
+                    n_sailed, 0, n_sailed, True,
+                    json.dumps(scores), r["total"], r["nett"],
                     "unmatched", "unmatched", "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
                     r["ordinal"], True,
