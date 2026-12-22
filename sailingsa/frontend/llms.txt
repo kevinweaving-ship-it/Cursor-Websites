@@ -1,0 +1,26 @@
+# SailingSA
+
+> SailingSA is a public South African sailing information and historical racing results platform, covering regattas, sailors, clubs, boat classes, boats, event calendars and sailing news.
+
+Each canonical public HTML page has a Markdown representation: append .md to an extensionless URL, or index.md to a URL ending in /. Agents can also request the original URL with Accept: text/markdown. Use the canonical HTTPS URLs on sailingsa.co.za when citing results; the Markdown response includes a canonical Link header. The event results pages identify the event, date, fleet, race scores, discards, net points, rank and result status where these are available. Treat provisional or live results as subject to change; use the published final results when available. Check the event's own source sheet for scoring or identity discrepancies. Names, sail numbers and clubs can change; use canonical sailor and boat profile URLs rather than assuming that names or sail numbers uniquely identify a person or boat. Only anonymous public HTML is converted; restricted or JavaScript-only content may be represented by its public page summary. The sitemap index is the current inventory of canonical pages.
+
+## Racing results and entities
+
+- [Events and regattas](https://sailingsa.co.za/events.md): Browse upcoming and historical sailing events, results and fleets.
+- [Sailor profiles](https://sailingsa.co.za/sailors.md): Find sailors and their publicly available racing histories.
+- [Clubs](https://sailingsa.co.za/clubs.md): Sailing clubs and associated events and sailors.
+- [Boat classes](https://sailingsa.co.za/classes.md): Sailing classes and associated results.
+- [Boats](https://sailingsa.co.za/boats.md): Boat and sail-number records.
+- [Yearly events](https://sailingsa.co.za/yearly-events.md): Browse sailing events by year.
+- [Statistics](https://sailingsa.co.za/stats.md): Public sailing statistics.
+
+## Discovery
+
+- [Sitemap index](https://sailingsa.co.za/sitemap.xml): Up-to-date canonical URL inventory, including regattas, sailor profiles, clubs, classes, boats, roundups and news.
+- [Sailing roundups](https://sailingsa.co.za/sitemap-roundups.xml): Find published issues of the SailingSA roundup.
+- [Sailing guides](https://sailingsa.co.za/guides/index.md): Guides to sailing in South Africa.
+- [About SailingSA](https://sailingsa.co.za/about.md): Information about the platform.
+
+## Optional
+
+- [Homepage](https://sailingsa.co.za/index.md): Current sailing news and event highlights.
