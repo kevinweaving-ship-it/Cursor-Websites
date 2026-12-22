@@ -188,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 #temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-code{white-space:nowrap !important;line-height:1.1 !important}
 #temp-landing-hero-image .landing-event-card--upcoming .sa-home-regatta-host-name{display:block !important;width:100% !important;max-width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;font-size:12px !important;line-height:1.15 !important}
 #temp-landing-hero-image .sa-home-regatta-days-pill{padding:3px 8px 3px 10px !important}
+#temp-landing-claim-profile-banner > a.ssa-home-signup-link{display:block;color:inherit;text-decoration:none}
 </style>
 <section id="temp-landing-hero-image" class="temp-landing-hero-image" aria-label="Upcoming events" data-landing-event-card="1">
 <!-- LANDING_EVENT_CARD_BEGIN slot=1 -->
@@ -208,10 +209,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="landing-events-fit">/* Superseded by the shared Weekly Roundup layout component. */</script>
 <section id="temp-landing-claim-profile-banner" class="temp-landing-secondary-image" aria-label="Claim your SailingSA profile banner">
+    <a href="/signup.html?signup=1" class="ssa-home-signup-link">
     <picture>
         <source type="image/webp" srcset="assets/temp-landing-claim-profile-banner.webp">
-        <img src="assets/temp-landing-claim-profile-banner.png" alt="Claim your Sailing profile banner" width="1024" height="512" loading="lazy" decoding="async" fetchpriority="low">
+        <img src="assets/temp-landing-claim-profile-banner.png" alt="Claim your Sailing profile banner — sign up" width="1024" height="512" loading="lazy" decoding="async" fetchpriority="low">
     </picture>
+    </a>
 </section>
 
 <div class="search-header-container sailor-search-pills">
