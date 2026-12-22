@@ -1,6 +1,30 @@
 {
   "issues": [
     {
+      "issue_id": "2026-12-07",
+      "edition_date": "2026-12-07",
+      "html": "issues/2026-12-07/",
+      "pdf": "issues/2026-12-07/edition.pdf",
+      "cards": [
+        {
+          "id": "2026-12-05-hyc-club-racing",
+          "headline": "HYC Club Racing 2026: Sean Kavanagh, Martin Schultz and Ben Madel lead fleets at Hermanus",
+          "deck": "HYC Club Racing @ Hermanus Yacht Club",
+          "kicker": "CARIOCA / ILCA / OPTIMIST / SONNET / HOBIE 16 / DABCHICK / LT  ·  HYC",
+          "image": "https://sailingsa.co.za/sailing-roundup/issues/2026-12-07/media/2026-12-05-hyc-club-racing-hero.jpg",
+          "url": "issues/2026-12-07/#2026-12-05-hyc-club-racing"
+        },
+        {
+          "id": "2026-12-06-mac-tsl",
+          "headline": "MAC TSL 2026: SU take the first six-race round robin at Milnerton",
+          "deck": "MAC TSL @ Milnerton Aquatic Club",
+          "kicker": "TSL  ·  MAC",
+          "image": "https://sailingsa.co.za/artwork/Event%20Logo/TSL-Team-Sailing.png",
+          "url": "issues/2026-12-07/#2026-12-06-mac-tsl"
+        }
+      ]
+    },
+    {
       "issue_id": "2026-11-30",
       "edition_date": "2026-11-30",
       "html": "issues/2026-11-30/",
