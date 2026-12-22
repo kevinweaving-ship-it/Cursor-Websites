@@ -43,7 +43,7 @@
   }
 
   function isMidmarTrophy(v) {
-    return !!(v && (v.id === 'midmar-cup-1' || v.pinned === true));
+    return !!(isMidmar() && v && (v.id === 'midmar-cup-1' || v.pinned === true));
   }
 
   function uniqueVideos(videos) {
@@ -95,6 +95,20 @@
       }
       rest.sort(byRecent);
       return pin.concat(rest);
+    }
+    if (isHycClubRacing()) {
+      list.sort(function (a, b) {
+        var ap = a && a.pinned ? 0 : 1;
+        var bp = b && b.pinned ? 0 : 1;
+        if (ap !== bp) return ap - bp;
+        var as = Number(a && a.seq);
+        var bs = Number(b && b.seq);
+        if (as !== as) as = 1000000;
+        if (bs !== bs) bs = 1000000;
+        if (as !== bs) return as - bs;
+        return byRecent(a, b);
+      });
+      return list;
     }
     if (!isCapeClassic()) {
       list.sort(byRecent);
@@ -214,6 +228,11 @@
     var root = cardEl();
     var id = (root && root.getAttribute('data-regatta-id')) || '';
     return id === '2026-12-30-hyc-sonnet-nationals';
+  }
+  function isHycClubRacing() {
+    var root = cardEl();
+    var id = (root && root.getAttribute('data-regatta-id')) || '';
+    return id === '2026-12-05-hyc-club-racing';
   }
   function isDamBottle() {
     var root = cardEl();
@@ -1714,7 +1733,7 @@
 
   function latestThumbHtml(v, videos, skipHit) {
     var cam = isWebcam(v);
-    var ratio = isMidmar() ? midmarThumbAspect(v) : '16 / 9';
+    var ratio = isMidmar() || isHycClubRacing() ? midmarThumbAspect(v) : '16 / 9';
     var extra =
       isSnapshotCam(v) || isMidmar() || isMacTsl()
         ? ''
@@ -2634,7 +2653,7 @@
     var rid = root.getAttribute('data-regatta-id') || '';
     if (!rid) return;
     var jointNats = rid === '2026-11-14-hmyc-flying-fifteen-soling-nationals';
-    var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals';
+    var sonnetNats = rid === '2026-12-30-hyc-sonnet-nationals' || rid === '2026-12-05-hyc-club-racing';
     var tscCape = rid === '2026-11-28-tsc-cape-classic';
     var url = (jointNats || isMidmar() || isDamBottle() || isMacTsl() || sonnetNats || tscCape)
       ? '/api/regatta/' + encodeURIComponent(rid) + '/mm-clips'
@@ -2738,7 +2757,7 @@
     var tileCount = (reels.length || 1) + extra;
     var nFit = thumbsThatFit(avail, tileCount, liveN);
     if ((isCapeClassic() || isDamBottle()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
-    if (isSonnetNats() && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
+    if ((isSonnetNats() || isHycClubRacing()) && !hasRealReels(reels) && !isMobilePortrait()) nFit = 5;
     if (isDamBottle()) nFit = 5;
     if (isMacTsl()) nFit = macMediaFitCount();
     if (isDartNats() && isMobilePortrait()) nFit = 1;
@@ -2817,7 +2836,7 @@
       tiles[i].style.width = thumbW + 'px';
       tiles[i].style.height = outerH + 'px';
     }
-    if (isMidmar()) {
+    if (isMidmar() || isHycClubRacing()) {
       var ri = 0;
       for (i = 0; i < tiles.length; i++) {
         if (tiles[i].classList.contains('mm-midmar-cup-thumb')) continue;

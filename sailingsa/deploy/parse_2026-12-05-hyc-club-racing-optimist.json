@@ -1,0 +1,203 @@
+{
+  "pass": "HYC club racing — Optimist",
+  "status": "6 races, 1 discard from 5th race. 1425 Tim Weaving, 1368 Benjamin Hudson.",
+  "fleet": {
+    "tail": "optimist",
+    "class_equals_fleet": "Optimist",
+    "trophy": "Optimist",
+    "sailed": 6,
+    "discards": 1,
+    "to_count": 5,
+    "entries": 9,
+    "penalty_points": 10.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 14:22:00+02"
+  },
+  "notes": [
+    "1 discard from 5th race (6 sailed, count 5).",
+    "DNS/OCS = 10 (entries+1) as printed, except Ben Madel R6 scored 6 as written.",
+    "Liam Galla/Gallager = Liam Geldenhuys 25653 (usual 1445).",
+    "Eric Hoering/Hearing = Eric Haering 27986 HYC Opti B.",
+    "1425 is Tim Weaving 21172 (sheet wrote Beati Hudson on 1425).",
+    "1368 is Benjamin Hudson 22171 (TSC Cape Classic 28 Nov on 1368).",
+    "Sunday 6/12 A/B sheet not merged."
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "ordinal": "1st",
+      "sail": "1431",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Ben Madel",
+      "helm_id": 14506,
+      "scores": {
+        "R1": "2.0",
+        "R2": "1.0",
+        "R3": "1.0",
+        "R4": "1.0",
+        "R5": "1.0",
+        "R6": "(6.0)"
+      },
+      "total": 12.0,
+      "nett": 6.0
+    },
+    {
+      "rank": 2,
+      "ordinal": "2nd",
+      "sail": "1445",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Liam Geldenhuys",
+      "helm_id": 25653,
+      "scores": {
+        "R1": "(6.0)",
+        "R2": "5.0",
+        "R3": "2.0",
+        "R4": "2.0",
+        "R5": "2.0",
+        "R6": "2.0"
+      },
+      "total": 19.0,
+      "nett": 13.0
+    },
+    {
+      "rank": 3,
+      "ordinal": "3rd",
+      "sail": "5",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Eric Haering",
+      "helm_id": 27986,
+      "scores": {
+        "R1": "(8.0)",
+        "R2": "7.0",
+        "R3": "4.0",
+        "R4": "4.0",
+        "R5": "5.0",
+        "R6": "1.0"
+      },
+      "total": 29.0,
+      "nett": 21.0
+    },
+    {
+      "rank": 4,
+      "ordinal": "4th",
+      "sail": "1369",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Maximus Taylor",
+      "helm_id": 26381,
+      "scores": {
+        "R1": "4.0",
+        "R2": "8.0",
+        "R3": "(10.0 OCS)",
+        "R4": "3.0",
+        "R5": "3.0",
+        "R6": "3.0"
+      },
+      "total": 31.0,
+      "nett": 21.0
+    },
+    {
+      "rank": 5,
+      "ordinal": "5th",
+      "sail": "1400",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Bastien Taylor",
+      "helm_id": 26382,
+      "scores": {
+        "R1": "5.0",
+        "R2": "(6.0)",
+        "R3": "3.0",
+        "R4": "5.0",
+        "R5": "4.0",
+        "R6": "4.0"
+      },
+      "total": 27.0,
+      "nett": 21.0
+    },
+    {
+      "rank": 6,
+      "ordinal": "6th",
+      "sail": "1425",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Tim Weaving",
+      "helm_id": 21172,
+      "scores": {
+        "R1": "1.0",
+        "R2": "3.0",
+        "R3": "10.0 DNS",
+        "R4": "10.0 DNS",
+        "R5": "10.0 DNS",
+        "R6": "(10.0 DNS)"
+      },
+      "total": 44.0,
+      "nett": 34.0,
+      "match": "User: 1425 Tim Weaving. SAS Timothy Weaving 21172 YoB 2010."
+    },
+    {
+      "rank": 7,
+      "ordinal": "7th",
+      "sail": "1444",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Thomas Henshilwood",
+      "helm_id": 9612,
+      "scores": {
+        "R1": "3.0",
+        "R2": "2.0",
+        "R3": "10.0 DNS",
+        "R4": "10.0 DNS",
+        "R5": "10.0 DNS",
+        "R6": "(10.0 DNS)"
+      },
+      "total": 45.0,
+      "nett": 35.0,
+      "match": "Sheet helm Tom Henshil. Usual 1444 opti helm is Ben Henshilwood 18020 — using Thomas 9612 as written."
+    },
+    {
+      "rank": 8,
+      "ordinal": "8th",
+      "sail": "1368",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Benjamin Hudson",
+      "helm_id": 22171,
+      "scores": {
+        "R1": "7.0",
+        "R2": "4.0",
+        "R3": "10.0 DNS",
+        "R4": "10.0 DNS",
+        "R5": "10.0 DNS",
+        "R6": "(10.0 DNS)"
+      },
+      "total": 51.0,
+      "nett": 41.0,
+      "match": "User: 1368 Benjamin Hudson. Same sail at TSC Cape Classic 28 Nov."
+    },
+    {
+      "rank": 9,
+      "ordinal": "9th",
+      "sail": "1332",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Dwayne McCombe",
+      "helm_id": 25013,
+      "scores": {
+        "R1": "9.0",
+        "R2": "9.0",
+        "R3": "10.0 DNS",
+        "R4": "10.0 DNS",
+        "R5": "10.0 DNS",
+        "R6": "(10.0 DNS)"
+      },
+      "total": 58.0,
+      "nett": 48.0,
+      "match": "No helm on sheet; 1332 is Dwayne McCombe HYC Opti B."
+    }
+  ]
+}

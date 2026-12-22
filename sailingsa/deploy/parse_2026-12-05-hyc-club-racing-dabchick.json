@@ -1,0 +1,23 @@
+{
+  "pass": "HYC club racing — Dabchick",
+  "status": "Sail 3432 on handicap sheets R1 and R2 (D 3432). 15.97 / 16.97 next to it are elapsed times, not sails. Race 3 DNC. 0 discards.",
+  "fleet": {
+    "tail": "dabchick",
+    "class_equals_fleet": "Dabchick",
+    "trophy": "Dabchick",
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 1,
+    "penalty_points": 2.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 13:55:00+02"
+  },
+  "notes": [
+    "Only Dabchick on the sheets. 3432 = Julia Walton 24649 HYC."
+  ],
+  "rows": [
+    {"rank": 1, "ordinal": "1st", "sail": "3432", "boat": null, "club": "HYC", "helm": "Julia Walton", "helm_id": 24649, "scores": {"R1": "1.0", "R2": "1.0", "R3": "2.0 DNC"}, "total": 4.0, "nett": 4.0}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "pass": "HYC club racing — LT Windsurfer",
+  "status": "Only boat. Birgitta Weaving 3 races, 1st in each.",
+  "fleet": {
+    "tail": "lt-windsurfer",
+    "class_equals_fleet": "Windsurfer LT",
+    "trophy": "LT Windsurfer",
+    "sailed": 3,
+    "discards": 0,
+    "to_count": 3,
+    "entries": 1,
+    "penalty_points": 2.0,
+    "scoring_system": "Appendix A",
+    "result_status": "Provisional",
+    "as_at_time": "2026-12-06 14:22:00+02"
+  },
+  "notes": [
+    "User: LT is Birgitta Weaving, 3 races, 1st for all as only LT.",
+    "SAS Timothy family: Birgitta Weaving 27159 YoB 1974. No sail number given."
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "ordinal": "1st",
+      "sail": "",
+      "boat": null,
+      "club": "HYC",
+      "helm": "Birgitta Weaving",
+      "helm_id": 27159,
+      "scores": {
+        "R1": "1.0",
+        "R2": "1.0",
+        "R3": "1.0"
+      },
+      "total": 3.0,
+      "nett": 3.0
+    }
+  ]
+}
