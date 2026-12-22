@@ -104,15 +104,20 @@ baseline) and `docs/RESULTS_TABLE_RENDER_RULES.md` (lite/compact tables).
 
 ## Dynamic weekly roundups
 
+If a weekend edition was already written after the events had results (before
+Monday 06:00 SAST publish), that unique copy is the edition. Monday publish
+must not regenerate it from the auto pipeline. It may only add new unpublished
+weekend events that belong in that issue, or fold verified new content into the
+existing copy. Never replace desk-written HTML/JSON/PDF with “provisional
+fleet leaders” boilerplate.
+
 All weekly roundup editions, including archived and previously skipped weeks, must
 reflect verified changes to the results or event data they cover. After a result is
-published, corrected, moved to a different reporting week, or withdrawn, rebuild
-each affected edition using the event's reporting week in Africa/Johannesburg.
-Late imports belong in the original reporting week. Update the existing issue URL
-and regenerate the HTML, PDF, issue JSON and dependent cards or indexes together.
-Validate before publishing and retain the last good edition on failure. Retries
-must be safe and must not create duplicate editions. A skipped week becomes
-publishable once it has qualifying verified results.
+published, corrected, moved to a different reporting week, or withdrawn, update
+the existing issue URL in Africa/Johannesburg. Late imports belong in the original
+reporting week. Validate before publishing and retain the last good edition on
+failure. Retries must be safe and must not create duplicate editions. A skipped
+week becomes publishable once it has qualifying verified results.
 
 ## SSH / deploy / live — MUST use readme
 
