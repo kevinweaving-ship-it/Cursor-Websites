@@ -223,7 +223,7 @@
   function isMacTsl() {
     var root = cardEl();
     var id = (root && root.getAttribute('data-regatta-id')) || '';
-    return id === '2026-10-17-mac-tsl-wc-team-sailing';
+    return id === '2026-10-17-mac-tsl-wc-team-sailing' || id === '2026-12-06-mac-tsl';
   }
   function isHmycCompact() {
     return isDartNats() || isDamBottle() || isMacTsl();
