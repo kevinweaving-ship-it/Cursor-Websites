@@ -51,6 +51,12 @@ def test_mac_tsl_lite_reuses_team_column_not_live_page():
         assert f'is_mac_tsl = str(regatta_id) == "{LIVE}"' in src
         assert "mac-tsl-live-cards.js" in src
         assert src.count("mac-tsl-live-cards.js") == 1
+        assert 'elif str(regatta_id) == "2026-12-06-mac-tsl":' in src
+        assert "mac-tsl-20261206-live.js" in src
+        assert src.count("mac-tsl-20261206-live.js") == 1
+        lite_media = src.split('elif str(regatta_id) == "2026-12-06-mac-tsl":')[1].split("elif str(regatta_id)")[0]
+        assert "mac-tsl-live-cards.js" not in lite_media
+        assert "mac-tsl-admin.js" not in lite_media
         live_block = src.split("is_mac_tsl = str(regatta_id) == ")[1].split("mac_tsl_page_attrs")[0]
         assert RID not in live_block
         assert '("mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png"' in src
@@ -93,6 +99,17 @@ def test_roundup_mac_tsl_uses_clickable_club_codes():
     assert "SU take" not in html
 
 
+def test_mac_tsl_dec_live_js_is_compact_media_slot():
+    for rel in ("js/mac-tsl-20261206-live.js", "sailingsa/frontend/js/mac-tsl-20261206-live.js"):
+        src = (ROOT / rel).read_text()
+        assert 'var RID = "2026-12-06-mac-tsl";' in src
+        assert "mac-tsl-live-cards" not in src
+        assert "mac-tsl-admin" not in src
+        assert "TSL-Team-Sailing.png" in src
+        assert "data-mm-poll" in src
+        assert "/js/mm-lipton-reels-card.js" in src
+
+
 def test_club_score_edit_skips_tsl_and_keeps_official_standings():
     js = (ROOT / "js/club-score-edit.js").read_text()
     front = (ROOT / "sailingsa/frontend/js/club-score-edit.js").read_text()
@@ -100,3 +117,12 @@ def test_club_score_edit_skips_tsl_and_keeps_official_standings():
         assert "/regatta/2026-12-06-mac-tsl" in src
         assert "fleetHasStandings" in src
         assert "Server A8 / Team Racing wins" in src
+
+
+def test_whatsapp_ingest_binds_dec_tsl():
+    ingest = (ROOT / "sailingsa/deploy/whatsapp/event_whatsapp_ingest.py").read_text()
+    look = (ROOT / "sailingsa/deploy/whatsapp/look_mac_media_whatsapp.py").read_text()
+    assert 'MAC_WA_RID = "2026-12-06-mac-tsl"' in ingest
+    assert "2026-12-06-mac-tsl" in ingest
+    assert 'RID = "2026-12-06-mac-tsl"' in look
+    assert "2026-10-17-mac-tsl-wc-team-sailing" in ingest
