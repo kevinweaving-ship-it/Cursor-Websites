@@ -54862,6 +54862,18 @@ def _iso_date_only(val: Any) -> str:
     return m.group(1) if m else ""
 
 
+def _users_signed_up_label(iso: str) -> str:
+    raw = str(iso or "").strip()
+    if not raw or raw == "—":
+        return "—"
+    try:
+        d = datetime.strptime(raw[:10], "%Y-%m-%d")
+        months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        return f"{d.day} {months[d.month - 1]} {d.year}"
+    except Exception:
+        return raw[:10]
+
+
 def _me_ensure_qual_confirm_col(cur) -> bool:
     try:
         if not column_exists("member_roles", "sailor_confirmed"):
@@ -56224,18 +56236,19 @@ def page_users_admin(request: Request):
         club_txt = esc(club)
         if club_name and club_name.lower() != club.lower():
             club_txt = esc(club) + " " + esc(club_name)
-        registered = _iso_date_only(row.get("date_registered")) or "—"
+        registered = _iso_date_only(row.get("date_registered"))
+        registered_label = _users_signed_up_label(registered)
         methods_html = _login_method_icons_html(str(row.get("login_methods") or ""))
-        hay = esc((name + " " + sas + " " + club + " " + club_name + " " + registered + " " + str(row.get("login_methods") or "")).lower())
+        hay = esc((name + " " + sas + " " + club + " " + club_name + " " + registered_label + " " + registered + " " + str(row.get("login_methods") or "")).lower())
         items.append(
-            '<div class="ssa-user" data-sas="' + esc(sas, quote=True) + '" data-hay="' + hay + '">'
+            '<div class="ssa-user" data-sas="' + esc(sas, quote=True) + '" data-name="' + esc(name.lower(), quote=True) + '" data-date="' + esc(registered, quote=True) + '" data-hay="' + hay + '">'
             + '<div class="ssa-user-line">'
             + '<a class="ssa-user-av-wrap" href="' + sailor_href + '"><img class="ssa-user-av" src="' + esc(av, quote=True) + '" alt=""></a>'
             + '<span class="ssa-user-id"><a class="ssa-user-name" href="' + sailor_href + '">' + esc(name)
             + (('<span class="ssa-user-yob">' + esc(yob) + "</span>") if (yob and name.lower() in dup_names) else "")
             + "</a>"
             + '<span class="ssa-user-club">' + club_txt + '</span></span>'
-            + '<span class="ssa-user-meta"><span class="ssa-user-date">' + esc(registered) + '</span>'
+            + '<span class="ssa-user-meta"><span class="ssa-user-date" title="Date signed up">' + esc(registered_label) + '</span>'
             + methods_html + '</span>'
             + '<button type="button" class="ssa-user-arrow" aria-label="Show user data" aria-expanded="false">'
             + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18" height="18" aria-hidden="true">'
@@ -56247,6 +56260,10 @@ def page_users_admin(request: Request):
         ".ssa-users{max-width:720px;margin:0 auto;padding:6px 8px 24px;box-sizing:border-box}"
         ".ssa-users h1{margin:0 0 4px;color:#001f3f;font-size:1.05rem;font-weight:800}"
         "#ssa-users-q{width:100%;box-sizing:border-box;margin:0 0 6px;padding:7px 8px;border:1px solid #94a3b8;border-radius:8px;font-size:14px}"
+        ".ssa-users-sort{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}"
+        ".ssa-users-sort-l{color:#64748b;font-size:11px;font-weight:700;margin-right:2px}"
+        ".ssa-users-sort button{min-height:36px;min-width:44px;padding:6px 10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:#001f3f;font-size:12px;font-weight:700;cursor:pointer}"
+        ".ssa-users-sort button[aria-pressed=\"true\"]{background:#001f3f;border-color:#001f3f;color:#fff}"
         ".ssa-users-n{margin:0 0 6px;color:#64748b;font-size:11px}"
         ".ssa-user{border-bottom:1px solid #e2e8f0}"
         ".ssa-user-line{display:flex;align-items:center;gap:6px;padding:4px 2px;min-height:56px}"
@@ -56257,7 +56274,7 @@ def page_users_admin(request: Request):
         ".ssa-user-yob{margin-left:4px;color:#64748b;font-size:10px;font-weight:650}"
         ".ssa-user-club{display:block;min-width:0;color:#475569;font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
         ".ssa-user-meta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px}"
-        ".ssa-user-date{color:#64748b;font-size:10px;font-weight:650;white-space:nowrap;line-height:1.15}"
+        ".ssa-user-date{color:#64748b;font-size:11px;font-weight:650;white-space:nowrap;line-height:1.15}"
         ".micons{display:inline-flex;align-items:center;gap:3px}"
         ".ssa-mico{display:block;width:16px;height:16px;object-fit:contain}"
         ".ssa-user-methods-empty{color:#94a3b8;font-size:10px}"
@@ -56283,7 +56300,16 @@ def page_users_admin(request: Request):
         "<script>(function(){"
         "var q=document.getElementById('ssa-users-q');"
         "var list=document.getElementById('ssa-users-list');"
-        "if(q)q.addEventListener('input',function(){var n=(q.value||'').trim().toLowerCase();list.querySelectorAll('.ssa-user').forEach(function(el){el.style.display=!n||(el.getAttribute('data-hay')||'').indexOf(n)>=0?'':'none';});});"
+        "var sortBar=document.getElementById('ssa-users-sort');"
+        "function params(){try{return new URLSearchParams(location.search||'');}catch(e){return new URLSearchParams();}}"
+        "function writeUrl(){try{var p=params();var n=(q&&q.value||'').trim();if(n)p.set('q',n);else p.delete('q');p.set('sort',state.sort);p.set('dir',state.dir);var qs=p.toString();history.replaceState({},'',location.pathname+(qs?('?'+qs):''));}catch(e){}}"
+        "var state={sort:'name',dir:'asc'};"
+        "(function init(){var p=params();var s=String(p.get('sort')||'').toLowerCase();if(s==='date'||s==='name')state.sort=s;var d=String(p.get('dir')||'').toLowerCase();if(d==='asc'||d==='desc')state.dir=d;else state.dir=state.sort==='date'?'desc':'asc';if(q){var n=p.get('q');if(n)q.value=n;}}());"
+        "function filterRows(){var n=(q&&q.value||'').trim().toLowerCase();list.querySelectorAll('.ssa-user').forEach(function(el){el.style.display=!n||(el.getAttribute('data-hay')||'').indexOf(n)>=0?'':'none';});}"
+        "function sortRows(){if(!list)return;var rows=Array.prototype.slice.call(list.querySelectorAll('.ssa-user'));rows.sort(function(a,b){if(state.sort==='date'){var da=a.getAttribute('data-date')||'';var db=b.getAttribute('data-date')||'';if(!da&&!db)return 0;if(!da)return 1;if(!db)return -1;var c=da<db?-1:da>db?1:0;return state.dir==='desc'?-c:c;}var na=a.getAttribute('data-name')||'';var nb=b.getAttribute('data-name')||'';var c=na<nb?-1:na>nb?1:0;return state.dir==='desc'?-c:c;});rows.forEach(function(el){list.appendChild(el);});if(sortBar)sortBar.querySelectorAll('button[data-sort]').forEach(function(btn){var on=btn.getAttribute('data-sort')===state.sort;btn.setAttribute('aria-pressed',on?'true':'false');var lab=btn.getAttribute('data-label')||btn.textContent;btn.textContent=lab+(on?(state.dir==='desc'?' ↓':' ↑'):'');});}"
+        "if(q)q.addEventListener('input',function(){filterRows();writeUrl();});"
+        "if(sortBar)sortBar.addEventListener('click',function(e){var btn=e.target&&e.target.closest?e.target.closest('button[data-sort]'):null;if(!btn)return;var next=btn.getAttribute('data-sort');if(state.sort===next)state.dir=state.dir==='asc'?'desc':'asc';else{state.sort=next;state.dir=next==='date'?'desc':'asc';}sortRows();writeUrl();});"
+        "filterRows();sortRows();"
         "function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\"/g,'&quot;');}"
         "function field(k,label,val,ro){return '<div class=\"ssa-uf\"><span class=\"k\">'+esc(label)+'</span>'+(ro?'<span class=\"v\">'+esc(val||'—')+'</span>':'<input data-k=\"'+esc(k)+'\" value=\"'+esc(val||'')+'\">')+'</div>';}"
         "function fmtDur(sec){sec=Math.max(0,parseInt(sec||0,10)||0);if(sec<60)return sec+'s';var m=Math.floor(sec/60),h=Math.floor(m/60);m=m%60;return h?(h+'h '+m+'m'):(m+'m');}"
@@ -56306,7 +56332,7 @@ def page_users_admin(request: Request):
         "+field('website','Website',s.website)"
         "+field('quals','Quals',quals,true)"
         "+field('login_methods','Login',d.login_methods,true)"
-        "+field('date_registered','Registered',d.date_registered,true)"
+        "+field('date_registered','Signed up',(function(iso){var s=String(iso||'').slice(0,10);var m=s.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!m)return iso||'—';var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return String(parseInt(m[3],10))+' '+months[parseInt(m[2],10)-1]+' '+m[1];})(d.date_registered),true)"
         "+field('last_login','Last login',d.last_login,true)"
         "+'<div class=\"ssa-user-pw\">'"
         "+'<div class=\"ssa-uf\"><span class=\"k\">Password</span><input data-k=\"stored_password\" readonly value=\"—\"></div>'"
@@ -56360,6 +56386,11 @@ def page_users_admin(request: Request):
     body = (
         '<main class="ssa-users"><h1>Users</h1>'
         '<input id="ssa-users-q" type="search" placeholder="Search name, club, SAS ID" autocomplete="off">'
+        '<div class="ssa-users-sort" id="ssa-users-sort" role="group" aria-label="Sort users">'
+        '<span class="ssa-users-sort-l">Sort</span>'
+        '<button type="button" data-sort="name" data-label="Name" aria-pressed="true">Name</button>'
+        '<button type="button" data-sort="date" data-label="Signed up" aria-pressed="false">Signed up</button>'
+        '</div>'
         '<p class="ssa-users-n">' + str(len(items)) + " registered</p>"
         '<div id="ssa-users-list">' + "".join(items) + "</div></main>"
         + js
