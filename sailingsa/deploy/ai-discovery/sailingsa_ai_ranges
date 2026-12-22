@@ -1,0 +1,4 @@
+# Refresh independent AI search crawler IP ranges daily. Last valid ranges survive feed failure.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+41 4 * * * root /usr/bin/timeout 120 /usr/bin/python3 /usr/local/sbin/sailingsa-refresh-ai-ranges.py >> /var/log/sailingsa_ai_ranges.log 2>&1
