@@ -87527,6 +87527,7 @@ tr.live-trail{display:none}tr.live-trail.is-open{display:table-row!important}.li
 <header class="top">
   <h1>Traffic</h1>
   <nav>
+    <a href="/traffic/event-interest">Event Interest</a>
     <a href="/admin/dashboard">Admin</a>
     <a href="/admin/review">Review</a>
     <a href="/">Home</a>
