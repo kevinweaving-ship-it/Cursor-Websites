@@ -1,0 +1,49 @@
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+RID = "2026-12-06-mac-tsl"
+LIVE = "2026-10-17-mac-tsl-wc-team-sailing"
+PARSE = ROOT / "sailingsa/deploy/parse_2026-12-06-mac-tsl.json"
+INGEST = ROOT / "sailingsa/deploy/create_2026_12_06_mac_tsl.py"
+
+
+def test_mac_tsl_lite_parse_from_scoresheet():
+    data = json.loads(PARSE.read_text())
+    assert data["fleet"]["sailed"] == 6
+    assert data["fleet"]["entries"] == 4
+    assert data["fleet"]["race_column_labels"] == []
+    assert data["fleet"]["scoring_system"] == "Team Racing"
+    boats = [r["boat"] for r in data["rows"]]
+    assert boats == ["SU", "MAC A", "MAC B", "UCT"]
+    wins = {r["boat"]: r["wins"] for r in data["rows"]}
+    assert wins == {"SU": 3, "MAC A": 2, "MAC B": 1, "UCT": 0}
+    assert [r["n"] for r in data["races"]] == [1, 2, 3, 4, 5, 6]
+    assert data["races"][0]["winner"] == "MAC A"
+    assert data["races"][2]["winner"] == "SU"
+    src = INGEST.read_text()
+    assert f'RID = "{RID}"' in src
+    assert "mac-tsl-live-cards" not in src
+    assert "mac-tsl-admin" not in src
+    assert "TSL-Team-Sailing.png" in src
+    assert "TSL_CLASS_ID = 148" in src
+    assert "origin" in src and '"club"' in src.replace(" ", "")
+
+
+def test_mac_tsl_lite_reuses_team_column_not_live_page():
+    for rel in ("api.py", "api/api.py"):
+        src = (ROOT / rel).read_text()
+        assert 'MAC_TSL_LITE_RID = "2026-12-06-mac-tsl"' in src
+        assert "def _regatta_is_tsl_team_sheet" in src
+        assert '_boat_lab = "Team" if _regatta_is_tsl_team_sheet(_rid_ft)' in src
+        assert "if _regatta_is_tsl_team_sheet(_rid_ft):" in src
+        assert f'if rid == "{LIVE}":  # TSL_LIVE_PAGE_PDF_v1' in src
+        assert f'is_mac_tsl = str(regatta_id) == "{LIVE}"' in src
+        assert "mac-tsl-live-cards.js" in src
+        assert src.count("mac-tsl-live-cards.js") == 1
+        live_block = src.split("is_mac_tsl = str(regatta_id) == ")[1].split("mac_tsl_page_attrs")[0]
+        assert RID not in live_block
+        assert '("mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png"' in src
+        assert '("2026 12 06 mac tsl", "/artwork/Event Logo/TSL-Team-Sailing.png"' in src
+        assert "if _regatta_is_tsl_team_sheet(_rid_ft) and key in (\"sail_no\", \"helm\", \"crew\", \"class\"):" in src
+        assert "if _fleet_has_race_scores or _tsl_standings:" in src
