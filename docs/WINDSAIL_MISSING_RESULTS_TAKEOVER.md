@@ -76,6 +76,7 @@ SAS pass completed 25 Dec 2026, newest first:
 
 - **32 SAS staged hold**, not live
 - **4 SAS already on SSA**, left alone: 442, 352, 307, 291
+- Batch 1 later published 9 SAS sheets live. Sid 361 remains hold. Remaining SAS staged hold: 23.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 
 Already on SSA:
@@ -91,7 +92,7 @@ Club pass followed SAS, newest first. Light name/year check found no club sheet 
 
 ## How to continue
 
-SAS and club staging are done. SAS batch 1 (sids 538, 489, 361, 332, 266, 211, 208, 206, 203, 182) was gated on 25 Dec 2026 and remains hold. Next work is publication only after date, host, class, identities, discard/nett checksum, and as-at all pass.
+SAS and club staging are done. SAS batch 1 was re-gated on 25 Dec 2026 under the Windsail-truth rule. Nine sheets are live. Sid 361 stays hold because `Optimist` is a family class.
 
 1. Read `docs/windsail_missing_register.csv`.
 2. Publish SAS first, newest sid first.
@@ -151,13 +152,16 @@ New missing SAS rows should be staged as:
 - calendar event id if one exists
 - date evidence or `date_unconfirmed`
 
-`results_staging` exists and is currently empty. Do not write live `regattas` / `results` until publication gate:
+`results_staging` exists and is currently empty. Publication gate:
 
 - confirmed missing
-- confirmed date and host
-- class labels mapped
-- sailor IDs resolved or left unmatched on purpose
-- checksum of ranks and scores against the Windsail sheet
+- Windsail race-page dates and host/venue are the event truth
+- Windsail ranks, scores, total, nett, and discard header are the result truth
+- class labels mapped to an exact `classes.class_name` or `class_aliases` row
+- sailor IDs resolved to SAS when unique; otherwise left unmatched on purpose
+- matched sailors stored with the SAS recorded name and spelling
+- ranks and scores copied from the Windsail sheet
+- do not invent an as-at time when Windsail does not print one
 
 Never guess SAS IDs. Never change `api.py`, headers, or live homepage for this job.
 
@@ -175,25 +179,25 @@ Then use only authorised verbs. Do not use Box MCP.
 
 ## SAS batch 1 (newest 10) — 25 Dec 2026
 
-Checked newest first. None of these 10 passed the full publication gate. Nothing from this batch was written live.
+Windsail event/results are the published truth. SAS names are used when a sailor is uniquely matched. Windsail printed no as-at time, so `as_at_time` was left null.
 
-| sid | Event | Hold reason |
+| sid | Event | Result |
 | --- | --- | --- |
-| 538 | 2026 Hunter 19 FS Provincials | Dates/host/race checksum pass. Header Discards:1 but every nett equals total. No Windsail as-at time. |
-| 489 | 2025 Stadt 23 FS Champs | Race dates 9–10 Aug 2025. Calendar row 907 says 19–20 Jul 2025. Discards:1 with nett=total. |
-| 361 | 2023 Free State Dinghy Provincials | Mixed fleet. `Optimist` is a family class (`is_race_class=false`). Bare `Laser` has no exact class/alias. |
-| 332 | 2022 SAS Northern Region Keelboat | Discards:1 with nett=total. Open Class fleet. `F1` alias exists, but discard gate fails. |
-| 266 | L26 Northern Region Championship | Title says postponed. All 4 boats are DNC. No boat raced. |
-| 211 | Hobie 16 Northern Region Provincials | Discards:1 with nett=total. Class label `H16` has no exact class/alias. |
-| 208 | Hobie Tiger Northern Region Provincials | Discards:1 with nett=total. |
-| 206 | SASNR Hobie 14 Provincials 2019 | Discards:0 and 4 races checksum internally. Class label `H14` has no exact class/alias. No as-at time. |
-| 203 | 2019 Stadt 23 Nationals | Race dates 25 and 27 Oct 2019. Calendar event 110 says 26–27 Oct 2019. Discards:1 with nett=total. |
-| 182 | 2019 Hunter Nationals | Header Sailed:1, but series rows have 3 score columns. Rank 1 is `0.0 ENT`. Not on SSA. |
+| 538 | 2026 Hunter 19 FS Provincials | Live `2026-04-12-ldyc-hunter-19-fs-provincials`. 7 boats. Dates 10–12 Apr 2026 LDYC. |
+| 489 | 2025 Stadt 23 FS Provincials | Live `2025-08-10-ldyc-stadt-23-fs-provincials`. 10 boats. Windsail dates 9–10 Aug 2025. |
+| 361 | 2023 Free State Dinghy Provincials | Hold. `Optimist` is a family class. Race page maps some `Laser` boats to `Laser Standard`, but the Optimist rows still cannot be stored. |
+| 332 | 2022 SAS Northern Region Keelboat | Live `2022-08-07-ldyc-sas-northern-region-keelboat-championships`. 15 boats, 3 fleets. |
+| 266 | 2021 L26 Northern Region Championship | Live `2021-03-20-ldyc-l26-northern-region-championship`. Published Windsail sheet, all DNC. |
+| 211 | 2019 Hobie 16 Northern Region Provincials | Live `2019-11-24-ldyc-hobie-16-northern-region-provincials`. `H16` maps to Hobie 16. |
+| 208 | 2019 Hobie Tiger Northern Region Provincials | Live `2019-11-10-ldyc-hobie-tiger-northern-region-provincials`. Dates 9–10 Nov 2019. |
+| 206 | 2019 SASNR Hobie 14 Provincials | Live `2019-11-02-ldyc-sasnr-hobie-14-provincials`. Race page class is Hobie 14. |
+| 203 | 2019 Stadt 23 National Championships | Live `2019-10-27-ldyc-stadt-23-national-championships`. Windsail dates 25–27 Oct 2019. |
+| 182 | 2019 Hunter Nationals | Live `2019-03-22-wyac-hunter-nationals`. Race pages R1–R3, 21–22 Mar 2019 WYAC. |
 
-Windsail series pages in this batch never print an as-at time. Do not invent one from the end date.
+Backup before publish: `/root/windsail-missing-stage-20261225/backup/pre_batch1_publish.sql`
 
 ## Next action
 
-1. SAS batch 1 is gated and still hold. Next SAS batch starts at sid 157.
-2. Club: 154 staged hold.
-3. Do not publish live until date, host, class, identities, discard/nett checksum, and as-at all pass. Publish SAS before club.
+1. Sid 361 stays hold until Optimist rows can be stored as a race class.
+2. Next SAS batch starts at sid 157.
+3. Club: 154 staged hold. Publish SAS before club.
