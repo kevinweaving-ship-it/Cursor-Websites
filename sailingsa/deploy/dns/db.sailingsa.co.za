@@ -1,0 +1,17 @@
+$TTL 300
+@   IN SOA ns1.sailingsa.co.za. root.sailingsa.co.za. (
+        2026120801 ; serial
+        3600       ; refresh
+        600        ; retry
+        604800     ; expire
+        300 )      ; minimum
+    IN NS  ns1.sailingsa.co.za.
+    IN A   102.218.215.253
+    IN MX  10 sailingsa.co.za.
+    IN TXT "v=spf1 ip4:102.218.215.253 ~all"
+    IN TXT "google-site-verification=RYfOZBaEoqzaxA_LhI0r2aKoDnbsDB-sd6qFtTwLO4A"
+ns1 IN A   102.218.215.253
+www IN A   102.218.215.253
+mail IN A  102.218.215.253
+ssa2026._domainkey IN TXT "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqd9tnuKuQsCzJ/Zgg7C1zauL822sEXIRafIQ3DT4AXL3iH9h86TOqWpg4uDF7kNKMJxg8mUA4+YnLuRw4Ds43J5vvSqJkGU1Qu/gmPw53fsD8ssd2oCGAbvV1H18sYfC+ACEVl+uIuhX3cjlDGrrKpGi/w5Orj9xk1YxiwXKuzQxCOh+OPDU1gL" "UwqSkSkYX/UTTUIoe59XU7MO+c1K6kcFMwkWuTuJC/543ZJ/gNWKl0Zz5qgzC93U28cVrddlc6IYY4EzNdqd7zKqeHPOtyrTyHvwWFLRgzTBOqVBWFjh+c/zFfg9HuYITHYwTLrang4wPKG7JD1U+FXyMZxJXiQIDAQAB"
+_dmarc IN TXT "v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:root@sailingsa.co.za"

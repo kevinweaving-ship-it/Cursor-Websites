@@ -10,6 +10,11 @@
     var TEASER_ID = 'ssa-sailor-teaser';
 
     var sessionState = 'unknown';
+    try {
+        if (/(?:^|[?&])signup=verified(?:&|$)/.test(String(location.search || ''))) {
+            sessionState = 'in';
+        }
+    } catch (eVerified) {}
 
     function headerShowsLoggedIn() {
         try {
@@ -116,7 +121,7 @@
         if (kind === 'signin') {
             return '/login.html?embed=1&v=20261128overlay&returnTo=' + encodeURIComponent(ret);
         }
-        var u = '/signup.html?signup=1&embed=1';
+        var u = '/signup.html?signup=1&embed=1&v=20261214claim';
         if (claim.sid) u += '&sas_id=' + encodeURIComponent(claim.sid);
         if (claim.name) u += '&name=' + encodeURIComponent(claim.name);
         u += '&returnTo=' + encodeURIComponent(ret);
@@ -137,6 +142,7 @@
             '#' + OVERLAY_ID + ' iframe{flex:1;width:100%;border:0;background:#fff;}' +
             '#' + TEASER_ID + '{margin:8px 0;padding:10px 12px;border:1px solid #fdba74;background:#fff7ed;border-radius:8px;font-size:14px;line-height:1.35;color:#9a3412;}' +
             '#' + TEASER_ID + ' button{margin-top:8px;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:#c62828;color:#fff;font-weight:600;font-size:14px;cursor:pointer;}' +
+            '#ssa-ssr-entity{display:none !important;}' +
             'body.ssa-guest-teaser .sailor-stats-section,' +
             'body.ssa-guest-teaser .sailor-career-regatta-history,' +
             'body.ssa-guest-teaser .sailor-ai-overview,' +

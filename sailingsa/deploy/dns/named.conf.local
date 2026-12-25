@@ -1,0 +1,5 @@
+zone "sailingsa.co.za" {
+    type master;
+    file "/etc/bind/db.sailingsa.co.za";
+    allow-transfer { none; };
+};
