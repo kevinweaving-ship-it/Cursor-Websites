@@ -48,7 +48,7 @@ sid,year,boats,event_type,status,priority,title,source_url,note
 364,?,12,CLUB,staged_hold,P3,LDYC Round The Clubs GP9 Racing Fleet,https://www.windsail.co.za/resultsseries.php?sid=364,Club event. Light name/year check: not on SSA. Staged hold only; not published live.
 363,?,12,CLUB,staged_hold,P3,LDYC Easter Regatta Racing Fleet,https://www.windsail.co.za/resultsseries.php?sid=363,Club event. Light name/year check: not on SSA. Staged hold only; not published live.
 362,?,16,CLUB,staged_hold,P3,The Ancient Mariner Ancient Mariner,https://www.windsail.co.za/resultsseries.php?sid=362,Club event. Light name/year check: not on SSA. Staged hold only; not published live.
-361,2023,27,SAS,staged_hold,P1,2023 Free State Dinghy Provincials Youth,https://www.windsail.co.za/resultsseries.php?sid=361,HOLD batch1. Optimist is family class and cannot be stored in results.
+361,2023,27,SAS,published,P1,2023 Free State Dinghy Provincials Youth,https://www.windsail.co.za/resultsseries.php?sid=361,LIVE 2023-03-18-ldyc-free-state-dinghy-provincials. Bare Optimist stored as Optimist A: all 13 sailors normally sail A.
 355,2023,146,CLUB,staged_hold,P3,LDYC 2023 RTIR All Classes,https://www.windsail.co.za/resultsseries.php?sid=355,Club event. Light name/year check: not on SSA. Staged hold only; not published live.
 354,2023,145,CLUB,staged_hold,P3,LDYC 2023 Commodores Cup Racing,https://www.windsail.co.za/resultsseries.php?sid=354,Club event. Light name/year check: not on SSA. Staged hold only; not published live.
 353,2023,15,CLUB,staged_hold,P3,2023 Single Handed Round the Island Racing,https://www.windsail.co.za/resultsseries.php?sid=353,Club event. Light name/year check: not on SSA. Staged hold only; not published live.

@@ -76,7 +76,7 @@ SAS pass completed 25 Dec 2026, newest first:
 
 - **32 SAS staged hold**, not live
 - **4 SAS already on SSA**, left alone: 442, 352, 307, 291
-- Batch 1 later published 9 SAS sheets live. Sid 361 remains hold. Remaining SAS staged hold: 23.
+- Batch 1 later published 9 SAS sheets live. Sid 361 then published live as Optimist A. Remaining SAS staged hold: 22.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 
 Already on SSA:
@@ -92,7 +92,7 @@ Club pass followed SAS, newest first. Light name/year check found no club sheet 
 
 ## How to continue
 
-SAS and club staging are done. SAS batch 1 was re-gated on 25 Dec 2026 under the Windsail-truth rule. Nine sheets are live. Sid 361 stays hold because `Optimist` is a family class.
+SAS and club staging are done. SAS batch 1 was re-gated on 25 Dec 2026 under the Windsail-truth rule. Nine sheets went live first. Sid 361 later went live after bare `Optimist` was stored as `Optimist A`.
 
 1. Read `docs/windsail_missing_register.csv`.
 2. Publish SAS first, newest sid first.
@@ -158,6 +158,7 @@ New missing SAS rows should be staged as:
 - Windsail race-page dates and host/venue are the event truth
 - Windsail ranks, scores, total, nett, and discard header are the result truth
 - class labels mapped to an exact `classes.class_name` or `class_aliases` row
+- if Windsail lists only `Optimist` with no A/B, or ILCA/Laser with no 4/6/7, keep one fleet and assign the designation that more than 50% of those sailors normally sail
 - sailor IDs resolved to SAS when unique; otherwise left unmatched on purpose
 - matched sailors stored with the SAS recorded name and spelling
 - ranks and scores copied from the Windsail sheet
@@ -185,7 +186,7 @@ Windsail event/results are the published truth. SAS names are used when a sailor
 | --- | --- | --- |
 | 538 | 2026 Hunter 19 FS Provincials | Live `2026-04-12-ldyc-hunter-19-fs-provincials`. 7 boats. Dates 10–12 Apr 2026 LDYC. |
 | 489 | 2025 Stadt 23 FS Provincials | Live `2025-08-10-ldyc-stadt-23-fs-provincials`. 10 boats. Windsail dates 9–10 Aug 2025. |
-| 361 | 2023 Free State Dinghy Provincials | Hold. `Optimist` is a family class. Race page maps some `Laser` boats to `Laser Standard`, but the Optimist rows still cannot be stored. |
+| 361 | 2023 Free State Dinghy Provincials | Live `2023-03-18-ldyc-free-state-dinghy-provincials`. 27 boats. Race date 18 Mar 2023 LDYC. Bare Optimist stored as Optimist A because all 13 Optimist sailors normally sail A. Laser rows stored as Ilca 7 from the race-page Laser Standard label. |
 | 332 | 2022 SAS Northern Region Keelboat | Live `2022-08-07-ldyc-sas-northern-region-keelboat-championships`. 15 boats, 3 fleets. |
 | 266 | 2021 L26 Northern Region Championship | Live `2021-03-20-ldyc-l26-northern-region-championship`. Published Windsail sheet, all DNC. |
 | 211 | 2019 Hobie 16 Northern Region Provincials | Live `2019-11-24-ldyc-hobie-16-northern-region-provincials`. `H16` maps to Hobie 16. |
@@ -194,10 +195,14 @@ Windsail event/results are the published truth. SAS names are used when a sailor
 | 203 | 2019 Stadt 23 National Championships | Live `2019-10-27-ldyc-stadt-23-national-championships`. Windsail dates 25–27 Oct 2019. |
 | 182 | 2019 Hunter Nationals | Live `2019-03-22-wyac-hunter-nationals`. Race pages R1–R3, 21–22 Mar 2019 WYAC. |
 
-Backup before publish: `/root/windsail-missing-stage-20261225/backup/pre_batch1_publish.sql`
+Backup before batch 1 publish: `/root/windsail-missing-stage-20261225/backup/pre_batch1_publish.sql`
+
+Backup before sid 361 publish: `/root/windsail-missing-stage-20261225/backup/pre_sid361_publish.sql`
+
+Unmatched on sid 361, left without a SAS ID on purpose: Robert Clark, Michael Bill, Rudolph Holm, and crew names Michael, Glen, Sandra.
 
 ## Next action
 
-1. Sid 361 stays hold until Optimist rows can be stored as a race class.
-2. Next SAS batch starts at sid 157.
-3. Club: 154 staged hold. Publish SAS before club.
+1. Next SAS batch starts at sid 157.
+2. Club: 154 staged hold. Publish SAS before club.
+3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
