@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-08-14",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-08-14",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-08-14",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "12–13 August 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-08-14",
+      "event_id": "sailing-2023-08-14",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill won the Ilca 7 fleet at the 2023 ILCA National Champs at Point. Dirk Manten and Nico Kroukamp, JJ van Niekerk won the Stadt 23 fleet at the 2023 Stadt 23 & Formula 1 Free State Champs at Deneysville Aquatic."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2023 - ILCA / Laser Nationals, 2023 ILCA / Laser National Championships and 2023 Stadt 23 and Formula 1 Free State Champs."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships",
+        "https://sailingsa.co.za/regatta/2023-08-13-stadt-23-formula-1-free-state-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2023 - ILCA / Laser Nationals",
+        "2023 ILCA / Laser National Championships",
+        "2023 Stadt 23 and Formula 1 Free State Champs"
+      ],
+      "weekend": [
+        "2023-08-12",
+        "2023-08-13"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-08-12-ilca-national-championships",
+          "name": "2023 ILCA National Champs",
+          "class_name": "",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2023-08-10",
+          "end": "2023-08-12",
+          "winner": "Isabella Keytel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "16",
+          "second_nett": "12.5",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "win",
+          "entries": 49,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 10,
+              "winner": "Isabella Keytel"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 17,
+              "winner": "Keagan Nel"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 22,
+              "winner": "Rudy McNeill"
+            }
+          ]
+        },
+        {
+          "id": "2023-08-13-stadt-23-formula-1-free-state-championships",
+          "name": "2023 Stadt 23 & Formula 1 Free State Champs",
+          "class_name": "",
+          "venue": "Deneysville Aquatic Club",
+          "short_venue": "Deneysville Aquatic",
+          "club": "DAC",
+          "start": "2023-08-12",
+          "end": "2023-08-13",
+          "winner": "Trevor Hulleman, Brad Wooley and Amanda Breytenbach",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "6",
+          "second_nett": "5",
+          "winner_boat": "Sexy Lady",
+          "second_boat": "Upstadt",
+          "races": 4,
+          "sweep": false,
+          "angle": "win",
+          "entries": 15,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Formula 1",
+              "entries": 4,
+              "winner": "Trevor Hulleman and Brad Wooley, Amanda Breytenbach"
+            },
+            {
+              "fleet": "Stadt 23",
+              "entries": 11,
+              "winner": "Dirk Manten and Nico Kroukamp, JJ van Niekerk"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 ILCA National Champs and 2023 Stadt 23 & Formula 1 Free State Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-08-14/sources/2023-08-12-ilca-national-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-08-12-ilca-national-championships",
+      "type": "regatta_report",
+      "headline": "2023 ILCA National Champs: fleet honours at Point - PYC",
+      "deck": "2023 ILCA National Champs @ Point Yacht Club",
+      "event_title": "2023 ILCA National Champs",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / ILCA 6 / ILCA 7  ·  PYC",
+      "published_at": "2023-08-14",
+      "event_id": "2023-08-12-ilca-national-championships",
+      "layout": "photo-led",
+      "entries": 49,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 ILCA National Champs at Point Yacht Club brought together 49 entries across ILCA 4, Ilca 6 and Ilca 7."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Isabella Keytel won the ILCA 4 fleet on 16 nett points. Olivia Purchase finished second on 16 nett points. Chiara Fruet finished third on 24 nett points. The top two were level on nett points; the published standings rank Isabella Keytel first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Isabella Keytel",
+              "ZVYC",
+              "158285",
+              "16"
+            ],
+            [
+              "2nd",
+              "Olivia Purchase",
+              "MAC",
+              "168171",
+              "16"
+            ],
+            [
+              "3rd",
+              "Chiara Fruet",
+              "USYC",
+              "43792",
+              "24"
+            ]
+          ],
+          "as_of": "2023-08-14"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel won the Ilca 6 fleet on 12.5 nett points. Jethro Brophy-Tintinger finished second on 21.5 nett points. Simon Baer finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Keagan Nel",
+              "SYC",
+              "1",
+              "12.5"
+            ],
+            [
+              "2nd",
+              "Jethro Brophy-Tintinger",
+              "HMYC",
+              "183462",
+              "21.5"
+            ],
+            [
+              "3rd",
+              "Simon Baer",
+              "EDYC",
+              "157662",
+              "23"
+            ]
+          ],
+          "as_of": "2023-08-14"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill won the Ilca 7 fleet on 8 nett points. Alistair Keytel finished second on 20 nett points. Kai Leslie finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rudy McNeill",
+              "PYC",
+              "183463",
+              "8"
+            ],
+            [
+              "2nd",
+              "Alistair Keytel",
+              "ZVYC",
+              "191090",
+              "20"
+            ],
+            [
+              "3rd",
+              "Kai Leslie",
+              "HYC",
+              "154683",
+              "22"
+            ]
+          ],
+          "as_of": "2023-08-14"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-08-12-ilca-national-championships",
+          "title": "2023 ILCA National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "PYC",
+      "class_name": "",
+      "start_date": "2023-08-10",
+      "end_date": "2023-08-12",
+      "week_fact": {
+        "id": "2023-08-12-ilca-national-championships",
+        "name": "2023 ILCA National Champs",
+        "class_name": "",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2023-08-10",
+        "end": "2023-08-12",
+        "winner": "Isabella Keytel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "16",
+        "second_nett": "12.5",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "win",
+        "entries": 49,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 10,
+            "winner": "Isabella Keytel"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 17,
+            "winner": "Keagan Nel"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 22,
+            "winner": "Rudy McNeill"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-08-14/sources/2023-08-12-ilca-national-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-08-13-stadt-23-formula-1-free-state-championships",
+      "type": "regatta_report",
+      "headline": "2023 Stadt 23 & Formula 1 Free State Champs: fleet honours at Deneysville Aquatic - DAC",
+      "deck": "2023 Stadt 23 & Formula 1 Free State Champs @ Deneysville Aquatic Club",
+      "event_title": "2023 Stadt 23 & Formula 1 Free State Champs",
+      "byline": "SailingSA",
+      "kicker": "FORMULA 1 / STADT 23  ·  DAC",
+      "published_at": "2023-08-14",
+      "event_id": "2023-08-13-stadt-23-formula-1-free-state-championships",
+      "layout": "split",
+      "entries": 15,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Stadt 23 & Formula 1 Free State Champs at Deneysville Aquatic Club brought together 15 entries across Formula 1 and Stadt 23."
+        },
+        {
+          "type": "heading",
+          "text": "Formula 1 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trevor Hulleman and Brad Wooley, Amanda Breytenbach won the Formula 1 fleet on 6 nett points. Rainhard Lenz and Francois Strydom, Mattheus Kapp finished second on 6 nett points. Bruce Avis and William Avis, Jolene Tolfts finished third on 12 nett points. The top two were level on nett points; the published standings rank Trevor Hulleman and Brad Wooley, Amanda Breytenbach first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-08-13-stadt-23-formula-1-free-state-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Trevor Hulleman",
+              "Brad Wooley, Amanda Breytenbach",
+              "DAC",
+              "913",
+              "6"
+            ],
+            [
+              "2nd",
+              "Rainhard Lenz",
+              "Francois Strydom, Mattheus Kapp",
+              "VCA",
+              "930",
+              "6"
+            ],
+            [
+              "3rd",
+              "Bruce Avis",
+              "William Avis, Jolene Tolfts",
+              "BYC",
+              "927",
+              "12"
+            ]
+          ],
+          "as_of": "2023-08-14"
+        },
+        {
+          "type": "heading",
+          "text": "Stadt 23 · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dirk Manten and Nico Kroukamp, JJ van Niekerk won the Stadt 23 fleet on 5 nett points. Jessica Rossouw and Frank Lenz, Leon Rossouw finished second on 17 nett points. Nichol Hakkesteeg and Nigel Beckett, Elliot Motaung, Brett Heath finished third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-08-13-stadt-23-formula-1-free-state-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dirk Manten",
+              "Nico Kroukamp, JJ van Niekerk",
+              "SPYC",
+              "55",
+              "5"
+            ],
+            [
+              "2nd",
+              "Jessica Rossouw",
+              "Frank Lenz, Leon Rossouw",
+              "VCA",
+              "4",
+              "17"
+            ],
+            [
+              "3rd",
+              "Nichol Hakkesteeg",
+              "Nigel Beckett, Elliot Motaung, Brett Heath",
+              "LDYC",
+              "81",
+              "18"
+            ]
+          ],
+          "as_of": "2023-08-14"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-08-13-stadt-23-formula-1-free-state-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-08-13-stadt-23-formula-1-free-state-championships",
+          "title": "2023 Stadt 23 & Formula 1 Free State Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "DAC",
+      "class_name": "",
+      "start_date": "2023-08-12",
+      "end_date": "2023-08-13",
+      "week_fact": {
+        "id": "2023-08-13-stadt-23-formula-1-free-state-championships",
+        "name": "2023 Stadt 23 & Formula 1 Free State Champs",
+        "class_name": "",
+        "venue": "Deneysville Aquatic Club",
+        "short_venue": "Deneysville Aquatic",
+        "club": "DAC",
+        "start": "2023-08-12",
+        "end": "2023-08-13",
+        "winner": "Trevor Hulleman, Brad Wooley and Amanda Breytenbach",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "6",
+        "second_nett": "5",
+        "winner_boat": "Sexy Lady",
+        "second_boat": "Upstadt",
+        "races": 4,
+        "sweep": false,
+        "angle": "win",
+        "entries": 15,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Formula 1",
+            "entries": 4,
+            "winner": "Trevor Hulleman and Brad Wooley, Amanda Breytenbach"
+          },
+          {
+            "fleet": "Stadt 23",
+            "entries": 11,
+            "winner": "Dirk Manten and Nico Kroukamp, JJ van Niekerk"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-08-14/sources/2023-08-13-stadt-23-formula-1-free-state-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2023 - ILCA / Laser Nationals",
+    "2023 ILCA / Laser National Championships",
+    "2023 Stadt 23 and Formula 1 Free State Champs"
+  ],
+  "needs_external": [
+    "2023-08-12-ilca-national-championships",
+    "2023-08-13-stadt-23-formula-1-free-state-championships"
+  ],
+  "enrichment": {
+    "2023-08-12-ilca-national-championships": "degraded",
+    "2023-08-13-stadt-23-formula-1-free-state-championships": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:56:36.176881+00:00"
+}

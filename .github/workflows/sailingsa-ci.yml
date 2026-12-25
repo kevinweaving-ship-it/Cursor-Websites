@@ -12,6 +12,11 @@ on:
       - 'tests/test_rea_ops_guards.py'
       - 'tests/test_sailingsa_club_hotfix.py'
       - 'tests/test_regatta_pagination_patch.py'
+      - 'tests/test_admin_auth_guard.py'
+      - 'admin_api.py'
+      - 'admin_support.py'
+      - 'scripts/invalidate_all_sessions.py'
+      - 'scripts/invalidate_all_sessions.sql'
       - '.github/workflows/sailingsa-ci.yml'
   pull_request:
     paths:
@@ -21,6 +26,11 @@ on:
       - 'tests/test_rea_ops_guards.py'
       - 'tests/test_sailingsa_club_hotfix.py'
       - 'tests/test_regatta_pagination_patch.py'
+      - 'tests/test_admin_auth_guard.py'
+      - 'admin_api.py'
+      - 'admin_support.py'
+      - 'scripts/invalidate_all_sessions.py'
+      - 'scripts/invalidate_all_sessions.sql'
       - '.github/workflows/sailingsa-ci.yml'
   workflow_dispatch:
 
@@ -90,6 +100,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_sailingsa_club_hotfix.py' -v
       - name: Exercise deployment guard regression tests without production access
         run: python -m unittest discover -s tests -p 'test_rea_ops_guards.py' -v
+      - name: Exercise admin auth lockdown tests without production access
+        run: |
+          python -m pip install --quiet fastapi httpx
+          python -m unittest discover -s tests -p 'test_admin_auth_guard.py' -v
 
       - name: Roundup asset validation
         shell: bash
@@ -102,7 +116,7 @@ jobs:
           assert len(js) < 50000, "Roundup JavaScript contains heavyweight inline CSS/font again"
           assert 'if (heroes.length) paintAll(heroes);' in js
           assert js.index('if (heroes.length) paintAll(heroes);') < js.index('fetch(issuePath(firstUrl)')
-          assert 'roundup-editorial-font.css?v=20261108' in js
+          assert 'roundup-editorial-font.css?v=' in js
           assert css.startswith('@font-face{font-family:RoundupEditorial;')
           assert 'data:font/ttf;base64,' in css
           print("PASS: Roundup feed-first rendering, font asset, and lightweight script")

@@ -1,0 +1,757 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2022-09-12",
+  "title": "Weekly Roundup",
+  "edition_date": "2022-09-12",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2022-09-12",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "10–11 September 2022",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2022-09-12",
+      "event_id": "sailing-2022-09-12",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Siyanda Vato won the Open fleet at the 2022 Cape Classic at Zeekoe Vlei, while Roy Gardener led the provisional 2022 DF95 Nationals standings at Port Elizabeth Radio Boat."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Big John 25 Hour."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+        "https://sailingsa.co.za/regatta/2022-09-11-df95-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Big John 25 Hour"
+      ],
+      "weekend": [
+        "2022-09-10",
+        "2022-09-11"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2022-09-11-cape-classic",
+          "name": "2022 Cape Classic",
+          "class_name": "",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2022-09-10",
+          "end": "2022-09-11",
+          "winner": "Sean Kavanagh",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "7",
+          "second_nett": "11",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 67,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 5,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 11,
+              "winner": "Craig Latigan and Sean van Aswegen"
+            },
+            {
+              "fleet": "Open",
+              "entries": 21,
+              "winner": "Siyanda Vato"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 18,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 3,
+              "winner": "Ben Henshilwood"
+            },
+            {
+              "fleet": "Sonnet",
+              "entries": 8,
+              "winner": "Malcolm Hall and Shaun Hall"
+            },
+            {
+              "fleet": "RS Tera",
+              "entries": 1,
+              "winner": "Unam Lubhelwana"
+            }
+          ]
+        },
+        {
+          "id": "2022-09-11-df95-nationals",
+          "name": "2022 DF95 Nationals",
+          "class_name": "DF95",
+          "venue": "Port Elizabeth Radio Boat Club",
+          "short_venue": "Port Elizabeth Radio Boat",
+          "club": "PERBC",
+          "start": "2022-09-09",
+          "end": "2022-09-11",
+          "winner": "Roy Gardener",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "27",
+          "second_nett": "73",
+          "winner_boat": "",
+          "second_boat": "The Jewel",
+          "races": 18,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 31,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Gold Fleet",
+              "entries": 16,
+              "winner": "Roy Gardener"
+            },
+            {
+              "fleet": "Silver Fleet",
+              "entries": 15,
+              "winner": "Andrew Bosworth"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2022 Cape Classic and 2022 DF95 Nationals",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-09-12/sources/2022-09-11-cape-classic-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2022-09-11-cape-classic",
+      "type": "regatta_report",
+      "headline": "2022 Cape Classic: fleet honours at Zeekoe Vlei - ZVYC",
+      "deck": "2022 Cape Classic @ Zeekoe Vlei Yacht Club",
+      "event_title": "2022 Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / MIRROR / MELGES 14 / OPTIMIST A / OPTIMIST B / SONNET / RS TERA / ILCA 7 / 420 / ILCA 4 / ILCA 6 / FINN  ·  ZVYC",
+      "published_at": "2022-09-12",
+      "event_id": "2022-09-11-cape-classic",
+      "layout": "photo-led",
+      "entries": 67,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2022 Cape Classic at Zeekoe Vlei Yacht Club brought together 67 entries across Dabchick, Mirror, Open, Optimist A, Optimist B, Sonnet and RS Tera."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Dabchick fleet on 7 nett points. Dean Carstens finished second on 16 nett points. Max Celliers finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "ZVYC",
+              "3451",
+              "7"
+            ],
+            [
+              "2nd",
+              "Dean Carstens",
+              "ZVYC",
+              "3462",
+              "16"
+            ],
+            [
+              "3rd",
+              "Max Celliers",
+              "ZVYC",
+              "3449",
+              "22"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Craig Latigan and Sean van Aswegen won the Mirror fleet on 11 nett points. Grant Ekermans and Shane White finished second on 16 nett points. Marlon Jones and Kayo Roberts finished third on 27 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Craig Latigan",
+              "Sean van Aswegen",
+              "TSC",
+              "70845",
+              "11"
+            ],
+            [
+              "2nd",
+              "Grant Ekermans",
+              "Shane White",
+              "MAC",
+              "70846",
+              "16"
+            ],
+            [
+              "3rd",
+              "Marlon Jones",
+              "Kayo Roberts",
+              "IZI",
+              "70844",
+              "27"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 21 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Siyanda Vato won the Open fleet on 7 nett points. Alistair Keytel finished second on 17 nett points. Tristan Tomlinson and Thomas Raynan finished third on 41 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Siyanda Vato",
+              "",
+              "RCYC",
+              "690",
+              "7"
+            ],
+            [
+              "2nd",
+              "Alistair Keytel",
+              "",
+              "ZVYC",
+              "208177",
+              "17"
+            ],
+            [
+              "3rd",
+              "Tristan Tomlinson",
+              "Thomas Raynan",
+              "HYC",
+              "54050",
+              "41"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 18 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A fleet on 21 nett points. Elisa Falcon finished second on 23 nett points. Oliver Steenkamp finished third on 39 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1332",
+              "21"
+            ],
+            [
+              "2nd",
+              "Elisa Falcon",
+              "ZVYC",
+              "1431",
+              "23"
+            ],
+            [
+              "3rd",
+              "Oliver Steenkamp",
+              "ZVYC",
+              "1433",
+              "39"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ben Henshilwood won the Optimist B fleet on 8 nett points. Zak Moodie finished second on 15 nett points. Blake Lucas finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ben Henshilwood",
+              "ZVYC",
+              "1444",
+              "8"
+            ],
+            [
+              "2nd",
+              "Zak Moodie",
+              "MAC",
+              "6040",
+              "15"
+            ],
+            [
+              "3rd",
+              "Blake Lucas",
+              "ZVYC",
+              "1370",
+              "17"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Sonnet · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Malcolm Hall and Shaun Hall won the Sonnet fleet on 8 nett points. Hamilton Slater and Finn Steenkamp finished second on 18 nett points. Calvin Gibbs finished third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Malcolm Hall",
+              "Shaun Hall",
+              "ZVYC",
+              "552",
+              "8"
+            ],
+            [
+              "2nd",
+              "Hamilton Slater",
+              "Finn Steenkamp",
+              "ZVYC",
+              "575",
+              "18"
+            ],
+            [
+              "3rd",
+              "Calvin Gibbs",
+              "",
+              "UCT",
+              "544",
+              "18"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "RS Tera · 1 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unam Lubhelwana won the RS Tera fleet on 6 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Unam Lubhelwana",
+              "MAC",
+              "1416",
+              "6"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-09-11-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2022-09-11-cape-classic",
+          "title": "2022 Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2022-09-10",
+      "end_date": "2022-09-11",
+      "week_fact": {
+        "id": "2022-09-11-cape-classic",
+        "name": "2022 Cape Classic",
+        "class_name": "",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2022-09-10",
+        "end": "2022-09-11",
+        "winner": "Sean Kavanagh",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "7",
+        "second_nett": "11",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 67,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 5,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 11,
+            "winner": "Craig Latigan and Sean van Aswegen"
+          },
+          {
+            "fleet": "Open",
+            "entries": 21,
+            "winner": "Siyanda Vato"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 18,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 3,
+            "winner": "Ben Henshilwood"
+          },
+          {
+            "fleet": "Sonnet",
+            "entries": 8,
+            "winner": "Malcolm Hall and Shaun Hall"
+          },
+          {
+            "fleet": "RS Tera",
+            "entries": 1,
+            "winner": "Unam Lubhelwana"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-09-12/sources/2022-09-11-cape-classic-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2022-09-11-df95-nationals",
+      "type": "regatta_report",
+      "headline": "2022 DF95 Nationals: Roy Gardener first in the provisional standings at Port Elizabeth Radio Boat - PERBC",
+      "deck": "2022 DF95 Nationals @ Port Elizabeth Radio Boat Club · 31 entries",
+      "event_title": "2022 DF95 Nationals",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  PERBC",
+      "published_at": "2022-09-12",
+      "event_id": "2022-09-11-df95-nationals",
+      "layout": "split",
+      "entries": 31,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener finished first in the published 2022 DF95 Nationals standings at Port Elizabeth Radio Boat Club over 9–11 September, scoring 27 nett points across 18 races in a 31-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Bosworth finished second on 73 nett points, 46 points behind. Des Fairbank finished third on 40 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Gold Fleet · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener led the provisional standings on 27 nett points. Des Fairbank was second on 40 nett points. John Jorgensen was third on 52 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-df95-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roy Gardener",
+              "CRYC",
+              "85",
+              "27"
+            ],
+            [
+              "2nd",
+              "Des Fairbank",
+              "MRYC",
+              "1",
+              "40"
+            ],
+            [
+              "3rd",
+              "John Jorgensen",
+              "HMYC",
+              "2",
+              "52"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        },
+        {
+          "type": "heading",
+          "text": "Silver Fleet · 15 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Bosworth led the provisional standings on 73 nett points. Barry Loubser was second on 76 nett points. Pieter Van Breda was third on 100 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2022-09-11-df95-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Bosworth",
+              "PERBC",
+              "96",
+              "73"
+            ],
+            [
+              "2nd",
+              "Barry Loubser",
+              "CRYC",
+              "134",
+              "76"
+            ],
+            [
+              "3rd",
+              "Pieter Van Breda",
+              "CRYC",
+              "121",
+              "100"
+            ]
+          ],
+          "as_of": "2022-09-12"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-09-11-df95-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2022-09-11-df95-nationals",
+          "title": "2022 DF95 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PERBC",
+      "class_name": "DF95",
+      "start_date": "2022-09-09",
+      "end_date": "2022-09-11",
+      "week_fact": {
+        "id": "2022-09-11-df95-nationals",
+        "name": "2022 DF95 Nationals",
+        "class_name": "DF95",
+        "venue": "Port Elizabeth Radio Boat Club",
+        "short_venue": "Port Elizabeth Radio Boat",
+        "club": "PERBC",
+        "start": "2022-09-09",
+        "end": "2022-09-11",
+        "winner": "Roy Gardener",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "27",
+        "second_nett": "73",
+        "winner_boat": "",
+        "second_boat": "The Jewel",
+        "races": 18,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 31,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Gold Fleet",
+            "entries": 16,
+            "winner": "Roy Gardener"
+          },
+          {
+            "fleet": "Silver Fleet",
+            "entries": 15,
+            "winner": "Andrew Bosworth"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-09-12/sources/2022-09-11-df95-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Big John 25 Hour"
+  ],
+  "needs_external": [
+    "2022-09-11-cape-classic",
+    "2022-09-11-df95-nationals"
+  ],
+  "enrichment": {
+    "2022-09-11-cape-classic": "ok",
+    "2022-09-11-df95-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T09:00:20.266405+00:00"
+}

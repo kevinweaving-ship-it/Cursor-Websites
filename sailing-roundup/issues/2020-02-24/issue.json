@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2020-02-24",
+  "title": "Weekly Roundup",
+  "edition_date": "2020-02-24",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2020-02-24",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "22–23 February 2020",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2020-02-24",
+      "event_id": "sailing-2020-02-24",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Andrew Arthur won the Ilca 6 fleet at the 2020 SASNR Autumn Grand Slam at Benoni Sailing, with 22 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Mykonos Offshore Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-02-23-sasnr-autumn-grand-slam"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Mykonos Offshore Regatta"
+      ],
+      "weekend": [
+        "2020-02-22",
+        "2020-02-23"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2020-02-23-sasnr-autumn-grand-slam",
+          "name": "2020 SASNR Autumn Grand Slam",
+          "class_name": "",
+          "venue": "Benoni Sailing Club",
+          "short_venue": "Benoni Sailing",
+          "club": "BSC",
+          "start": "2020-02-22",
+          "end": "2020-02-23",
+          "winner": "Andrew Arthur",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "",
+          "second_boat": "Legacy",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 34,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Ilca 6",
+              "entries": 22,
+              "winner": "Andrew Arthur"
+            },
+            {
+              "fleet": "Optimist",
+              "entries": 12,
+              "winner": "Aaron Biagio"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2020 SASNR Autumn Grand Slam",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-02-24/sources/2020-02-23-sasnr-autumn-grand-slam-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2020-02-23-sasnr-autumn-grand-slam",
+      "type": "regatta_report",
+      "headline": "2020 SASNR Autumn Grand Slam: fleet honours at Benoni Sailing - BSC",
+      "deck": "2020 SASNR Autumn Grand Slam @ Benoni Sailing Club",
+      "event_title": "2020 SASNR Autumn Grand Slam",
+      "byline": "SailingSA",
+      "kicker": "ILCA 6 / OPTIMIST A / OPTIMIST B  ·  BSC",
+      "published_at": "2020-02-24",
+      "event_id": "2020-02-23-sasnr-autumn-grand-slam",
+      "layout": "photo-led",
+      "entries": 34,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2020 SASNR Autumn Grand Slam at Benoni Sailing Club brought together 34 entries across Ilca 6 and Optimist."
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Arthur won the Ilca 6 fleet on 1 nett points. Clive Whitburn finished second on 2 nett points. Andrew Arnold finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-02-23-sasnr-autumn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Arthur",
+              "",
+              "ESC",
+              "244",
+              "1"
+            ],
+            [
+              "2nd",
+              "Clive Whitburn",
+              "",
+              "VLC",
+              "160056",
+              "2"
+            ],
+            [
+              "3rd",
+              "Andrew Arnold",
+              "",
+              "BSC",
+              "123456",
+              "3"
+            ]
+          ],
+          "as_of": "2020-02-24"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio won the Optimist fleet on 1 nett points. Aydin O'Hara finished second on 2 nett points. Mika Malan finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2020-02-23-sasnr-autumn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aaron Biagio",
+              "",
+              "PSC",
+              "3316",
+              "1"
+            ],
+            [
+              "2nd",
+              "Aydin O'Hara",
+              "",
+              "SYC",
+              "1422",
+              "2"
+            ],
+            [
+              "3rd",
+              "Mika Malan",
+              "",
+              "LDYC",
+              "1334",
+              "3"
+            ]
+          ],
+          "as_of": "2020-02-24"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-02-23-sasnr-autumn-grand-slam"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2020-02-23-sasnr-autumn-grand-slam",
+          "title": "2020 SASNR Autumn Grand Slam",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "BSC",
+      "class_name": "",
+      "start_date": "2020-02-22",
+      "end_date": "2020-02-23",
+      "week_fact": {
+        "id": "2020-02-23-sasnr-autumn-grand-slam",
+        "name": "2020 SASNR Autumn Grand Slam",
+        "class_name": "",
+        "venue": "Benoni Sailing Club",
+        "short_venue": "Benoni Sailing",
+        "club": "BSC",
+        "start": "2020-02-22",
+        "end": "2020-02-23",
+        "winner": "Andrew Arthur",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "",
+        "second_boat": "Legacy",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 34,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Ilca 6",
+            "entries": 22,
+            "winner": "Andrew Arthur"
+          },
+          {
+            "fleet": "Optimist",
+            "entries": 12,
+            "winner": "Aaron Biagio"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-02-24/sources/2020-02-23-sasnr-autumn-grand-slam-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Mykonos Offshore Regatta"
+  ],
+  "needs_external": [
+    "2020-02-23-sasnr-autumn-grand-slam"
+  ],
+  "enrichment": {
+    "2020-02-23-sasnr-autumn-grand-slam": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:50:46.374140+00:00"
+}

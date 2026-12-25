@@ -1,0 +1,1140 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-09-09",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-09-09",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-09-09",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "7–8 September 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-09-09",
+      "event_id": "sailing-2024-09-09",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won all 5 races in the Optimist GP Provincials at Stillbaai, where Herbert Karolius, Rion Wiggel, Daan Becker, Sarie vd Berg and etc led the provisional Stilbaai Yacht Club, Club Challenge standings. Paul Lagesse and Kalea Lagesse won the Triple Crown #2 fleet at the 2024 Triple Crown at Henley Midmar. Joshua Keytel won the Optimist A Fleet at the Southern Charter Cape Classic at Zeekoe Vlei."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were ZVYC Cape Classic and Bart's Bash."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+        "https://sailingsa.co.za/regatta/2024-09-07-stilbaai-yacht-club-club-challenge",
+        "https://sailingsa.co.za/regatta/2024-09-08-optimist-gp-provincials",
+        "https://sailingsa.co.za/regatta/2024-09-07-triple-crown-2-24-25"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "ZVYC Cape Classic",
+        "Bart's Bash"
+      ],
+      "weekend": [
+        "2024-09-07",
+        "2024-09-08"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-09-08-zvyc-southern-charter-cape-classic",
+          "name": "Southern Charter Cape Classic",
+          "class_name": "",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2024-09-07",
+          "end": "2024-09-08",
+          "winner": "Mia Stock and Alex Falcon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "4",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 68,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420 Fleet",
+              "entries": 7,
+              "winner": "Mia Stock and Alex Falcon"
+            },
+            {
+              "fleet": "Dabchick Fleet",
+              "entries": 9,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "Ilca 6 Fleet",
+              "entries": 6,
+              "winner": "Rhys Whitfield"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 4,
+              "winner": "Peter Wilson"
+            },
+            {
+              "fleet": "Mirror Fleet",
+              "entries": 8,
+              "winner": "Athenkosi Mahluma and Simankele Mtshofeni"
+            },
+            {
+              "fleet": "Open Fleet",
+              "entries": 10,
+              "winner": "Marco Tobin"
+            },
+            {
+              "fleet": "Optimist A Fleet",
+              "entries": 14,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B Fleet",
+              "entries": 3,
+              "winner": "Michael Hartnack"
+            },
+            {
+              "fleet": "Sonnet Fleet",
+              "entries": 7,
+              "winner": "David Rae and Dale Rae"
+            }
+          ]
+        },
+        {
+          "id": "2024-09-07-stilbaai-yacht-club-club-challenge",
+          "name": "Stilbaai Yacht Club, Club Challenge",
+          "class_name": "",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2024-09-05",
+          "end": "2024-09-07",
+          "winner": "Herbert Karolius, Rion Wiggel, Daan Becker, Sarie vd Berg and etc",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 22,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 22,
+              "winner": "Herbert Karolius and Rion Wiggel, Daan Becker, Sarie vd Berg, etc"
+            }
+          ]
+        },
+        {
+          "id": "2024-09-08-optimist-gp-provincials",
+          "name": "Optimist GP Provincials",
+          "class_name": "Optimist A",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2024-09-08",
+          "end": "2024-09-08",
+          "winner": "Maximilian Malan",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "5",
+          "second_nett": "14",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 13,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Optimist A",
+              "entries": 13,
+              "winner": "Maximilian Malan"
+            }
+          ]
+        },
+        {
+          "id": "2024-09-07-triple-crown-2-24-25",
+          "name": "2024 Triple Crown",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-09-07",
+          "end": "2024-09-07",
+          "winner": "Paul Lagesse and Kalea Lagesse",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 12,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Triple Crown #2",
+              "entries": 12,
+              "winner": "Paul Lagesse and Kalea Lagesse"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Southern Charter Cape Classic, Stilbaai Yacht Club, Club Challenge, Optimist GP Provincials and 2024 Triple Crown",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-09/sources/2024-09-08-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-09-08-zvyc-southern-charter-cape-classic",
+      "type": "regatta_report",
+      "headline": "Southern Charter Cape Classic 2024: fleet honours at Zeekoe Vlei - ZVYC",
+      "deck": "Southern Charter Cape Classic @ Zeekoe Vlei Yacht Club",
+      "event_title": "Southern Charter Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "420 / DABCHICK / ILCA 6 / ILCA 4 / MIRROR / FINN / OPTIMIST A / OPTIMIST B / SONNET / EXTRA / MELGES 14 / HOBIE 14  ·  ZVYC",
+      "published_at": "2024-09-09",
+      "event_id": "2024-09-08-zvyc-southern-charter-cape-classic",
+      "layout": "photo-led",
+      "entries": 68,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Southern Charter Cape Classic at Zeekoe Vlei Yacht Club brought together 68 entries across 420 Fleet, Dabchick Fleet, Ilca 6 Fleet, ILCA 4, Mirror Fleet, Open Fleet, Optimist A Fleet, Optimist B Fleet and Sonnet Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "420 Fleet · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mia Stock and Alex Falcon won the 420 Fleet fleet on 4 nett points. Kenwin Daniels and Fatier Yon finished second on 9 nett points. Jemayne Wolmarans and Sulieman Almano finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Mia Stock",
+              "Alex Falcon",
+              "UCT",
+              "53001",
+              "4"
+            ],
+            [
+              "2nd",
+              "Kenwin Daniels",
+              "Fatier Yon",
+              "IZI",
+              "53007",
+              "9"
+            ],
+            [
+              "3rd",
+              "Jemayne Wolmarans",
+              "Sulieman Almano",
+              "ZVYC",
+              "3",
+              "11"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick Fleet · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Dabchick Fleet fleet on 4 nett points. Thomas Henshilwood finished second on 10 nett points. Patrick Kessel finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "SBYC",
+              "3451",
+              "4"
+            ],
+            [
+              "2nd",
+              "Thomas Henshilwood",
+              "ZVYC",
+              "3457",
+              "10"
+            ],
+            [
+              "3rd",
+              "Patrick Kessel",
+              "MAC",
+              "3436",
+              "11"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 Fleet · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rhys Whitfield won the Ilca 6 Fleet fleet on 4 nett points. Blake Madel finished second on 10 nett points. Jacques Dugas finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rhys Whitfield",
+              "ZVYC",
+              "160130",
+              "4"
+            ],
+            [
+              "2nd",
+              "Blake Madel",
+              "ZVYC",
+              "188566",
+              "10"
+            ],
+            [
+              "3rd",
+              "Jacques Dugas",
+              "ZVYC",
+              "142919",
+              "15"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Peter Wilson won the ILCA 4 fleet on 11 nett points. Aaron Ward finished second on 12 nett points. Alan Keen finished third on 13 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Peter Wilson",
+              "ZVYC",
+              "214130",
+              "11"
+            ],
+            [
+              "2nd",
+              "Aaron Ward",
+              "ZVYC",
+              "191015",
+              "12"
+            ],
+            [
+              "3rd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "13"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror Fleet · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Athenkosi Mahluma and Simankele Mtshofeni won the Mirror Fleet fleet on 4 nett points. Caydon Davids and Achmat February finished second on 9 nett points. Jordan Daniels and Logan Lombarth finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Athenkosi Mahluma",
+              "Simankele Mtshofeni",
+              "IZI",
+              "70842",
+              "4"
+            ],
+            [
+              "2nd",
+              "Caydon Davids",
+              "Achmat February",
+              "ZVSC",
+              "7007",
+              "9"
+            ],
+            [
+              "3rd",
+              "Jordan Daniels",
+              "Logan Lombarth",
+              "IZI",
+              "70844",
+              "15"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Marco Tobin won the Open Fleet fleet on 4 nett points. Patrick Jackson finished second on 11 nett points. Richard Nankin finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Marco Tobin",
+              "",
+              "ZVYC",
+              "593",
+              "4"
+            ],
+            [
+              "2nd",
+              "Patrick Jackson",
+              "",
+              "ZVYC",
+              "37113",
+              "11"
+            ],
+            [
+              "3rd",
+              "Richard Nankin",
+              "",
+              "ZVYC",
+              "881",
+              "19"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A Fleet · 14 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A Fleet fleet on 4 nett points. Scarlet Celliers finished second on 7 nett points. Ross Mukheiber finished third on 11 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "4"
+            ],
+            [
+              "2nd",
+              "Scarlet Celliers",
+              "ZVYC",
+              "1384",
+              "7"
+            ],
+            [
+              "3rd",
+              "Ross Mukheiber",
+              "ZVYC",
+              "1452",
+              "11"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B Fleet · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Michael Hartnack won the Optimist B Fleet fleet on 3 nett points. Anneli van der Merwe finished second on 12 nett points. Ben Madel finished second on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Michael Hartnack",
+              "ZVYC",
+              "433",
+              "3"
+            ],
+            [
+              "2nd",
+              "Anneli van der Merwe",
+              "ZVYC",
+              "1433",
+              "12"
+            ],
+            [
+              "2nd",
+              "Ben Madel",
+              "ZVYC",
+              "1267",
+              "12"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        },
+        {
+          "type": "heading",
+          "text": "Sonnet Fleet · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Rae and Dale Rae won the Sonnet Fleet fleet on 4 nett points. Matthew de Villiers and Amy Anderson finished second on 10 nett points. Max Celliers and Kate Rudolph finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Rae",
+              "Dale Rae",
+              "HYC",
+              "553",
+              "4"
+            ],
+            [
+              "2nd",
+              "Matthew de Villiers",
+              "Amy Anderson",
+              "GLYC",
+              "575",
+              "10"
+            ],
+            [
+              "3rd",
+              "Max Celliers",
+              "Kate Rudolph",
+              "ZVYC",
+              "585",
+              "11"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-09-08-zvyc-southern-charter-cape-classic",
+          "title": "Southern Charter Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2024-09-07",
+      "end_date": "2024-09-08",
+      "week_fact": {
+        "id": "2024-09-08-zvyc-southern-charter-cape-classic",
+        "name": "Southern Charter Cape Classic",
+        "class_name": "",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2024-09-07",
+        "end": "2024-09-08",
+        "winner": "Mia Stock and Alex Falcon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "4",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 68,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420 Fleet",
+            "entries": 7,
+            "winner": "Mia Stock and Alex Falcon"
+          },
+          {
+            "fleet": "Dabchick Fleet",
+            "entries": 9,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "Ilca 6 Fleet",
+            "entries": 6,
+            "winner": "Rhys Whitfield"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 4,
+            "winner": "Peter Wilson"
+          },
+          {
+            "fleet": "Mirror Fleet",
+            "entries": 8,
+            "winner": "Athenkosi Mahluma and Simankele Mtshofeni"
+          },
+          {
+            "fleet": "Open Fleet",
+            "entries": 10,
+            "winner": "Marco Tobin"
+          },
+          {
+            "fleet": "Optimist A Fleet",
+            "entries": 14,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B Fleet",
+            "entries": 3,
+            "winner": "Michael Hartnack"
+          },
+          {
+            "fleet": "Sonnet Fleet",
+            "entries": 7,
+            "winner": "David Rae and Dale Rae"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-09/sources/2024-09-08-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-09-07-stilbaai-yacht-club-club-challenge",
+      "type": "regatta_report",
+      "headline": "Stilbaai Yacht Club, Club Challenge 2024: Herbert Karolius, Rion Wiggel, Daan Becker, Sarie vd Berg and etc first in the provisional standings at Stillbaai - SYC",
+      "deck": "Stilbaai Yacht Club, Club Challenge @ Stillbaai Yacht Club · 22 entries",
+      "event_title": "Stilbaai Yacht Club, Club Challenge",
+      "byline": "SailingSA",
+      "kicker": "FAST 42 / FAREAST 28R / OPEN / FLYING 15 / DRAGONFLY / STADT 23 / BENETEAU 345 / HARTLEY 30 / HUNTER 19 / DART 18 / STADT 26 / NIMBUS / MISTRAL FIN / MISTRAL  ·  SYC",
+      "published_at": "2024-09-09",
+      "event_id": "2024-09-07-stilbaai-yacht-club-club-challenge",
+      "layout": "split",
+      "entries": 22,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Herbert Karolius, Rion Wiggel, Daan Becker, Sarie vd Berg and etc finished first in the published Stilbaai Yacht Club, Club Challenge standings at Stillbaai Yacht Club over 5–7 September, scoring 1 nett points across 1 races in a 22-boat Fast 42 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Deon Viljoen finished second on 2 nett points, 1 point behind. Alan Foden and Richard Angus finished third on 3 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 22 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-07-stilbaai-yacht-club-club-challenge",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Herbert Karolius",
+              "Rion Wiggel, Daan Becker, Sarie vd Berg, etc",
+              "DAC",
+              "2262",
+              "1"
+            ],
+            [
+              "2nd",
+              "Deon Viljoen",
+              "",
+              "DAC",
+              "409",
+              "2"
+            ],
+            [
+              "3rd",
+              "Alan Foden",
+              "Richard Angus",
+              "SPYC",
+              "100",
+              "3"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-07-stilbaai-yacht-club-club-challenge"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-09-07-stilbaai-yacht-club-club-challenge",
+          "title": "Stilbaai Yacht Club, Club Challenge",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SYC",
+      "class_name": "",
+      "start_date": "2024-09-05",
+      "end_date": "2024-09-07",
+      "week_fact": {
+        "id": "2024-09-07-stilbaai-yacht-club-club-challenge",
+        "name": "Stilbaai Yacht Club, Club Challenge",
+        "class_name": "",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2024-09-05",
+        "end": "2024-09-07",
+        "winner": "Herbert Karolius, Rion Wiggel, Daan Becker, Sarie vd Berg and etc",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 22,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 22,
+            "winner": "Herbert Karolius and Rion Wiggel, Daan Becker, Sarie vd Berg, etc"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-09/sources/2024-09-07-stilbaai-yacht-club-club-challenge-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-09-08-optimist-gp-provincials",
+      "type": "regatta_report",
+      "headline": "Optimist GP Provincials 2024 dominated by Maximilian Malan at Stillbaai - SYC",
+      "deck": "Optimist GP Provincials @ Stillbaai Yacht Club · 13 entries",
+      "event_title": "Optimist GP Provincials",
+      "byline": "SailingSA",
+      "kicker": "OPTIMIST A  ·  SYC",
+      "published_at": "2024-09-09",
+      "event_id": "2024-09-08-optimist-gp-provincials",
+      "layout": "classic",
+      "entries": 13,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan swept the Optimist GP Provincials at Stillbaai Yacht Club, winning all 5 races over 8 September, scoring 5 nett points in a 13-boat Optimist A fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "James Tanner finished second on 14 nett points, 9 points behind. Mika Malan finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-08-optimist-gp-provincials",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Maximilian Malan",
+              "VLC",
+              "1389",
+              "5"
+            ],
+            [
+              "2nd",
+              "James Tanner",
+              "SYC",
+              "1337",
+              "14"
+            ],
+            [
+              "3rd",
+              "Mika Malan",
+              "VLC",
+              "1367",
+              "15"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-08-optimist-gp-provincials"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-09-08-optimist-gp-provincials",
+          "title": "Optimist GP Provincials",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SYC",
+      "class_name": "Optimist A",
+      "start_date": "2024-09-08",
+      "end_date": "2024-09-08",
+      "week_fact": {
+        "id": "2024-09-08-optimist-gp-provincials",
+        "name": "Optimist GP Provincials",
+        "class_name": "Optimist A",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2024-09-08",
+        "end": "2024-09-08",
+        "winner": "Maximilian Malan",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "5",
+        "second_nett": "14",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 13,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Optimist A",
+            "entries": 13,
+            "winner": "Maximilian Malan"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-09/sources/2024-09-08-optimist-gp-provincials-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-09-07-triple-crown-2-24-25",
+      "type": "regatta_report",
+      "headline": "2024 Triple Crown: fleet honours at Henley Midmar - HMYC",
+      "deck": "2024 Triple Crown @ Henley Midmar Yacht Club",
+      "event_title": "2024 Triple Crown",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / HOBIE 14 / TIGER  ·  HMYC",
+      "published_at": "2024-09-09",
+      "event_id": "2024-09-07-triple-crown-2-24-25",
+      "layout": "compact",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2024 Triple Crown at Henley Midmar Yacht Club brought together 12 entries across Triple Crown #2."
+        },
+        {
+          "type": "heading",
+          "text": "Triple Crown #2 · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Kalea Lagesse won the Triple Crown #2 fleet on 1 nett points. Hein De Jamaer and Adam Knox finished second on 2 nett points. Richard Ayres finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-09-07-triple-crown-2-24-25",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Paul Lagesse",
+              "Kalea Lagesse",
+              "LYC",
+              "91095",
+              "1"
+            ],
+            [
+              "2nd",
+              "Hein De Jamaer",
+              "Adam Knox",
+              "RCYC",
+              "91111",
+              "2"
+            ],
+            [
+              "3rd",
+              "Richard Ayres",
+              "",
+              "IYC",
+              "63293",
+              "3"
+            ]
+          ],
+          "as_of": "2024-09-09"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-07-triple-crown-2-24-25"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-09-07-triple-crown-2-24-25",
+          "title": "2024 Triple Crown",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-09-07",
+      "end_date": "2024-09-07",
+      "week_fact": {
+        "id": "2024-09-07-triple-crown-2-24-25",
+        "name": "2024 Triple Crown",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-09-07",
+        "end": "2024-09-07",
+        "winner": "Paul Lagesse and Kalea Lagesse",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 12,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Triple Crown #2",
+            "entries": 12,
+            "winner": "Paul Lagesse and Kalea Lagesse"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-09/sources/2024-09-07-triple-crown-2-24-25-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "ZVYC Cape Classic",
+    "Bart's Bash"
+  ],
+  "needs_external": [
+    "2024-09-08-zvyc-southern-charter-cape-classic",
+    "2024-09-07-stilbaai-yacht-club-club-challenge",
+    "2024-09-08-optimist-gp-provincials",
+    "2024-09-07-triple-crown-2-24-25"
+  ],
+  "enrichment": {
+    "2024-09-08-zvyc-southern-charter-cape-classic": "degraded",
+    "2024-09-07-stilbaai-yacht-club-club-challenge": "degraded",
+    "2024-09-08-optimist-gp-provincials": "ok",
+    "2024-09-07-triple-crown-2-24-25": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:49:02.756041+00:00"
+}

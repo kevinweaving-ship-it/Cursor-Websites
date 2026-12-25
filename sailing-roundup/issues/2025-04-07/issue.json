@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-04-07",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-04-07",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-04-07",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "5–6 April 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-04-07",
+      "event_id": "sailing-2025-04-07",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Frederic Dasse won the Windsurfer LT National at Hermanus, while Timothy Weaving led the Optimist A fleet in the provisional Overberg Regional Champs standings at Theewater."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Windsurfer LT Nationals and MBSC Interschools."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-06-windsurfer",
+        "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Windsurfer LT Nationals",
+        "MBSC Interschools"
+      ],
+      "weekend": [
+        "2025-04-05",
+        "2025-04-06"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-04-06-windsurfer",
+          "name": "Windsurfer LT National",
+          "class_name": "Windsurfer LT",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2025-04-04",
+          "end": "2025-04-06",
+          "winner": "Frederic Dasse",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "10",
+          "second_nett": "26",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Windsurfer LT",
+              "entries": 20,
+              "winner": "Frederic Dasse"
+            }
+          ]
+        },
+        {
+          "id": "2025-04-05-overberg-champs",
+          "name": "Overberg Regional Champs",
+          "class_name": "",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2025-04-05",
+          "end": "2025-04-05",
+          "winner": "Andrew Gray and Henri van Schaik",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "4",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 16,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 2,
+              "winner": "Andrew Gray and Henri van Schaik"
+            },
+            {
+              "fleet": "Open Fleet Dinghy",
+              "entries": 4,
+              "winner": "Kelly Moore"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 5,
+              "winner": "Timothy Weaving"
+            },
+            {
+              "fleet": "Stadt 23",
+              "entries": 5,
+              "winner": "Calvin Gibbs and Lee Gibbs, Thomas Foustman"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Windsurfer LT National and Overberg Regional Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-04-07/sources/2025-04-06-windsurfer-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-04-06-windsurfer",
+      "type": "regatta_report",
+      "headline": "Windsurfer LT National 2025 dominated by Frederic Dasse at Hermanus - HYC",
+      "deck": "Windsurfer LT National @ Hermanus Yacht Club · 20 entries",
+      "event_title": "Windsurfer LT National",
+      "byline": "SailingSA",
+      "kicker": "WINDSURFER LT  ·  HYC",
+      "published_at": "2025-04-07",
+      "event_id": "2025-04-06-windsurfer",
+      "layout": "photo-led",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Frederic Dasse dominated the Windsurfer LT National at Hermanus Yacht Club over 4–6 April, scoring 10 nett points across 10 races in a 20-boat Windsurfer LT fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Greg Reis finished second on 26 nett points, 16 points behind. Ade Wentzel finished third on 33 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-06-windsurfer",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Frederic Dasse",
+              "LTWC",
+              "18",
+              "10"
+            ],
+            [
+              "2nd",
+              "Greg Reis",
+              "LTWC",
+              "1018",
+              "26"
+            ],
+            [
+              "3rd",
+              "Ade Wentzel",
+              "LTWC",
+              "6",
+              "33"
+            ]
+          ],
+          "as_of": "2025-04-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-06-windsurfer"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-06-windsurfer",
+          "title": "Windsurfer LT National",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HYC",
+      "class_name": "Windsurfer LT",
+      "start_date": "2025-04-04",
+      "end_date": "2025-04-06",
+      "week_fact": {
+        "id": "2025-04-06-windsurfer",
+        "name": "Windsurfer LT National",
+        "class_name": "Windsurfer LT",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2025-04-04",
+        "end": "2025-04-06",
+        "winner": "Frederic Dasse",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "10",
+        "second_nett": "26",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Windsurfer LT",
+            "entries": 20,
+            "winner": "Frederic Dasse"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-04-07/sources/2025-04-06-windsurfer-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-04-05-overberg-champs",
+      "type": "regatta_report",
+      "headline": "Overberg Regional Champs 2025: provisional fleet leaders at Theewater - TSC",
+      "deck": "Overberg Regional Champs @ Theewater Sports Club",
+      "event_title": "Overberg Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / ILCA 4 / OPTIMIST A / STADT 23 / FLAMENCA / TOPAZ DUO  ·  TSC",
+      "published_at": "2025-04-07",
+      "event_id": "2025-04-05-overberg-champs",
+      "layout": "split",
+      "entries": 16,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Overberg Regional Champs at Theewater Sports Club brought together 16 entries across Open, Open Fleet Dinghy, Optimist A and Stadt 23. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Gray and Henri van Schaik led the provisional standings on 4 nett points. Erik Renzenbrink and Paul Liebrecht was second on 8 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Gray",
+              "Henri van Schaik",
+              "TSC",
+              "1690165",
+              "4"
+            ],
+            [
+              "2nd",
+              "Erik Renzenbrink",
+              "Paul Liebrecht",
+              "TSC",
+              "78",
+              "8"
+            ]
+          ],
+          "as_of": "2025-04-07"
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet Dinghy · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kelly Moore led the provisional standings on 4 nett points. Grant Ekermans and Luke Liebrecht was second on 8 nett points. Nadia Adams and Josh Bryant was third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kelly Moore",
+              "",
+              "TSC",
+              "4151454",
+              "4"
+            ],
+            [
+              "2nd",
+              "Grant Ekermans",
+              "Luke Liebrecht",
+              "TSC",
+              "10272",
+              "8"
+            ],
+            [
+              "3rd",
+              "Nadia Adams",
+              "Josh Bryant",
+              "TSC",
+              "11282",
+              "11"
+            ]
+          ],
+          "as_of": "2025-04-07"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving led the provisional standings on 4 nett points. Sean van Aswegen was second on 9 nett points. Nathan McCombe was third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "HYC",
+              "1365",
+              "4"
+            ],
+            [
+              "2nd",
+              "Sean van Aswegen",
+              "TSC",
+              "1379",
+              "9"
+            ],
+            [
+              "3rd",
+              "Nathan McCombe",
+              "HYC",
+              "1610",
+              "11"
+            ]
+          ],
+          "as_of": "2025-04-07"
+        },
+        {
+          "type": "heading",
+          "text": "Stadt 23 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Calvin Gibbs and Lee Gibbs, Thomas Foustman led the provisional standings on 4 nett points. Henning Kock and David Paterson, Zoe Coetzee was second on 10 nett points. Arrie Swanepoel and Pierre Swanepoel, Imogen Bester, Bradley Brown was third on 11.5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Calvin Gibbs",
+              "Lee Gibbs, Thomas Foustman",
+              "TSC",
+              "2323",
+              "4"
+            ],
+            [
+              "2nd",
+              "Henning Kock",
+              "David Paterson, Zoe Coetzee",
+              "TSC",
+              "2344",
+              "10"
+            ],
+            [
+              "3rd",
+              "Arrie Swanepoel",
+              "Pierre Swanepoel, Imogen Bester, Bradley Brown",
+              "TSC",
+              "2361",
+              "11.5"
+            ]
+          ],
+          "as_of": "2025-04-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-05-overberg-champs",
+          "title": "Overberg Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TSC",
+      "class_name": "",
+      "start_date": "2025-04-05",
+      "end_date": "2025-04-05",
+      "week_fact": {
+        "id": "2025-04-05-overberg-champs",
+        "name": "Overberg Regional Champs",
+        "class_name": "",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2025-04-05",
+        "end": "2025-04-05",
+        "winner": "Andrew Gray and Henri van Schaik",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "4",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 16,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 2,
+            "winner": "Andrew Gray and Henri van Schaik"
+          },
+          {
+            "fleet": "Open Fleet Dinghy",
+            "entries": 4,
+            "winner": "Kelly Moore"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 5,
+            "winner": "Timothy Weaving"
+          },
+          {
+            "fleet": "Stadt 23",
+            "entries": 5,
+            "winner": "Calvin Gibbs and Lee Gibbs, Thomas Foustman"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-04-07/sources/2025-04-05-overberg-champs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Windsurfer LT Nationals",
+    "MBSC Interschools"
+  ],
+  "needs_external": [
+    "2025-04-06-windsurfer",
+    "2025-04-05-overberg-champs"
+  ],
+  "enrichment": {
+    "2025-04-06-windsurfer": "degraded",
+    "2025-04-05-overberg-champs": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:19:59.677695+00:00"
+}

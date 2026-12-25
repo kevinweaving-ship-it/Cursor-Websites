@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-09-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-09-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-09-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "26–1 September 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-09-02",
+      "event_id": "sailing-2024-09-02",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the Optimist A Fleet in the provisional KZN Grand Slam standings at Zululand, while Nitro 31 led the provisional Lipton Challenge Cup standings at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+        "https://sailingsa.co.za/regatta/2024-08-31-lipton-challenge-cup"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-08-31",
+        "2024-09-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-08-26-kzn-grand-slam",
+          "name": "KZN Grand Slam",
+          "class_name": "",
+          "venue": "Zululand Yacht Club",
+          "short_venue": "Zululand",
+          "club": "ZYC",
+          "start": "2024-08-24",
+          "end": "2024-08-26",
+          "winner": "Kim Phillips",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "9",
+          "second_nett": "8",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 47,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18 Fleet",
+              "entries": 10,
+              "winner": "Kim Phillips"
+            },
+            {
+              "fleet": "Open Mono Fleet",
+              "entries": 12,
+              "winner": "Aydin O'Hara"
+            },
+            {
+              "fleet": "Open Multi Fleet",
+              "entries": 3,
+              "winner": "Gavin Tintinger"
+            },
+            {
+              "fleet": "Optimist A Fleet",
+              "entries": 22,
+              "winner": "Joshua Keytel"
+            }
+          ]
+        },
+        {
+          "id": "2024-08-31-lipton-challenge-cup",
+          "name": "Lipton Challenge Cup",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-08-28",
+          "end": "2024-08-31",
+          "winner": "Nitro 31",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "6",
+          "second_nett": "19",
+          "winner_boat": "Nitro 31",
+          "second_boat": "TinTin",
+          "races": 6,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 9,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Overall Fleet",
+              "entries": 9,
+              "winner": "Nitro 31 and Markus Progli"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "KZN Grand Slam and Lipton Challenge Cup · 2024 HBYC - Hunter 19 - Winter 24",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-02/sources/2024-08-26-kzn-grand-slam-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-08-26-kzn-grand-slam",
+      "type": "regatta_report",
+      "headline": "KZN Grand Slam 2024: provisional fleet leaders at Zululand - ZYC",
+      "deck": "KZN Grand Slam @ Zululand Yacht Club",
+      "event_title": "KZN Grand Slam",
+      "byline": "SailingSA",
+      "kicker": "DART 18 / ILCA 6 / HALCAT / OPTIMIST A / ILCA 7 / HOBIE 16 / MIRROR / MONO / ILCA 4  ·  ZYC",
+      "published_at": "2024-09-02",
+      "event_id": "2024-08-26-kzn-grand-slam",
+      "layout": "photo-led",
+      "entries": 47,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The KZN Grand Slam at Zululand Yacht Club brought together 47 entries across Dart 18 Fleet, Open Mono Fleet, Open Multi Fleet and Optimist A Fleet. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Dart 18 Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips led the provisional standings on 9 nett points. Clinton Wissekerke and Madison Wissekerke was second on 11 nett points. Clinton Gauld and Megan Gauld was third on 25 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kim Phillips",
+              "",
+              "HMYC",
+              "4665",
+              "9"
+            ],
+            [
+              "2nd",
+              "Clinton Wissekerke",
+              "Madison Wissekerke",
+              "ZYC",
+              "7909",
+              "11"
+            ],
+            [
+              "3rd",
+              "Clinton Gauld",
+              "Megan Gauld",
+              "KSYC",
+              "5454",
+              "25"
+            ]
+          ],
+          "as_of": "2024-09-02"
+        },
+        {
+          "type": "heading",
+          "text": "Open Mono Fleet · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aydin O'Hara led the provisional standings on 8 nett points. Estian Du Plooy was second on 14 nett points. Jene van Aswegen was third on 28 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aydin O'Hara",
+              "",
+              "SYC",
+              "160127",
+              "8"
+            ],
+            [
+              "2nd",
+              "Estian Du Plooy",
+              "",
+              "ZYC",
+              "191033",
+              "14"
+            ],
+            [
+              "3rd",
+              "Jene van Aswegen",
+              "",
+              "ZYC",
+              "205869",
+              "28"
+            ]
+          ],
+          "as_of": "2024-09-02"
+        },
+        {
+          "type": "heading",
+          "text": "Open Multi Fleet · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gavin Tintinger led the provisional standings on 12 nett points. Alan Tintinger and Eli Brophy-Tintinger was second on 13 nett points. Gideon Slabbert was third on 21 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Gavin Tintinger",
+              "",
+              "SYC",
+              "657",
+              "12"
+            ],
+            [
+              "2nd",
+              "Alan Tintinger",
+              "Eli Brophy-Tintinger",
+              "PYC",
+              "109012",
+              "13"
+            ],
+            [
+              "3rd",
+              "Gideon Slabbert",
+              "",
+              "HSC",
+              "1855",
+              "21"
+            ]
+          ],
+          "as_of": "2024-09-02"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A Fleet · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the provisional standings on 9 nett points. Josh Pretorius was second on 11 nett points. Cailee Pretorius was third on 22 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "9"
+            ],
+            [
+              "2nd",
+              "Josh Pretorius",
+              "HMYC",
+              "1381",
+              "11"
+            ],
+            [
+              "3rd",
+              "Cailee Pretorius",
+              "HMYC",
+              "1410",
+              "22"
+            ]
+          ],
+          "as_of": "2024-09-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-08-26-kzn-grand-slam",
+          "title": "KZN Grand Slam",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZYC",
+      "class_name": "",
+      "start_date": "2024-08-24",
+      "end_date": "2024-08-26",
+      "week_fact": {
+        "id": "2024-08-26-kzn-grand-slam",
+        "name": "KZN Grand Slam",
+        "class_name": "",
+        "venue": "Zululand Yacht Club",
+        "short_venue": "Zululand",
+        "club": "ZYC",
+        "start": "2024-08-24",
+        "end": "2024-08-26",
+        "winner": "Kim Phillips",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "9",
+        "second_nett": "8",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 47,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18 Fleet",
+            "entries": 10,
+            "winner": "Kim Phillips"
+          },
+          {
+            "fleet": "Open Mono Fleet",
+            "entries": 12,
+            "winner": "Aydin O'Hara"
+          },
+          {
+            "fleet": "Open Multi Fleet",
+            "entries": 3,
+            "winner": "Gavin Tintinger"
+          },
+          {
+            "fleet": "Optimist A Fleet",
+            "entries": 22,
+            "winner": "Joshua Keytel"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-02/sources/2024-08-26-kzn-grand-slam-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-08-31-lipton-challenge-cup",
+      "type": "regatta_report",
+      "headline": "Lipton Challenge Cup 2024: Nitro 31 first in the provisional standings at Royal Cape - RCYC",
+      "deck": "Lipton Challenge Cup @ Royal Cape Yacht Club · 9 entries",
+      "event_title": "Lipton Challenge Cup",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31 / JPK 1010 / PACER 27 / FARR AJAX 40 / FAREAST 28R / AVANTI26 / JAZ 30  ·  RCYC",
+      "published_at": "2024-09-02",
+      "event_id": "2024-08-31-lipton-challenge-cup",
+      "layout": "split",
+      "entries": 9,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nitro 31 finished first in the published Lipton Challenge Cup standings at Royal Cape Yacht Club over 28–31 August, scoring 6 nett points across 6 races in a 9-boat Cape 31 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "TinTin finished second on 19 nett points, 13 points behind. Pink Things finished third on 26 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Overall Fleet · 9 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-31-lipton-challenge-cup",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nitro 31",
+              "Markus Progli",
+              "",
+              "RCYC",
+              "RSA-31011",
+              "6"
+            ],
+            [
+              "2nd",
+              "TinTin",
+              "Diana Hutton-Squire",
+              "",
+              "TSC",
+              "RSA-4564",
+              "19"
+            ],
+            [
+              "3rd",
+              "Pink Things",
+              "Theo Yon",
+              "Robyn Patrick",
+              "KSYC",
+              "RSA 4539",
+              "26"
+            ]
+          ],
+          "as_of": "2024-09-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-31-lipton-challenge-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-08-31-lipton-challenge-cup",
+          "title": "Lipton Challenge Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-08-28",
+      "end_date": "2024-08-31",
+      "week_fact": {
+        "id": "2024-08-31-lipton-challenge-cup",
+        "name": "Lipton Challenge Cup",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-08-28",
+        "end": "2024-08-31",
+        "winner": "Nitro 31",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "6",
+        "second_nett": "19",
+        "winner_boat": "Nitro 31",
+        "second_boat": "TinTin",
+        "races": 6,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 9,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Overall Fleet",
+            "entries": 9,
+            "winner": "Nitro 31 and Markus Progli"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-09-02/sources/2024-08-31-lipton-challenge-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-08-26-kzn-grand-slam",
+    "2024-08-31-lipton-challenge-cup"
+  ],
+  "enrichment": {
+    "2024-08-26-kzn-grand-slam": "degraded",
+    "2024-08-31-lipton-challenge-cup": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2024-09-01-hbyc-hunter-19-winter-24",
+      "title": "2024 HBYC - Hunter 19 - Winter 24",
+      "club": "Hout Bay Yacht Club",
+      "text": "1st: Giselle Deuchar; 2nd: Robert Fine; 3rd: Shaun Sale.",
+      "url": "https://sailingsa.co.za/regatta/2024-09-01-hbyc-hunter-19-winter-24",
+      "as_of": "2024-09-01",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-09-01-hbyc-hunter-19-winter-24"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-24T16:47:16.682269+00:00"
+}

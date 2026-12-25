@@ -140,3 +140,8 @@ body.weekly-roundup-edition{
 .weekly-roundup-edition [id="2026-06-16-shane-s-gaul-regatta"] figure[data-role='hero']>img{
  object-position:50% 75%!important
 }
+
+#landing-top-card .landing-roundup-title .roundup-lead-event{font-size:1.12em!important}
+#landing-top-card .landing-roundup-title .roundup-other-events{font-size:.8em!important}
+.edition-headline .roundup-lead-event{font-size:1.12em}
+.edition-headline .roundup-other-events{font-size:.8em}

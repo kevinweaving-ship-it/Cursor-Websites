@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2018-05-07",
+  "title": "Weekly Roundup",
+  "edition_date": "2018-05-07",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2018-05-07",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "30–6 May 2018",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2018-05-07",
+      "event_id": "sailing-2018-05-07",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blaine Dodds and Roxanne Dodds won the 2018 Hobie 16 Nationals at Algoa Bay, scoring 22 nett points across 10 races in a 34-boat fleet."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-04-30-hobie-16-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2018-05-05",
+        "2018-05-06"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2018-04-30-hobie-16-nationals",
+          "name": "2018 Hobie 16 Nationals",
+          "class_name": "Hobie 16",
+          "venue": "Algoa Bay Yacht Club",
+          "short_venue": "Algoa Bay",
+          "club": "ABYC",
+          "start": "2018-04-27",
+          "end": "2018-04-30",
+          "winner": "Blaine Dodds and Roxanne Dodds",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "22",
+          "second_nett": "24",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "win",
+          "entries": 34,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 34,
+              "winner": "Blaine Dodds and Roxanne Dodds"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2018 Hobie 16 Nationals",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2018-05-07/sources/2018-04-30-hobie-16-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2018-04-30-hobie-16-nationals",
+      "type": "regatta_report",
+      "headline": "2018 Hobie 16 Nationals won by Blaine Dodds and Roxanne Dodds at Algoa Bay - ABYC",
+      "deck": "2018 Hobie 16 Nationals @ Algoa Bay Yacht Club · 34 entries",
+      "event_title": "2018 Hobie 16 Nationals",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  ABYC",
+      "published_at": "2018-05-07",
+      "event_id": "2018-04-30-hobie-16-nationals",
+      "layout": "photo-led",
+      "entries": 34,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blaine Dodds and Roxanne Dodds won the 2018 Hobie 16 Nationals at Algoa Bay Yacht Club over 27–30 April, scoring 22 nett points across 10 races in a 34-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Tyran Kerford finished second on 24 nett points, 2 points behind. Sean Ferry and Lauren Pearce finished third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2018-04-30-hobie-16-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Blaine Dodds",
+              "Roxanne Dodds",
+              "",
+              "",
+              "22"
+            ],
+            [
+              "2nd",
+              "Paul Lagesse",
+              "Tyran Kerford",
+              "LYC",
+              "91095",
+              "24"
+            ],
+            [
+              "3rd",
+              "Sean Ferry",
+              "Lauren Pearce",
+              "RCYC",
+              "",
+              "30"
+            ]
+          ],
+          "as_of": "2018-05-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2018-04-30-hobie-16-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2018-04-30-hobie-16-nationals",
+          "title": "2018 Hobie 16 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ABYC",
+      "class_name": "Hobie 16",
+      "start_date": "2018-04-27",
+      "end_date": "2018-04-30",
+      "week_fact": {
+        "id": "2018-04-30-hobie-16-nationals",
+        "name": "2018 Hobie 16 Nationals",
+        "class_name": "Hobie 16",
+        "venue": "Algoa Bay Yacht Club",
+        "short_venue": "Algoa Bay",
+        "club": "ABYC",
+        "start": "2018-04-27",
+        "end": "2018-04-30",
+        "winner": "Blaine Dodds and Roxanne Dodds",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "22",
+        "second_nett": "24",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "win",
+        "entries": 34,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 34,
+            "winner": "Blaine Dodds and Roxanne Dodds"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2018-05-07/sources/2018-04-30-hobie-16-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2018-04-30-hobie-16-nationals"
+  ],
+  "enrichment": {
+    "2018-04-30-hobie-16-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T13:21:05.971659+00:00"
+}

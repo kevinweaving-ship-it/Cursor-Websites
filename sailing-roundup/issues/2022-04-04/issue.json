@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2022-04-04",
+  "title": "Weekly Roundup",
+  "edition_date": "2022-04-04",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2022-04-04",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "28–3 April 2022",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2022-04-04",
+      "event_id": "sailing-2022-04-04",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One point separated C Sails Invictus and Isivuba at 2022 HBYC Hunter 19 Class Autumn Weekdays, where 32 boats contested 3 races at Hout Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were SA Sailing Athlete Status Confirmation, Application: Skipper's Ticket (SA Sailing Exams, ICC's, CASA Conversions or Replacement/Lost), Certificate of Listing, 2022 Optimist Selection Event, Beach Club Regatta, Optimist Sailing SA - 2022 Optimist Selection Event, Hobie 14 Gauteng Provincial Championship and MAC 24hr."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-04-01-hbyc-hunter-19-class-autumn-weekdays"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "SA Sailing Athlete Status Confirmation",
+        "Application: Skipper's Ticket (SA Sailing Exams, ICC's, CASA Conversions or Replacement/Lost)",
+        "Certificate of Listing",
+        "2022 Optimist Selection Event",
+        "Beach Club Regatta",
+        "Optimist Sailing SA - 2022 Optimist Selection Event",
+        "Hobie 14 Gauteng Provincial Championship",
+        "MAC 24hr"
+      ],
+      "weekend": [
+        "2022-04-02",
+        "2022-04-03"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2022-04-01-hbyc-hunter-19-class-autumn-weekdays",
+          "name": "2022 HBYC Hunter 19 Class Autumn Weekdays",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2022-04-01",
+          "end": "2022-04-01",
+          "winner": "Dieter Meyner and Brett Trolli[p",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "7",
+          "second_nett": "8",
+          "winner_boat": "C Sails Invictus",
+          "second_boat": "Isivuba",
+          "races": 3,
+          "sweep": false,
+          "angle": "win",
+          "entries": 32,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 32,
+              "winner": "Dieter Meyner and Brett Trolli[p"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2022 HBYC Hunter 19 Class Autumn Weekdays",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-04-04/sources/2022-04-01-hbyc-hunter-19-class-autumn-weekdays-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2022-04-01-hbyc-hunter-19-class-autumn-weekdays",
+      "type": "regatta_report",
+      "headline": "2022 HBYC Hunter 19 Class Autumn Weekdays won by Dieter Meyner and Brett Trolli[p at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2022 HBYC Hunter 19 Class Autumn Weekdays",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2022-04-04",
+      "event_id": "2022-04-01-hbyc-hunter-19-class-autumn-weekdays",
+      "layout": "photo-led",
+      "entries": 32,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: Dieter Meyner and Brett Trolli[p; 2nd: Bradley Brown and Henning; 3rd: Carlos Nobrega and Hein De Jamaer.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2022-04-01-hbyc-hunter-19-class-autumn-weekdays"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2022-04-01-hbyc-hunter-19-class-autumn-weekdays"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2022-04-01-hbyc-hunter-19-class-autumn-weekdays",
+          "title": "2022 HBYC Hunter 19 Class Autumn Weekdays",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2022-04-01",
+      "end_date": "2022-04-01",
+      "week_fact": {
+        "id": "2022-04-01-hbyc-hunter-19-class-autumn-weekdays",
+        "name": "2022 HBYC Hunter 19 Class Autumn Weekdays",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2022-04-01",
+        "end": "2022-04-01",
+        "winner": "Dieter Meyner and Brett Trolli[p",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "7",
+        "second_nett": "8",
+        "winner_boat": "C Sails Invictus",
+        "second_boat": "Isivuba",
+        "races": 3,
+        "sweep": false,
+        "angle": "win",
+        "entries": 32,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 32,
+            "winner": "Dieter Meyner and Brett Trolli[p"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2022-04-04/sources/2022-04-01-hbyc-hunter-19-class-autumn-weekdays-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "SA Sailing Athlete Status Confirmation",
+    "Application: Skipper's Ticket (SA Sailing Exams, ICC's, CASA Conversions or Replacement/Lost)",
+    "Certificate of Listing",
+    "2022 Optimist Selection Event",
+    "Beach Club Regatta",
+    "Optimist Sailing SA - 2022 Optimist Selection Event",
+    "Hobie 14 Gauteng Provincial Championship",
+    "MAC 24hr"
+  ],
+  "needs_external": [
+    "2022-04-01-hbyc-hunter-19-class-autumn-weekdays"
+  ],
+  "enrichment": {
+    "2022-04-01-hbyc-hunter-19-class-autumn-weekdays": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-25T09:19:30.838425+00:00"
+}

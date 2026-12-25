@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-03-10",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-03-10",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-03-10",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "8–9 March 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-03-10",
+      "event_id": "sailing-2025-03-10",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lulonke Lenks led the Slow fleet in the provisional MBSC Interclubs standings at Mossel Bay Sailing, with 19 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Cape 31 and MBSC Inter-Club."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-09-mbsc-interclubs"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Cape 31",
+        "MBSC Inter-Club"
+      ],
+      "weekend": [
+        "2025-03-08",
+        "2025-03-09"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-03-09-mbsc-interclubs",
+          "name": "MBSC Interclubs",
+          "class_name": "",
+          "venue": "Mossel Bay Sailing Club",
+          "short_venue": "Mossel Bay Sailing",
+          "club": "MBSC",
+          "start": "2025-03-09",
+          "end": "2025-03-09",
+          "winner": "Kenneth Reynolds",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "11",
+          "second_nett": "5",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 29,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Fast",
+              "entries": 10,
+              "winner": "Kenneth Reynolds"
+            },
+            {
+              "fleet": "Slow",
+              "entries": 19,
+              "winner": "Lulonke Lenks"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "MBSC Interclubs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-10/sources/2025-03-09-mbsc-interclubs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-03-09-mbsc-interclubs",
+      "type": "regatta_report",
+      "headline": "MBSC Interclubs 2025: provisional fleet leaders at Mossel Bay Sailing - MBSC",
+      "deck": "MBSC Interclubs @ Mossel Bay Sailing Club",
+      "event_title": "MBSC Interclubs",
+      "byline": "SailingSA",
+      "kicker": "FINN / ILCA 4 / ILCA 7 / TOPPER 4.2 / MIRROR / 505 / ILCA 6 / LASER PICO / RS QUBA / RS TERA SPORT  ·  MBSC",
+      "published_at": "2025-03-10",
+      "event_id": "2025-03-09-mbsc-interclubs",
+      "layout": "photo-led",
+      "entries": 29,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The MBSC Interclubs at Mossel Bay Sailing Club brought together 29 entries across Fast and Slow. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Fast · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kenneth Reynolds led the provisional standings on 11 nett points. Luca Lutolf was second on 12 nett points. Christian Cilliers was third on 15 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-09-mbsc-interclubs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kenneth Reynolds",
+              "",
+              "KYC",
+              "578",
+              "11"
+            ],
+            [
+              "2nd",
+              "Luca Lutolf",
+              "",
+              "KYC",
+              "7191041",
+              "12"
+            ],
+            [
+              "3rd",
+              "Christian Cilliers",
+              "",
+              "MBSC",
+              "783766",
+              "15"
+            ]
+          ],
+          "as_of": "2025-03-10"
+        },
+        {
+          "type": "heading",
+          "text": "Slow · 19 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lulonke Lenks led the provisional standings on 5 nett points. Neo Fredericks was second on 17.5 nett points. Qhayiya Nieklaas was third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-09-mbsc-interclubs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lulonke Lenks",
+              "",
+              "MBSC",
+              "4142",
+              "5"
+            ],
+            [
+              "2nd",
+              "Neo Fredericks",
+              "",
+              "MBSC",
+              "63",
+              "17.5"
+            ],
+            [
+              "3rd",
+              "Qhayiya Nieklaas",
+              "",
+              "MBSC",
+              "47676",
+              "19"
+            ]
+          ],
+          "as_of": "2025-03-10"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-09-mbsc-interclubs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-03-09-mbsc-interclubs",
+          "title": "MBSC Interclubs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "MBSC",
+      "class_name": "",
+      "start_date": "2025-03-09",
+      "end_date": "2025-03-09",
+      "week_fact": {
+        "id": "2025-03-09-mbsc-interclubs",
+        "name": "MBSC Interclubs",
+        "class_name": "",
+        "venue": "Mossel Bay Sailing Club",
+        "short_venue": "Mossel Bay Sailing",
+        "club": "MBSC",
+        "start": "2025-03-09",
+        "end": "2025-03-09",
+        "winner": "Kenneth Reynolds",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "11",
+        "second_nett": "5",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 29,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Fast",
+            "entries": 10,
+            "winner": "Kenneth Reynolds"
+          },
+          {
+            "fleet": "Slow",
+            "entries": 19,
+            "winner": "Lulonke Lenks"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-10/sources/2025-03-09-mbsc-interclubs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Cape 31",
+    "MBSC Inter-Club"
+  ],
+  "needs_external": [
+    "2025-03-09-mbsc-interclubs"
+  ],
+  "enrichment": {
+    "2025-03-09-mbsc-interclubs": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:26:10.667251+00:00"
+}

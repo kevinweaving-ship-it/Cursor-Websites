@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-04-22",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-04-22",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-04-22",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "20–21 April 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-04-22",
+      "event_id": "sailing-2024-04-22",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips won the Senior fleet at the HMYC Memorial Series at Henley Midmar, with 16 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were EC Dinghy Regional Champs."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-21-hmyc-memorial-series"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "EC Dinghy Regional Champs"
+      ],
+      "weekend": [
+        "2024-04-20",
+        "2024-04-21"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-04-21-hmyc-memorial-series",
+          "name": "HMYC Memorial Series",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-04-21",
+          "end": "2024-04-21",
+          "winner": "Kim Phillips",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "6",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 3,
+          "sweep": false,
+          "angle": "consistency",
+          "entries": 26,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Senior",
+              "entries": 16,
+              "winner": "Kim Phillips"
+            },
+            {
+              "fleet": "Youth",
+              "entries": 10,
+              "winner": "Michaela Barrett"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "HMYC Memorial Series",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-22/sources/2024-04-21-hmyc-memorial-series-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-21-hmyc-memorial-series",
+      "type": "regatta_report",
+      "headline": "HMYC Memorial Series 2024: fleet honours at Henley Midmar - HMYC",
+      "deck": "HMYC Memorial Series @ Henley Midmar Yacht Club",
+      "event_title": "HMYC Memorial Series",
+      "byline": "SailingSA",
+      "kicker": "DART 18 / ILCA 6 / FLYING 15 / YOUTH / HUNTER 19 / MIRROR / ARGIE 15 / VIVACITY  ·  HMYC",
+      "published_at": "2024-04-22",
+      "event_id": "2024-04-21-hmyc-memorial-series",
+      "layout": "photo-led",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The HMYC Memorial Series at Henley Midmar Yacht Club brought together 26 entries across Senior and Youth."
+        },
+        {
+          "type": "heading",
+          "text": "Senior · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips won the Senior fleet on 6 nett points. Anton Ellens and Fynn Clulow finished second on 10 nett points. Stephan Proudfoot finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-21-hmyc-memorial-series",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kim Phillips",
+              "",
+              "HMYC",
+              "66",
+              "6"
+            ],
+            [
+              "2nd",
+              "Anton Ellens",
+              "Fynn Clulow",
+              "HMYC",
+              "3205",
+              "10"
+            ],
+            [
+              "3rd",
+              "Stephan Proudfoot",
+              "",
+              "HMYC",
+              "4537",
+              "11"
+            ]
+          ],
+          "as_of": "2024-04-22"
+        },
+        {
+          "type": "heading",
+          "text": "Youth · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Michaela Barrett won the Youth fleet on 4 nett points. Josh Pretorius finished second on 5 nett points. Taylor Pretorius finished third on 9.5 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-21-hmyc-memorial-series",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Michaela Barrett",
+              "",
+              "HMYC",
+              "144153",
+              "4"
+            ],
+            [
+              "2nd",
+              "Josh Pretorius",
+              "",
+              "HMYC",
+              "RSA1381",
+              "5"
+            ],
+            [
+              "3rd",
+              "Taylor Pretorius",
+              "",
+              "HMYC",
+              "RSA1166",
+              "9.5"
+            ]
+          ],
+          "as_of": "2024-04-22"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-21-hmyc-memorial-series"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-21-hmyc-memorial-series",
+          "title": "HMYC Memorial Series",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-04-21",
+      "end_date": "2024-04-21",
+      "week_fact": {
+        "id": "2024-04-21-hmyc-memorial-series",
+        "name": "HMYC Memorial Series",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-04-21",
+        "end": "2024-04-21",
+        "winner": "Kim Phillips",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "6",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 3,
+        "sweep": false,
+        "angle": "consistency",
+        "entries": 26,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Senior",
+            "entries": 16,
+            "winner": "Kim Phillips"
+          },
+          {
+            "fleet": "Youth",
+            "entries": 10,
+            "winner": "Michaela Barrett"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-22/sources/2024-04-21-hmyc-memorial-series-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "EC Dinghy Regional Champs"
+  ],
+  "needs_external": [
+    "2024-04-21-hmyc-memorial-series"
+  ],
+  "enrichment": {
+    "2024-04-21-hmyc-memorial-series": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:17:27.223926+00:00"
+}

@@ -108,7 +108,14 @@
       var u = s.user || {};
       var full = (u.full_name || [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Member').trim();
       nm.textContent = full;
-      sasEl.textContent = s.sas_id != null ? 'SAS ID: ' + String(s.sas_id) : 'SAS ID: —';
+      // PUBLIC_SAS_ID_PAUSE: hide visible SAS ID label/value (avatars still use sas_id internally)
+      if (typeof window.sailingsaHidePublicSasIds === 'function' ? window.sailingsaHidePublicSasIds() : (window.__SSA_HIDE_PUBLIC_SAS_IDS !== false)) {
+        sasEl.textContent = '';
+        sasEl.style.display = 'none';
+      } else {
+        sasEl.textContent = s.sas_id != null ? 'SAS ID: ' + String(s.sas_id) : 'SAS ID: —';
+        sasEl.style.display = '';
+      }
       if (s.sas_id != null && typeof applySailingAvatarToImg === 'function') {
         applySailingAvatarToImg(av, s.sas_id, full, {
           apiBase: (window.API_BASE || '').replace(/\/$/, ''),

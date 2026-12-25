@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-09-04",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-09-04",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-09-04",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "2–3 September 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-09-04",
+      "event_id": "sailing-2023-09-04",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Taylor Pretorius won the Optimist A fleet at the 2023 Gauteng Dinghy Regional Champs at Aeolians, with 12 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Gauteng Dinghy Provincials, TSC Open Weekend and TSC Open Day."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Gauteng Dinghy Provincials",
+        "TSC Open Weekend",
+        "TSC Open Day"
+      ],
+      "weekend": [
+        "2023-09-02",
+        "2023-09-03"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-09-03-gauteng-dinghy-regional-championships",
+          "name": "2023 Gauteng Dinghy Regional Champs",
+          "class_name": "",
+          "venue": "Aeolians Yacht Club",
+          "short_venue": "Aeolians",
+          "club": "AYC",
+          "start": "2023-09-02",
+          "end": "2023-09-03",
+          "winner": "Peter Funke and Thomas Funke",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "6",
+          "second_nett": "5",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 36,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "505",
+              "entries": 5,
+              "winner": "Peter Funke and Thomas Funke"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 11,
+              "winner": "Jerome Mcloughlin"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 4,
+              "winner": "Leon de Raay"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 4,
+              "winner": "Steve Hegerstrom"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 12,
+              "winner": "Taylor Pretorius"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Gauteng Dinghy Regional Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-09-04/sources/2023-09-03-gauteng-dinghy-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-09-03-gauteng-dinghy-regional-championships",
+      "type": "regatta_report",
+      "headline": "2023 Gauteng Dinghy Regional Champs: fleet honours at Aeolians - AYC",
+      "deck": "2023 Gauteng Dinghy Regional Champs @ Aeolians Yacht Club",
+      "event_title": "2023 Gauteng Dinghy Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "505 / ILCA 6 / ILCA 7 / MIRROR / OPTIMIST A  ·  AYC",
+      "published_at": "2023-09-04",
+      "event_id": "2023-09-03-gauteng-dinghy-regional-championships",
+      "layout": "photo-led",
+      "entries": 36,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Gauteng Dinghy Regional Champs at Aeolians Yacht Club brought together 36 entries across 505, Ilca 6, Ilca 7, Mirror and Optimist A."
+        },
+        {
+          "type": "heading",
+          "text": "505 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Peter Funke and Thomas Funke won the 505 fleet on 6 nett points. Bronwen Klaas and Warwick Ham finished second on 12 nett points. Dietmar Holm and C-J Milln finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Peter Funke",
+              "Thomas Funke",
+              "AYC",
+              "9094",
+              "6"
+            ],
+            [
+              "2nd",
+              "Bronwen Klaas",
+              "Warwick Ham",
+              "PSC",
+              "8789",
+              "12"
+            ],
+            [
+              "3rd",
+              "Dietmar Holm",
+              "C-J Milln",
+              "PSC",
+              "809",
+              "21"
+            ]
+          ],
+          "as_of": "2023-09-04"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jerome Mcloughlin won the Ilca 6 fleet on 5 nett points. Connor Mcloughlin finished second on 18 nett points. Natasha Brown finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jerome Mcloughlin",
+              "HMYC",
+              "19109",
+              "5"
+            ],
+            [
+              "2nd",
+              "Connor Mcloughlin",
+              "HMYC",
+              "191008",
+              "18"
+            ],
+            [
+              "3rd",
+              "Natasha Brown",
+              "SYC",
+              "184817",
+              "19"
+            ]
+          ],
+          "as_of": "2023-09-04"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay won the Ilca 7 fleet on 5 nett points. Grant Hagedorn-Hansen finished second on 9 nett points. Roger Rivas finished third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Leon de Raay",
+              "PSC",
+              "214131",
+              "5"
+            ],
+            [
+              "2nd",
+              "Grant Hagedorn-Hansen",
+              "BSC",
+              "122642",
+              "9"
+            ],
+            [
+              "3rd",
+              "Roger Rivas",
+              "PSC",
+              "160096",
+              "14"
+            ]
+          ],
+          "as_of": "2023-09-04"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Steve Hegerstrom won the Mirror fleet on 6 nett points. Rob Hollister and Bernie Hollister finished second on 15 nett points. Barry Hundley finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Steve Hegerstrom",
+              "",
+              "HMYC",
+              "70410",
+              "6"
+            ],
+            [
+              "2nd",
+              "Rob Hollister",
+              "Bernie Hollister",
+              "BSC",
+              "48569",
+              "15"
+            ],
+            [
+              "3rd",
+              "Barry Hundley",
+              "",
+              "ESC",
+              "54901",
+              "17"
+            ]
+          ],
+          "as_of": "2023-09-04"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Taylor Pretorius won the Optimist A fleet on 9 nett points. Josh Pretorius finished second on 9 nett points. Cailee Pretorius finished third on 10 nett points. The top two were level on nett points; the published standings rank Taylor Pretorius first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Taylor Pretorius",
+              "HMYC",
+              "1166",
+              "9"
+            ],
+            [
+              "2nd",
+              "Josh Pretorius",
+              "HMYC",
+              "1381",
+              "9"
+            ],
+            [
+              "3rd",
+              "Cailee Pretorius",
+              "HMYC",
+              "1410",
+              "10"
+            ]
+          ],
+          "as_of": "2023-09-04"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-09-03-gauteng-dinghy-regional-championships",
+          "title": "2023 Gauteng Dinghy Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "AYC",
+      "class_name": "",
+      "start_date": "2023-09-02",
+      "end_date": "2023-09-03",
+      "week_fact": {
+        "id": "2023-09-03-gauteng-dinghy-regional-championships",
+        "name": "2023 Gauteng Dinghy Regional Champs",
+        "class_name": "",
+        "venue": "Aeolians Yacht Club",
+        "short_venue": "Aeolians",
+        "club": "AYC",
+        "start": "2023-09-02",
+        "end": "2023-09-03",
+        "winner": "Peter Funke and Thomas Funke",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "6",
+        "second_nett": "5",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 36,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "505",
+            "entries": 5,
+            "winner": "Peter Funke and Thomas Funke"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 11,
+            "winner": "Jerome Mcloughlin"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 4,
+            "winner": "Leon de Raay"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 4,
+            "winner": "Steve Hegerstrom"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 12,
+            "winner": "Taylor Pretorius"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-09-04/sources/2023-09-03-gauteng-dinghy-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Gauteng Dinghy Provincials",
+    "TSC Open Weekend",
+    "TSC Open Day"
+  ],
+  "needs_external": [
+    "2023-09-03-gauteng-dinghy-regional-championships"
+  ],
+  "enrichment": {
+    "2023-09-03-gauteng-dinghy-regional-championships": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:51:57.272636+00:00"
+}

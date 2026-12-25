@@ -1,0 +1,636 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-08-19",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-08-19",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-08-19",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "17–18 August 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-08-19",
+      "event_id": "sailing-2024-08-19",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2024-08-17-ullman-sails-women-039-s-series-hero.jpg",
+        "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+        "caption": "Ullman Sails Women's Series 2024, Day 1.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2024-08-17-ullman-sails-women-039-s-series"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Shannon Du Plessis won the Triple Crown #1 fleet at the Triple Crown at Henley Midmar. Bev Shaw led the Spin fleet in the provisional Ullman Sails Women's Series standings at Royal Cape, while Donna Mia and Mick Kenny led the 1st Fleet in the provisional Shane's Gaul Regatta standings at Gordons Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Shane's GBYC Gaul Regatta and Ullman Sails Women’s Series."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-17-ullman-sails-women-039-s-series",
+        "https://sailingsa.co.za/regatta/2024-08-18-shane-039-s-gaul-regatta",
+        "https://sailingsa.co.za/regatta/2024-08-17-triple-crown-1-24-25"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Shane's GBYC Gaul Regatta",
+        "Ullman Sails Women’s Series"
+      ],
+      "weekend": [
+        "2024-08-17",
+        "2024-08-18"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-08-17-ullman-sails-women-039-s-series",
+          "name": "Ullman Sails Women's Series",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-08-17",
+          "end": "2024-08-17",
+          "winner": "Yolanda Mayekiso",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "7",
+          "second_nett": "5",
+          "winner_boat": "JML",
+          "second_boat": "Hors d Oeuvre",
+          "races": 4,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 25,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Non Spin",
+              "entries": 8,
+              "winner": "Yolanda Mayekiso"
+            },
+            {
+              "fleet": "Spin",
+              "entries": 17,
+              "winner": "Bev Shaw"
+            }
+          ]
+        },
+        {
+          "id": "2024-08-18-shane-039-s-gaul-regatta",
+          "name": "Shane's Gaul Regatta",
+          "class_name": "",
+          "venue": "Gordons Bay Yacht Club",
+          "short_venue": "Gordons Bay",
+          "club": "GBYC",
+          "start": "2024-08-16",
+          "end": "2024-08-18",
+          "winner": "Donna Mia",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "5",
+          "second_nett": "10",
+          "winner_boat": "Donna Mia",
+          "second_boat": "Morgenster",
+          "races": 6,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 10,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "1st Fleet",
+              "entries": 10,
+              "winner": "Donna Mia and Mick Kenny"
+            }
+          ]
+        },
+        {
+          "id": "2024-08-17-triple-crown-1-24-25",
+          "name": "Triple Crown",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-08-17",
+          "end": "2024-08-17",
+          "winner": "Paul Lagesse and Shannon Du Plessis",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 9,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Triple Crown #1",
+              "entries": 9,
+              "winner": "Paul Lagesse and Shannon Du Plessis"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Ullman Sails Women's Series, Shane's Gaul Regatta and Triple Crown"
+    },
+    {
+      "id": "2024-08-17-ullman-sails-women-039-s-series",
+      "type": "regatta_report",
+      "headline": "Ullman Sails Women's Series 2024: provisional fleet leaders at Royal Cape - RCYC",
+      "deck": "Ullman Sails Women's Series @ Royal Cape Yacht Club",
+      "event_title": "Ullman Sails Women's Series",
+      "byline": "SailingSA",
+      "kicker": "PACER 27 / L26 / CAPE 31 / J-120  ·  RCYC",
+      "published_at": "2024-08-19",
+      "event_id": "2024-08-17-ullman-sails-women-039-s-series",
+      "layout": "photo-led",
+      "entries": 25,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-08-17-ullman-sails-women-039-s-series-hero.jpg",
+        "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+        "caption": "Ullman Sails Women's Series 2024, Day 1.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-08-17-ullman-sails-women-039-s-series-hero.jpg",
+          "alt": "Ullman Sails Women's Series 2024, Day 1",
+          "caption": "Ullman Sails Women's Series 2024, Day 1.",
+          "credit": "rcyc.co.za",
+          "source_url": "https://rcyc.co.za/ullman-sails-womens-series-2024-day-1/",
+          "rights_status": "source_attributed",
+          "content_hash": "a826388887dc9fdf387bf52ce1518fa4cb1ec48513f286ab7453d581714c8fb1",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9604809343120051,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9604809343120051,
+            "visible_text": "STRE WALLBANGER TheULLMANSAILS WOMENS SERIES"
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-08-17-ullman-sails-women-039-s-series",
+          "source_identity_label": "Ullman Sails Women's Series 2024, Day 1",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Ullman Sails Women's Series at Royal Cape Yacht Club brought together 25 entries across Non Spin and Spin. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Non Spin · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yolanda Mayekiso led the provisional standings on 7 nett points. Kayla Butler was second on 12 nett points. Heidrun Kavanagh was third on 16 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-17-ullman-sails-women-039-s-series",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Yolanda Mayekiso",
+              "",
+              "IZI",
+              "048",
+              "7"
+            ],
+            [
+              "2nd",
+              "Kayla Butler",
+              "",
+              "",
+              "4406",
+              "12"
+            ],
+            [
+              "3rd",
+              "Heidrun Kavanagh",
+              "",
+              "",
+              "84",
+              "16"
+            ]
+          ],
+          "as_of": "2024-08-19"
+        },
+        {
+          "type": "heading",
+          "text": "Spin · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bev Shaw led the provisional standings on 5 nett points. Anika Mtyelwa was second on 16.5 nett points. Megan Eccleston and Robyn Patrick was third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-17-ullman-sails-women-039-s-series",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Bev Shaw",
+              "",
+              "VYC",
+              "044",
+              "5"
+            ],
+            [
+              "2nd",
+              "Anika Mtyelwa",
+              "",
+              "RCYC",
+              "007",
+              "16.5"
+            ],
+            [
+              "3rd",
+              "Megan Eccleston",
+              "Robyn Patrick",
+              "RCYC",
+              "4539",
+              "18"
+            ]
+          ],
+          "as_of": "2024-08-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-17-ullman-sails-women-039-s-series"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-08-17-ullman-sails-women-039-s-series",
+          "title": "Ullman Sails Women's Series",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-08-17",
+      "end_date": "2024-08-17",
+      "week_fact": {
+        "id": "2024-08-17-ullman-sails-women-039-s-series",
+        "name": "Ullman Sails Women's Series",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-08-17",
+        "end": "2024-08-17",
+        "winner": "Yolanda Mayekiso",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "7",
+        "second_nett": "5",
+        "winner_boat": "JML",
+        "second_boat": "Hors d Oeuvre",
+        "races": 4,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 25,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Non Spin",
+            "entries": 8,
+            "winner": "Yolanda Mayekiso"
+          },
+          {
+            "fleet": "Spin",
+            "entries": 17,
+            "winner": "Bev Shaw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2024-08-18-shane-039-s-gaul-regatta",
+      "type": "regatta_report",
+      "headline": "Shane's Gaul Regatta 2024: provisional fleet leaders at Gordons Bay - GBYC",
+      "deck": "Shane's Gaul Regatta @ Gordons Bay Yacht Club",
+      "event_title": "Shane's Gaul Regatta",
+      "byline": "SailingSA",
+      "kicker": "L26 / L34 / H34 / RCOD / SADLER 32 / SADDLER 26 / L20 / CARTER 33  ·  GBYC",
+      "published_at": "2024-08-19",
+      "event_id": "2024-08-18-shane-039-s-gaul-regatta",
+      "layout": "split",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Shane's Gaul Regatta at Gordons Bay Yacht Club brought together 10 entries across 1st Fleet. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "1st Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Donna Mia led the provisional standings on 5 nett points. Nico was second on 10 nett points. Cape Columbine was third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-18-shane-039-s-gaul-regatta",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Donna Mia",
+              "Mick Kenny",
+              "IZI",
+              "33",
+              "5"
+            ],
+            [
+              "2nd",
+              "Nico",
+              "",
+              "GBYC",
+              "941",
+              "10"
+            ],
+            [
+              "3rd",
+              "Cape Columbine",
+              "Donoven Pinkney",
+              "DYC",
+              "52",
+              "14"
+            ]
+          ],
+          "as_of": "2024-08-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-18-shane-039-s-gaul-regatta"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-08-18-shane-039-s-gaul-regatta",
+          "title": "Shane's Gaul Regatta",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "GBYC",
+      "class_name": "",
+      "start_date": "2024-08-16",
+      "end_date": "2024-08-18",
+      "week_fact": {
+        "id": "2024-08-18-shane-039-s-gaul-regatta",
+        "name": "Shane's Gaul Regatta",
+        "class_name": "",
+        "venue": "Gordons Bay Yacht Club",
+        "short_venue": "Gordons Bay",
+        "club": "GBYC",
+        "start": "2024-08-16",
+        "end": "2024-08-18",
+        "winner": "Donna Mia",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "5",
+        "second_nett": "10",
+        "winner_boat": "Donna Mia",
+        "second_boat": "Morgenster",
+        "races": 6,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 10,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "1st Fleet",
+            "entries": 10,
+            "winner": "Donna Mia and Mick Kenny"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-08-19/sources/2024-08-18-shane-039-s-gaul-regatta-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-08-17-triple-crown-1-24-25",
+      "type": "regatta_report",
+      "headline": "Triple Crown 2024: fleet honours at Henley Midmar - HMYC",
+      "deck": "Triple Crown @ Henley Midmar Yacht Club",
+      "event_title": "Triple Crown",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / HOBIE 14 / TORNADO / TIGER  ·  HMYC",
+      "published_at": "2024-08-19",
+      "event_id": "2024-08-17-triple-crown-1-24-25",
+      "layout": "classic",
+      "entries": 9,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Triple Crown at Henley Midmar Yacht Club brought together 9 entries across Triple Crown #1."
+        },
+        {
+          "type": "heading",
+          "text": "Triple Crown #1 · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Shannon Du Plessis won the Triple Crown #1 fleet on 1 nett points. Simon Russell finished second on 2 nett points. Hein De Jamaer and Chiara Ross finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-08-17-triple-crown-1-24-25",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Paul Lagesse",
+              "Shannon Du Plessis",
+              "LYC",
+              "91095",
+              "1"
+            ],
+            [
+              "2nd",
+              "Simon Russell",
+              "",
+              "UNK",
+              "63295",
+              "2"
+            ],
+            [
+              "3rd",
+              "Hein De Jamaer",
+              "Chiara Ross",
+              "RCYC",
+              "91111",
+              "3"
+            ]
+          ],
+          "as_of": "2024-08-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-08-17-triple-crown-1-24-25"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-08-17-triple-crown-1-24-25",
+          "title": "Triple Crown",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-08-17",
+      "end_date": "2024-08-17",
+      "week_fact": {
+        "id": "2024-08-17-triple-crown-1-24-25",
+        "name": "Triple Crown",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-08-17",
+        "end": "2024-08-17",
+        "winner": "Paul Lagesse and Shannon Du Plessis",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 9,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Triple Crown #1",
+            "entries": 9,
+            "winner": "Paul Lagesse and Shannon Du Plessis"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-08-19/sources/2024-08-17-triple-crown-1-24-25-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Shane's GBYC Gaul Regatta",
+    "Ullman Sails Women’s Series"
+  ],
+  "needs_external": [
+    "2024-08-17-ullman-sails-women-039-s-series",
+    "2024-08-18-shane-039-s-gaul-regatta",
+    "2024-08-17-triple-crown-1-24-25"
+  ],
+  "enrichment": {
+    "2024-08-17-ullman-sails-women-039-s-series": "degraded",
+    "2024-08-18-shane-039-s-gaul-regatta": "degraded",
+    "2024-08-17-triple-crown-1-24-25": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:55:32.016931+00:00"
+}

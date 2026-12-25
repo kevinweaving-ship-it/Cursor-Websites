@@ -4,7 +4,7 @@
  * Replay/trail chunks: /js/lipton-dev-replay[-rN].json (packed sample data)
  */
 (function () {
-  var CACHE = "dev2v22";
+  var CACHE = "dev2v51";
   var LIVE_RACE_LOCK = 8;
   var params = new URLSearchParams(location.search);
   if (params.get("live") === "gps") {
@@ -198,14 +198,217 @@
     });
   }
 
+  function sizeDev2Map() {
+    var html = document.documentElement;
+    var body = document.body;
+    var track = document.querySelector(".tracking-dev2-map-first");
+    var header = document.querySelector(".site-header");
+    var bar = document.getElementById("tracking-dev2-sailfish-bar");
+    var dock = document.getElementById("lipton-dev-subhead");
+    if (!track) return;
+    html.style.setProperty("overflow-x", "hidden", "important");
+    html.style.setProperty("overflow-y", "visible", "important");
+    html.style.setProperty("height", "100dvh", "important");
+    body.style.setProperty("overflow-x", "hidden", "important");
+    body.style.setProperty("overflow-y", "visible", "important");
+    body.style.setProperty("height", "100dvh", "important");
+    html.scrollTop = 0;
+    body.scrollTop = 0;
+    if (header) {
+      header.style.setProperty("position", "fixed", "important");
+      header.style.setProperty("top", "0", "important");
+      header.style.setProperty("left", "0", "important");
+      header.style.setProperty("right", "0", "important");
+      header.style.setProperty("z-index", "300", "important");
+      header.style.setProperty("display", "block", "important");
+    }
+    var headerH = header ? Math.round(header.offsetHeight || 0) : 0;
+    if (bar) {
+      bar.style.setProperty("position", "fixed", "important");
+      bar.style.setProperty("top", headerH + "px", "important");
+      bar.style.setProperty("left", "6px", "important");
+      bar.style.setProperty("right", "6px", "important");
+      bar.style.setProperty("z-index", "310", "important");
+      bar.style.setProperty("margin", "0", "important");
+      bar.style.setProperty("display", "flex", "important");
+      bar.style.setProperty("visibility", "visible", "important");
+    }
+    if (dock) {
+      dock.style.setProperty("position", "fixed", "important");
+      dock.style.setProperty("left", "0", "important");
+      dock.style.setProperty("right", "0", "important");
+      dock.style.setProperty("bottom", "0", "important");
+      dock.style.setProperty("top", "auto", "important");
+      dock.style.setProperty("z-index", "200", "important");
+      dock.style.setProperty("height", "auto", "important");
+      dock.style.setProperty("min-height", "0", "important");
+      dock.style.setProperty("max-height", "none", "important");
+      dock.style.setProperty("pointer-events", "auto", "important");
+    }
+    track.style.setProperty("position", "fixed", "important");
+    track.style.setProperty("top", "0", "important");
+    track.style.setProperty("left", "0", "important");
+    track.style.setProperty("right", "0", "important");
+    track.style.setProperty("bottom", "0", "important");
+    track.style.setProperty("width", "100vw", "important");
+    track.style.setProperty("height", "100dvh", "important");
+    track.style.setProperty("min-height", "100dvh", "important");
+    track.style.setProperty("max-height", "none", "important");
+    track.style.setProperty("z-index", "1", "important");
+    var spin = document.getElementById("lipton-dev-map-spin");
+    var chart = document.getElementById("lipton-dev-chart");
+    var canvas = document.getElementById("lipton-dev-map");
+    var vw = window.innerWidth || 0;
+    var vh = window.innerHeight || 0;
+    var side = Math.ceil(Math.sqrt(vw * vw + vh * vh)) || Math.max(vw, vh);
+    var chartLeft = (vw - side) / 2;
+    var chartTop = (vh - side) / 2;
+    window.__dev2ChartLayout = { left: chartLeft, top: chartTop, side: side, vw: vw, vh: vh };
+    if (spin) {
+      spin.style.setProperty("position", "absolute", "important");
+      spin.style.setProperty("inset", "0", "important");
+      spin.style.setProperty("height", "100%", "important");
+      spin.style.setProperty("width", "100%", "important");
+      spin.style.setProperty("overflow", "visible", "important");
+    }
+    if (chart) {
+      chart.style.setProperty("position", "absolute", "important");
+      chart.style.setProperty("inset", "auto", "important");
+      chart.style.setProperty("width", side + "px", "important");
+      chart.style.setProperty("height", side + "px", "important");
+      chart.style.setProperty("left", chartLeft + "px", "important");
+      chart.style.setProperty("top", chartTop + "px", "important");
+      chart.style.setProperty("transform", "none", "important");
+    }
+    if (canvas) {
+      canvas.style.setProperty("position", "absolute", "important");
+      canvas.style.setProperty("inset", "0", "important");
+      canvas.style.setProperty("width", "100%", "important");
+      canvas.style.setProperty("height", "100%", "important");
+      canvas.style.setProperty("transform", "none", "important");
+    }
+    if (track) track.style.setProperty("overflow", "hidden", "important");
+    var barH = bar ? Math.round(bar.getBoundingClientRect().height || bar.offsetHeight || 0) : 0;
+    var chromeTop = headerH + barH + 8;
+    var board = document.getElementById("tracking-dev2-ranking");
+    var tools = document.getElementById("tracking-dev2-map-tools");
+    if (board) {
+      board.style.setProperty("top", chromeTop + "px", "important");
+      board.style.setProperty("bottom", "72px", "important");
+      board.style.setProperty("z-index", "96", "important");
+    }
+    if (tools) tools.style.setProperty("top", chromeTop + "px", "important");
+    var liveMap = window.__dev2ChartMap;
+    if (liveMap && typeof liveMap.invalidateSize === "function") {
+      try { liveMap.invalidateSize({ animate: false }); } catch (err) {}
+    }
+  }
+  window.__dev2MapSpin = 0;
+  window.__dev2MapToScreen = function (x, y) {
+    var layout = window.__dev2ChartLayout || {};
+    var ux = (layout.left || 0) + x;
+    var uy = (layout.top || 0) + y;
+    var rad = (window.__dev2MapSpin || 0) * Math.PI / 180;
+    if (!rad) return { x: ux, y: uy };
+    var cx = (layout.vw || 0) / 2;
+    var cy = (layout.vh || 0) / 2;
+    var dx = ux - cx;
+    var dy = uy - cy;
+    var c = Math.cos(rad);
+    var s = Math.sin(rad);
+    return { x: cx + dx * c - dy * s, y: cy + dx * s + dy * c };
+  };
+  window.__dev2SizeMap = sizeDev2Map;
+  sizeDev2Map();
+  window.addEventListener("resize", function () {
+    sizeDev2Map();
+  });
   var resetPlaybackAudio = function () {};
   function goRace(n) {
+    n = Number(n) || 1;
+    if (n < 1 || n > 10) return;
     try { resetPlaybackAudio(); } catch (err) {}
     var u = new URL(location.href);
     u.searchParams.delete("live");
     u.searchParams.set("race", String(n));
     location.assign(u.pathname + "?" + u.searchParams.toString());
   }
+  function hideRankingBoard() {
+    if (typeof window.__sailfishSetBoard === "function") {
+      window.__sailfishSetBoard(false);
+      return;
+    }
+    var board = document.getElementById("tracking-dev2-ranking");
+    var overlay = window.__sailfishOverlay || {};
+    overlay.board = false;
+    window.__sailfishOverlay = overlay;
+    if (typeof window.__sailfishSyncBoard === "function") {
+      window.__sailfishSyncBoard(overlay);
+    } else if (board) {
+      board.classList.add("is-hidden");
+      board.hidden = true;
+      board.setAttribute("aria-hidden", "true");
+      board.style.display = "none";
+    }
+  }
+  var lastPointerTap = {};
+  function consumeTap(ev) {
+    if (!ev) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+  }
+  function isGhostClick(kind, ev) {
+    if (!ev || ev.type !== "click") return false;
+    return Date.now() - (lastPointerTap[kind] || 0) < 500;
+  }
+  function markPointerTap(kind, ev) {
+    if (ev && ev.type === "pointerdown") lastPointerTap[kind] = Date.now();
+  }
+  function onChromeTap(ev) {
+    if (!ev || !ev.target || !ev.target.closest) return;
+    if (ev.type === "pointerdown" && ev.button != null && ev.button !== 0) return;
+    var hideBtn = ev.target.closest("#tracking-dev2-ranking-hide");
+    if (hideBtn) {
+      if (isGhostClick("hide", ev)) {
+        consumeTap(ev);
+        return;
+      }
+      markPointerTap("hide", ev);
+      consumeTap(ev);
+      hideRankingBoard();
+      return;
+    }
+    var flagBtn = ev.target.closest("#tracking-dev2-sailfish-flags [data-flag]");
+    if (flagBtn) {
+      var flag = flagBtn.getAttribute("data-flag");
+      var flagKey = "flag:" + flag;
+      if (isGhostClick(flagKey, ev)) {
+        consumeTap(ev);
+        return;
+      }
+      markPointerTap(flagKey, ev);
+      consumeTap(ev);
+      if (typeof window.__sailfishToggleFlag === "function") {
+        window.__sailfishToggleFlag(flag);
+      }
+      return;
+    }
+    var raceBtn = ev.target.closest("#lipton-dev-race-boxes [data-race]");
+    if (raceBtn) {
+      var race = raceBtn.getAttribute("data-race");
+      var raceKey = "race:" + race;
+      if (isGhostClick(raceKey, ev)) {
+        consumeTap(ev);
+        return;
+      }
+      markPointerTap(raceKey, ev);
+      consumeTap(ev);
+      goRace(race);
+    }
+  }
+  document.addEventListener("pointerdown", onChromeTap, true);
+  document.addEventListener("click", onChromeTap, true);
   function goLive() {
     goRace(1);
   }
@@ -236,13 +439,17 @@
     var host = document.getElementById("lipton-dev-race-boxes");
     if (!host) return;
     if (meta) raceMeta = meta;
-    var races = ((raceMeta && raceMeta.races) || []).filter(function (r) {
-      return r.stage === "finished" || r.packed || r.held_live || Number(r.finish_n) > 0;
-    }).sort(function (a, b) { return a.n - b.n; }).slice(0, 10);
+    var byN = {};
+    ((raceMeta && raceMeta.races) || []).forEach(function (r) {
+      byN[Number(r.n)] = r;
+    });
     host.innerHTML = "";
     var heldN = LIVE_Q ? (liveHeldN || heldRaceFromMeta(raceMeta)) : 0;
     if (heldN && ((raceMeta.races || []).some(function (r) { return r.n === heldN && r.packed; }))) heldN = 0;
     var activeN = LIVE_Q ? -1 : Number(RACE_Q || 1);
+    var races = [];
+    var n;
+    for (n = 1; n <= 10; n++) races.push(byN[n] || { n: n, packed: true });
     races.forEach(function (r) {
       var b = document.createElement("button");
       b.type = "button";
@@ -313,15 +520,18 @@
   }
   function tailBudget(map) {
     var z = 15;
+    var lat = -33.88;
     try {
       if (map && map.getZoom) z = map.getZoom();
+      if (map && map.getCenter) lat = map.getCenter().lat;
     } catch (e) {}
     if (!(z > 0)) z = 15;
     if (z < 12) z = 12;
-    if (z > 19) z = 19;
-    var t = (z - 12) / 7;
+    if (z > 22) z = 22;
+    var mPerPx = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z);
+    var t = Math.min(1, Math.max(0, (Math.min(z, 19) - 12) / 7));
     return {
-      m: 16 + t * 204,
+      m: Math.max(14, 168 * mPerPx),
       ms: 6000 + t * 56000,
       w: 1.5 + t * 2.4
     };
@@ -387,38 +597,70 @@
     LYCN: "#15803d", LYC: "#15803d"
   };
 
+  function fallbackBootstrap(race) {
+    return {
+      status: "99",
+      matchName: "2026 Lipton Challenge Cup",
+      raceName: "Race " + race,
+      raceCd: "R" + race,
+      teamList: [],
+      viewConfig: {
+        leaderline: true,
+        layline: true,
+        windCompass: true,
+        camera: true,
+        replaySpeed: 5
+      }
+    };
+  }
+
+  function showReplayStatus(msg) {
+    var tb = document.getElementById("lipton-dev-tbody");
+    var sum = document.getElementById("lipton-dev-checksum");
+    if (tb) tb.innerHTML = "<tr><td colspan=\"5\">" + String(msg || "") + "</td></tr>";
+    if (sum) sum.textContent = String(msg || "");
+  }
+  function loadJson(url) {
+    return fetch(url, { cache: "default" }).then(function (res) {
+      if (!res.ok) throw new Error(url + " " + res.status);
+      return res.json();
+    });
+  }
+
   if (LIVE_Q) {
     startLive();
   } else {
+  var bootNow = fallbackBootstrap(RACE_Q);
+  window.__trackingDev2Bootstrap = bootNow;
+  try {
+    window.__sailfishDev2 = typeof window.applySailfishDev2 === "function"
+      ? window.applySailfishDev2(bootNow)
+      : {};
+  } catch (sfErr) {
+    console.warn("[dev2] sailfish", sfErr);
+    window.__sailfishDev2 = {};
+  }
+  showReplayStatus("Loading Race " + RACE_Q + " GPS…");
   Promise.all([
-    fetch("/api/tracking-dev2/bootstrap?race=" + RACE_Q, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("bootstrap " + res.status);
-      return res.json();
-    }),
-    fetch(DATA_URL, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("replay json " + res.status);
-      return res.json();
-    }),
-    fetch(TRAIL_URL, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("trail json " + res.status);
-      return res.json();
-    }),
-    fetchPriorFinishes(RACE_Q),
+    loadJson(DATA_URL),
+    loadJson(TRAIL_URL),
     fetchSeriesScores()
   ])
-    .then(function (quad) {
-      window.__trackingDev2Bootstrap = quad[0];
-      window.__sailfishDev2 = typeof window.applySailfishDev2 === "function"
-        ? window.applySailfishDev2(quad[0])
-        : {};
-      start(quad[1], quad[2], quad[0], quad[3], quad[4]);
+    .then(function (pack) {
+      showReplayStatus("Starting Race " + RACE_Q + "…");
+      window.setTimeout(function () {
+        try {
+          start(pack[0], pack[1], bootNow, {}, pack[2]);
+          sizeDev2Map();
+        } catch (startErr) {
+          console.error("[dev2] start", startErr);
+          showReplayStatus("Race " + RACE_Q + " start failed: " + (startErr && startErr.message ? startErr.message : startErr));
+        }
+      }, 0);
     })
     .catch(function (err) {
-      var sailed = document.getElementById("lipton-dev-sailed");
-      if (sailed) {
-        sailed.textContent = "Race " + RACE_Q + " replay failed to load (R1–R10 sample set).";
-      }
       console.error(err);
+      showReplayStatus("Race " + RACE_Q + " failed: " + (err && err.message ? err.message : err));
     });
   }
 
@@ -741,7 +983,7 @@
       var el = document.getElementById("lipton-dev-chart");
       if (!el || !window.L || chartMap) return;
       chartMap = L.map(el, {
-        zoomControl: false,
+        zoomControl: true,
         attributionControl: true,
         dragging: true,
         scrollWheelZoom: true,
@@ -750,20 +992,23 @@
         keyboard: true,
         touchZoom: true,
         zoomSnap: 0,
+        minZoom: 12,
+        maxZoom: 22,
         zoomAnimation: false,
         fadeAnimation: false,
         markerZoomAnimation: false,
         inertia: true
       }).setView([-33.886, 18.43], 15);
+      window.__dev2ChartMap = chartMap;
       var tileOpts = {
-        minZoom: 12, maxZoom: 19, keepBuffer: 8,
+        minZoom: 12, maxZoom: 22, maxNativeZoom: 19, keepBuffer: 8,
         updateWhenIdle: false, updateWhenZooming: false, updateInterval: 400, crossOrigin: true
       };
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", Object.assign({
-        maxZoom: 19, attribution: "Tiles © Esri"
+        maxZoom: 22, maxNativeZoom: 19, attribution: "Tiles © Esri"
       }, tileOpts)).addTo(chartMap);
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", Object.assign({
-        maxZoom: 18, opacity: 0.85, attribution: "Labels © Esri"
+        maxZoom: 22, maxNativeZoom: 18, opacity: 0.85, attribution: "Labels © Esri"
       }, tileOpts)).addTo(chartMap);
       chartMap.on("dragstart zoomstart boxzoomstart", function () {
         followFleet = false;
@@ -772,7 +1017,7 @@
       chartMap.on("move zoom zoomend", function () {
         if (!chartSyncing) drawLiveMap();
       });
-      var track = el.parentNode;
+      var track = document.querySelector(".tracking-dev2-map-first") || el.parentNode;
       var ctrls = el.querySelector(".leaflet-control-container");
       if (track && ctrls) track.appendChild(ctrls);
     }
@@ -797,7 +1042,7 @@
     function xy(lat, lon) {
       if (!chartMap) return { x: 0, y: 0 };
       var pt = chartMap.latLngToContainerPoint([lat, lon]);
-      return { x: pt.x, y: pt.y };
+      return window.__dev2MapToScreen(pt.x, pt.y);
     }
     function drawBoatIcon(p, hdg, fill) {
       var r = 7;
@@ -810,7 +1055,7 @@
       mapCtx.stroke();
       mapCtx.save();
       mapCtx.translate(p.x, p.y);
-      mapCtx.rotate((hdg || 0) * Math.PI / 180);
+      mapCtx.rotate(((hdg || 0) + (window.__dev2MapSpin || 0)) * Math.PI / 180);
       mapCtx.beginPath();
       mapCtx.moveTo(0, -r - 3.6);
       mapCtx.lineTo(3.1, -r + 1.2);
@@ -913,7 +1158,7 @@
       });
       if (!pts.length) return;
       chartSyncing = true;
-      chartMap.fitBounds(pts, { padding: [28, 28], maxZoom: 18, animate: false });
+      chartMap.fitBounds(pts, { padding: [28, 28], maxZoom: 21, animate: false });
       chartSyncing = false;
     }
     function drawLiveMap() {
@@ -2100,8 +2345,15 @@
     seriesFinishes = seriesFinishes || {};
     seriesOfficial = seriesOfficial || null;
     var sailfish = {};
-    if (bootstrap && typeof window.applySailfishDev2 === "function") {
-      sailfish = window.applySailfishDev2(bootstrap) || {};
+    if (window.__sailfishDev2 && typeof window.__sailfishDev2 === "object") {
+      sailfish = window.__sailfishDev2;
+    } else if (bootstrap && typeof window.applySailfishDev2 === "function") {
+      try {
+        sailfish = window.applySailfishDev2(bootstrap) || {};
+      } catch (sfErr2) {
+        console.warn("[dev2] sailfish start", sfErr2);
+        sailfish = {};
+      }
     }
     var PASSES = loadPasses(data);
     var BOATS = data.boats || {};
@@ -2450,13 +2702,14 @@
         applyProtestMode(PROTEST_MODE === "official" ? "provisional" : "official");
       };
     }
+    var prevOverlay = window.__sailfishOverlay || {};
     var overlay = {
-      board: true,
-      marks: true,
-      dots: true,
+      board: prevOverlay.board === true,
+      marks: prevOverlay.marks !== false,
+      dots: prevOverlay.dots !== false,
       layline: sailfish.layline !== false,
       leaderline: sailfish.leaderline !== false,
-      frontline: true,
+      frontline: prevOverlay.frontline !== false,
       windCompass: sailfish.windCompass !== false,
       colSOG: sailfish.colSOG !== false,
       colCOG: sailfish.colCOG !== false,
@@ -2466,7 +2719,7 @@
     window.__sailfishOverlay = overlay;
     window.__sailfishRedraw = function () {
       if (window.__sailfishOverlay) {
-        overlay.board = window.__sailfishOverlay.board !== false;
+        overlay.board = !!window.__sailfishOverlay.board;
         overlay.marks = window.__sailfishOverlay.marks !== false;
         overlay.dots = window.__sailfishOverlay.dots !== false;
         overlay.layline = !!window.__sailfishOverlay.layline;
@@ -2481,17 +2734,23 @@
         }
       }
       var boardEl = document.getElementById("tracking-dev2-ranking");
-      if (boardEl) boardEl.classList.toggle("is-hidden", !overlay.board);
+      if (boardEl) {
+        boardEl.classList.toggle("is-hidden", !overlay.board);
+        boardEl.hidden = !overlay.board;
+        boardEl.setAttribute("aria-hidden", overlay.board ? "false" : "true");
+        boardEl.style.setProperty("display", overlay.board ? "flex" : "none", "important");
+      }
       if (overlay.camera) {
         followFleet = true;
         cam = null;
       }
-      drawMap(playTs);
+      if (typeof drawMap === "function") drawMap(playTs);
     };
     var camBtn = document.getElementById("tracking-dev2-cam-btn");
     if (camBtn) {
       camBtn.onclick = function () {
         followFleet = true;
+        mapSpinManual = false;
         cam = null;
         overlay.camera = true;
         if (window.__sailfishOverlay) window.__sailfishOverlay.camera = true;
@@ -2824,6 +3083,56 @@
     var chartSyncing = false;
     var chartPointerDown = false;
     var drawingMap = false;
+    var mapSpin = 0;
+    var mapSpinManual = false;
+    function applyMapSpin() {
+      window.__dev2MapSpin = mapSpin;
+      var host = document.getElementById("lipton-dev-map-spin") || document.querySelector(".tracking-dev2-map-first");
+      if (host && host.style) host.style.setProperty("--dev2-map-spin", String(mapSpin) + "deg");
+      if (typeof drawMap === "function") {
+        try { drawMap(playTs); } catch (err) {}
+      }
+    }
+    function bumpMapSpin(delta) {
+      mapSpinManual = true;
+      mapSpin = ((mapSpin + delta) % 360 + 360) % 360;
+      applyMapSpin();
+      if (chartMap) {
+        try { chartMap.invalidateSize({ animate: false }); } catch (err) {}
+      }
+    }
+    function wireMapTools() {
+      var zin = document.getElementById("tracking-dev2-zoom-in");
+      var zout = document.getElementById("tracking-dev2-zoom-out");
+      var ccw = document.getElementById("tracking-dev2-rotate-ccw");
+      var cw = document.getElementById("tracking-dev2-rotate-cw");
+      var north = document.getElementById("tracking-dev2-north-up");
+      if (zin) zin.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        followFleet = false;
+        if (chartMap) chartMap.zoomIn();
+      };
+      if (zout) zout.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        followFleet = false;
+        if (chartMap) chartMap.zoomOut();
+      };
+      if (ccw) ccw.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        bumpMapSpin(-15);
+      };
+      if (cw) cw.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        bumpMapSpin(15);
+      };
+      if (north) north.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        mapSpinManual = true;
+        mapSpin = 0;
+        applyMapSpin();
+      };
+      applyMapSpin();
+    }
     function userFreedMap() {
       if (chartSyncing || !followFleet) return;
       followFleet = false;
@@ -2832,7 +3141,7 @@
       var el = document.getElementById("lipton-dev-chart");
       if (!el || !window.L || chartMap) return;
       chartMap = L.map(el, {
-        zoomControl: false,
+        zoomControl: true,
         attributionControl: true,
         dragging: true,
         scrollWheelZoom: true,
@@ -2841,26 +3150,32 @@
         keyboard: true,
         touchZoom: true,
         zoomSnap: 0,
+        minZoom: 12,
+        maxZoom: 22,
         zoomAnimation: false,
         fadeAnimation: false,
         markerZoomAnimation: false,
         inertia: true
       }).setView([-33.901, 18.423], 15);
+      window.__dev2ChartMap = chartMap;
       var tileOpts = {
         minZoom: 12,
-        maxZoom: 19,
-        keepBuffer: 8,
+        maxZoom: 22,
+        maxNativeZoom: 19,
+        keepBuffer: 12,
         updateWhenIdle: false,
         updateWhenZooming: false,
         updateInterval: 400,
         crossOrigin: true
       };
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", Object.assign({
-        maxZoom: 19,
+        maxZoom: 22,
+        maxNativeZoom: 19,
         attribution: "Tiles © Esri"
       }, tileOpts)).addTo(chartMap);
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", Object.assign({
-        maxZoom: 18,
+        maxZoom: 22,
+        maxNativeZoom: 18,
         opacity: 0.85,
         attribution: "Labels © Esri"
       }, tileOpts)).addTo(chartMap);
@@ -2884,9 +3199,16 @@
       window.requestAnimationFrame(function () {
         if (chartMap) chartMap.invalidateSize({ animate: false });
       });
-      var track = el.parentNode;
+      var track = document.querySelector(".tracking-dev2-map-first") || el.parentNode;
       var ctrls = el.querySelector(".leaflet-control-container");
       if (track && ctrls) track.appendChild(ctrls);
+      ["tracking-dev2-ranking", "lipton-dev-race-boxes", "lipton-dev-subhead", "tracking-dev2-sailfish-bar", "tracking-dev2-map-tools"].forEach(function (id) {
+        var chrome = document.getElementById(id);
+        if (chrome && L.DomEvent && L.DomEvent.disableClickPropagation) {
+          L.DomEvent.disableClickPropagation(chrome);
+          if (L.DomEvent.disableScrollPropagation) L.DomEvent.disableScrollPropagation(chrome);
+        }
+      });
     }
     var lastChartSyncAt = 0;
     function syncChart() {
@@ -2895,9 +3217,9 @@
       var lon = mapBounds.midLon;
       var cos = Math.max(0.2, Math.cos(lat * Math.PI / 180));
       var z = Math.log(mapBounds.scale * 156543.03392 * cos) / Math.LN2;
-      if (!(z > 0)) z = 15;
-      if (z < 14) z = 14;
-      if (z > 17) z = 17;
+      if (!(z > 0)) z = 16;
+      if (z < 13) z = 13;
+      if (z > 21.5) z = 21.5;
       var cur = chartMap.getCenter();
       var curZ = chartMap.getZoom();
       var dz = Math.abs(curZ - z);
@@ -2990,13 +3312,18 @@
     function boundsFromPts(pts, w, h, opts) {
       opts = opts || {};
       var minSpan = opts.minSpan != null ? opts.minSpan : 80;
+      var maxSpan = opts.maxSpan;
       var padPx = opts.padPx != null ? opts.padPx : 44;
       var padM = opts.padM != null ? opts.padM : 0;
       var s = bboxOf(pts);
       var heightM = Math.max(s.heightM + 2 * padM, minSpan * 0.35);
       var widthM = Math.max(s.widthM + 2 * padM, minSpan * 0.35);
       var span = Math.max(heightM, widthM, minSpan);
-      if (span > Math.max(heightM, widthM)) {
+      if (maxSpan && span > maxSpan) {
+        span = maxSpan;
+        heightM = maxSpan;
+        widthM = maxSpan;
+      } else if (span > Math.max(heightM, widthM)) {
         var grow = (span - Math.max(heightM, widthM)) / 2;
         heightM += grow;
         widthM += grow;
@@ -3006,13 +3333,33 @@
       var scale = Math.min(innerW / Math.max(widthM, 1e-3), innerH / Math.max(heightM, 1e-3));
       return { w: w, h: h, midLat: s.midLat, midLon: s.midLon, cos: s.cos, scale: scale };
     }
+    function packPts(boatPts) {
+      if (!boatPts || boatPts.length < 4) return boatPts || [];
+      var mid = { lat: 0, lon: 0 };
+      boatPts.forEach(function (p) {
+        mid.lat += p.lat;
+        mid.lon += p.lon;
+      });
+      mid.lat /= boatPts.length;
+      mid.lon /= boatPts.length;
+      var scored = boatPts.map(function (p) {
+        return { p: p, d: distM(p, mid) };
+      });
+      scored.sort(function (a, b) { return a.d - b.d; });
+      var cut = scored[Math.max(2, Math.floor(scored.length * 0.75) - 1)].d;
+      cut = Math.min(40, Math.max(18, cut));
+      var kept = [];
+      var i;
+      for (i = 0; i < scored.length; i++) {
+        if (scored[i].d <= cut) kept.push(scored[i].p);
+      }
+      return kept.length ? kept : boatPts;
+    }
     function pinTrio() {
       var pts = [];
       var sl = trail.start_line;
-      var fl = trail.finish_line;
       if (sl && sl.left) pts.push(sl.left);
       if (sl && sl.right) pts.push(sl.right);
-      if (fl && fl.left) pts.push(fl.left);
       return pts;
     }
     function fleetNearStart(boatPts, ts) {
@@ -3121,26 +3468,12 @@
       var focus = focusForFleet(ts, fleet);
       focusMarkKey = focus.mark;
       focusGate = focus.gate;
-      var nearStart = fleetNearStart(boatPts, ts);
-      var pts = boatPts.slice();
-      if (nearStart) {
-        pinTrio().forEach(function (p) { pts.push(p); });
-        focusGate = "start_line";
-      } else {
-        if (focus.mark) {
-          var mk = markAt(focus.mark, ts);
-          if (mk && pointNearBoatBox(mk, boatPts, 220)) pts.push(mk);
-        }
-        if (focus.gate && trail[focus.gate]) {
-          var ln = trail[focus.gate];
-          if (ln.left && pointNearBoatBox(ln.left, boatPts, 220)) pts.push(ln.left);
-          if (ln.right && pointNearBoatBox(ln.right, boatPts, 220)) pts.push(ln.right);
-        }
-      }
-      var target = boundsFromPts(pts, w, h, {
-        minSpan: nearStart ? 70 : 90,
-        padPx: nearStart ? 32 : 40,
-        padM: nearStart ? 18 : 24
+      if (fleetNearStart(boatPts, ts)) focusGate = "start_line";
+      var target = boundsFromPts(packPts(boatPts), w, h, {
+        minSpan: 20,
+        maxSpan: 48,
+        padPx: 72,
+        padM: 3
       });
       if (!cam) {
         cam = target;
@@ -3164,7 +3497,7 @@
     function xy(lat, lon) {
       if (chartMap) {
         var pt = chartMap.latLngToContainerPoint([lat, lon]);
-        return { x: pt.x, y: pt.y };
+        return window.__dev2MapToScreen(pt.x, pt.y);
       }
       var b = mapBounds;
       return {
@@ -3286,7 +3619,7 @@
       mapCtx.stroke();
       mapCtx.save();
       mapCtx.translate(p.x, p.y);
-      mapCtx.rotate((hdg || 0) * Math.PI / 180);
+      mapCtx.rotate(((hdg || 0) + (window.__dev2MapSpin || 0)) * Math.PI / 180);
       mapCtx.beginPath();
       mapCtx.moveTo(0, -r - 3.6);
       mapCtx.lineTo(3.1, -r + 1.2);
@@ -3722,7 +4055,7 @@
         mapCtx.textBaseline = "middle";
         mapCtx.fillText(String(info.racePlace), p.x, p.y + 0.4);
       }
-      if (info.onMark && !info.finished) drawDelta(p.x - 12, p.y - 1, info.leg, "right");
+      if (info.leg != null && !info.finished) drawDelta(p.x - 12, p.y - 1, info.leg, "right");
       var lx = p.x + 12;
       var ly = p.y - 1;
       mapCtx.font = "bold 10px sans-serif";
@@ -3733,7 +4066,7 @@
       mapCtx.fillStyle = info.pending ? "#f87171" : paint.fill;
       mapCtx.fillText(club, lx, ly);
       mapCtx.shadowBlur = 0;
-      if (info.onMark) {
+      if (info.total != null) {
         var cw = mapCtx.measureText(club).width;
         drawDelta(lx + cw + 3, ly, info.total, "left");
       }
@@ -3754,32 +4087,8 @@
       mapCtx.clearRect(0, 0, w, h);
       mapCtx.fillStyle = "rgba(0, 10, 24, 0.08)";
       mapCtx.fillRect(0, 0, w, h);
-      if (overlay.marks !== false) {
+      if (overlay.marks) {
         drawSailfishCourse(ts);
-      } else {
-        var zone = Math.min(metersPx(20.1), 8);
-        Object.keys(trail.marks || {}).forEach(function (k) {
-          var pos = markAt(k, ts);
-          if (!pos) return;
-          var p = xy(pos.lat, pos.lon);
-          var focus = k === focusMarkKey;
-          mapCtx.beginPath();
-          mapCtx.arc(p.x, p.y, zone, 0, Math.PI * 2);
-          mapCtx.strokeStyle = focus ? "rgba(251,191,36,0.7)" : "rgba(245,158,11,0.28)";
-          mapCtx.lineWidth = focus ? 2 : 1;
-          mapCtx.stroke();
-          mapCtx.beginPath();
-          mapCtx.arc(p.x, p.y, focus ? 3.2 : 2.2, 0, Math.PI * 2);
-          mapCtx.fillStyle = focus ? "#fbbf24" : "#f59e0b";
-          mapCtx.fill();
-          mapCtx.fillStyle = "#ffffff";
-          mapCtx.font = focus ? "bold 12px sans-serif" : "bold 10px sans-serif";
-          mapCtx.fillText("M" + k, p.x + 8, p.y + 4);
-        });
-        var startName = ts < PLAY_START_TS + START_LABEL_MS ? "START" : "";
-        var finishName = ts >= GUN_TS ? "FINISH" : "";
-        drawGate(trail.start_line, focusGate === "start_line" ? "#38bdf8" : "rgba(56,189,248,0.4)", startName, "Pin", "RC");
-        drawGate(trail.finish_line, focusGate === "finish_line" ? "#fbbf24" : "rgba(251,191,36,0.35)", finishName, "Pin", "RC");
       }
       Object.keys(trail.boats || {}).forEach(function (sail) {
         drawTail(sail, ts);
@@ -4240,10 +4549,14 @@
       scrubEl.value = String(Math.round(u * 1000));
     }
     function applyScrub() {
-      if (!scrubEl || !trackerReady) return;
+      if (!scrubEl) return;
+      if (!trackerReady) beginAfterTracker();
+      playing = false;
+      setPlayLabel();
       var ts = PLAY_START_TS + (Number(scrubEl.value) / 1000) * raceSpanMs();
       cancelRecallHorn();
       jump(ts);
+      drawMap(playTs);
     }
     function setPlayLabel() {
       if (!playBtn) return;
@@ -4285,7 +4598,7 @@
       return n <= 1 ? base : base + "·" + n;
     }
     var lastHeadKey = "";
-    var marksDetailOpen = false;
+    var marksDetailOpen = true;
     function passIsMark(p) {
       if (!p) return false;
       if (p.id === "ST" || p.label === "ST") return false;
@@ -5101,7 +5414,51 @@
     if (slowerBtn) slowerBtn.addEventListener("click", function () { if (trackerReady) bumpRate(-1); });
     if (fasterBtn) fasterBtn.addEventListener("click", function () { if (trackerReady) bumpRate(1); });
     if (scrubEl) {
-      scrubEl.addEventListener("pointerdown", function () { scrubbing = true; });
+      var scrubPad = document.getElementById("lipton-dev-scrub-pad") || scrubEl;
+      function scrubEventX(ev) {
+        if (ev.touches && ev.touches[0]) return ev.touches[0].clientX;
+        if (ev.changedTouches && ev.changedTouches[0]) return ev.changedTouches[0].clientX;
+        return ev.clientX;
+      }
+      function scrubFromEvent(ev) {
+        var rect = scrubPad.getBoundingClientRect();
+        if (!rect.width) return;
+        var x = (scrubEventX(ev) - rect.left) / rect.width;
+        if (x < 0) x = 0;
+        if (x > 1) x = 1;
+        scrubEl.value = String(Math.round(x * 1000));
+        applyScrub();
+      }
+      function scrubDown(ev) {
+        if (ev.button != null && ev.button !== 0 && ev.type === "pointerdown") return;
+        scrubbing = true;
+        playing = false;
+        setPlayLabel();
+        if (ev.preventDefault) ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.pointerId != null && scrubPad.setPointerCapture) {
+          try { scrubPad.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
+        scrubFromEvent(ev);
+      }
+      function scrubMove(ev) {
+        if (!scrubbing) return;
+        if (ev.preventDefault) ev.preventDefault();
+        ev.stopPropagation();
+        scrubFromEvent(ev);
+      }
+      function scrubUp(ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        scrubbing = false;
+      }
+      var scrubOpts = { capture: true, passive: false };
+      scrubPad.addEventListener("pointerdown", scrubDown, scrubOpts);
+      scrubPad.addEventListener("pointermove", scrubMove, scrubOpts);
+      scrubPad.addEventListener("pointerup", scrubUp, true);
+      scrubPad.addEventListener("pointercancel", scrubUp, true);
+      scrubPad.addEventListener("touchstart", scrubDown, scrubOpts);
+      scrubPad.addEventListener("touchmove", scrubMove, scrubOpts);
+      scrubPad.addEventListener("touchend", scrubUp, scrubOpts);
       scrubEl.addEventListener("input", applyScrub);
       scrubEl.addEventListener("change", function () {
         applyScrub();
@@ -5144,6 +5501,7 @@
     });
 
     window.addEventListener("resize", function () {
+      sizeDev2Map();
       if (chartMap) chartMap.invalidateSize({ animate: false });
       if (followFleet) cam = null;
       frameCam(playTs);
@@ -5164,6 +5522,11 @@
     }
     fillHead(0);
     setRateButtons();
+    wireMapTools();
+    sizeDev2Map();
+    if (chartMap) {
+      try { chartMap.invalidateSize({ animate: false }); } catch (err) {}
+    }
     waitForTracker();
     window.requestAnimationFrame(tick);
   }

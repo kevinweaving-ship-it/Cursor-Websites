@@ -1,0 +1,1018 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-10-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-10-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-10-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "25–1 October 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-10-02",
+      "event_id": "sailing-2023-10-02",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips won the 2023 Dart 18 Single Handed National Champs at Henley Midmar, where Roy Gardener also won the 2023 DF95 Nationals. Peter Funke and Thomas Funke won the 505 fleet at the 2023 29er, 505, 420 Nationals at Mykonos. Steve Hegerstrom won the 2023 Halcat Nationals at Highveld Sailing. Alex Schon won the 2023 Stadt 23 National Champs at Lake Deneys."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 29er Class Association - 505 | 29er | 420 Nationals, 505 | 29er | 420 Nationals, FBYC Intasure Spring Regatta, J22 FS Regionals, STC Try Sailing and 2024 Mirror GP Regional Championship."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals",
+        "https://sailingsa.co.za/regatta/2023-09-25-halcat-nationals-results",
+        "https://sailingsa.co.za/regatta/2023-09-25-df95-nationals",
+        "https://sailingsa.co.za/regatta/2023-09-25-dart-18-single-handed-national-championships",
+        "https://sailingsa.co.za/regatta/2023-10-01-stadt-23-sa-sailing-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "29er Class Association - 505 | 29er | 420 Nationals",
+        "505 | 29er | 420 Nationals",
+        "FBYC Intasure Spring Regatta",
+        "J22 FS Regionals",
+        "STC Try Sailing",
+        "2024 Mirror GP Regional Championship"
+      ],
+      "weekend": [
+        "2023-09-30",
+        "2023-10-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-09-25-29er-505-420-nationals",
+          "name": "2023 29er, 505, 420 Nationals",
+          "class_name": "",
+          "venue": "Mykonos Yacht Club",
+          "short_venue": "Mykonos",
+          "club": "MYC",
+          "start": "2023-09-23",
+          "end": "2023-09-25",
+          "winner": "Theodor Scheder-Bieschin and Patrick Kessel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "8",
+          "second_nett": "9",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 4,
+          "sweep": false,
+          "angle": "win",
+          "entries": 34,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 11,
+              "winner": "Theodor Scheder-Bieschin and Patrick Kessel"
+            },
+            {
+              "fleet": "420",
+              "entries": 10,
+              "winner": "Amir Yaghya and Renton Gedult"
+            },
+            {
+              "fleet": "505",
+              "entries": 13,
+              "winner": "Peter Funke and Thomas Funke"
+            }
+          ]
+        },
+        {
+          "id": "2023-09-25-halcat-nationals-results",
+          "name": "2023 Halcat Nationals",
+          "class_name": "Halcat",
+          "venue": "Highveld Sailing Club",
+          "short_venue": "Highveld Sailing",
+          "club": "HSC",
+          "start": "2023-09-23",
+          "end": "2023-09-25",
+          "winner": "Steve Hegerstrom",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "29",
+          "second_nett": "33",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 14,
+          "sweep": false,
+          "angle": "win",
+          "entries": 31,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Halcat",
+              "entries": 31,
+              "winner": "Steve Hegerstrom"
+            }
+          ]
+        },
+        {
+          "id": "2023-09-25-df95-nationals",
+          "name": "2023 DF95 Nationals",
+          "class_name": "DF95",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2023-09-23",
+          "end": "2023-09-25",
+          "winner": "Roy Gardener",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "22",
+          "second_nett": "59",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 19,
+          "sweep": false,
+          "angle": "win",
+          "entries": 21,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Gold Fleet",
+              "entries": 11,
+              "winner": "Roy Gardener"
+            },
+            {
+              "fleet": "Silver Fleet",
+              "entries": 10,
+              "winner": "Barry Loubser"
+            }
+          ]
+        },
+        {
+          "id": "2023-09-25-dart-18-single-handed-national-championships",
+          "name": "2023 Dart 18 Single Handed National Champs",
+          "class_name": "Dart 18",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2023-09-22",
+          "end": "2023-09-25",
+          "winner": "Kim Phillips",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "8",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18",
+              "entries": 20,
+              "winner": "Kim Phillips"
+            }
+          ]
+        },
+        {
+          "id": "2023-10-01-stadt-23-sa-sailing-national-championships",
+          "name": "2023 Stadt 23 National Champs",
+          "class_name": "Stadt 23",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2023-09-29",
+          "end": "2023-10-01",
+          "winner": "Alex Schon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "12",
+          "second_nett": "14",
+          "winner_boat": "Mean Machine",
+          "second_boat": "Aero",
+          "races": 8,
+          "sweep": false,
+          "angle": "win",
+          "entries": 14,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Stadt 23",
+              "entries": 14,
+              "winner": "Alex Schon"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 29er, 505, 420 Nationals, 2023 Halcat Nationals, 2023 DF95 Nationals, 2023 Dart 18 Single Handed National Champs and 2023 Stadt 23 National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-09-25-29er-505-420-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-09-25-29er-505-420-nationals",
+      "type": "regatta_report",
+      "headline": "2023 29er, 505, 420 Nationals: fleet honours at Mykonos - MYC",
+      "deck": "2023 29er, 505, 420 Nationals @ Mykonos Yacht Club",
+      "event_title": "2023 29er, 505, 420 Nationals",
+      "byline": "SailingSA",
+      "kicker": "29ER / 420 / 505  ·  MYC",
+      "published_at": "2023-10-02",
+      "event_id": "2023-09-25-29er-505-420-nationals",
+      "layout": "photo-led",
+      "entries": 34,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 29er, 505, 420 Nationals at Mykonos Yacht Club brought together 34 entries across 29er, 420 and 505."
+        },
+        {
+          "type": "heading",
+          "text": "29er · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Theodor Scheder-Bieschin and Patrick Kessel won the 29er fleet on 8 nett points. Ingrid Holm and Lena Holm finished second on 11 nett points. Sean Kavanagh and Max Celliers finished third on 18 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Theodor Scheder-Bieschin",
+              "Patrick Kessel",
+              "ZVYC",
+              "1499",
+              "8"
+            ],
+            [
+              "2nd",
+              "Ingrid Holm",
+              "Lena Holm",
+              "SYC",
+              "1402",
+              "11"
+            ],
+            [
+              "3rd",
+              "Sean Kavanagh",
+              "Max Celliers",
+              "SBYC",
+              "533",
+              "18"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        },
+        {
+          "type": "heading",
+          "text": "420 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Amir Yaghya and Renton Gedult won the 420 fleet on 9 nett points. Henri Burger and Robyn Patrick finished second on 10 nett points. Sonja Stock and Mia Stock finished third on 14 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Amir Yaghya",
+              "Renton Gedult",
+              "ZVSC",
+              "54808",
+              "9"
+            ],
+            [
+              "2nd",
+              "Henri Burger",
+              "Robyn Patrick",
+              "RCYC",
+              "53100",
+              "10"
+            ],
+            [
+              "3rd",
+              "Sonja Stock",
+              "Mia Stock",
+              "UCT",
+              "54050",
+              "14"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        },
+        {
+          "type": "heading",
+          "text": "505 · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Peter Funke and Thomas Funke won the 505 fleet on 8 nett points. David Rae and Sean Van Rensburg finished second on 10 nett points. Kyle Klaas and Robert Von Gruenewaldt finished third on 10 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Peter Funke",
+              "Thomas Funke",
+              "AYC",
+              "9094",
+              "8"
+            ],
+            [
+              "2nd",
+              "David Rae",
+              "Sean Van Rensburg",
+              "HYC",
+              "8788",
+              "10"
+            ],
+            [
+              "3rd",
+              "Kyle Klaas",
+              "Robert Von Gruenewaldt",
+              "PSC",
+              "8445",
+              "10"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-09-25-29er-505-420-nationals",
+          "title": "2023 29er, 505, 420 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "MYC",
+      "class_name": "",
+      "start_date": "2023-09-23",
+      "end_date": "2023-09-25",
+      "week_fact": {
+        "id": "2023-09-25-29er-505-420-nationals",
+        "name": "2023 29er, 505, 420 Nationals",
+        "class_name": "",
+        "venue": "Mykonos Yacht Club",
+        "short_venue": "Mykonos",
+        "club": "MYC",
+        "start": "2023-09-23",
+        "end": "2023-09-25",
+        "winner": "Theodor Scheder-Bieschin and Patrick Kessel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "8",
+        "second_nett": "9",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 4,
+        "sweep": false,
+        "angle": "win",
+        "entries": 34,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 11,
+            "winner": "Theodor Scheder-Bieschin and Patrick Kessel"
+          },
+          {
+            "fleet": "420",
+            "entries": 10,
+            "winner": "Amir Yaghya and Renton Gedult"
+          },
+          {
+            "fleet": "505",
+            "entries": 13,
+            "winner": "Peter Funke and Thomas Funke"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-09-25-29er-505-420-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-09-25-halcat-nationals-results",
+      "type": "regatta_report",
+      "headline": "2023 Halcat Nationals won by Steve Hegerstrom at Highveld Sailing - HSC",
+      "deck": "2023 Halcat Nationals @ Highveld Sailing Club · 31 entries",
+      "event_title": "2023 Halcat Nationals",
+      "byline": "SailingSA",
+      "kicker": "HALCAT  ·  HSC",
+      "published_at": "2023-10-02",
+      "event_id": "2023-09-25-halcat-nationals-results",
+      "layout": "split",
+      "entries": 31,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Steve Hegerstrom won the 2023 Halcat Nationals at Highveld Sailing Club over 23–25 September, scoring 29 nett points across 14 races in a 31-boat Halcat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Wayne Thornhill finished second on 33 nett points, 4 points behind. Joshua Schaffler finished third on 59 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-halcat-nationals-results",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Steve Hegerstrom",
+              "HMYC",
+              "5961",
+              "29"
+            ],
+            [
+              "2nd",
+              "Wayne Thornhill",
+              "",
+              "888",
+              "33"
+            ],
+            [
+              "3rd",
+              "Joshua Schaffler",
+              "",
+              "2583",
+              "59"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-25-halcat-nationals-results"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-09-25-halcat-nationals-results",
+          "title": "2023 Halcat Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HSC",
+      "class_name": "Halcat",
+      "start_date": "2023-09-23",
+      "end_date": "2023-09-25",
+      "week_fact": {
+        "id": "2023-09-25-halcat-nationals-results",
+        "name": "2023 Halcat Nationals",
+        "class_name": "Halcat",
+        "venue": "Highveld Sailing Club",
+        "short_venue": "Highveld Sailing",
+        "club": "HSC",
+        "start": "2023-09-23",
+        "end": "2023-09-25",
+        "winner": "Steve Hegerstrom",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "29",
+        "second_nett": "33",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 14,
+        "sweep": false,
+        "angle": "win",
+        "entries": 31,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Halcat",
+            "entries": 31,
+            "winner": "Steve Hegerstrom"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-09-25-halcat-nationals-results-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-09-25-df95-nationals",
+      "type": "regatta_report",
+      "headline": "2023 DF95 Nationals won by Roy Gardener at Henley Midmar - HMYC",
+      "deck": "2023 DF95 Nationals @ Henley Midmar Yacht Club · 21 entries",
+      "event_title": "2023 DF95 Nationals",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  HMYC",
+      "published_at": "2023-10-02",
+      "event_id": "2023-09-25-df95-nationals",
+      "layout": "classic",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the 2023 DF95 Nationals at Henley Midmar Yacht Club over 23–25 September, scoring 22 nett points across 19 races in a 21-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Barry Loubser finished second on 59 nett points, 37 points behind. Bruce Schnell finished third on 48 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Gold Fleet · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the Gold Fleet fleet on 22 nett points. Bruce Schnell finished second on 48 nett points. Des Fairbank finished third on 49 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-df95-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roy Gardener",
+              "CRYC",
+              "85",
+              "22"
+            ],
+            [
+              "2nd",
+              "Bruce Schnell",
+              "",
+              "6",
+              "48"
+            ],
+            [
+              "3rd",
+              "Des Fairbank",
+              "MRYC",
+              "1",
+              "49"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        },
+        {
+          "type": "heading",
+          "text": "Silver Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Barry Loubser won the Silver Fleet fleet on 59 nett points. Tim Phillips finished second on 64 nett points. John Herridge finished third on 74 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-df95-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Barry Loubser",
+              "EPBC",
+              "88",
+              "59"
+            ],
+            [
+              "2nd",
+              "Tim Phillips",
+              "",
+              "132",
+              "64"
+            ],
+            [
+              "3rd",
+              "John Herridge",
+              "",
+              "110",
+              "74"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-25-df95-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-09-25-df95-nationals",
+          "title": "2023 DF95 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "DF95",
+      "start_date": "2023-09-23",
+      "end_date": "2023-09-25",
+      "week_fact": {
+        "id": "2023-09-25-df95-nationals",
+        "name": "2023 DF95 Nationals",
+        "class_name": "DF95",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2023-09-23",
+        "end": "2023-09-25",
+        "winner": "Roy Gardener",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "22",
+        "second_nett": "59",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 19,
+        "sweep": false,
+        "angle": "win",
+        "entries": 21,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Gold Fleet",
+            "entries": 11,
+            "winner": "Roy Gardener"
+          },
+          {
+            "fleet": "Silver Fleet",
+            "entries": 10,
+            "winner": "Barry Loubser"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-09-25-df95-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-09-25-dart-18-single-handed-national-championships",
+      "type": "regatta_report",
+      "headline": "2023 Dart 18 Single Handed National Champs dominated by Kim Phillips at Henley Midmar - HMYC",
+      "deck": "2023 Dart 18 Single Handed National Champs @ Henley Midmar Yacht Club · 20 entries",
+      "event_title": "2023 Dart 18 Single Handed National Champs",
+      "byline": "SailingSA",
+      "kicker": "DART 18  ·  HMYC",
+      "published_at": "2023-10-02",
+      "event_id": "2023-09-25-dart-18-single-handed-national-championships",
+      "layout": "compact",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kim Phillips dominated the 2023 Dart 18 Single Handed National Champs at Henley Midmar Yacht Club over 22–25 September, scoring 8 nett points across 7 races in a 20-boat Dart 18 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clinton Wissekerke finished second on 13 nett points, 5 points behind. Benjamin Mienie finished third on 27 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-09-25-dart-18-single-handed-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kim Phillips",
+              "HMYC",
+              "4665",
+              "8"
+            ],
+            [
+              "2nd",
+              "Clinton Wissekerke",
+              "ZYC",
+              "7909",
+              "13"
+            ],
+            [
+              "3rd",
+              "Benjamin Mienie",
+              "SYC",
+              "2451",
+              "27"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-09-25-dart-18-single-handed-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-09-25-dart-18-single-handed-national-championships",
+          "title": "2023 Dart 18 Single Handed National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "Dart 18",
+      "start_date": "2023-09-22",
+      "end_date": "2023-09-25",
+      "week_fact": {
+        "id": "2023-09-25-dart-18-single-handed-national-championships",
+        "name": "2023 Dart 18 Single Handed National Champs",
+        "class_name": "Dart 18",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2023-09-22",
+        "end": "2023-09-25",
+        "winner": "Kim Phillips",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "8",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18",
+            "entries": 20,
+            "winner": "Kim Phillips"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-09-25-dart-18-single-handed-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-10-01-stadt-23-sa-sailing-national-championships",
+      "type": "regatta_report",
+      "headline": "2023 Stadt 23 National Champs won by Alex Schon at Lake Deneys - LDYC",
+      "deck": "2023 Stadt 23 National Champs @ Lake Deneys Yacht Club · 14 entries",
+      "event_title": "2023 Stadt 23 National Champs",
+      "byline": "SailingSA",
+      "kicker": "STADT 23  ·  LDYC",
+      "published_at": "2023-10-02",
+      "event_id": "2023-10-01-stadt-23-sa-sailing-national-championships",
+      "layout": "photo-led",
+      "entries": 14,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Alex Schon won the 2023 Stadt 23 National Champs at Lake Deneys Yacht Club over 29 September–1 October, scoring 12 nett points across 8 races in a 14-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mark Biagio finished second on 14 nett points, 2 points behind. Michael Robinson finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-01-stadt-23-sa-sailing-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alex Schon",
+              "LDYC",
+              "70",
+              "12"
+            ],
+            [
+              "2nd",
+              "Mark Biagio",
+              "PSC",
+              "17",
+              "14"
+            ],
+            [
+              "3rd",
+              "Michael Robinson",
+              "BYC",
+              "53",
+              "17"
+            ]
+          ],
+          "as_of": "2023-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-01-stadt-23-sa-sailing-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-01-stadt-23-sa-sailing-national-championships",
+          "title": "2023 Stadt 23 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LDYC",
+      "class_name": "Stadt 23",
+      "start_date": "2023-09-29",
+      "end_date": "2023-10-01",
+      "week_fact": {
+        "id": "2023-10-01-stadt-23-sa-sailing-national-championships",
+        "name": "2023 Stadt 23 National Champs",
+        "class_name": "Stadt 23",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2023-09-29",
+        "end": "2023-10-01",
+        "winner": "Alex Schon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "12",
+        "second_nett": "14",
+        "winner_boat": "Mean Machine",
+        "second_boat": "Aero",
+        "races": 8,
+        "sweep": false,
+        "angle": "win",
+        "entries": 14,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Stadt 23",
+            "entries": 14,
+            "winner": "Alex Schon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-10-02/sources/2023-10-01-stadt-23-sa-sailing-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "29er Class Association - 505 | 29er | 420 Nationals",
+    "505 | 29er | 420 Nationals",
+    "FBYC Intasure Spring Regatta",
+    "J22 FS Regionals",
+    "STC Try Sailing",
+    "2024 Mirror GP Regional Championship"
+  ],
+  "needs_external": [
+    "2023-09-25-29er-505-420-nationals",
+    "2023-09-25-halcat-nationals-results",
+    "2023-09-25-df95-nationals",
+    "2023-09-25-dart-18-single-handed-national-championships",
+    "2023-10-01-stadt-23-sa-sailing-national-championships"
+  ],
+  "enrichment": {
+    "2023-09-25-29er-505-420-nationals": "ok",
+    "2023-09-25-halcat-nationals-results": "ok",
+    "2023-09-25-df95-nationals": "ok",
+    "2023-09-25-dart-18-single-handed-national-championships": "ok",
+    "2023-10-01-stadt-23-sa-sailing-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T08:12:22.480712+00:00"
+}

@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-09-29",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-09-29",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-09-29",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "27–28 September 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-09-29",
+      "event_id": "sailing-2025-09-29",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-09-27-hobie16-nationals-hero.jpg",
+        "source_url": "https://www.facebook.com/knysnayachtclub/posts/-kyc-shines-at-hobie-16-nationals-in-mossel-bay-mossel-bay-delivered-great-saili/1418657850261279/",
+        "caption": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-09-27-hobie16-nationals"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A points tie settled the Hobie16 Nationals at Mossel Bay. Georgou Divaris won all 10 races in the 2025 Finn Nationals at Pretoria Sailing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2025 Halcat National Championship, Agulas Race, 2025 DART 18 OPEN KZN REGIONAL CHAMPIONSHIPS and 2025 HUNTER KZN REGIONAL CHAMPIONSHIPS."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-27-hobie16-nationals",
+        "https://sailingsa.co.za/regatta/2025-09-28-finn-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2025 Halcat National Championship",
+        "Agulas Race",
+        "2025 DART 18 OPEN KZN REGIONAL CHAMPIONSHIPS",
+        "2025 HUNTER KZN REGIONAL CHAMPIONSHIPS"
+      ],
+      "weekend": [
+        "2025-09-27",
+        "2025-09-28"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-09-27-hobie16-nationals",
+          "name": "Hobie16 Nationals",
+          "class_name": "Hobie 16",
+          "venue": "Mossel Bay Yacht Club",
+          "short_venue": "Mossel Bay",
+          "club": "MBYC",
+          "start": "2025-09-24",
+          "end": "2025-09-27",
+          "winner": "Paul Lagesse and Kalea Lagesse",
+          "status": "final",
+          "tied_first": true,
+          "winner_wins": 5,
+          "winner_nett": "15",
+          "second_nett": "15",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 11,
+          "sweep": false,
+          "angle": "tie",
+          "entries": 42,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 42,
+              "winner": "Paul Lagesse and Kalea Lagesse"
+            }
+          ]
+        },
+        {
+          "id": "2025-09-28-finn-nationals",
+          "name": "2025 Finn Nationals",
+          "class_name": "Finn",
+          "venue": "Pretoria Sailing Club",
+          "short_venue": "Pretoria Sailing",
+          "club": "PSC",
+          "start": "2025-09-24",
+          "end": "2025-09-28",
+          "winner": "Georgou Divaris",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 10,
+          "winner_nett": "8",
+          "second_nett": "23",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 30,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Finn",
+              "entries": 30,
+              "winner": "Georgou Divaris"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Hobie16 Nationals and 2025 Finn Nationals"
+    },
+    {
+      "id": "2025-09-27-hobie16-nationals",
+      "type": "regatta_report",
+      "headline": "Hobie16 Nationals 2025 taken by Paul Lagesse and Kalea Lagesse after a points tie at Mossel Bay - MBYC",
+      "deck": "Hobie16 Nationals @ Mossel Bay Yacht Club · 42 entries",
+      "event_title": "Hobie16 Nationals",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  MBYC",
+      "published_at": "2025-09-29",
+      "event_id": "2025-09-27-hobie16-nationals",
+      "layout": "photo-led",
+      "entries": 42,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-09-27-hobie16-nationals-hero.jpg",
+        "source_url": "https://www.facebook.com/knysnayachtclub/posts/-kyc-shines-at-hobie-16-nationals-in-mossel-bay-mossel-bay-delivered-great-saili/1418657850261279/",
+        "caption": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-09-27-hobie16-nationals-hero.jpg",
+          "alt": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook",
+          "caption": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook.",
+          "credit": "www.facebook.com",
+          "source_url": "https://www.facebook.com/knysnayachtclub/posts/-kyc-shines-at-hobie-16-nationals-in-mossel-bay-mossel-bay-delivered-great-saili/1418657850261279/",
+          "rights_status": "source_attributed",
+          "content_hash": "7a4ca0b421e44e34d8f2b31c425c289092596bcfa879f80f15321ad40081ecf5",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9698901287678481,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9698901287678481,
+            "visible_text": "11 Ctusat is best!"
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-09-27-hobie16-nationals",
+          "source_identity_label": "⛵ KYC Shines at Hobie 16 Nationals in Mossel Bay! 🌞🌊\nMossel Bay delivered great sailing for Hobies— sunshine, easy beach launches, sparkling blue bay, dolphins, and steady moderate south-easterly... 2025-10-04",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "image",
+          "url": "media/2025-09-27-hobie16-nationals-2-hero.jpg",
+          "alt": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook",
+          "caption": "⛵ KYC Shines at Hobie 16 Nationals in... - Knysna Yacht Club | Facebook.",
+          "credit": "www.facebook.com",
+          "source_url": "https://www.facebook.com/knysnayachtclub/posts/-kyc-shines-at-hobie-16-nationals-in-mossel-bay-mossel-bay-delivered-great-saili/1418657850261279/",
+          "rights_status": "source_attributed",
+          "content_hash": "5b1f8743c53e781b54919e190b4b47f288ba09d86cff22a2fc1466805bd791f1",
+          "vision": {
+            "category": "prizegiving",
+            "role": "supporting",
+            "relevance": 0.9963757499778088,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9963757499778088,
+            "visible_text": ""
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-09-27-hobie16-nationals",
+          "source_identity_label": "⛵ KYC Shines at Hobie 16 Nationals in Mossel Bay! 🌞🌊\nMossel Bay delivered great sailing for Hobies— sunshine, easy beach launches, sparkling blue bay, dolphins, and steady moderate south-easterly... 2025-10-04",
+          "source_class_namespace": "",
+          "role": "support",
+          "category": "prizegiving",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Kalea Lagesse take the Hobie16 Nationals at Mossel Bay Yacht Club after a points tie over 24–27 September, scoring 15 nett points across 11 races in a 42-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "The top two crews were level on nett points; the official results rank Paul Lagesse and Kalea Lagesse first."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse finished second on 15 nett points. Douglas Edwards and Chiara Ross finished third on 25 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-27-hobie16-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Paul Lagesse",
+              "Kalea Lagesse",
+              "LYC",
+              "91095",
+              "15"
+            ],
+            [
+              "1st",
+              "Paul Lagesse",
+              "",
+              "",
+              "91095",
+              "15"
+            ],
+            [
+              "2nd",
+              "Douglas Edwards",
+              "Chiara Ross",
+              "MAC",
+              "11",
+              "25"
+            ]
+          ],
+          "as_of": "2025-09-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-27-hobie16-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-09-27-hobie16-nationals",
+          "title": "Hobie16 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "MBYC",
+      "class_name": "Hobie 16",
+      "start_date": "2025-09-24",
+      "end_date": "2025-09-27",
+      "week_fact": {
+        "id": "2025-09-27-hobie16-nationals",
+        "name": "Hobie16 Nationals",
+        "class_name": "Hobie 16",
+        "venue": "Mossel Bay Yacht Club",
+        "short_venue": "Mossel Bay",
+        "club": "MBYC",
+        "start": "2025-09-24",
+        "end": "2025-09-27",
+        "winner": "Paul Lagesse and Kalea Lagesse",
+        "status": "final",
+        "tied_first": true,
+        "winner_wins": 5,
+        "winner_nett": "15",
+        "second_nett": "15",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 11,
+        "sweep": false,
+        "angle": "tie",
+        "entries": 42,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 42,
+            "winner": "Paul Lagesse and Kalea Lagesse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2025-09-28-finn-nationals",
+      "type": "regatta_report",
+      "headline": "2025 Finn Nationals swept by Georgou Divaris at Pretoria Sailing - PSC",
+      "deck": "2025 Finn Nationals @ Pretoria Sailing Club · 30 entries",
+      "event_title": "2025 Finn Nationals",
+      "byline": "SailingSA",
+      "kicker": "FINN  ·  PSC",
+      "published_at": "2025-09-29",
+      "event_id": "2025-09-28-finn-nationals",
+      "layout": "split",
+      "entries": 30,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Georgou Divaris swept the 2025 Finn Nationals at Pretoria Sailing Club, winning all 10 races over 24–28 September, scoring 8 nett points in a 30-boat Finn fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "David Shilton finished second on 23 nett points, 15 points behind. Paul Allardice finished third on 26 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-28-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Georgou Divaris",
+              "KYC",
+              "584",
+              "8"
+            ],
+            [
+              "2nd",
+              "David Shilton",
+              "KYC",
+              "594",
+              "23"
+            ],
+            [
+              "3rd",
+              "Paul Allardice",
+              "MAC",
+              "82",
+              "26"
+            ]
+          ],
+          "as_of": "2025-09-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-28-finn-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-09-28-finn-nationals",
+          "title": "2025 Finn Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PSC",
+      "class_name": "Finn",
+      "start_date": "2025-09-24",
+      "end_date": "2025-09-28",
+      "week_fact": {
+        "id": "2025-09-28-finn-nationals",
+        "name": "2025 Finn Nationals",
+        "class_name": "Finn",
+        "venue": "Pretoria Sailing Club",
+        "short_venue": "Pretoria Sailing",
+        "club": "PSC",
+        "start": "2025-09-24",
+        "end": "2025-09-28",
+        "winner": "Georgou Divaris",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 10,
+        "winner_nett": "8",
+        "second_nett": "23",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 30,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Finn",
+            "entries": 30,
+            "winner": "Georgou Divaris"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-29/sources/2025-09-28-finn-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2025 Halcat National Championship",
+    "Agulas Race",
+    "2025 DART 18 OPEN KZN REGIONAL CHAMPIONSHIPS",
+    "2025 HUNTER KZN REGIONAL CHAMPIONSHIPS"
+  ],
+  "needs_external": [
+    "2025-09-27-hobie16-nationals",
+    "2025-09-28-finn-nationals"
+  ],
+  "enrichment": {
+    "2025-09-27-hobie16-nationals": "degraded",
+    "2025-09-28-finn-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T04:22:24.865033+00:00"
+}

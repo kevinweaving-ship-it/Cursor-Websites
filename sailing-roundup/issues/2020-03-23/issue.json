@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2020-03-23",
+  "title": "Weekly Roundup",
+  "edition_date": "2020-03-23",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2020-03-23",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "16–22 March 2020",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2020-03-23",
+      "event_id": "sailing-2020-03-23",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One point separated Bleu and Country Morning at 2020 Winter 2019, where 13 boats contested 6 races at Hout Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Class Association Affiliation 2019-2020, Eden District Interschools Regatta and SASKZN Grand Slam Regatta - Midmar."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-03-16-winter-2019"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Class Association Affiliation 2019-2020",
+        "Eden District Interschools Regatta",
+        "SASKZN Grand Slam Regatta - Midmar"
+      ],
+      "weekend": [
+        "2020-03-21",
+        "2020-03-22"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2020-03-16-winter-2019",
+          "name": "2020 Winter 2019",
+          "class_name": "Hunter 19",
+          "venue": "Hout Bay Yacht Club",
+          "short_venue": "Hout Bay",
+          "club": "HBYC",
+          "start": "2020-03-16",
+          "end": "2020-03-16",
+          "winner": "Paul Tomes and Mary-Claire Tomes",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "11",
+          "second_nett": "12",
+          "winner_boat": "Bleu",
+          "second_boat": "Country Morning",
+          "races": 6,
+          "sweep": false,
+          "angle": "win",
+          "entries": 13,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 13,
+              "winner": "Paul Tomes and Mary-Claire Tomes"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2020 Winter 2019",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-03-23/sources/2020-03-16-winter-2019-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2020-03-16-winter-2019",
+      "type": "regatta_report",
+      "headline": "2020 Winter 2019 won by Paul Tomes and Mary-Claire Tomes at Hout Bay - HBYC",
+      "deck": "Hout Bay Yacht Club",
+      "event_title": "2020 Winter 2019",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2020-03-23",
+      "event_id": "2020-03-16-winter-2019",
+      "layout": "photo-led",
+      "entries": 13,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1st: Paul Tomes and Mary-Claire Tomes; 2nd: Mark Preen and Paul Moxley; 3rd: James Ord.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2020-03-16-winter-2019"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2020-03-16-winter-2019"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2020-03-16-winter-2019",
+          "title": "2020 Winter 2019",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2020-03-16",
+      "end_date": "2020-03-16",
+      "week_fact": {
+        "id": "2020-03-16-winter-2019",
+        "name": "2020 Winter 2019",
+        "class_name": "Hunter 19",
+        "venue": "Hout Bay Yacht Club",
+        "short_venue": "Hout Bay",
+        "club": "HBYC",
+        "start": "2020-03-16",
+        "end": "2020-03-16",
+        "winner": "Paul Tomes and Mary-Claire Tomes",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "11",
+        "second_nett": "12",
+        "winner_boat": "Bleu",
+        "second_boat": "Country Morning",
+        "races": 6,
+        "sweep": false,
+        "angle": "win",
+        "entries": 13,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 13,
+            "winner": "Paul Tomes and Mary-Claire Tomes"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2020-03-23/sources/2020-03-16-winter-2019-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "Class Association Affiliation 2019-2020",
+    "Eden District Interschools Regatta",
+    "SASKZN Grand Slam Regatta - Midmar"
+  ],
+  "needs_external": [
+    "2020-03-16-winter-2019"
+  ],
+  "enrichment": {
+    "2020-03-16-winter-2019": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-25T10:48:11.161698+00:00"
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-11-20",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-11-20",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-11-20",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "18–19 November 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-11-20",
+      "event_id": "sailing-2023-11-20",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grant Caroline won the 2023 Gauteng ILCA Masters at Benoni Sailing, after 7 races in a 25-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2023 HALCAT KZN REGIONAL CHAMPIONSHIPS, Henley Midmar Yacht Club - 2023 HALCAT KZN REGIONAL CHAMPIONSHIPS and TSL - Open Challenge."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-11-19-gauteng-ilca-masters"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2023 HALCAT KZN REGIONAL CHAMPIONSHIPS",
+        "Henley Midmar Yacht Club - 2023 HALCAT KZN REGIONAL CHAMPIONSHIPS",
+        "TSL - Open Challenge"
+      ],
+      "weekend": [
+        "2023-11-18",
+        "2023-11-19"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-11-19-gauteng-ilca-masters",
+          "name": "2023 Gauteng ILCA Masters",
+          "class_name": "",
+          "venue": "Benoni Sailing Club",
+          "short_venue": "Benoni Sailing",
+          "club": "BSC",
+          "start": "2023-11-18",
+          "end": "2023-11-19",
+          "winner": "Grant Caroline",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "16",
+          "second_nett": "17",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "consistency",
+          "entries": 25,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 25,
+              "winner": "Grant Caroline"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Gauteng ILCA Masters",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-11-20/sources/2023-11-19-gauteng-ilca-masters-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-11-19-gauteng-ilca-masters",
+      "type": "regatta_report",
+      "headline": "2023 Gauteng ILCA Masters won by Grant Caroline at Benoni Sailing - BSC",
+      "deck": "2023 Gauteng ILCA Masters @ Benoni Sailing Club · 25 entries",
+      "event_title": "2023 Gauteng ILCA Masters",
+      "byline": "SailingSA",
+      "kicker": "ILCA 7 / ILCA 6  ·  BSC",
+      "published_at": "2023-11-20",
+      "event_id": "2023-11-19-gauteng-ilca-masters",
+      "layout": "photo-led",
+      "entries": 25,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grant Caroline topped the 2023 Gauteng ILCA Masters at Benoni Sailing Club without winning a race over 18–19 November, scoring 16 nett points across 7 races in a 25-boat Ilca 7 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay finished second on 17 nett points, 1 point behind. Shellee Nel finished third on 20 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 25 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-11-19-gauteng-ilca-masters",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Grant Caroline",
+              "BSC",
+              "160116",
+              "16"
+            ],
+            [
+              "2nd",
+              "Leon de Raay",
+              "PSC",
+              "214131",
+              "17"
+            ],
+            [
+              "3rd",
+              "Shellee Nel",
+              "VLC",
+              "160016",
+              "20"
+            ]
+          ],
+          "as_of": "2023-11-20"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-11-19-gauteng-ilca-masters"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-11-19-gauteng-ilca-masters",
+          "title": "2023 Gauteng ILCA Masters",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "BSC",
+      "class_name": "",
+      "start_date": "2023-11-18",
+      "end_date": "2023-11-19",
+      "week_fact": {
+        "id": "2023-11-19-gauteng-ilca-masters",
+        "name": "2023 Gauteng ILCA Masters",
+        "class_name": "",
+        "venue": "Benoni Sailing Club",
+        "short_venue": "Benoni Sailing",
+        "club": "BSC",
+        "start": "2023-11-18",
+        "end": "2023-11-19",
+        "winner": "Grant Caroline",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "16",
+        "second_nett": "17",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "consistency",
+        "entries": 25,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 25,
+            "winner": "Grant Caroline"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-11-20/sources/2023-11-19-gauteng-ilca-masters-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2023 HALCAT KZN REGIONAL CHAMPIONSHIPS",
+    "Henley Midmar Yacht Club - 2023 HALCAT KZN REGIONAL CHAMPIONSHIPS",
+    "TSL - Open Challenge"
+  ],
+  "needs_external": [
+    "2023-11-19-gauteng-ilca-masters"
+  ],
+  "enrichment": {
+    "2023-11-19-gauteng-ilca-masters": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:43:12.183595+00:00"
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-05-29",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-05-29",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-05-29",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "27–28 May 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-05-29",
+      "event_id": "sailing-2023-05-29",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dietmar Holm and Marianne Holm won the Dolphin fleet at the 2023 Dolphin & Finn Tiger Cup at Pretoria Sailing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were SASKZN Keelboats Grand slam regatta - Royal Natal Yacht club."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-05-28-dolphin-finn-tiger-cup"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "SASKZN Keelboats Grand slam regatta - Royal Natal Yacht club"
+      ],
+      "weekend": [
+        "2023-05-27",
+        "2023-05-28"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-05-28-dolphin-finn-tiger-cup",
+          "name": "2023 Dolphin & Finn Tiger Cup",
+          "class_name": "",
+          "venue": "Pretoria Sailing Club",
+          "short_venue": "Pretoria Sailing",
+          "club": "PSC",
+          "start": "2023-05-27",
+          "end": "2023-05-28",
+          "winner": "Dietmar Holm and Marianne Holm",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "9",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 22,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dolphin",
+              "entries": 12,
+              "winner": "Dietmar Holm and Marianne Holm"
+            },
+            {
+              "fleet": "Finn",
+              "entries": 10,
+              "winner": "Randolph Verheij"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Dolphin & Finn Tiger Cup",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-05-29/sources/2023-05-28-dolphin-finn-tiger-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-05-28-dolphin-finn-tiger-cup",
+      "type": "regatta_report",
+      "headline": "2023 Dolphin & Finn Tiger Cup: fleet honours at Pretoria Sailing - PSC",
+      "deck": "2023 Dolphin & Finn Tiger Cup @ Pretoria Sailing Club",
+      "event_title": "2023 Dolphin & Finn Tiger Cup",
+      "byline": "SailingSA",
+      "kicker": "DOLPHIN / FINN  ·  PSC",
+      "published_at": "2023-05-29",
+      "event_id": "2023-05-28-dolphin-finn-tiger-cup",
+      "layout": "photo-led",
+      "entries": 22,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Dolphin & Finn Tiger Cup at Pretoria Sailing Club brought together 22 entries across Dolphin and Finn."
+        },
+        {
+          "type": "heading",
+          "text": "Dolphin · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dietmar Holm and Marianne Holm won the Dolphin fleet on 9 nett points. Christiaan Holm and Deone finished second on 13 nett points. Steve Hegerstrom and Bryce Rootman finished third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-05-28-dolphin-finn-tiger-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dietmar Holm",
+              "Marianne Holm",
+              "PSC",
+              "15",
+              "9"
+            ],
+            [
+              "2nd",
+              "Christiaan Holm",
+              "Deone",
+              "",
+              "28",
+              "13"
+            ],
+            [
+              "3rd",
+              "Steve Hegerstrom",
+              "Bryce Rootman",
+              "HMYC",
+              "106",
+              "15"
+            ]
+          ],
+          "as_of": "2023-05-29"
+        },
+        {
+          "type": "heading",
+          "text": "Finn · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Randolph Verheij won the Finn fleet on 7 nett points. Arend Van Wamelen finished second on 14 nett points. David Humphrey finished third on 16 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-05-28-dolphin-finn-tiger-cup",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Randolph Verheij",
+              "PSC",
+              "583",
+              "7"
+            ],
+            [
+              "2nd",
+              "Arend Van Wamelen",
+              "PSC",
+              "600",
+              "14"
+            ],
+            [
+              "3rd",
+              "David Humphrey",
+              "PSC",
+              "590",
+              "16"
+            ]
+          ],
+          "as_of": "2023-05-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-05-28-dolphin-finn-tiger-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-05-28-dolphin-finn-tiger-cup",
+          "title": "2023 Dolphin & Finn Tiger Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "PSC",
+      "class_name": "",
+      "start_date": "2023-05-27",
+      "end_date": "2023-05-28",
+      "week_fact": {
+        "id": "2023-05-28-dolphin-finn-tiger-cup",
+        "name": "2023 Dolphin & Finn Tiger Cup",
+        "class_name": "",
+        "venue": "Pretoria Sailing Club",
+        "short_venue": "Pretoria Sailing",
+        "club": "PSC",
+        "start": "2023-05-27",
+        "end": "2023-05-28",
+        "winner": "Dietmar Holm and Marianne Holm",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "9",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 22,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dolphin",
+            "entries": 12,
+            "winner": "Dietmar Holm and Marianne Holm"
+          },
+          {
+            "fleet": "Finn",
+            "entries": 10,
+            "winner": "Randolph Verheij"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-05-29/sources/2023-05-28-dolphin-finn-tiger-cup-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "SASKZN Keelboats Grand slam regatta - Royal Natal Yacht club"
+  ],
+  "needs_external": [
+    "2023-05-28-dolphin-finn-tiger-cup"
+  ],
+  "enrichment": {
+    "2023-05-28-dolphin-finn-tiger-cup": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:59:10.842572+00:00"
+}

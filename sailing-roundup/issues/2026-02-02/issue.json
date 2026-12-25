@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-02-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2026-02-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2026-02-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "31–1 February 2026",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2026-02-02",
+      "event_id": "sailing-2026-02-02",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2026-02-01-rcyc-gimco-hero.jpg",
+        "source_url": "https://rcyc.co.za/gimco-regatta-2026-gallery/",
+        "caption": "Racing in Table Bay during the GIMCO Regatta, 30 January–1 February 2026.",
+        "credit": "Royal Cape Yacht Club",
+        "verification": "reviewed_source_and_pixels",
+        "event_id": "2026-02-01-rcyc-gimco"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diana Hutton-Squire led the B Fleet fleet in the provisional Gimco standings at RCYC, with 13 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were SA Sailing Grand Slam Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "SA Sailing Grand Slam Regatta"
+      ],
+      "weekend": [
+        "2026-01-31",
+        "2026-02-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2026-02-01-rcyc-gimco",
+          "name": "Gimco",
+          "class_name": "",
+          "venue": "RCYC",
+          "short_venue": "RCYC",
+          "club": "RCYC",
+          "start": "2026-01-30",
+          "end": "2026-02-01",
+          "winner": "Philipp Gutsche and Richard Nankin",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "Windpower 2",
+          "second_boat": "TinTin",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 30,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "A Fleet",
+              "entries": 7,
+              "winner": "Philipp Gutsche and Richard Nankin"
+            },
+            {
+              "fleet": "B Fleet",
+              "entries": 13,
+              "winner": "Diana Hutton-Squire"
+            },
+            {
+              "fleet": "C Fleet",
+              "entries": 10,
+              "winner": "B & G and Siphelele Gayeka"
+            },
+            {
+              "fleet": "Inter Academy",
+              "entries": 4,
+              "winner": "B & G and Siphelele Gayeka"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Gimco"
+    },
+    {
+      "id": "2026-02-01-rcyc-gimco",
+      "type": "regatta_report",
+      "headline": "Gimco 2026: provisional fleet leaders at RCYC",
+      "deck": "Gimco @ RCYC",
+      "event_title": "Gimco",
+      "byline": "SailingSA",
+      "kicker": "CORBY 49 / JPK 1010 / L26 / J-133 / MONO CLASS B / FAST 42 / FARR 38 / FIRST 40 CR / MOUNT GAY 30 / VAN DE STADT 34 / CHARGER 33 / MIURA / MUMM 36 / BAVARIA 35 / LADD 27 / J-111 / SIMONIS 35 / OCEANIS 390 / PACER 27 / SADLER 32 / ELAN 434 IMPRESSION  ·  RCYC",
+      "published_at": "2026-02-02",
+      "event_id": "2026-02-01-rcyc-gimco",
+      "layout": "photo-led",
+      "entries": 30,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-02-01-rcyc-gimco-hero.jpg",
+        "source_url": "https://rcyc.co.za/gimco-regatta-2026-gallery/",
+        "caption": "Racing in Table Bay during the GIMCO Regatta, 30 January–1 February 2026.",
+        "credit": "Royal Cape Yacht Club",
+        "verification": "reviewed_source_and_pixels"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2026-02-01-rcyc-gimco-hero.jpg",
+          "alt": "Racing in Table Bay during the GIMCO Regatta, 30 January–1 February 2026",
+          "caption": "Racing in Table Bay during the GIMCO Regatta, 30 January–1 February 2026.",
+          "credit": "Royal Cape Yacht Club",
+          "source_url": "https://rcyc.co.za/gimco-regatta-2026-gallery/",
+          "rights_status": "source_attributed",
+          "content_hash": "9197f4e49f114444e0fa435d76e8ae11d0dab87b5457eae3ab1ed5a2fe528ab2",
+          "event_verified": true,
+          "verified_event_id": "2026-02-01-rcyc-gimco",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "image",
+          "url": "media/2026-02-01-rcyc-gimco-2-hero.jpg",
+          "alt": "Prizegiving at the 2026 GIMCO Regatta",
+          "caption": "Prizegiving at the 2026 GIMCO Regatta.",
+          "credit": "Royal Cape Yacht Club",
+          "source_url": "https://rcyc.co.za/gimco-regatta-2026-gallery/",
+          "rights_status": "source_attributed",
+          "content_hash": "f2c2eeca300ebe8fac28246d9aa77b05ef1a5598f3c41980f41b84ee036995fa",
+          "event_verified": true,
+          "verified_event_id": "2026-02-01-rcyc-gimco",
+          "role": "support",
+          "category": "prizegiving",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "image",
+          "url": "media/2026-02-01-rcyc-gimco-3-hero.jpg",
+          "alt": "Spinnakers set during the 2026 GIMCO Regatta",
+          "caption": "Spinnakers set during the 2026 GIMCO Regatta.",
+          "credit": "Royal Cape Yacht Club",
+          "source_url": "https://rcyc.co.za/gimco-regatta-2026-gallery/",
+          "rights_status": "source_attributed",
+          "content_hash": "08311d573963eecf4a32e0f6170c0268b6e97f4810a9970c75fa993f0905af1c",
+          "event_verified": true,
+          "verified_event_id": "2026-02-01-rcyc-gimco",
+          "role": "support",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Gimco at RCYC brought together 30 entries across A Fleet, B Fleet and C Fleet. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "A Fleet · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Philipp Gutsche and Richard Nankin led the provisional standings on 1 nett points. Patrick Holloway was second on 2 nett points. David Garrard was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Philipp Gutsche",
+              "Richard Nankin",
+              "RCYC",
+              "4458",
+              "1"
+            ],
+            [
+              "2nd",
+              "Patrick Holloway",
+              "",
+              "RCYC",
+              "5733R",
+              "2"
+            ],
+            [
+              "3rd",
+              "David Garrard",
+              "",
+              "RCYC",
+              "2405",
+              "3"
+            ]
+          ],
+          "as_of": "2026-02-02"
+        },
+        {
+          "type": "heading",
+          "text": "B Fleet · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Diana Hutton-Squire led the provisional standings on 1 nett points. Theo Yon was second on 2 nett points. Jimmy Jacka was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Diana Hutton-Squire",
+              "",
+              "RCYC",
+              "4564",
+              "1"
+            ],
+            [
+              "2nd",
+              "Theo Yon",
+              "",
+              "RCYC",
+              "5289L",
+              "2"
+            ],
+            [
+              "3rd",
+              "Jimmy Jacka",
+              "",
+              "RCYC",
+              "630",
+              "3"
+            ]
+          ],
+          "as_of": "2026-02-02"
+        },
+        {
+          "type": "heading",
+          "text": "C Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "B & G led the provisional standings on 1 nett points. Hors d'Oeuvre was second on 2 nett points. Mephistopheles was third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "B & G",
+              "Siphelele Gayeka",
+              "",
+              "RCYC",
+              "3272",
+              "1"
+            ],
+            [
+              "2nd",
+              "Hors d'Oeuvre",
+              "Peter Bam",
+              "",
+              "RCYC",
+              "44",
+              "2"
+            ],
+            [
+              "3rd",
+              "Mephistopheles",
+              "Nico Liebenberg",
+              "",
+              "RCYC",
+              "7276",
+              "3"
+            ]
+          ],
+          "as_of": "2026-02-02"
+        },
+        {
+          "type": "heading",
+          "text": "Inter Academy · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "B & G led the provisional standings on 1 nett points. Mephistopheles was second on 2 nett points. Escape was third on 5 nett points. Co-ordination was third on 5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco-inter-academy",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "B & G",
+              "Siphelele Gayeka",
+              "",
+              "RCYC",
+              "3272",
+              "1"
+            ],
+            [
+              "2nd",
+              "Mephistopheles",
+              "Nico Liebenberg",
+              "",
+              "FBYC",
+              "7276",
+              "2"
+            ],
+            [
+              "3rd",
+              "Escape",
+              "Athenkosi Vena",
+              "",
+              "MAC",
+              "43",
+              "5"
+            ],
+            [
+              "3rd",
+              "Co-ordination",
+              "Howard Leoto",
+              "Hayden Miller, Timothy Weaving",
+              "HBYC",
+              "7100",
+              "5"
+            ]
+          ],
+          "as_of": "2026-02-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-02-01-rcyc-gimco",
+          "title": "Gimco",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2026-01-30",
+      "end_date": "2026-02-01",
+      "week_fact": {
+        "id": "2026-02-01-rcyc-gimco",
+        "name": "Gimco",
+        "class_name": "",
+        "venue": "RCYC",
+        "short_venue": "RCYC",
+        "club": "RCYC",
+        "start": "2026-01-30",
+        "end": "2026-02-01",
+        "winner": "Philipp Gutsche and Richard Nankin",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "Windpower 2",
+        "second_boat": "TinTin",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 30,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "A Fleet",
+            "entries": 7,
+            "winner": "Philipp Gutsche and Richard Nankin"
+          },
+          {
+            "fleet": "B Fleet",
+            "entries": 13,
+            "winner": "Diana Hutton-Squire"
+          },
+          {
+            "fleet": "C Fleet",
+            "entries": 10,
+            "winner": "B & G and Siphelele Gayeka"
+          },
+          {
+            "fleet": "Inter Academy",
+            "entries": 4,
+            "winner": "B & G and Siphelele Gayeka"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "SA Sailing Grand Slam Regatta"
+  ],
+  "needs_external": [
+    "2026-02-01-rcyc-gimco"
+  ],
+  "enrichment": {
+    "2026-02-01-rcyc-gimco": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T00:26:50.544439+00:00"
+}

@@ -1032,6 +1032,9 @@ body[data-lipton-dev="1"] .lipton-dev-btn:disabled {
   body[data-lipton-dev="1"] .site-header {
     display: none;
   }
+  body[data-tracking-dev2="1"] .site-header {
+    display: block !important;
+  }
   body[data-lipton-dev="1"] .lipton-dev-shell {
     overflow: visible;
     height: auto;
@@ -1164,10 +1167,17 @@ body[data-tracking-dev2="1"] .tracking-dev2-sailfish-flags {
   gap: 0.25rem;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-flag {
-  padding: 0.1rem 0.35rem;
+  padding: 0.35rem 0.55rem;
   border-radius: 3px;
   border: 1px solid #cbd5e1;
   font-size: 0.7rem;
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-flag--on {
   background: #e0f2fe;
@@ -1200,8 +1210,8 @@ body[data-tracking-dev2="1"] .lipton-header-cup {
 body[data-tracking-dev2="1"] .lipton-dev-shell {
   flex: 1 1 auto;
   min-height: 0;
-  height: calc(100dvh - 88px);
-  max-height: calc(100dvh - 88px);
+  height: 100dvh;
+  max-height: 100dvh;
   max-width: none;
   margin: 0;
   padding: 0 6px 0;
@@ -1256,13 +1266,17 @@ body[data-tracking-dev2="1"] .tracking-dev2-map-first {
   overflow: hidden;
 }
 /* Sailfish bit: ranking board overlay on left of map */
-body[data-tracking-dev2="1"] .tracking-dev2-ranking {
+body[data-tracking-dev2="1"] .tracking-dev2-ranking,
+body[data-tracking-dev2="1"] .tracking-dev2-ranking.lipton-dev-board,
+body[data-tracking-dev2="1"] .tracking-dev2-ranking.fleet-section {
   position: absolute;
   left: 8px;
   top: 48px;
   bottom: 72px;
-  z-index: 44;
-  width: min(360px, 46vw);
+  z-index: 70;
+  width: min(360px, 46vw) !important;
+  max-width: min(360px, 46vw) !important;
+  height: auto;
   margin: 0;
   padding: 0;
   background: rgba(248, 250, 252, 0.94);
@@ -1274,8 +1288,13 @@ body[data-tracking-dev2="1"] .tracking-dev2-ranking {
   overflow: hidden;
   pointer-events: auto;
 }
-body[data-tracking-dev2="1"] .tracking-dev2-ranking.is-hidden {
+body[data-tracking-dev2="1"] .tracking-dev2-ranking.is-hidden,
+body[data-tracking-dev2="1"] .tracking-dev2-ranking[hidden],
+body[data-tracking-dev2="1"] .tracking-dev2-ranking.lipton-dev-board.is-hidden,
+body[data-tracking-dev2="1"] .tracking-dev2-ranking.lipton-dev-board[hidden] {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-ranking-head {
   display: flex;
@@ -1297,15 +1316,23 @@ body[data-tracking-dev2="1"] .tracking-dev2-ranking .class-header {
 }
 body[data-tracking-dev2="1"] .tracking-dev2-ranking-hide {
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
   background: #fff;
   color: #334155;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+  position: relative;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-ranking #lipton-dev-checksum {
   margin: 0;
@@ -1339,18 +1366,54 @@ body[data-tracking-dev2="1"] .tracking-dev2-rank-table td.start-rank-col {
   min-width: 2rem;
   font-weight: 700;
 }
+body[data-tracking-dev2="1"] .tracking-dev2-rank-table .place-delta,
+body[data-tracking-dev2="1"] .tracking-dev2-rank-table .ld-tri {
+  display: inline-block;
+  visibility: visible;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-rank-table .ld-tri--up {
+  border-bottom-color: #15803d;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-rank-table .ld-tri--down {
+  border-top-color: #b42318;
+}
 body[data-tracking-dev2="1"] .tracking-dev2-rank-table thead th {
   position: sticky;
   top: 0;
   background: #f1f5f9;
   z-index: 1;
 }
-body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-chart,
-body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-map {
+body[data-tracking-dev2="1"] .tracking-dev2-map-spin {
   grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   min-height: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(var(--dev2-map-spin, 0deg));
+  transform-origin: center center;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-spin #lipton-dev-chart {
+  pointer-events: auto;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-chart,
+body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-map {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-chart {
+  z-index: 1;
+  isolation: isolate;
+  pointer-events: auto;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-map {
+  z-index: 2;
+  pointer-events: none;
 }
 /* Sailfish bit: bottom transport dock + green digital REPLAY clock */
 body[data-tracking-dev2="1"] .tracking-dev2-dock {
@@ -1358,7 +1421,7 @@ body[data-tracking-dev2="1"] .tracking-dev2-dock {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 60;
+  z-index: 90;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -1368,31 +1431,53 @@ body[data-tracking-dev2="1"] .tracking-dev2-dock {
   border-top: 1px solid #334155;
   pointer-events: auto;
   overflow: visible;
-  min-height: 56px;
-  max-height: 72px;
-  height: 64px;
+  min-height: 64px;
+  max-height: none;
+  height: auto;
   top: auto;
   box-sizing: border-box;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-map-transport,
 body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-playbox {
-  overflow: visible;
-  width: auto;
-  max-width: none;
+  overflow: visible !important;
+  width: auto !important;
+  max-width: none !important;
   height: auto !important;
-  max-height: none;
+  max-height: none !important;
   min-height: 0;
   flex: 1 1 220px;
+  pointer-events: auto;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-map-transport .lipton-dev-transport--play {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  grid-template-columns: none;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-map-transport .lipton-dev-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  pointer-events: auto;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-transport {
   height: auto;
   max-height: none;
 }
-body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub {
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub,
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-playbox .lipton-dev-scrub {
   width: 100%;
   max-width: none;
-  height: 18px;
+  height: 44px !important;
   accent-color: #f97316;
+  pointer-events: auto;
+  cursor: pointer;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-replay-clock {
   flex: 0 0 auto;
@@ -1443,33 +1528,37 @@ body[data-tracking-dev2="1"] .tracking-dev2-course-hud .lipton-dev-map-hud-name 
   color: #f8fafc;
   font-size: 0.78rem;
 }
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-bar .tracking-dev2-race-rail,
 body[data-tracking-dev2="1"] .tracking-dev2-race-rail {
-  position: absolute;
-  top: 8px;
-  right: 8px;
+  position: static;
+  top: auto;
+  right: auto;
   left: auto;
-  z-index: 43;
-  height: auto !important;
-  min-height: 36px;
-  overflow: visible !important;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
+  display: flex;
+  flex-wrap: nowrap;
+  left: auto;
+  z-index: 80;
+  height: 22px !important;
+  min-height: 22px;
+  overflow: hidden !important;
+  justify-content: flex-start;
+  gap: 2px;
   width: auto;
-  max-width: min(70%, 420px);
+  max-width: none;
   margin: 0 !important;
   pointer-events: auto;
   grid-column: auto;
   grid-row: auto;
 }
 body[data-tracking-dev2="1"] .lipton-dev-race-box {
-  flex: 0 0 auto;
-  min-width: 44px;
-  min-height: 36px;
-  height: 36px;
-  padding: 0 8px;
-  font-size: 12px;
-  line-height: 34px;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 22px;
+  height: 22px;
+  touch-action: manipulation;
+  padding: 0 1px;
+  font-size: 9px;
+  line-height: 20px;
   pointer-events: auto;
   cursor: pointer;
 }
@@ -1484,8 +1573,8 @@ body[data-tracking-dev2="1"] .tracking-dev2-protest-toggle[aria-pressed="true"] 
   border-color: rgba(251, 146, 60, 0.85);
 }
 body[data-tracking-dev2="1"] .lipton-dev-btn {
-  min-width: 44px;
-  min-height: 36px;
+  min-width: 28px;
+  min-height: 28px;
   pointer-events: auto;
 }
 body[data-tracking-dev2="1"] .tracking-dev2-flag {
@@ -1503,25 +1592,28 @@ body[data-tracking-dev2="1"] .tracking-dev2-flag {
   }
   body[data-tracking-dev2="1"] .tracking-dev2-split {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(55vh, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
   body[data-tracking-dev2="1"] .tracking-dev2-map-first {
-    min-height: 70vh;
-    height: 70vh;
+    min-height: 100dvh;
+    height: 100dvh;
   }
-  body[data-tracking-dev2="1"] .tracking-dev2-ranking {
-    width: min(92vw, 340px);
+  body[data-tracking-dev2="1"] .tracking-dev2-ranking,
+  body[data-tracking-dev2="1"] .tracking-dev2-ranking.lipton-dev-board {
+    width: min(92vw, 340px) !important;
+    max-width: min(92vw, 340px) !important;
     top: 44px;
     bottom: 78px;
     left: 6px;
   }
+  body[data-tracking-dev2="1"] .tracking-dev2-sailfish-bar .tracking-dev2-race-rail,
   body[data-tracking-dev2="1"] .tracking-dev2-race-rail {
-    max-width: 96%;
-    left: 8px;
-    right: 8px;
-    top: 6px;
-    bottom: auto;
-    justify-content: center;
+    position: static !important;
+    max-width: none;
+    left: auto;
+    right: auto;
+    top: auto;
+    justify-content: flex-start;
   }
 }
 
@@ -1559,4 +1651,293 @@ body[data-tracking-dev2="1"] .tracking-dev2-cam-btn-core {
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 0 0 2px rgba(15,23,42,0.35);
+}
+
+/* Dev2 map fills leftover viewport. Parent must have a definite height. */
+html:has(body[data-tracking-dev2="1"]),
+body[data-tracking-dev2="1"] {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+body[data-tracking-dev2="1"] .site-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 300 !important;
+  display: block !important;
+  visibility: visible !important;
+}
+body[data-tracking-dev2="1"] .lipton-dev-shell,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-shell {
+  display: block !important;
+  flex: none !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  min-height: 100dvh !important;
+  overflow: visible !important;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-bar {
+  flex: 0 0 auto !important;
+}
+body[data-tracking-dev2="1"] .lipton-dev-split.tracking-dev2-split {
+  display: block !important;
+  position: static !important;
+  flex: none !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+body[data-tracking-dev2="1"] .lipton-dev-track.tracking-dev2-map-first,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-track.tracking-dev2-map-first {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  flex: none !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+}
+body[data-tracking-dev2="1"] #lipton-dev-subhead.tracking-dev2-dock {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  z-index: 320 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-tracking-dev2="1"] .lipton-dev-shell,
+  body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-shell {
+    overflow: hidden !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    flex: none !important;
+  }
+  body[data-tracking-dev2="1"] .lipton-dev-track.tracking-dev2-map-first,
+  body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-track {
+    position: fixed !important;
+    inset: 0 !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+  }
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-first #lipton-dev-chart {
+  transform: none !important;
+}
+body[data-tracking-dev2="1"] .leaflet-control-zoom {
+  display: block !important;
+  margin: 10px 0 0 10px;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-tools {
+  position: absolute;
+  left: auto;
+  right: 10px;
+  top: 120px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: auto;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-map-tool {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Flags on their own readable lines; R1–R10 on a separate full-width row */
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-bar {
+  position: fixed;
+  left: 6px;
+  right: 6px;
+  top: 56px;
+  z-index: 310;
+  display: flex !important;
+  visibility: visible !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 4px 6px;
+  overflow: visible;
+  background: rgba(15, 23, 42, 0.86);
+  margin: 0;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-flags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+  overflow: visible;
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  order: 1;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-flag[data-flag="camera"] {
+  display: none !important;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-flag,
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-flags .tracking-dev2-flag {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  min-height: 22px !important;
+  height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  touch-action: manipulation;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-wind-compass {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  font-size: 10px;
+  order: 2;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-sailfish-bar .tracking-dev2-race-rail,
+body[data-tracking-dev2="1"] .tracking-dev2-race-rail {
+  flex-wrap: nowrap !important;
+  flex: 1 1 calc(100% - 28px) !important;
+  width: calc(100% - 28px) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  overflow: hidden !important;
+  gap: 2px;
+  order: 3;
+}
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-race-box,
+body[data-tracking-dev2="1"] .lipton-dev-race-box {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  min-height: 22px !important;
+  height: 22px !important;
+  padding: 0 1px !important;
+  font-size: 9px !important;
+  line-height: 20px !important;
+  touch-action: manipulation;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock {
+  z-index: 320;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow: visible;
+  min-height: 0;
+  padding: 4px 8px;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-playbox {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none !important;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .tracking-dev2-protest-toggle,
+body[data-tracking-dev2="1"] .tracking-dev2-dock .tracking-dev2-protest-toggle[hidden] {
+  display: none !important;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-replay-clock {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+body[data-tracking-dev2="1"] .lipton-dev-scrub-pad {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  touch-action: none;
+  pointer-events: auto;
+  z-index: 120;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub,
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-playbox .lipton-dev-scrub,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-playbox .lipton-dev-scrub,
+body[data-tracking-dev2="1"] .lipton-dev-scrub-pad .lipton-dev-scrub {
+  height: 28px !important;
+  margin: 0;
+  touch-action: none;
+  pointer-events: none !important;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub::-webkit-slider-runnable-track,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-playbox .lipton-dev-scrub::-webkit-slider-runnable-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub::-webkit-slider-thumb,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-playbox .lipton-dev-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 50%;
+  background: #f97316;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub::-moz-range-track,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-playbox .lipton-dev-scrub::-moz-range-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  border: 0;
+}
+body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-scrub::-moz-range-thumb,
+body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-playbox .lipton-dev-scrub::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #f97316;
+}
+@media (max-width: 900px) {
+  body[data-tracking-dev2="1"] .tracking-dev2-replay-clock {
+    min-width: 0;
+    font-size: 0.7rem;
+  }
+  body[data-tracking-dev2="1"] .tracking-dev2-dock .lipton-dev-map-hud-clock {
+    font-size: 1rem;
+  }
+  body[data-tracking-dev2="1"] .tracking-dev2-sailfish-brand,
+  body[data-tracking-dev2="1"] .tracking-dev2-sailfish-mode,
+  body[data-tracking-dev2="1"] .tracking-dev2-sailfish-meta {
+    display: none;
+  }
+  body[data-tracking-dev2="1"] .tracking-dev2-map-first,
+  body[data-lipton-dev="1"][data-tracking-dev2="1"] .lipton-dev-track.tracking-dev2-map-first {
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+  }
 }

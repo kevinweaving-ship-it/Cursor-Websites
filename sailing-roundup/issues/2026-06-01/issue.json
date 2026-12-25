@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-06-01",
+  "title": "Weekly Roundup",
+  "edition_date": "2026-06-01",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2026-06-01",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "30–31 May 2026",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2026-06-01",
+      "event_id": "sailing-2026-06-01",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2026-05-30-leopard-challenge-leg-2-hero.jpg",
+        "source_url": "https://www.facebook.com/houtbayyachtclub/posts/leopard-challenge-leg-two-starts-today-houtbayyachtclub-hbyc-sailinglife-sailing/1515010447309202/",
+        "caption": "Hunter 19s preparing at Hout Bay for Leopard Challenge Leg 2.",
+        "credit": "Hout Bay Yacht Club",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null,
+        "event_id": "2026-05-30-leopard-challenge-leg-2"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hayden Miller and Timothy Weaving won the Leopard Challenge Leg 2 at HBYC, scoring 10 nett points across 4 races in an 18-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were ORC EC Regionals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-05-30-leopard-challenge-leg-2"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "ORC EC Regionals"
+      ],
+      "weekend": [
+        "2026-05-30",
+        "2026-05-31"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2026-05-30-leopard-challenge-leg-2",
+          "name": "Leopard Challenge Leg 2",
+          "class_name": "Hunter 19",
+          "venue": "HBYC",
+          "short_venue": "HBYC",
+          "club": "HBYC",
+          "start": "2026-05-30",
+          "end": "2026-05-30",
+          "winner": "Hayden Miller and Timothy Weaving",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "10",
+          "second_nett": "15",
+          "winner_boat": "Let's Boogie",
+          "second_boat": "Bad News",
+          "races": 4,
+          "sweep": false,
+          "angle": "win",
+          "entries": 18,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 18,
+              "winner": "Hayden Miller and Timothy Weaving"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Leopard Challenge Leg 2"
+    },
+    {
+      "id": "2026-05-30-leopard-challenge-leg-2",
+      "type": "regatta_report",
+      "headline": "Leopard Challenge Leg 2 2026 won by Hayden Miller and Timothy Weaving at HBYC",
+      "deck": "HBYC",
+      "event_title": "Leopard Challenge Leg 2",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  HBYC",
+      "published_at": "2026-06-01",
+      "event_id": "2026-05-30-leopard-challenge-leg-2",
+      "layout": "photo-led",
+      "entries": 18,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-05-30-leopard-challenge-leg-2-hero.jpg",
+        "source_url": "https://www.facebook.com/houtbayyachtclub/posts/leopard-challenge-leg-two-starts-today-houtbayyachtclub-hbyc-sailinglife-sailing/1515010447309202/",
+        "caption": "Hunter 19s preparing at Hout Bay for Leopard Challenge Leg 2.",
+        "credit": "Hout Bay Yacht Club",
+        "verification": "reviewed_source_and_pixels",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2026-05-30-leopard-challenge-leg-2-hero.jpg",
+          "alt": "Hunter 19s preparing at Hout Bay for Leopard Challenge Leg 2",
+          "caption": "Hunter 19s preparing at Hout Bay for Leopard Challenge Leg 2.",
+          "credit": "Hout Bay Yacht Club",
+          "source_url": "https://www.facebook.com/houtbayyachtclub/posts/leopard-challenge-leg-two-starts-today-houtbayyachtclub-hbyc-sailinglife-sailing/1515010447309202/",
+          "rights_status": "source_attributed",
+          "content_hash": "c70188f0ac3c1d6696b1ac15009ca5bf196d47084dfc61e60fc750c8d6ce210c",
+          "event_verified": true,
+          "verified_event_id": "2026-05-30-leopard-challenge-leg-2",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "reviewed_source_and_pixels"
+        },
+        {
+          "type": "paragraph",
+          "text": "1st: Hayden Miller and Timothy Weaving; 2nd: Richard Evans and Martin Wesemann; 3rd: David Gough and Tony Strutt.",
+          "source_urls": [
+            "https://sailingsa.co.za/regatta/2026-05-30-leopard-challenge-leg-2"
+          ]
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-05-30-leopard-challenge-leg-2"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-05-30-leopard-challenge-leg-2",
+          "title": "Leopard Challenge Leg 2",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HBYC",
+      "class_name": "Hunter 19",
+      "start_date": "2026-05-30",
+      "end_date": "2026-05-30",
+      "week_fact": {
+        "id": "2026-05-30-leopard-challenge-leg-2",
+        "name": "Leopard Challenge Leg 2",
+        "class_name": "Hunter 19",
+        "venue": "HBYC",
+        "short_venue": "HBYC",
+        "club": "HBYC",
+        "start": "2026-05-30",
+        "end": "2026-05-30",
+        "winner": "Hayden Miller and Timothy Weaving",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "10",
+        "second_nett": "15",
+        "winner_boat": "Let's Boogie",
+        "second_boat": "Bad News",
+        "races": 4,
+        "sweep": false,
+        "angle": "win",
+        "entries": 18,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 18,
+            "winner": "Hayden Miller and Timothy Weaving"
+          }
+        ]
+      },
+      "report_scope": "brief"
+    }
+  ],
+  "unlisted_events": [
+    "ORC EC Regionals"
+  ],
+  "needs_external": [
+    "2026-05-30-leopard-challenge-leg-2"
+  ],
+  "enrichment": {
+    "2026-05-30-leopard-challenge-leg-2": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": null,
+    "media_news_keys": [],
+    "wired": false
+  },
+  "brief_results": [],
+  "edition_scope": "club_result_briefs",
+  "updated_at": "2026-10-24T07:07:53.479317+00:00"
+}

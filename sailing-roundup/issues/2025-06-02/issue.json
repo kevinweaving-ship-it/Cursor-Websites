@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-06-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-06-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-06-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "26–1 June 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-06-02",
+      "event_id": "sailing-2025-06-02",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-05-26-vasco-da-gama-ocean-race-250602-085717-hero.jpg",
+        "source_url": "https://www.facebook.com/PointYachtClubDurban/posts/congratulations-to-nigel-and-team-cfm-ii-line-honours-in-the-2025-vasco-da-gama/1290065143121083/",
+        "caption": "Congratulations to Nigel and Team. CFM... - Point Yacht Club | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dale Kushner led the Ocean Race fleet in the provisional Vasco da Gama Ocean Race standings at Royal Natal, with 8 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2025 Dragonflite 95 Radio Championships and RCYC Ladies Race."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-05-26-vasco-da-gama-ocean-race-250602-085717"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2025 Dragonflite 95 Radio Championships",
+        "RCYC Ladies Race"
+      ],
+      "weekend": [
+        "2025-05-31",
+        "2025-06-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+          "name": "Vasco da Gama Ocean Race",
+          "class_name": "",
+          "venue": "Royal Natal Yacht Club",
+          "short_venue": "Royal Natal",
+          "club": "RNYC",
+          "start": "2025-05-25",
+          "end": "2025-05-26",
+          "winner": "Dale Kushner",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "5",
+          "second_nett": "1",
+          "winner_boat": "FOMO",
+          "second_boat": "CFM II",
+          "races": 1,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 8,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Ocean Race",
+              "entries": 8,
+              "winner": "Dale Kushner"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Vasco da Gama Ocean Race"
+    },
+    {
+      "id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+      "type": "regatta_report",
+      "headline": "Vasco da Gama Ocean Race 2025: provisional fleet leaders at Royal Natal - RNYC",
+      "deck": "Vasco da Gama Ocean Race @ Royal Natal Yacht Club",
+      "event_title": "Vasco da Gama Ocean Race",
+      "byline": "SailingSA",
+      "kicker": "SUN FAST 3300 / MAT 1180 / SIMONIS 55 / SIMONIS 35 / FARR 40 / CLASS 40 / LAVRANOS 34 / LAVRANOS 36  ·  RNYC",
+      "published_at": "2025-06-02",
+      "event_id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+      "layout": "photo-led",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-05-26-vasco-da-gama-ocean-race-250602-085717-hero.jpg",
+        "source_url": "https://www.facebook.com/PointYachtClubDurban/posts/congratulations-to-nigel-and-team-cfm-ii-line-honours-in-the-2025-vasco-da-gama/1290065143121083/",
+        "caption": "Congratulations to Nigel and Team. CFM... - Point Yacht Club | Facebook.",
+        "credit": "www.facebook.com",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-05-26-vasco-da-gama-ocean-race-250602-085717-hero.jpg",
+          "alt": "Congratulations to Nigel and Team. CFM... - Point Yacht Club | Facebook",
+          "caption": "Congratulations to Nigel and Team. CFM... - Point Yacht Club | Facebook.",
+          "credit": "www.facebook.com",
+          "source_url": "https://www.facebook.com/PointYachtClubDurban/posts/congratulations-to-nigel-and-team-cfm-ii-line-honours-in-the-2025-vasco-da-gama/1290065143121083/",
+          "rights_status": "source_attributed",
+          "content_hash": "d21400617faf29efe3f53be7d3be63844afa7426808c7ccdb89af063558d8c16",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9604767896953187,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9604767896953187,
+            "visible_text": "Rocket Simonis55-SA4248 Speed:5.0knots@253.12° skipper:HerbertKarolius Owner:HKarolius Positionat:26May202516:16SAST Lat/Lon:33°1.67S.027°55.07E DTF:0.0NM Distance(last24hrs):218NM 2ndin Line Honours 4thinORC 26May202516:16:26SAST"
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+          "source_identity_label": "Congratulations to Nigel and Team. CFM II Line Honours in the 2025 Vasco da Gama Ocean Race.\n\n297NM sailed in an unofficial time of 1 Day 5 Hours 35 Minutes and 20 Seconds. \n\n16 minutes ahead of... 2025-05-26",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Vasco da Gama Ocean Race at Royal Natal Yacht Club brought together 8 entries across Ocean Race. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Ocean Race · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dale Kushner led the provisional standings on 5 nett points. Nigel Milln was second on 1 nett points. Mitchell Karolus was third on 2 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Dale Kushner",
+              "RCYC",
+              "",
+              "5"
+            ],
+            [
+              "2nd",
+              "Nigel Milln",
+              "PYC",
+              "",
+              "1"
+            ],
+            [
+              "3rd",
+              "Mitchell Karolus",
+              "RCYC",
+              "",
+              "2"
+            ]
+          ],
+          "as_of": "2025-06-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-05-26-vasco-da-gama-ocean-race-250602-085717"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+          "title": "Vasco da Gama Ocean Race",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RNYC",
+      "class_name": "",
+      "start_date": "2025-05-25",
+      "end_date": "2025-05-26",
+      "week_fact": {
+        "id": "2025-05-26-vasco-da-gama-ocean-race-250602-085717",
+        "name": "Vasco da Gama Ocean Race",
+        "class_name": "",
+        "venue": "Royal Natal Yacht Club",
+        "short_venue": "Royal Natal",
+        "club": "RNYC",
+        "start": "2025-05-25",
+        "end": "2025-05-26",
+        "winner": "Dale Kushner",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "5",
+        "second_nett": "1",
+        "winner_boat": "FOMO",
+        "second_boat": "CFM II",
+        "races": 1,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 8,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Ocean Race",
+            "entries": 8,
+            "winner": "Dale Kushner"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2025 Dragonflite 95 Radio Championships",
+    "RCYC Ladies Race"
+  ],
+  "needs_external": [
+    "2025-05-26-vasco-da-gama-ocean-race-250602-085717"
+  ],
+  "enrichment": {
+    "2025-05-26-vasco-da-gama-ocean-race-250602-085717": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T04:54:23.196784+00:00"
+}

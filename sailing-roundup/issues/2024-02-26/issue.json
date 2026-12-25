@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-02-26",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-02-26",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-02-26",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "24–25 February 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-02-26",
+      "event_id": "sailing-2024-02-26",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Anton Ellens and Rob Findley won the 6HR Fleet at the Henley Midmar Yacht Club 6&9 Hour at Henley Midmar, while Thomas Henshilwood led the Dabchick Fleet in the provisional MACS Shipping ZVYC Club Champs standings at Zeekoe Vlei."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2024 HMYC 9HR / 6HR ENDURANCE RACE, Hobie 14 WC Provincials and KZN Region - TSL Interclub Challenge."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-24-hmyc-6hr-race",
+        "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2024 HMYC 9HR / 6HR ENDURANCE RACE",
+        "Hobie 14 WC Provincials",
+        "KZN Region - TSL Interclub Challenge"
+      ],
+      "weekend": [
+        "2024-02-24",
+        "2024-02-25"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-02-24-hmyc-6hr-race",
+          "name": "Henley Midmar Yacht Club 6&9 Hour",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2024-02-24",
+          "end": "2024-02-24",
+          "winner": "Anton Ellens and Rob Findley",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "1",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 1,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 53,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "6HR Fleet",
+              "entries": 36,
+              "winner": "Anton Ellens and Rob Findley"
+            },
+            {
+              "fleet": "9HR Fleet",
+              "entries": 17,
+              "winner": "PYC"
+            }
+          ]
+        },
+        {
+          "id": "2024-02-25-macs-shipping-zvyc-club-champs",
+          "name": "MACS Shipping ZVYC Club Champs",
+          "class_name": "",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2024-02-24",
+          "end": "2024-02-25",
+          "winner": "Jemayne Wolmarans and Luciano Almano",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "5",
+          "second_nett": "12",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 38,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420 Fleet",
+              "entries": 5,
+              "winner": "Jemayne Wolmarans and Luciano Almano"
+            },
+            {
+              "fleet": "Dabchick Fleet",
+              "entries": 8,
+              "winner": "Thomas Henshilwood"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 3,
+              "winner": "Patrick Jackson"
+            },
+            {
+              "fleet": "Ilca 6 Fleet",
+              "entries": 6,
+              "winner": "Aaron Ward"
+            },
+            {
+              "fleet": "Ilca 7 Fleet",
+              "entries": 3,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mirror Fleet",
+              "entries": 1,
+              "winner": "Caydon Davids and Achmat February"
+            },
+            {
+              "fleet": "Open Fleet",
+              "entries": 3,
+              "winner": "Lance Curtis and Abdull Alexander"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 4,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 5,
+              "winner": "Finn Steenkamp"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Henley Midmar Yacht Club 6&9 Hour and MACS Shipping ZVYC Club Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-26/sources/2024-02-24-hmyc-6hr-race-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-02-24-hmyc-6hr-race",
+      "type": "regatta_report",
+      "headline": "Henley Midmar Yacht Club 6&9 Hour 2024: fleet honours at Henley Midmar - HMYC",
+      "deck": "Henley Midmar Yacht Club 6&9 Hour @ Henley Midmar Yacht Club",
+      "event_title": "Henley Midmar Yacht Club 6&9 Hour",
+      "byline": "SailingSA",
+      "kicker": "FLYING 15 / TSL / ILCA 7 / 49ER / WETA / OPTIMIST A / DART 18 / J22 / OPEN / SOLING / HUNTER 19 / PACER 27 / MIRROR / FLAMENCA / HOBIE TIGER / STADT 26 / HALCAT / HOBIE 16 / HOBIE 14 / HOLIDAY 23  ·  HMYC",
+      "published_at": "2024-02-26",
+      "event_id": "2024-02-24-hmyc-6hr-race",
+      "layout": "photo-led",
+      "entries": 53,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Henley Midmar Yacht Club 6&9 Hour at Henley Midmar Yacht Club brought together 53 entries across 6HR Fleet and 9HR Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "6HR Fleet · 36 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Anton Ellens and Rob Findley won the 6HR Fleet fleet on 1 nett points. Andrew Carr and Gabriel Davies finished second on 2 nett points. Grant Beattie finished third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-24-hmyc-6hr-race",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Anton Ellens",
+              "Rob Findley",
+              "HMYC",
+              "3205",
+              "1"
+            ],
+            [
+              "2nd",
+              "Andrew Carr",
+              "Gabriel Davies",
+              "HMYC",
+              "119741",
+              "2"
+            ],
+            [
+              "3rd",
+              "Grant Beattie",
+              "",
+              "HMYC",
+              "446",
+              "3"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "9HR Fleet · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "PYC won the 9HR Fleet fleet on 1 nett points. Richard Weddell and Byron Watt finished second on 2 nett points. Myles White and Estelle Buys finished third on 3 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-24-hmyc-6hr-race",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "PYC",
+              "",
+              "PYC",
+              "",
+              "1"
+            ],
+            [
+              "2nd",
+              "Richard Weddell",
+              "Byron Watt",
+              "PYC",
+              "AUS627",
+              "2"
+            ],
+            [
+              "3rd",
+              "Myles White",
+              "Estelle Buys",
+              "PYC",
+              "3867",
+              "3"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-24-hmyc-6hr-race"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-02-24-hmyc-6hr-race",
+          "title": "Henley Midmar Yacht Club 6&9 Hour",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2024-02-24",
+      "end_date": "2024-02-24",
+      "week_fact": {
+        "id": "2024-02-24-hmyc-6hr-race",
+        "name": "Henley Midmar Yacht Club 6&9 Hour",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2024-02-24",
+        "end": "2024-02-24",
+        "winner": "Anton Ellens and Rob Findley",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "1",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 1,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 53,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "6HR Fleet",
+            "entries": 36,
+            "winner": "Anton Ellens and Rob Findley"
+          },
+          {
+            "fleet": "9HR Fleet",
+            "entries": 17,
+            "winner": "PYC"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-26/sources/2024-02-24-hmyc-6hr-race-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-02-25-macs-shipping-zvyc-club-champs",
+      "type": "regatta_report",
+      "headline": "MACS Shipping ZVYC Club Champs 2024: provisional fleet leaders at Zeekoe Vlei - ZVYC",
+      "deck": "MACS Shipping ZVYC Club Champs @ Zeekoe Vlei Yacht Club",
+      "event_title": "MACS Shipping ZVYC Club Champs",
+      "byline": "SailingSA",
+      "kicker": "420 / DABCHICK / ILCA 4 / ILCA 6 / ILCA 7 / MIRROR / SONNET / OPTIMIST A / OPTIMIST B / FINN  ·  ZVYC",
+      "published_at": "2024-02-26",
+      "event_id": "2024-02-25-macs-shipping-zvyc-club-champs",
+      "layout": "split",
+      "entries": 38,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The MACS Shipping ZVYC Club Champs at Zeekoe Vlei Yacht Club brought together 38 entries across 420 Fleet, Dabchick Fleet, ILCA 4, Ilca 6 Fleet, Ilca 7 Fleet, Mirror Fleet, Open Fleet, Optimist A and Optimist B. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "420 Fleet · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jemayne Wolmarans and Luciano Almano led the provisional standings on 5 nett points. Muhaimeen Thomson and Naqeeb Thompson was second on 10 nett points. Ashley Rudolf and Renton was third on 30 nett points. Joshua September and Irfaan Bouce was third on 30 nett points. Stefan Falcon and Sara Falcon was third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jemayne Wolmarans",
+              "Luciano Almano",
+              "ZVYC",
+              "52996",
+              "5"
+            ],
+            [
+              "2nd",
+              "Muhaimeen Thomson",
+              "Naqeeb Thompson",
+              "ZVYC",
+              "54808",
+              "10"
+            ],
+            [
+              "3rd",
+              "Ashley Rudolf",
+              "Renton",
+              "ZVYC",
+              "53006",
+              "30"
+            ],
+            [
+              "3rd",
+              "Joshua September",
+              "Irfaan Bouce",
+              "ZVYC",
+              "5309",
+              "30"
+            ],
+            [
+              "3rd",
+              "Stefan Falcon",
+              "Sara Falcon",
+              "ZVYC",
+              "53002",
+              "30"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick Fleet · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thomas Henshilwood led the provisional standings on 12 nett points. Joshua Nankin was second on 12 nett points. James Rae was third on 16 nett points. The top two were level on nett points; the published standings rank Thomas Henshilwood first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Thomas Henshilwood",
+              "ZVYC",
+              "3457",
+              "12"
+            ],
+            [
+              "2nd",
+              "Joshua Nankin",
+              "ZVYC",
+              "3450",
+              "12"
+            ],
+            [
+              "3rd",
+              "James Rae",
+              "ZVYC",
+              "34711",
+              "16"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Patrick Jackson led the provisional standings on 5 nett points. Benjamin Klerck was second on 11 nett points. Charles de Villiers was third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Patrick Jackson",
+              "ZVYC",
+              "37113",
+              "5"
+            ],
+            [
+              "2nd",
+              "Benjamin Klerck",
+              "BISHOPS",
+              "610",
+              "11"
+            ],
+            [
+              "3rd",
+              "Charles de Villiers",
+              "BISHOPS",
+              "56",
+              "14"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 Fleet · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aaron Ward led the provisional standings on 7 nett points. Rhys Whitfield was second on 9 nett points. Blake Madel was third on 11 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aaron Ward",
+              "ZVYC",
+              "144153",
+              "7"
+            ],
+            [
+              "2nd",
+              "Rhys Whitfield",
+              "IYC",
+              "180130",
+              "9"
+            ],
+            [
+              "3rd",
+              "Blake Madel",
+              "ZVYC",
+              "161599",
+              "11"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 Fleet · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel led the provisional standings on 5 nett points. Alan Keen was second on 10 nett points. Peter Wilson was third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "191090",
+              "5"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "10"
+            ],
+            [
+              "3rd",
+              "Peter Wilson",
+              "ZVYC",
+              "214130",
+              "19"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror Fleet · 1 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Caydon Davids and Achmat February led the provisional standings on 5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Caydon Davids",
+              "Achmat February",
+              "ZVYC",
+              "69903",
+              "5"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lance Curtis and Abdull Alexander led the provisional standings on 5 nett points. Jordyn Soldin and Jemima Short was second on 16 nett points. Alan Serritslev was third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lance Curtis",
+              "Abdull Alexander",
+              "ZVYC",
+              "561",
+              "5"
+            ],
+            [
+              "2nd",
+              "Jordyn Soldin",
+              "Jemima Short",
+              "UCT",
+              "542",
+              "16"
+            ],
+            [
+              "3rd",
+              "Alan Serritslev",
+              "",
+              "ZVYC",
+              "2",
+              "20"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel led the provisional standings on 5 nett points. Ben Henshilwood was second on 12 nett points. Oliver Steenkamp was third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "5"
+            ],
+            [
+              "2nd",
+              "Ben Henshilwood",
+              "ZVYC",
+              "1444",
+              "12"
+            ],
+            [
+              "3rd",
+              "Oliver Steenkamp",
+              "ZVYC",
+              "1468",
+              "18"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Finn Steenkamp led the provisional standings on 17 nett points. Ben Madel was second on 18 nett points. Isla Middleton was third on 21 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Finn Steenkamp",
+              "ZVYC",
+              "1488",
+              "17"
+            ],
+            [
+              "2nd",
+              "Ben Madel",
+              "ZVYC",
+              "1368",
+              "18"
+            ],
+            [
+              "3rd",
+              "Isla Middleton",
+              "ZVYC",
+              "1268",
+              "21"
+            ]
+          ],
+          "as_of": "2024-02-26"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-02-25-macs-shipping-zvyc-club-champs",
+          "title": "MACS Shipping ZVYC Club Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2024-02-24",
+      "end_date": "2024-02-25",
+      "week_fact": {
+        "id": "2024-02-25-macs-shipping-zvyc-club-champs",
+        "name": "MACS Shipping ZVYC Club Champs",
+        "class_name": "",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2024-02-24",
+        "end": "2024-02-25",
+        "winner": "Jemayne Wolmarans and Luciano Almano",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "5",
+        "second_nett": "12",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 38,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420 Fleet",
+            "entries": 5,
+            "winner": "Jemayne Wolmarans and Luciano Almano"
+          },
+          {
+            "fleet": "Dabchick Fleet",
+            "entries": 8,
+            "winner": "Thomas Henshilwood"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 3,
+            "winner": "Patrick Jackson"
+          },
+          {
+            "fleet": "Ilca 6 Fleet",
+            "entries": 6,
+            "winner": "Aaron Ward"
+          },
+          {
+            "fleet": "Ilca 7 Fleet",
+            "entries": 3,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mirror Fleet",
+            "entries": 1,
+            "winner": "Caydon Davids and Achmat February"
+          },
+          {
+            "fleet": "Open Fleet",
+            "entries": 3,
+            "winner": "Lance Curtis and Abdull Alexander"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 4,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 5,
+            "winner": "Finn Steenkamp"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-02-26/sources/2024-02-25-macs-shipping-zvyc-club-champs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2024 HMYC 9HR / 6HR ENDURANCE RACE",
+    "Hobie 14 WC Provincials",
+    "KZN Region - TSL Interclub Challenge"
+  ],
+  "needs_external": [
+    "2024-02-24-hmyc-6hr-race",
+    "2024-02-25-macs-shipping-zvyc-club-champs"
+  ],
+  "enrichment": {
+    "2024-02-24-hmyc-6hr-race": "degraded",
+    "2024-02-25-macs-shipping-zvyc-club-champs": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:28:49.253984+00:00"
+}

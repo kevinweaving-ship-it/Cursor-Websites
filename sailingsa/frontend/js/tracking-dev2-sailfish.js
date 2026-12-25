@@ -19,13 +19,14 @@
   }
 
   function overlayState(vc) {
+    var prev = window.__sailfishOverlay || {};
     return {
-      board: true,
-      marks: true,
-      dots: true,
+      board: prev.board === true,
+      marks: prev.marks !== false,
+      dots: prev.dots !== false,
       layline: vc.layline !== false,
       leaderline: vc.leaderline !== false,
-      frontline: true,
+      frontline: prev.frontline !== false,
       windCompass: vc.windCompass !== false,
       colSOG: !!vc.ColSOG,
       colCOG: !!vc.ColCOG,
@@ -37,10 +38,49 @@
   function syncBoard(state) {
     var board = el("tracking-dev2-ranking");
     if (!board) return;
-    var on = state.board !== false;
+    var on = !!(state && state.board);
     board.classList.toggle("is-hidden", !on);
+    board.hidden = !on;
     board.setAttribute("aria-hidden", on ? "false" : "true");
+    board.style.setProperty("display", on ? "flex" : "none", "important");
   }
+  window.__sailfishSyncBoard = syncBoard;
+  function syncFlagButtons(state) {
+    var flags = el("tracking-dev2-sailfish-flags");
+    if (!flags) return;
+    if (!flags.querySelector("[data-flag]")) {
+      paintFlags(flags, state);
+      return;
+    }
+    [].forEach.call(flags.querySelectorAll("[data-flag]"), function (btn) {
+      var on = !!(state && state[btn.getAttribute("data-flag")]);
+      btn.classList.toggle("tracking-dev2-flag--on", on);
+      btn.classList.toggle("tracking-dev2-flag--off", !on);
+    });
+  }
+  window.__sailfishSetBoard = function (on) {
+    var state = window.__sailfishOverlay || overlayState({});
+    state.board = !!on;
+    window.__sailfishOverlay = state;
+    syncBoard(state);
+    syncFlagButtons(state);
+    if (typeof window.__sailfishRedraw === "function") {
+      try { window.__sailfishRedraw(); } catch (err) {}
+    }
+    return state.board;
+  };
+  window.__sailfishToggleFlag = function (name) {
+    var state = window.__sailfishOverlay || overlayState({});
+    if (name === "board") return window.__sailfishSetBoard(!state.board);
+    state[name] = !state[name];
+    window.__sailfishOverlay = state;
+    syncBoard(state);
+    syncFlagButtons(state);
+    if (typeof window.__sailfishRedraw === "function") {
+      try { window.__sailfishRedraw(); } catch (err) {}
+    }
+    return state[name];
+  };
 
   function paintFlags(flags, state) {
     if (!flags) return;
@@ -53,8 +93,7 @@
       ["Layline", "layline"],
       ["Leader", "leaderline"],
       ["Front", "frontline"],
-      ["Wind", "windCompass"],
-      ["Camera", "camera"]
+      ["Wind", "windCompass"]
     ];
     flags.innerHTML = "";
     var raceN = Number(new URLSearchParams(location.search).get("race") || 1) || 1;
@@ -77,13 +116,6 @@
               : pair[1] === "dots"
                 ? " (breadcrumb dotted tracks)"
                 : "");
-      btn.addEventListener("click", function () {
-        state[pair[1]] = !state[pair[1]];
-        window.__sailfishOverlay = state;
-        syncBoard(state);
-        paintFlags(flags, state);
-        if (typeof window.__sailfishRedraw === "function") window.__sailfishRedraw();
-      });
       flags.appendChild(btn);
     });
   }
@@ -100,15 +132,7 @@
     syncBoard(state);
 
     var hideBtn = el("tracking-dev2-ranking-hide");
-    if (hideBtn) {
-      hideBtn.onclick = function () {
-        state.board = false;
-        window.__sailfishOverlay = state;
-        syncBoard(state);
-        paintFlags(flags, state);
-        if (typeof window.__sailfishRedraw === "function") window.__sailfishRedraw();
-      };
-    }
+    if (hideBtn) hideBtn.onclick = null;
 
     if (mode) {
       mode.textContent = bootstrap.status === "99" ? "REPLAY" : "LIVE";
@@ -125,6 +149,9 @@
       ].filter(Boolean).join(" · ");
     }
     paintFlags(flags, state);
+    if (typeof window.__dev2SizeMap === "function") {
+      try { window.__dev2SizeMap(); } catch (err) {}
+    }
     if (wind) {
       wind.hidden = false;
       wind.setAttribute("aria-hidden", "false");

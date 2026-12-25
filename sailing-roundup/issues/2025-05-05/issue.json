@@ -1,0 +1,1195 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-05-05",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-05-05",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-05-05",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "28–4 May 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-05-05",
+      "event_id": "sailing-2025-05-05",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A fleet at the W. Cape Champs - Dinghy Classes at Saldanha Bay, where Scarlet Celliers and James Rae also won the 29er Nationals. Kai Law won the Optimist A fleet at the Free State Youth Provincial Champ at Lake Deneys, while Hein De Jamaer and Adam Knox led the provisional Southern Wind WC/EC Hobie 16 Provincial Champs standings at Langebaan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Hobie 16 WC Champs, WC Dinghy Champs and 2025 29er SA Sailing National Championship."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+        "https://sailingsa.co.za/regatta/2025-04-28-h16-provincials",
+        "https://sailingsa.co.za/regatta/2025-05-04-free-state-youth-provincial-champs",
+        "https://sailingsa.co.za/regatta/2025-05-04-29er-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Hobie 16 WC Champs",
+        "WC Dinghy Champs",
+        "2025 29er SA Sailing National Championship"
+      ],
+      "weekend": [
+        "2025-05-03",
+        "2025-05-04"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-04-28-wcapedinghychamps",
+          "name": "W. Cape Champs - Dinghy Classes",
+          "class_name": "",
+          "venue": "Saldanha Bay Yacht Club",
+          "short_venue": "Saldanha Bay",
+          "club": "SBYC",
+          "start": "2025-04-26",
+          "end": "2025-04-28",
+          "winner": "Sean Kavanagh and Max Celliers",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "15",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 92,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er & 49er Fleets Fleet",
+              "entries": 6,
+              "winner": "Sean Kavanagh and Max Celliers"
+            },
+            {
+              "fleet": "420",
+              "entries": 12,
+              "winner": "Howard Leoto and Hayden Miller"
+            },
+            {
+              "fleet": "505",
+              "entries": 5,
+              "winner": "Arin Long and Richard Hutton-Squire"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 13,
+              "winner": "Lena Holm"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 6,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 9,
+              "winner": "Athenkosi Mahluma and Simankele Mtshofeni"
+            },
+            {
+              "fleet": "Open",
+              "entries": 12,
+              "winner": "Jens Dugas"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 20,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 9,
+              "winner": "Michael Hartnack"
+            }
+          ]
+        },
+        {
+          "id": "2025-04-28-h16-provincials",
+          "name": "Southern Wind WC/EC Hobie 16 Provincial Champs",
+          "class_name": "Hobie 16",
+          "venue": "Langebaan Yacht Club",
+          "short_venue": "Langebaan",
+          "club": "LYC",
+          "start": "2025-04-26",
+          "end": "2025-04-28",
+          "winner": "Hein De Jamaer and Adam Knox",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "18",
+          "second_nett": "19",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 29,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 29,
+              "winner": "Hein De Jamaer and Adam Knox"
+            }
+          ]
+        },
+        {
+          "id": "2025-05-04-free-state-youth-provincial-champs",
+          "name": "Free State Youth Provincial Champ",
+          "class_name": "",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2025-05-01",
+          "end": "2025-05-04",
+          "winner": "Maximilian Malan",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "8",
+          "second_nett": "14",
+          "winner_boat": "",
+          "second_boat": "Sharky",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 26,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 10,
+              "winner": "Maximilian Malan"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 16,
+              "winner": "Kai Law"
+            }
+          ]
+        },
+        {
+          "id": "2025-05-04-29er-nationals",
+          "name": "29er Nationals",
+          "class_name": "29er",
+          "venue": "Saldanha Bay Yacht Club",
+          "short_venue": "Saldanha Bay",
+          "club": "SBYC",
+          "start": "2025-05-01",
+          "end": "2025-05-04",
+          "winner": "Scarlet Celliers and James Rae",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "15",
+          "second_nett": "16",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 6,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 6,
+              "winner": "Scarlet Celliers and James Rae"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "W. Cape Champs - Dinghy Classes, Southern Wind WC/EC Hobie 16 Provincial Champs, Free State Youth Provincial Champ and 29er Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-05-05/sources/2025-04-28-wcapedinghychamps-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-04-28-wcapedinghychamps",
+      "type": "regatta_report",
+      "headline": "W. Cape Champs - Dinghy Classes 2025: fleet honours at Saldanha Bay - SBYC",
+      "deck": "W. Cape Champs - Dinghy Classes @ Saldanha Bay Yacht Club",
+      "event_title": "W. Cape Champs - Dinghy Classes",
+      "byline": "SailingSA",
+      "kicker": "49ER / 420 / 505 / ILCA 6 / ILCA 7 / MIRROR / ILCA 4 / OPTIMIST A / OPTIMIST B / 29ER / SALDANHA / RS TERA PRO / EXTRA / RS TERA SPORT  ·  SBYC",
+      "published_at": "2025-05-05",
+      "event_id": "2025-04-28-wcapedinghychamps",
+      "layout": "photo-led",
+      "entries": 92,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The W. Cape Champs - Dinghy Classes at Saldanha Bay Yacht Club brought together 92 entries across 29er & 49er Fleets Fleet, 420, 505, Ilca 6, Ilca 7, Mirror, Open, Optimist A and Optimist B."
+        },
+        {
+          "type": "heading",
+          "text": "29er & 49er Fleets Fleet · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh and Max Celliers won the 29er & 49er Fleets Fleet fleet on 15 nett points. Scarlet Celliers and James Rae finished second on 24 nett points. Dale Rae and Thomas Henshilwood finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "Max Celliers",
+              "SBYC",
+              "470",
+              "15"
+            ],
+            [
+              "2nd",
+              "Scarlet Celliers",
+              "James Rae",
+              "HYC",
+              "2273",
+              "24"
+            ],
+            [
+              "3rd",
+              "Dale Rae",
+              "Thomas Henshilwood",
+              "HYC",
+              "264",
+              "24"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "420 · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Howard Leoto and Hayden Miller won the 420 fleet on 13 nett points. Dominique Provoyeur and Saskia Stemmett finished second on 24 nett points. Alex Falcon and Mitzi Mers finished third on 25 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Howard Leoto",
+              "Hayden Miller",
+              "HBYC",
+              "53095",
+              "13"
+            ],
+            [
+              "2nd",
+              "Dominique Provoyeur",
+              "Saskia Stemmett",
+              "ZVYC",
+              "53100",
+              "24"
+            ],
+            [
+              "3rd",
+              "Alex Falcon",
+              "Mitzi Mers",
+              "ZVYC",
+              "53001",
+              "25"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "505 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arin Long and Richard Hutton-Squire won the 505 fleet on 9 nett points. Sean Van Rensburg and David Rae finished second on 12 nett points. Conrad Holm and Warwick Ham finished third on 22 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Arin Long",
+              "Richard Hutton-Squire",
+              "TSC",
+              "9063",
+              "9"
+            ],
+            [
+              "2nd",
+              "Sean Van Rensburg",
+              "David Rae",
+              "RCYC",
+              "8788",
+              "12"
+            ],
+            [
+              "3rd",
+              "Conrad Holm",
+              "Warwick Ham",
+              "PSC",
+              "8789",
+              "22"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lena Holm won the Ilca 6 fleet on 16 nett points. Jacques Dugas finished second on 17 nett points. Blake Madel finished third on 22 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lena Holm",
+              "SYC",
+              "201754",
+              "16"
+            ],
+            [
+              "2nd",
+              "Jacques Dugas",
+              "ZVYC",
+              "161599",
+              "17"
+            ],
+            [
+              "3rd",
+              "Blake Madel",
+              "ZVYC",
+              "188566",
+              "22"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel won the Ilca 7 fleet on 12 nett points. Aaron Ward finished second on 15 nett points. Alan Keen finished third on 18 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "208177",
+              "12"
+            ],
+            [
+              "2nd",
+              "Aaron Ward",
+              "ZVYC",
+              "191015",
+              "15"
+            ],
+            [
+              "3rd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "18"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Athenkosi Mahluma and Simankele Mtshofeni won the Mirror fleet on 9 nett points. Zubair Davids and Logan Lombarth finished second on 14 nett points. Jordan Daniels and Aiden Edwards finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Athenkosi Mahluma",
+              "Simankele Mtshofeni",
+              "IZI",
+              "70842",
+              "9"
+            ],
+            [
+              "2nd",
+              "Zubair Davids",
+              "Logan Lombarth",
+              "IZI",
+              "6988",
+              "14"
+            ],
+            [
+              "3rd",
+              "Jordan Daniels",
+              "Aiden Edwards",
+              "IZI",
+              "70847",
+              "22"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jens Dugas won the Open fleet on 8 nett points. Oliver Steenkamp finished second on 14 nett points. Anton Troskie finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jens Dugas",
+              "",
+              "ZVYC",
+              "14",
+              "8"
+            ],
+            [
+              "2nd",
+              "Oliver Steenkamp",
+              "",
+              "ZVYC",
+              "191080",
+              "14"
+            ],
+            [
+              "3rd",
+              "Anton Troskie",
+              "",
+              "SBYC",
+              "191075",
+              "20"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 20 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A fleet on 8 nett points. Ross Mukheiber finished second on 15 nett points. Ben Henshilwood finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "8"
+            ],
+            [
+              "2nd",
+              "Ross Mukheiber",
+              "SBYC",
+              "1452",
+              "15"
+            ],
+            [
+              "3rd",
+              "Ben Henshilwood",
+              "HYC",
+              "1444",
+              "24"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Michael Hartnack won the Optimist B fleet on 5 nett points. Cameron Starke finished second on 11 nett points. Liam Geldenhuys finished third on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Michael Hartnack",
+              "ZVYC",
+              "1432",
+              "5"
+            ],
+            [
+              "2nd",
+              "Cameron Starke",
+              "ZVYC",
+              "1267",
+              "11"
+            ],
+            [
+              "3rd",
+              "Liam Geldenhuys",
+              "HYC",
+              "1445",
+              "12"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-28-wcapedinghychamps",
+          "title": "W. Cape Champs - Dinghy Classes",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "SBYC",
+      "class_name": "",
+      "start_date": "2025-04-26",
+      "end_date": "2025-04-28",
+      "week_fact": {
+        "id": "2025-04-28-wcapedinghychamps",
+        "name": "W. Cape Champs - Dinghy Classes",
+        "class_name": "",
+        "venue": "Saldanha Bay Yacht Club",
+        "short_venue": "Saldanha Bay",
+        "club": "SBYC",
+        "start": "2025-04-26",
+        "end": "2025-04-28",
+        "winner": "Sean Kavanagh and Max Celliers",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "15",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 92,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er & 49er Fleets Fleet",
+            "entries": 6,
+            "winner": "Sean Kavanagh and Max Celliers"
+          },
+          {
+            "fleet": "420",
+            "entries": 12,
+            "winner": "Howard Leoto and Hayden Miller"
+          },
+          {
+            "fleet": "505",
+            "entries": 5,
+            "winner": "Arin Long and Richard Hutton-Squire"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 13,
+            "winner": "Lena Holm"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 6,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 9,
+            "winner": "Athenkosi Mahluma and Simankele Mtshofeni"
+          },
+          {
+            "fleet": "Open",
+            "entries": 12,
+            "winner": "Jens Dugas"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 20,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 9,
+            "winner": "Michael Hartnack"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-05-05/sources/2025-04-28-wcapedinghychamps-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-04-28-h16-provincials",
+      "type": "regatta_report",
+      "headline": "Southern Wind WC/EC Hobie 16 Provincial Champs 2025: Hein De Jamaer and Adam Knox first in the provisional standings at Langebaan - LYC",
+      "deck": "Southern Wind WC/EC Hobie 16 Provincial Champs @ Langebaan Yacht Club · 29 entries",
+      "event_title": "Southern Wind WC/EC Hobie 16 Provincial Champs",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  LYC",
+      "published_at": "2025-05-05",
+      "event_id": "2025-04-28-h16-provincials",
+      "layout": "split",
+      "entries": 29,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hein De Jamaer and Adam Knox finished first in the published Southern Wind WC/EC Hobie 16 Provincial Champs standings at Langebaan Yacht Club over 26–28 April, scoring 18 nett points across 8 races in a 29-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Kalea Lagesse finished second on 19 nett points, 1 point behind. William Edwards and Lucinda Edwards finished third on 22 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-28-h16-provincials",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hein De Jamaer",
+              "Adam Knox",
+              "",
+              "91111",
+              "18"
+            ],
+            [
+              "2nd",
+              "Paul Lagesse",
+              "Kalea Lagesse",
+              "",
+              "91095",
+              "19"
+            ],
+            [
+              "3rd",
+              "William Edwards",
+              "Lucinda Edwards",
+              "",
+              "101",
+              "22"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-28-h16-provincials"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-28-h16-provincials",
+          "title": "Southern Wind WC/EC Hobie 16 Provincial Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LYC",
+      "class_name": "Hobie 16",
+      "start_date": "2025-04-26",
+      "end_date": "2025-04-28",
+      "week_fact": {
+        "id": "2025-04-28-h16-provincials",
+        "name": "Southern Wind WC/EC Hobie 16 Provincial Champs",
+        "class_name": "Hobie 16",
+        "venue": "Langebaan Yacht Club",
+        "short_venue": "Langebaan",
+        "club": "LYC",
+        "start": "2025-04-26",
+        "end": "2025-04-28",
+        "winner": "Hein De Jamaer and Adam Knox",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "18",
+        "second_nett": "19",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 29,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 29,
+            "winner": "Hein De Jamaer and Adam Knox"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-05-05/sources/2025-04-28-h16-provincials-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-05-04-free-state-youth-provincial-champs",
+      "type": "regatta_report",
+      "headline": "Free State Youth Provincial Champ 2025: fleet honours at Lake Deneys - LDYC",
+      "deck": "Free State Youth Provincial Champ @ Lake Deneys Yacht Club",
+      "event_title": "Free State Youth Provincial Champ",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / OPTIMIST A / ILCA 6  ·  LDYC",
+      "published_at": "2025-05-05",
+      "event_id": "2025-05-04-free-state-youth-provincial-champs",
+      "layout": "classic",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Free State Youth Provincial Champ at Lake Deneys Yacht Club brought together 26 entries across Open and Optimist A."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won the Open fleet on 8 nett points. Ethan Biagio finished second on 15 nett points. Wianro Bester finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-05-04-free-state-youth-provincial-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Maximilian Malan",
+              "VLC",
+              "3434",
+              "8"
+            ],
+            [
+              "2nd",
+              "Ethan Biagio",
+              "VLC",
+              "3380",
+              "15"
+            ],
+            [
+              "3rd",
+              "Wianro Bester",
+              "DAC",
+              "3",
+              "23"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 16 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kai Law won the Optimist A fleet on 14 nett points. Mika Malan finished second on 17 nett points. James Tanner finished third on 20 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-05-04-free-state-youth-provincial-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kai Law",
+              "ZYC",
+              "1410",
+              "14"
+            ],
+            [
+              "2nd",
+              "Mika Malan",
+              "VLC",
+              "1389",
+              "17"
+            ],
+            [
+              "3rd",
+              "James Tanner",
+              "SYC",
+              "1377",
+              "20"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-05-04-free-state-youth-provincial-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-05-04-free-state-youth-provincial-champs",
+          "title": "Free State Youth Provincial Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "LDYC",
+      "class_name": "",
+      "start_date": "2025-05-01",
+      "end_date": "2025-05-04",
+      "week_fact": {
+        "id": "2025-05-04-free-state-youth-provincial-champs",
+        "name": "Free State Youth Provincial Champ",
+        "class_name": "",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2025-05-01",
+        "end": "2025-05-04",
+        "winner": "Maximilian Malan",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "8",
+        "second_nett": "14",
+        "winner_boat": "",
+        "second_boat": "Sharky",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 26,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 10,
+            "winner": "Maximilian Malan"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 16,
+            "winner": "Kai Law"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-05-05/sources/2025-05-04-free-state-youth-provincial-champs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-05-04-29er-nationals",
+      "type": "regatta_report",
+      "headline": "29er Nationals 2025 dominated by Scarlet Celliers and James Rae at Saldanha Bay - SBYC",
+      "deck": "29er Nationals @ Saldanha Bay Yacht Club · 6 entries",
+      "event_title": "29er Nationals",
+      "byline": "SailingSA",
+      "kicker": "29ER  ·  SBYC",
+      "published_at": "2025-05-05",
+      "event_id": "2025-05-04-29er-nationals",
+      "layout": "compact",
+      "entries": 6,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scarlet Celliers and James Rae dominated the 29er Nationals at Saldanha Bay Yacht Club over 1–4 May, scoring 15 nett points across 12 races in a 6-boat 29er fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lena Holm and Thomas Slater finished second on 16 nett points, 1 point behind. Dale Rae and Thomas Henshilwood finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-05-04-29er-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Scarlet Celliers",
+              "James Rae",
+              "HYC",
+              "2273",
+              "15"
+            ],
+            [
+              "2nd",
+              "Lena Holm",
+              "Thomas Slater",
+              "SBYC",
+              "1402",
+              "16"
+            ],
+            [
+              "3rd",
+              "Dale Rae",
+              "Thomas Henshilwood",
+              "ZVYC",
+              "264",
+              "24"
+            ]
+          ],
+          "as_of": "2025-05-05"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-05-04-29er-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-05-04-29er-nationals",
+          "title": "29er Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SBYC",
+      "class_name": "29er",
+      "start_date": "2025-05-01",
+      "end_date": "2025-05-04",
+      "week_fact": {
+        "id": "2025-05-04-29er-nationals",
+        "name": "29er Nationals",
+        "class_name": "29er",
+        "venue": "Saldanha Bay Yacht Club",
+        "short_venue": "Saldanha Bay",
+        "club": "SBYC",
+        "start": "2025-05-01",
+        "end": "2025-05-04",
+        "winner": "Scarlet Celliers and James Rae",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "15",
+        "second_nett": "16",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 6,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 6,
+            "winner": "Scarlet Celliers and James Rae"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-05-05/sources/2025-05-04-29er-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Hobie 16 WC Champs",
+    "WC Dinghy Champs",
+    "2025 29er SA Sailing National Championship"
+  ],
+  "needs_external": [
+    "2025-04-28-wcapedinghychamps",
+    "2025-04-28-h16-provincials",
+    "2025-05-04-free-state-youth-provincial-champs",
+    "2025-05-04-29er-nationals"
+  ],
+  "enrichment": {
+    "2025-04-28-wcapedinghychamps": "degraded",
+    "2025-04-28-h16-provincials": "degraded",
+    "2025-05-04-free-state-youth-provincial-champs": "degraded",
+    "2025-05-04-29er-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:16:38.169003+00:00"
+}

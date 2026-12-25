@@ -1,0 +1,11 @@
+
+#landing-top-card{position:relative!important;z-index:5!important;overflow:hidden!important}
+#landing-top-card .landing-roundup-viewport{overflow:hidden!important;overflow-x:hidden!important;width:100%!important;contain:paint}
+#landing-top-card .landing-roundup-track{display:flex!important;flex-wrap:nowrap!important;gap:0!important;margin:0!important;padding:0!important;width:max-content!important}
+#landing-top-card .landing-roundup-slide{flex:0 0 var(--roundup-card-width,100%)!important;width:var(--roundup-card-width,100%)!important;min-width:var(--roundup-card-width,100%)!important;max-width:var(--roundup-card-width,100%)!important;box-sizing:border-box!important;overflow:hidden!important;cursor:pointer}
+#landing-top-card .landing-roundup-hero{display:block!important;width:100%!important;aspect-ratio:16/9!important;max-height:220px!important;overflow:hidden!important;background:#111!important;line-height:0!important}
+#landing-top-card .landing-roundup-hero img{display:block!important;width:100%!important;height:100%!important;max-height:220px!important;object-fit:cover!important;object-position:center center!important;background:#111!important}
+#landing-top-card .landing-roundup-hero svg{display:none!important}
+
+/* Keep the first West Coast card when the same event occupies two homepage slots. */
+.landing-event-card[data-event-id="277068"] ~ .landing-event-card[data-event-id="277068"] { display: none !important; }

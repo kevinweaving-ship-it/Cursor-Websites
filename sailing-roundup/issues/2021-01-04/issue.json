@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-01-04",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-01-04",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-01-04",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "2–3 January 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-01-04",
+      "event_id": "sailing-2021-01-04",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hamilton Slater won the 2020 (63rd) Dabchick National Champs at George Lakes, scoring 13 nett points across 15 races in a 17-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Flying 15 Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-01-03-dabchick-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Flying 15 Nationals"
+      ],
+      "weekend": [
+        "2021-01-02",
+        "2021-01-03"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-01-03-dabchick-national-championships",
+          "name": "2020 (63rd) Dabchick National Champs",
+          "class_name": "Dabchick",
+          "venue": "George Lakes Yacht Club",
+          "short_venue": "George Lakes",
+          "club": "GLYC",
+          "start": "2020-12-30",
+          "end": "2021-01-03",
+          "winner": "Hamilton Slater",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 14,
+          "winner_nett": "13",
+          "second_nett": "42",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 15,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 17,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 17,
+              "winner": "Hamilton Slater"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2020 (63rd) Dabchick National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-01-04/sources/2021-01-03-dabchick-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-01-03-dabchick-national-championships",
+      "type": "regatta_report",
+      "headline": "2020 (63rd) Dabchick National Champs dominated by Hamilton Slater at George Lakes - GLYC",
+      "deck": "2020 (63rd) Dabchick National Champs @ George Lakes Yacht Club · 17 entries",
+      "event_title": "2020 (63rd) Dabchick National Champs",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK  ·  GLYC",
+      "published_at": "2021-01-04",
+      "event_id": "2021-01-03-dabchick-national-championships",
+      "layout": "photo-led",
+      "entries": 17,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hamilton Slater dominated the 2020 (63rd) Dabchick National Champs at George Lakes Yacht Club over 30 December–3 January, scoring 13 nett points across 15 races in a 17-boat Dabchick fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bryan Carstens finished second on 42 nett points, 29 points behind. Thomas Slater finished third on 63 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-01-03-dabchick-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hamilton Slater",
+              "ZVYC",
+              "3448",
+              "13"
+            ],
+            [
+              "2nd",
+              "Bryan Carstens",
+              "ZVYC",
+              "3450",
+              "42"
+            ],
+            [
+              "3rd",
+              "Thomas Slater",
+              "ZVYC",
+              "3439",
+              "63"
+            ]
+          ],
+          "as_of": "2021-01-04"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-01-03-dabchick-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-01-03-dabchick-national-championships",
+          "title": "2020 (63rd) Dabchick National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "GLYC",
+      "class_name": "Dabchick",
+      "start_date": "2020-12-30",
+      "end_date": "2021-01-03",
+      "week_fact": {
+        "id": "2021-01-03-dabchick-national-championships",
+        "name": "2020 (63rd) Dabchick National Champs",
+        "class_name": "Dabchick",
+        "venue": "George Lakes Yacht Club",
+        "short_venue": "George Lakes",
+        "club": "GLYC",
+        "start": "2020-12-30",
+        "end": "2021-01-03",
+        "winner": "Hamilton Slater",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 14,
+        "winner_nett": "13",
+        "second_nett": "42",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 15,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 17,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 17,
+            "winner": "Hamilton Slater"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-01-04/sources/2021-01-03-dabchick-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Flying 15 Nationals"
+  ],
+  "needs_external": [
+    "2021-01-03-dabchick-national-championships"
+  ],
+  "enrichment": {
+    "2021-01-03-dabchick-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:34:52.985558+00:00"
+}

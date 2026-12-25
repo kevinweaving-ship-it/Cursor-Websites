@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-07-17",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-07-17",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-07-17",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "15–16 July 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-07-17",
+      "event_id": "sailing-2023-07-17",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nitro won the Lipton Challenge Cup at Royal Natal, scoring 8 nett points across 5 races in a 7-boat fleet."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-07-15-lipton-challenge-cup"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2023-07-15",
+        "2023-07-16"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-07-15-lipton-challenge-cup",
+          "name": "Lipton Challenge Cup",
+          "class_name": "",
+          "venue": "Royal Natal Yacht Club",
+          "short_venue": "Royal Natal",
+          "club": "RNYC",
+          "start": "2023-07-11",
+          "end": "2023-07-15",
+          "winner": "Nitro",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "8",
+          "second_nett": "11",
+          "winner_boat": "Nitro",
+          "second_boat": "PhatAss",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 7,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Overall Fleet",
+              "entries": 7,
+              "winner": "Nitro and Michael Hayton"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Lipton Challenge Cup",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-07-17/sources/2023-07-15-lipton-challenge-cup-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2023-07-15-lipton-challenge-cup",
+      "type": "regatta_report",
+      "headline": "Lipton Challenge Cup 2023 dominated by Nitro at Royal Natal - RNYC",
+      "deck": "Lipton Challenge Cup @ Royal Natal Yacht Club · 7 entries",
+      "event_title": "Lipton Challenge Cup",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31 / FAREAST 28R / J33 / PACER 27 / FIRST CLASS 10 / LAVRANOS 34  ·  RNYC",
+      "published_at": "2023-07-17",
+      "event_id": "2023-07-15-lipton-challenge-cup",
+      "layout": "photo-led",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nitro dominated the Lipton Challenge Cup at Royal Natal Yacht Club over 11–15 July, scoring 8 nett points across 5 races in a 7-boat Cape 31 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "PhatAss finished second on 11 nett points, 3 points behind. MSC Donna Mia finished third on 17 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Overall Fleet · 7 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-07-15-lipton-challenge-cup",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nitro",
+              "Michael Hayton",
+              "David Rae",
+              "RCYC",
+              "RSA-31011",
+              "8"
+            ],
+            [
+              "2nd",
+              "PhatAss",
+              "Alex Schon",
+              "",
+              "SPYC",
+              "RSA-4714",
+              "11"
+            ],
+            [
+              "3rd",
+              "MSC Donna Mia",
+              "Richard Weddell",
+              "Alec Lanham-Love",
+              "PYC",
+              "ITA 12128",
+              "17"
+            ]
+          ],
+          "as_of": "2023-07-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-07-15-lipton-challenge-cup"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-07-15-lipton-challenge-cup",
+          "title": "Lipton Challenge Cup",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "RNYC",
+      "class_name": "",
+      "start_date": "2023-07-11",
+      "end_date": "2023-07-15",
+      "week_fact": {
+        "id": "2023-07-15-lipton-challenge-cup",
+        "name": "Lipton Challenge Cup",
+        "class_name": "",
+        "venue": "Royal Natal Yacht Club",
+        "short_venue": "Royal Natal",
+        "club": "RNYC",
+        "start": "2023-07-11",
+        "end": "2023-07-15",
+        "winner": "Nitro",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "8",
+        "second_nett": "11",
+        "winner_boat": "Nitro",
+        "second_boat": "PhatAss",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 7,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Overall Fleet",
+            "entries": 7,
+            "winner": "Nitro and Michael Hayton"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2023-07-17/sources/2023-07-15-lipton-challenge-cup-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2023-07-15-lipton-challenge-cup"
+  ],
+  "enrichment": {
+    "2023-07-15-lipton-challenge-cup": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T08:17:50.600940+00:00"
+}

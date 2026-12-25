@@ -1,0 +1,1 @@
+(function(){var p=location.pathname.replace(/\/+$/,'')||'/';document.documentElement.setAttribute('data-ssa-layout',p==='/'?'landing':/^\/regatta\//.test(p)?'regatta':/^\/club\//.test(p)?'club':/^\/class\//.test(p)?'class':/^\/sailor\//.test(p)?'sailor':/^\/(?:clubs|classes|events-logos)$/.test(p)?'directory':'standard');})();

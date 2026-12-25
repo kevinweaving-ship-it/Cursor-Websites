@@ -1,0 +1,498 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-11-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2026-11-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2026-11-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "31–1 November 2026",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2026-11-02",
+      "event_id": "sailing-2026-11-02",
+      "layout": "lead",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay won all 6 races in the ILCA Masters at Benoni Sailing. Morgan Rush won the ILCA fleet at the Eastern Cape Dinghy Regional Championship at Redhouse."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+        "https://sailingsa.co.za/regatta/2026-10-31-ilca-masters"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2026-10-31",
+        "2026-11-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2026-10-31-ec-dinghy-regionals",
+          "name": "Eastern Cape Dinghy Regional Championship",
+          "class_name": "",
+          "venue": "Redhouse Yacht Club",
+          "short_venue": "Redhouse",
+          "club": "RYC",
+          "start": "2026-10-31",
+          "end": "2026-11-01",
+          "winner": "Morgan Rush",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "6",
+          "second_nett": "5",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 24,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA",
+              "entries": 17,
+              "winner": "Morgan Rush"
+            },
+            {
+              "fleet": "Junior",
+              "entries": 1,
+              "winner": "Nicholas Parkin"
+            },
+            {
+              "fleet": "Open A",
+              "entries": 4,
+              "winner": "Ruan Labuschagne and Riaan Labuschagne"
+            },
+            {
+              "fleet": "Open B",
+              "entries": 2,
+              "winner": "Rob Prideaux and Levi Wakefield"
+            }
+          ]
+        },
+        {
+          "id": "2026-10-31-ilca-masters",
+          "name": "ILCA Masters",
+          "class_name": "",
+          "venue": "Benoni Sailing Club",
+          "short_venue": "Benoni Sailing",
+          "club": "BSC",
+          "start": "2026-10-31",
+          "end": "2026-11-01",
+          "winner": "Leon de Raay",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "5",
+          "second_nett": "16",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 20,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 20,
+              "winner": "Leon de Raay"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Eastern Cape Dinghy Regional Championship and ILCA Masters"
+    },
+    {
+      "id": "2026-10-31-ec-dinghy-regionals",
+      "type": "regatta_report",
+      "headline": "Eastern Cape Dinghy Regional Championship 2026: fleet honours at Redhouse - RYC",
+      "deck": "Eastern Cape Dinghy Regional Championship @ Redhouse Yacht Club",
+      "event_title": "Eastern Cape Dinghy Regional Championship",
+      "byline": "SailingSA",
+      "kicker": "ILCA 6 / RS TERA / SPROG / GYPSY / ILCA 7 / DOLPHIN / ILCA 4  ·  RYC",
+      "published_at": "2026-11-02",
+      "event_id": "2026-10-31-ec-dinghy-regionals",
+      "layout": "photo-led",
+      "entries": 24,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Eastern Cape Dinghy Regional Championship at Redhouse Yacht Club brought together 24 entries across ILCA, Junior, Open A and Open B."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Morgan Rush won the ILCA fleet on 6 nett points. Alan Keen finished second on 13 nett points. Warren Harvey finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Morgan Rush",
+              "ELYC",
+              "144182",
+              "6"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "13"
+            ],
+            [
+              "3rd",
+              "Warren Harvey",
+              "RYC",
+              "",
+              "17"
+            ]
+          ],
+          "as_of": "2026-11-02"
+        },
+        {
+          "type": "heading",
+          "text": "Junior · 1 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nicholas Parkin won the Junior fleet on 5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nicholas Parkin",
+              "RYC",
+              "1830",
+              "5"
+            ]
+          ],
+          "as_of": "2026-11-02"
+        },
+        {
+          "type": "heading",
+          "text": "Open A · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ruan Labuschagne and Riaan Labuschagne won the Open A fleet on 6 nett points. Carl van Wyngaardt and Natashia van Wyngaardt finished second on 11 nett points. William Pierce-Jones and Tanya Cummins finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ruan Labuschagne",
+              "Riaan Labuschagne",
+              "RYC",
+              "900",
+              "6"
+            ],
+            [
+              "2nd",
+              "Carl van Wyngaardt",
+              "Natashia van Wyngaardt",
+              "RYC",
+              "950",
+              "11"
+            ],
+            [
+              "3rd",
+              "William Pierce-Jones",
+              "Tanya Cummins",
+              "RYC",
+              "922",
+              "24"
+            ]
+          ],
+          "as_of": "2026-11-02"
+        },
+        {
+          "type": "heading",
+          "text": "Open B · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rob Prideaux and Levi Wakefield won the Open B fleet on 6 nett points. Lawrence Haw and Jennifer Haw finished second on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rob Prideaux",
+              "Levi Wakefield",
+              "RYC",
+              "",
+              "6"
+            ],
+            [
+              "2nd",
+              "Lawrence Haw",
+              "Jennifer Haw",
+              "ELYC",
+              "420",
+              "12"
+            ]
+          ],
+          "as_of": "2026-11-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-10-31-ec-dinghy-regionals",
+          "title": "Eastern Cape Dinghy Regional Championship",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RYC",
+      "class_name": "",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-01",
+      "week_fact": {
+        "id": "2026-10-31-ec-dinghy-regionals",
+        "name": "Eastern Cape Dinghy Regional Championship",
+        "class_name": "",
+        "venue": "Redhouse Yacht Club",
+        "short_venue": "Redhouse",
+        "club": "RYC",
+        "start": "2026-10-31",
+        "end": "2026-11-01",
+        "winner": "Morgan Rush",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "6",
+        "second_nett": "5",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 24,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA",
+            "entries": 17,
+            "winner": "Morgan Rush"
+          },
+          {
+            "fleet": "Junior",
+            "entries": 1,
+            "winner": "Nicholas Parkin"
+          },
+          {
+            "fleet": "Open A",
+            "entries": 4,
+            "winner": "Ruan Labuschagne and Riaan Labuschagne"
+          },
+          {
+            "fleet": "Open B",
+            "entries": 2,
+            "winner": "Rob Prideaux and Levi Wakefield"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-10-31-ilca-masters",
+      "type": "regatta_report",
+      "headline": "ILCA Masters 2026 swept by Leon de Raay at Benoni Sailing - BSC",
+      "deck": "ILCA Masters @ Benoni Sailing Club · 20 entries",
+      "event_title": "ILCA Masters",
+      "byline": "SailingSA",
+      "kicker": "LASER / ILCA 4  ·  BSC",
+      "published_at": "2026-11-02",
+      "event_id": "2026-10-31-ilca-masters",
+      "layout": "split",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay swept the ILCA Masters at Benoni Sailing Club, winning all 6 races over 31 October–1 November, scoring 5 nett points in a 20-boat LASER fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clive Whitburn finished second on 16 nett points, 11 points behind. Brett Clark finished third on 19 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 20 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-10-31-ilca-masters",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Leon de Raay",
+              "PSC",
+              "214131",
+              "5"
+            ],
+            [
+              "2nd",
+              "Clive Whitburn",
+              "VLC",
+              "160056",
+              "16"
+            ],
+            [
+              "3rd",
+              "Brett Clark",
+              "VLC",
+              "188028",
+              "19"
+            ]
+          ],
+          "as_of": "2026-11-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-10-31-ilca-masters"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-10-31-ilca-masters",
+          "title": "ILCA Masters",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "BSC",
+      "class_name": "",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-01",
+      "week_fact": {
+        "id": "2026-10-31-ilca-masters",
+        "name": "ILCA Masters",
+        "class_name": "",
+        "venue": "Benoni Sailing Club",
+        "short_venue": "Benoni Sailing",
+        "club": "BSC",
+        "start": "2026-10-31",
+        "end": "2026-11-01",
+        "winner": "Leon de Raay",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "5",
+        "second_nett": "16",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 20,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 20,
+            "winner": "Leon de Raay"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2026-10-31-ec-dinghy-regionals",
+    "2026-10-31-ilca-masters"
+  ],
+  "enrichment": {
+    "2026-10-31-ec-dinghy-regionals": "ok",
+    "2026-10-31-ilca-masters": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-11-20T05:57:40.308022+00:00"
+}

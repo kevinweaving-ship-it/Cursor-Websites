@@ -1,0 +1,546 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-12-27",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-12-27",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-12-27",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "20–26 December 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-12-27",
+      "event_id": "sailing-2021-12-27",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Optimist A fleet at the 2021 Youth Nationals Champ at Hermanus, with 28 boats contesting the class title."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2021-12-25",
+        "2021-12-26"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-12-21-sa-youth-nationals-championship",
+          "name": "2021 Youth Nationals Champ",
+          "class_name": "",
+          "venue": "Hermanus Yacht Club",
+          "short_venue": "Hermanus",
+          "club": "HYC",
+          "start": "2021-12-16",
+          "end": "2021-12-21",
+          "winner": "Alex Falcon and Ross Mackinnon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 8,
+          "winner_nett": "12",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 99,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 5,
+              "winner": "Alex Falcon and Ross Mackinnon"
+            },
+            {
+              "fleet": "Dabchick",
+              "entries": 15,
+              "winner": "Hamilton Slater"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 21,
+              "winner": "James Matchette"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 10,
+              "winner": "Keagan Nel"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 28,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 10,
+              "winner": "Jens Dugas"
+            },
+            {
+              "fleet": "RS Tera Sport",
+              "entries": 10,
+              "winner": "Kay-Lynn Smit"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 Youth Nationals Champ",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-12-27/sources/2021-12-21-sa-youth-nationals-championship-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-12-21-sa-youth-nationals-championship",
+      "type": "regatta_report",
+      "headline": "2021 Youth Nationals Champ: fleet honours at Hermanus - HYC",
+      "deck": "2021 Youth Nationals Champ @ Hermanus Yacht Club",
+      "event_title": "2021 Youth Nationals Champ",
+      "byline": "SailingSA",
+      "kicker": "29ER / DABCHICK / ILCA 4 / ILCA 6 / OPTIMIST A / OPTIMIST B / RS TERA SPORT  ·  HYC",
+      "published_at": "2021-12-27",
+      "event_id": "2021-12-21-sa-youth-nationals-championship",
+      "layout": "photo-led",
+      "entries": 99,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 Youth Nationals Champ at Hermanus Yacht Club brought together 99 entries across 29er, Dabchick, ILCA 4, Ilca 6, Optimist A, Optimist B and RS Tera Sport."
+        },
+        {
+          "type": "heading",
+          "text": "29er · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alex Falcon and Ross Mackinnon won the 29er fleet on 12 nett points. Oliver Holden and Khanya Mafuta finished second on 20 nett points. Ingrid Holm and Lena Holm finished third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alex Falcon",
+              "Ross Mackinnon",
+              "ZVYC",
+              "260",
+              "12"
+            ],
+            [
+              "2nd",
+              "Oliver Holden",
+              "Khanya Mafuta",
+              "MBSC",
+              "33",
+              "20"
+            ],
+            [
+              "3rd",
+              "Ingrid Holm",
+              "Lena Holm",
+              "AYC",
+              "53",
+              "29"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 15 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hamilton Slater won the Dabchick fleet on 13 nett points. Karl Johan Hofmeyr finished second on 33 nett points. Patrick Kessel finished third on 42 nett points. Matt Ashwell finished third on 42 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hamilton Slater",
+              "ZVYC",
+              "3448",
+              "13"
+            ],
+            [
+              "2nd",
+              "Karl Johan Hofmeyr",
+              "MAC",
+              "3442",
+              "33"
+            ],
+            [
+              "3rd",
+              "Patrick Kessel",
+              "MAC",
+              "3436",
+              "42"
+            ],
+            [
+              "3rd",
+              "Matt Ashwell",
+              "ZVYC",
+              "3435",
+              "42"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 21 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "James Matchette won the ILCA 4 fleet on 18 nett points. Hannah Sasman finished second on 28 nett points. Aaron Ward finished third on 31 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "James Matchette",
+              "MAC",
+              "43947",
+              "18"
+            ],
+            [
+              "2nd",
+              "Hannah Sasman",
+              "IYC",
+              "142553",
+              "28"
+            ],
+            [
+              "3rd",
+              "Aaron Ward",
+              "HMYC",
+              "144324",
+              "31"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel won the Ilca 6 fleet on 12 nett points. Robert Collingridge finished second on 22 nett points. Helen Jansen Van Vuuren finished third on 34 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Keagan Nel",
+              "SYC",
+              "188566",
+              "12"
+            ],
+            [
+              "2nd",
+              "Robert Collingridge",
+              "HYC",
+              "160130",
+              "22"
+            ],
+            [
+              "3rd",
+              "Helen Jansen Van Vuuren",
+              "VLC",
+              "160030",
+              "34"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 28 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Optimist A fleet on 14 nett points. Sean Sadler finished second on 14 nett points. Elisa Falcon finished third on 47 nett points. The top two were level on nett points; the published standings rank Sean Kavanagh first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "MAC",
+              "1439",
+              "14"
+            ],
+            [
+              "2nd",
+              "Sean Sadler",
+              "ZVYC",
+              "3145",
+              "14"
+            ],
+            [
+              "3rd",
+              "Elisa Falcon",
+              "ZVYC",
+              "1431",
+              "47"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jens Dugas won the Optimist B fleet on 8 nett points. Matteo Cerutti finished second on 27 nett points. Michael Mukheiber finished third on 34 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jens Dugas",
+              "ZVYC",
+              "1475",
+              "8"
+            ],
+            [
+              "2nd",
+              "Matteo Cerutti",
+              "SYC",
+              "1385",
+              "27"
+            ],
+            [
+              "3rd",
+              "Michael Mukheiber",
+              "HYC",
+              "1405",
+              "34"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        },
+        {
+          "type": "heading",
+          "text": "RS Tera Sport · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kay-Lynn Smit won the RS Tera Sport fleet on 10 nett points. Joshua September finished second on 12 nett points. Adam Jones finished third on 45 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kay-Lynn Smit",
+              "ZYC",
+              "2582",
+              "10"
+            ],
+            [
+              "2nd",
+              "Joshua September",
+              "ZVSC",
+              "16231",
+              "12"
+            ],
+            [
+              "3rd",
+              "Adam Jones",
+              "RYC",
+              "2336",
+              "45"
+            ]
+          ],
+          "as_of": "2021-12-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-12-21-sa-youth-nationals-championship",
+          "title": "2021 Youth Nationals Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HYC",
+      "class_name": "",
+      "start_date": "2021-12-16",
+      "end_date": "2021-12-21",
+      "week_fact": {
+        "id": "2021-12-21-sa-youth-nationals-championship",
+        "name": "2021 Youth Nationals Champ",
+        "class_name": "",
+        "venue": "Hermanus Yacht Club",
+        "short_venue": "Hermanus",
+        "club": "HYC",
+        "start": "2021-12-16",
+        "end": "2021-12-21",
+        "winner": "Alex Falcon and Ross Mackinnon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 8,
+        "winner_nett": "12",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 99,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 5,
+            "winner": "Alex Falcon and Ross Mackinnon"
+          },
+          {
+            "fleet": "Dabchick",
+            "entries": 15,
+            "winner": "Hamilton Slater"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 21,
+            "winner": "James Matchette"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 10,
+            "winner": "Keagan Nel"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 28,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 10,
+            "winner": "Jens Dugas"
+          },
+          {
+            "fleet": "RS Tera Sport",
+            "entries": 10,
+            "winner": "Kay-Lynn Smit"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-12-27/sources/2021-12-21-sa-youth-nationals-championship-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2021-12-21-sa-youth-nationals-championship"
+  ],
+  "enrichment": {
+    "2021-12-21-sa-youth-nationals-championship": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T09:45:48.924490+00:00"
+}

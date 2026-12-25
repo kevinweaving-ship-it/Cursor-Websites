@@ -1,0 +1,759 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-10-07",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-10-07",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-10-07",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "5–6 October 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-10-07",
+      "event_id": "sailing-2024-10-07",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Patrick Kessel won the Dabchick Gauteng Regionals at Victoria Lake. Georgou Divaris won the Fast fleet at the GLYC Interclub Regatta at George Lakes. Harry Basson and Stewart Bremner led the provisional 2025 NKS Grand Prix Series standings at Lake Deneys, while Mia Stock and Alex Falcon led the provisional - 420 Class National Champ standings at Zeekoe Vlei."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Class Association Affiliation 2024-2025, Club/District Race Officer and STC Ladies Sailing."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-06-glyc-interclubregatta",
+        "https://sailingsa.co.za/regatta/2024-10-05-nks-grand-prix-series-4",
+        "https://sailingsa.co.za/regatta/2024-10-06-dabchick-gauteng-regionals",
+        "https://sailingsa.co.za/regatta/2024-10-06-420-national-championship"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Class Association Affiliation 2024-2025",
+        "Club/District Race Officer",
+        "STC Ladies Sailing"
+      ],
+      "weekend": [
+        "2024-10-05",
+        "2024-10-06"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-10-06-glyc-interclubregatta",
+          "name": "GLYC Interclub Regatta",
+          "class_name": "",
+          "venue": "George Lakes Yacht Club",
+          "short_venue": "George Lakes",
+          "club": "GLYC",
+          "start": "2024-10-06",
+          "end": "2024-10-06",
+          "winner": "Georgou Divaris",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "7",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": false,
+          "angle": "win",
+          "entries": 55,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Fast",
+              "entries": 29,
+              "winner": "Georgou Divaris"
+            },
+            {
+              "fleet": "Slow Fleet",
+              "entries": 26,
+              "winner": "Owen Conradie"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-05-nks-grand-prix-series-4",
+          "name": "2025 NKS Grand Prix Series",
+          "class_name": "",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2024-10-05",
+          "end": "2024-10-05",
+          "winner": "Harry Basson and Stewart Bremner",
+          "status": "provisional",
+          "tied_first": true,
+          "winner_wins": 1,
+          "winner_nett": "13",
+          "second_nett": "13",
+          "winner_boat": "Gumphy",
+          "second_boat": "Magic Pora Fly",
+          "races": 5,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 37,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 37,
+              "winner": "Harry Basson and Stewart Bremner"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-06-dabchick-gauteng-regionals",
+          "name": "Dabchick Gauteng Regionals",
+          "class_name": "Dabchick",
+          "venue": "Victoria Lake Club",
+          "short_venue": "Victoria Lake",
+          "club": "VLC",
+          "start": "2024-10-06",
+          "end": "2024-10-06",
+          "winner": "Patrick Kessel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "5",
+          "second_nett": "14",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 23,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 23,
+              "winner": "Patrick Kessel"
+            }
+          ]
+        },
+        {
+          "id": "2024-10-06-420-national-championship",
+          "name": "- 420 Class National Champ",
+          "class_name": "420",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2024-10-05",
+          "end": "2024-10-06",
+          "winner": "Mia Stock and Alex Falcon",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "8",
+          "second_nett": "26",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 12,
+              "winner": "Mia Stock and Alex Falcon"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "GLYC Interclub Regatta, 2025 NKS Grand Prix Series, Dabchick Gauteng Regionals and - 420 Class National Champ",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-07/sources/2024-10-06-glyc-interclubregatta-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-06-glyc-interclubregatta",
+      "type": "regatta_report",
+      "headline": "GLYC Interclub Regatta 2024: fleet honours at George Lakes - GLYC",
+      "deck": "GLYC Interclub Regatta @ George Lakes Yacht Club",
+      "event_title": "GLYC Interclub Regatta",
+      "byline": "SailingSA",
+      "kicker": "FINN / SLOW FLEET / ILCA 7 / SONNET / TOPPER 5.3 / TOPPER 4.2 / TOPAZ UNO / RS FEVA / RS TERA SPORT / MIRROR / ILCA 4 / DABCHICK / ILCA 6 / FAST FLEET / GYPSY  ·  GLYC",
+      "published_at": "2024-10-07",
+      "event_id": "2024-10-06-glyc-interclubregatta",
+      "layout": "photo-led",
+      "entries": 55,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The GLYC Interclub Regatta at George Lakes Yacht Club brought together 55 entries across Fast and Slow Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "Fast · 29 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Georgou Divaris won the Fast fleet on 7 nett points. Jean Buys finished second on 7 nett points. Warren Harvey finished third on 11 nett points. The top two were level on nett points; the published standings rank Georgou Divaris first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-06-glyc-interclubregatta",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Georgou Divaris",
+              "GLYC",
+              "77",
+              "7"
+            ],
+            [
+              "2nd",
+              "Jean Buys",
+              "GLYC",
+              "160086",
+              "7"
+            ],
+            [
+              "3rd",
+              "Warren Harvey",
+              "RYC",
+              "191033",
+              "11"
+            ]
+          ],
+          "as_of": "2024-10-07"
+        },
+        {
+          "type": "heading",
+          "text": "Slow Fleet · 26 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Owen Conradie won the Slow Fleet fleet on 4 nett points. Cameron Ross finished second on 15 nett points. GLYC finished third on 27 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-06-glyc-interclubregatta",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Owen Conradie",
+              "",
+              "GLYC",
+              "1357",
+              "4"
+            ],
+            [
+              "2nd",
+              "Cameron Ross",
+              "",
+              "GLYC",
+              "1345",
+              "15"
+            ],
+            [
+              "3rd",
+              "GLYC",
+              "",
+              "GLYC",
+              "",
+              "27"
+            ]
+          ],
+          "as_of": "2024-10-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-06-glyc-interclubregatta"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-06-glyc-interclubregatta",
+          "title": "GLYC Interclub Regatta",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "GLYC",
+      "class_name": "",
+      "start_date": "2024-10-06",
+      "end_date": "2024-10-06",
+      "week_fact": {
+        "id": "2024-10-06-glyc-interclubregatta",
+        "name": "GLYC Interclub Regatta",
+        "class_name": "",
+        "venue": "George Lakes Yacht Club",
+        "short_venue": "George Lakes",
+        "club": "GLYC",
+        "start": "2024-10-06",
+        "end": "2024-10-06",
+        "winner": "Georgou Divaris",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "7",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": false,
+        "angle": "win",
+        "entries": 55,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Fast",
+            "entries": 29,
+            "winner": "Georgou Divaris"
+          },
+          {
+            "fleet": "Slow Fleet",
+            "entries": 26,
+            "winner": "Owen Conradie"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-07/sources/2024-10-06-glyc-interclubregatta-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-05-nks-grand-prix-series-4",
+      "type": "regatta_report",
+      "headline": "2025 NKS Grand Prix Series 2024: Harry Basson and Stewart Bremner first in the provisional standings at Lake Deneys - LDYC",
+      "deck": "2025 NKS Grand Prix Series @ Lake Deneys Yacht Club · 37 entries",
+      "event_title": "2025 NKS Grand Prix Series",
+      "byline": "SailingSA",
+      "kicker": "DRAGONFLY / FAST 42 / STADT 23 / FAREAST 28R / FLYING 15 / BENETEAU 345 / HOLIDAY 23 / L26 / HUNTER 19 / MISTRAL FIN / ATLANTIS 36 / HARTLEY 30 / NIMBUS / HICKMAN STD / ASTOVE 31 / STADT 26 / STADT 34 / SEA CART  ·  LDYC",
+      "published_at": "2024-10-07",
+      "event_id": "2024-10-05-nks-grand-prix-series-4",
+      "layout": "split",
+      "entries": 37,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Harry Basson and Stewart Bremner finished first in the published 2025 NKS Grand Prix Series standings at Lake Deneys Yacht Club over 5 October, scoring 13 nett points across 5 races in a 37-boat Dragonfly fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Manny Raposo and Carol Raposo finished second on 13 nett points. Herbert Karolius and Ronald Wiggill finished third on 16 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 37 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-05-nks-grand-prix-series-4",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Harry Basson",
+              "Stewart Bremner",
+              "",
+              "19",
+              "13"
+            ],
+            [
+              "2nd",
+              "Manny Raposo",
+              "Carol Raposo",
+              "",
+              "12",
+              "13"
+            ],
+            [
+              "3rd",
+              "Herbert Karolius",
+              "Ronald Wiggill",
+              "",
+              "SA2262",
+              "16"
+            ]
+          ],
+          "as_of": "2024-10-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-05-nks-grand-prix-series-4"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-05-nks-grand-prix-series-4",
+          "title": "2025 NKS Grand Prix Series",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LDYC",
+      "class_name": "",
+      "start_date": "2024-10-05",
+      "end_date": "2024-10-05",
+      "week_fact": {
+        "id": "2024-10-05-nks-grand-prix-series-4",
+        "name": "2025 NKS Grand Prix Series",
+        "class_name": "",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2024-10-05",
+        "end": "2024-10-05",
+        "winner": "Harry Basson and Stewart Bremner",
+        "status": "provisional",
+        "tied_first": true,
+        "winner_wins": 1,
+        "winner_nett": "13",
+        "second_nett": "13",
+        "winner_boat": "Gumphy",
+        "second_boat": "Magic Pora Fly",
+        "races": 5,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 37,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 37,
+            "winner": "Harry Basson and Stewart Bremner"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-07/sources/2024-10-05-nks-grand-prix-series-4-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-06-dabchick-gauteng-regionals",
+      "type": "regatta_report",
+      "headline": "Dabchick Gauteng Regionals 2024 dominated by Patrick Kessel at Victoria Lake - VLC",
+      "deck": "Dabchick Gauteng Regionals @ Victoria Lake Club · 23 entries",
+      "event_title": "Dabchick Gauteng Regionals",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK  ·  VLC",
+      "published_at": "2024-10-07",
+      "event_id": "2024-10-06-dabchick-gauteng-regionals",
+      "layout": "classic",
+      "entries": 23,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Patrick Kessel dominated the Dabchick Gauteng Regionals at Victoria Lake Club over 6 October, scoring 5 nett points across 6 races in a 23-boat Dabchick fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dylan Hall finished second on 14 nett points, 9 points behind. Aaron Biagio finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-06-dabchick-gauteng-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Patrick Kessel",
+              "MAC",
+              "3436",
+              "5"
+            ],
+            [
+              "2nd",
+              "Dylan Hall",
+              "HYC",
+              "3471",
+              "14"
+            ],
+            [
+              "3rd",
+              "Aaron Biagio",
+              "VLC",
+              "3452",
+              "20"
+            ]
+          ],
+          "as_of": "2024-10-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-06-dabchick-gauteng-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-06-dabchick-gauteng-regionals",
+          "title": "Dabchick Gauteng Regionals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "VLC",
+      "class_name": "Dabchick",
+      "start_date": "2024-10-06",
+      "end_date": "2024-10-06",
+      "week_fact": {
+        "id": "2024-10-06-dabchick-gauteng-regionals",
+        "name": "Dabchick Gauteng Regionals",
+        "class_name": "Dabchick",
+        "venue": "Victoria Lake Club",
+        "short_venue": "Victoria Lake",
+        "club": "VLC",
+        "start": "2024-10-06",
+        "end": "2024-10-06",
+        "winner": "Patrick Kessel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "5",
+        "second_nett": "14",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 23,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 23,
+            "winner": "Patrick Kessel"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-07/sources/2024-10-06-dabchick-gauteng-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-10-06-420-national-championship",
+      "type": "regatta_report",
+      "headline": "- 420 Class National Champ 2024: Mia Stock and Alex Falcon first in the provisional standings at Zeekoe Vlei - ZVYC",
+      "deck": "- 420 Class National Champ @ Zeekoe Vlei Yacht Club · 12 entries",
+      "event_title": "- 420 Class National Champ",
+      "byline": "SailingSA",
+      "kicker": "420  ·  ZVYC",
+      "published_at": "2024-10-07",
+      "event_id": "2024-10-06-420-national-championship",
+      "layout": "compact",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mia Stock and Alex Falcon finished first in the published - 420 Class National Champ standings at Zeekoe Vlei Yacht Club over 5–6 October, scoring 8 nett points across 10 races in a 12-boat 420 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jemayne Wolmarans and Luciano Almano finished second on 26 nett points, 18 points behind. Athenkosi Vena and Sunita Henkeman finished third on 26 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-10-06-420-national-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Mia Stock",
+              "Alex Falcon",
+              "UCTYC",
+              "53001",
+              "8"
+            ],
+            [
+              "2nd",
+              "Jemayne Wolmarans",
+              "Luciano Almano",
+              "ZVYC",
+              "52996",
+              "26"
+            ],
+            [
+              "3rd",
+              "Athenkosi Vena",
+              "Sunita Henkeman",
+              "MAC",
+              "53002",
+              "26"
+            ]
+          ],
+          "as_of": "2024-10-07"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-10-06-420-national-championship"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-10-06-420-national-championship",
+          "title": "- 420 Class National Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ZVYC",
+      "class_name": "420",
+      "start_date": "2024-10-05",
+      "end_date": "2024-10-06",
+      "week_fact": {
+        "id": "2024-10-06-420-national-championship",
+        "name": "- 420 Class National Champ",
+        "class_name": "420",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2024-10-05",
+        "end": "2024-10-06",
+        "winner": "Mia Stock and Alex Falcon",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "8",
+        "second_nett": "26",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 12,
+            "winner": "Mia Stock and Alex Falcon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-10-07/sources/2024-10-06-420-national-championship-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Class Association Affiliation 2024-2025",
+    "Club/District Race Officer",
+    "STC Ladies Sailing"
+  ],
+  "needs_external": [
+    "2024-10-06-glyc-interclubregatta",
+    "2024-10-05-nks-grand-prix-series-4",
+    "2024-10-06-dabchick-gauteng-regionals",
+    "2024-10-06-420-national-championship"
+  ],
+  "enrichment": {
+    "2024-10-06-glyc-interclubregatta": "degraded",
+    "2024-10-05-nks-grand-prix-series-4": "degraded",
+    "2024-10-06-dabchick-gauteng-regionals": "degraded",
+    "2024-10-06-420-national-championship": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:37:36.745575+00:00"
+}

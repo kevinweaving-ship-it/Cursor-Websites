@@ -1,0 +1,755 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-03-17",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-03-17",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-03-17",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "10–16 March 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-03-17",
+      "event_id": "sailing-2025-03-17",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mika Malan won the Primary School fleet at the Interschool Gauteng Regional Champs at Victoria Lake. John Bruckmann and Calis Bruckmann won the Hunter Mpumalanga Regionals at Witbank Yacht and Aquatic. Eternity won the TSC 9hr at Theewater, while Hein De Jamaer led the provisional Hobie 14 WC Provincial Champs standings at Langebaan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Hobie 14 WC Provincials, Hunter 19 Mpumalanga Championship 2025 and TSC 9 Hr."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-16-interschool-gauteng-regional-championships",
+        "https://sailingsa.co.za/regatta/2025-03-16-hunter-mpumalanga-regionals",
+        "https://sailingsa.co.za/regatta/2025-03-16-hobie-14-wc-provincial-champs",
+        "https://sailingsa.co.za/regatta/2025-03-14-tsc-9hr"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Hobie 14 WC Provincials",
+        "Hunter 19 Mpumalanga Championship 2025",
+        "TSC 9 Hr"
+      ],
+      "weekend": [
+        "2025-03-15",
+        "2025-03-16"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-03-16-interschool-gauteng-regional-championships",
+          "name": "Interschool Gauteng Regional Champs",
+          "class_name": "",
+          "venue": "Victoria Lake Club",
+          "short_venue": "Victoria Lake",
+          "club": "VLC",
+          "start": "2025-03-15",
+          "end": "2025-03-16",
+          "winner": "Maximilian Malan",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "6",
+          "second_nett": "6",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 21,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dabchick",
+              "entries": 9,
+              "winner": "Maximilian Malan"
+            },
+            {
+              "fleet": "Primary School",
+              "entries": 12,
+              "winner": "Mika Malan"
+            }
+          ]
+        },
+        {
+          "id": "2025-03-16-hunter-mpumalanga-regionals",
+          "name": "Hunter Mpumalanga Regionals",
+          "class_name": "Hunter 19",
+          "venue": "Witbank Yacht and Aquatic Club",
+          "short_venue": "Witbank Yacht and Aquatic",
+          "club": "WYAC",
+          "start": "2025-03-16",
+          "end": "2025-03-16",
+          "winner": "John Bruckmann and Calis Bruckmann",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "13",
+          "second_nett": "14",
+          "winner_boat": "Guess Who",
+          "second_boat": "Sylphide",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 14,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hunter 19",
+              "entries": 14,
+              "winner": "John Bruckmann and Calis Bruckmann"
+            }
+          ]
+        },
+        {
+          "id": "2025-03-16-hobie-14-wc-provincial-champs",
+          "name": "Hobie 14 WC Provincial Champs",
+          "class_name": "Hobie 14",
+          "venue": "Langebaan Yacht Club",
+          "short_venue": "Langebaan",
+          "club": "LYC",
+          "start": "2025-03-15",
+          "end": "2025-03-16",
+          "winner": "Hein De Jamaer",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "10",
+          "second_nett": "11",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 14",
+              "entries": 12,
+              "winner": "Hein De Jamaer"
+            }
+          ]
+        },
+        {
+          "id": "2025-03-14-tsc-9hr",
+          "name": "TSC 9hr",
+          "class_name": "",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2025-03-14",
+          "end": "2025-03-14",
+          "winner": "Eternity",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 0,
+          "winner_nett": "3.9336",
+          "second_nett": "3682",
+          "winner_boat": "Eternity",
+          "second_boat": "Knot A Dam",
+          "races": 0,
+          "sweep": false,
+          "angle": "win",
+          "entries": 7,
+          "mixed_class": true,
+          "overall": true,
+          "fleet_winners": [
+            {
+              "fleet": "Open Fleet",
+              "entries": 7,
+              "winner": "Eternity and Grant Ekermans"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Interschool Gauteng Regional Champs, Hunter Mpumalanga Regionals, Hobie 14 WC Provincial Champs and TSC 9hr",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-17/sources/2025-03-16-interschool-gauteng-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-03-16-interschool-gauteng-regional-championships",
+      "type": "regatta_report",
+      "headline": "Interschool Gauteng Regional Champs 2025: fleet honours at Victoria Lake - VLC",
+      "deck": "Interschool Gauteng Regional Champs @ Victoria Lake Club",
+      "event_title": "Interschool Gauteng Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "DABCHICK / OPTIMIST A / OPTIMIST B  ·  VLC",
+      "published_at": "2025-03-17",
+      "event_id": "2025-03-16-interschool-gauteng-regional-championships",
+      "layout": "photo-led",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Interschool Gauteng Regional Champs at Victoria Lake Club brought together 21 entries across Dabchick and Primary School."
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maximilian Malan won the Dabchick fleet on 6 nett points. Ethan Biagio finished second on 12 nett points. Bryan Latsky finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-16-interschool-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Maximilian Malan",
+              "",
+              "3434",
+              "6"
+            ],
+            [
+              "2nd",
+              "Ethan Biagio",
+              "",
+              "3380",
+              "12"
+            ],
+            [
+              "3rd",
+              "Bryan Latsky",
+              "",
+              "3452",
+              "24"
+            ]
+          ],
+          "as_of": "2025-03-17"
+        },
+        {
+          "type": "heading",
+          "text": "Primary School · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mika Malan won the Primary School fleet on 6 nett points. James Tanner finished second on 13 nett points. Luan Bester finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-16-interschool-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Mika Malan",
+              "",
+              "1367",
+              "6"
+            ],
+            [
+              "2nd",
+              "James Tanner",
+              "",
+              "1377",
+              "13"
+            ],
+            [
+              "3rd",
+              "Luan Bester",
+              "",
+              "1443",
+              "20"
+            ]
+          ],
+          "as_of": "2025-03-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-16-interschool-gauteng-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-03-16-interschool-gauteng-regional-championships",
+          "title": "Interschool Gauteng Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "VLC",
+      "class_name": "",
+      "start_date": "2025-03-15",
+      "end_date": "2025-03-16",
+      "week_fact": {
+        "id": "2025-03-16-interschool-gauteng-regional-championships",
+        "name": "Interschool Gauteng Regional Champs",
+        "class_name": "",
+        "venue": "Victoria Lake Club",
+        "short_venue": "Victoria Lake",
+        "club": "VLC",
+        "start": "2025-03-15",
+        "end": "2025-03-16",
+        "winner": "Maximilian Malan",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "6",
+        "second_nett": "6",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 21,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dabchick",
+            "entries": 9,
+            "winner": "Maximilian Malan"
+          },
+          {
+            "fleet": "Primary School",
+            "entries": 12,
+            "winner": "Mika Malan"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-17/sources/2025-03-16-interschool-gauteng-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-03-16-hunter-mpumalanga-regionals",
+      "type": "regatta_report",
+      "headline": "Hunter Mpumalanga Regionals 2025 dominated by John Bruckmann and Calis Bruckmann at Witbank Yacht and Aquatic - WYAC",
+      "deck": "Hunter Mpumalanga Regionals @ Witbank Yacht and Aquatic Club · 14 entries",
+      "event_title": "Hunter Mpumalanga Regionals",
+      "byline": "SailingSA",
+      "kicker": "HUNTER 19  ·  WYAC",
+      "published_at": "2025-03-17",
+      "event_id": "2025-03-16-hunter-mpumalanga-regionals",
+      "layout": "split",
+      "entries": 14,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "John Bruckmann and Calis Bruckmann dominated the Hunter Mpumalanga Regionals at Witbank Yacht and Aquatic Club over 16 March, scoring 13 nett points across 10 races in a 14-boat Hunter 19 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Steven Matthews and Craig Hay finished second on 14 nett points, 1 point behind. Tony Cockerill and Nic Summerville finished third on 19.5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-16-hunter-mpumalanga-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "John Bruckmann",
+              "Calis Bruckmann",
+              "WYAC",
+              "2004",
+              "13"
+            ],
+            [
+              "2nd",
+              "Steven Matthews",
+              "Craig Hay",
+              "WYAC",
+              "15",
+              "14"
+            ],
+            [
+              "3rd",
+              "Tony Cockerill",
+              "Nic Summerville",
+              "HMYC",
+              "2019",
+              "19.5"
+            ]
+          ],
+          "as_of": "2025-03-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-16-hunter-mpumalanga-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-03-16-hunter-mpumalanga-regionals",
+          "title": "Hunter Mpumalanga Regionals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "WYAC",
+      "class_name": "Hunter 19",
+      "start_date": "2025-03-16",
+      "end_date": "2025-03-16",
+      "week_fact": {
+        "id": "2025-03-16-hunter-mpumalanga-regionals",
+        "name": "Hunter Mpumalanga Regionals",
+        "class_name": "Hunter 19",
+        "venue": "Witbank Yacht and Aquatic Club",
+        "short_venue": "Witbank Yacht and Aquatic",
+        "club": "WYAC",
+        "start": "2025-03-16",
+        "end": "2025-03-16",
+        "winner": "John Bruckmann and Calis Bruckmann",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "13",
+        "second_nett": "14",
+        "winner_boat": "Guess Who",
+        "second_boat": "Sylphide",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 14,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hunter 19",
+            "entries": 14,
+            "winner": "John Bruckmann and Calis Bruckmann"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-17/sources/2025-03-16-hunter-mpumalanga-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-03-16-hobie-14-wc-provincial-champs",
+      "type": "regatta_report",
+      "headline": "Hobie 14 WC Provincial Champs 2025: Hein De Jamaer first in the provisional standings at Langebaan - LYC",
+      "deck": "Hobie 14 WC Provincial Champs @ Langebaan Yacht Club · 12 entries",
+      "event_title": "Hobie 14 WC Provincial Champs",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 14  ·  LYC",
+      "published_at": "2025-03-17",
+      "event_id": "2025-03-16-hobie-14-wc-provincial-champs",
+      "layout": "classic",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hein De Jamaer finished first in the published Hobie 14 WC Provincial Champs standings at Langebaan Yacht Club over 15–16 March, scoring 10 nett points across 8 races in a 12-boat Hobie 14 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Blaine Dodds finished second on 11 nett points, 1 point behind. Peter Marsh finished third on 28 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-16-hobie-14-wc-provincial-champs",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hein De Jamaer",
+              "RCYC",
+              "60454",
+              "10"
+            ],
+            [
+              "2nd",
+              "Blaine Dodds",
+              "",
+              "808",
+              "11"
+            ],
+            [
+              "3rd",
+              "Peter Marsh",
+              "",
+              "63271",
+              "28"
+            ]
+          ],
+          "as_of": "2025-03-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-16-hobie-14-wc-provincial-champs"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-03-16-hobie-14-wc-provincial-champs",
+          "title": "Hobie 14 WC Provincial Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LYC",
+      "class_name": "Hobie 14",
+      "start_date": "2025-03-15",
+      "end_date": "2025-03-16",
+      "week_fact": {
+        "id": "2025-03-16-hobie-14-wc-provincial-champs",
+        "name": "Hobie 14 WC Provincial Champs",
+        "class_name": "Hobie 14",
+        "venue": "Langebaan Yacht Club",
+        "short_venue": "Langebaan",
+        "club": "LYC",
+        "start": "2025-03-15",
+        "end": "2025-03-16",
+        "winner": "Hein De Jamaer",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "10",
+        "second_nett": "11",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 14",
+            "entries": 12,
+            "winner": "Hein De Jamaer"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-17/sources/2025-03-16-hobie-14-wc-provincial-champs-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-03-14-tsc-9hr",
+      "type": "regatta_report",
+      "headline": "TSC 9hr 2025 won by Eternity at Theewater - TSC",
+      "deck": "TSC 9hr @ Theewater Sports Club · 7 entries",
+      "event_title": "TSC 9hr",
+      "byline": "SailingSA",
+      "kicker": "STADT 23 / J/24 / SONNET / FLAMENCA / TOPAZ  ·  TSC",
+      "published_at": "2025-03-17",
+      "event_id": "2025-03-14-tsc-9hr",
+      "layout": "compact",
+      "entries": 7,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eternity won the TSC 9hr at Theewater Sports Club over 14 March in a 7-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Knot A Dam finished second. Roxanne finished third."
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet · 7 entries"
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-03-14-tsc-9hr",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Skipper",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Eternity",
+              "Grant Ekermans",
+              "",
+              "TSC",
+              "46",
+              "3.9336"
+            ],
+            [
+              "2nd",
+              "Knot A Dam",
+              "Leon Prak",
+              "",
+              "TSC",
+              "",
+              "3682"
+            ],
+            [
+              "3rd",
+              "Roxanne",
+              "Arrie Swanepoel",
+              "Pierre Swanepoel",
+              "TSC",
+              "61",
+              "2.7904"
+            ]
+          ],
+          "as_of": "2025-03-17"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-03-14-tsc-9hr"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-03-14-tsc-9hr",
+          "title": "TSC 9hr",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "TSC",
+      "class_name": "",
+      "start_date": "2025-03-14",
+      "end_date": "2025-03-14",
+      "week_fact": {
+        "id": "2025-03-14-tsc-9hr",
+        "name": "TSC 9hr",
+        "class_name": "",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2025-03-14",
+        "end": "2025-03-14",
+        "winner": "Eternity",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 0,
+        "winner_nett": "3.9336",
+        "second_nett": "3682",
+        "winner_boat": "Eternity",
+        "second_boat": "Knot A Dam",
+        "races": 0,
+        "sweep": false,
+        "angle": "win",
+        "entries": 7,
+        "mixed_class": true,
+        "overall": true,
+        "fleet_winners": [
+          {
+            "fleet": "Open Fleet",
+            "entries": 7,
+            "winner": "Eternity and Grant Ekermans"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-03-17/sources/2025-03-14-tsc-9hr-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Hobie 14 WC Provincials",
+    "Hunter 19 Mpumalanga Championship 2025",
+    "TSC 9 Hr"
+  ],
+  "needs_external": [
+    "2025-03-16-interschool-gauteng-regional-championships",
+    "2025-03-16-hunter-mpumalanga-regionals",
+    "2025-03-16-hobie-14-wc-provincial-champs",
+    "2025-03-14-tsc-9hr"
+  ],
+  "enrichment": {
+    "2025-03-16-interschool-gauteng-regional-championships": "degraded",
+    "2025-03-16-hunter-mpumalanga-regionals": "degraded",
+    "2025-03-16-hobie-14-wc-provincial-champs": "degraded",
+    "2025-03-14-tsc-9hr": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:24:27.121643+00:00"
+}

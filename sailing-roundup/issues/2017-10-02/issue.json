@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2017-10-02",
+  "title": "Weekly Roundup",
+  "edition_date": "2017-10-02",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2017-10-02",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "25–1 October 2017",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2017-10-02",
+      "event_id": "sailing-2017-10-02",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Calvin Gibbs won the Ilca 6 fleet at the 2017 Laser National Champs at Victoria Lake, with 20 boats contesting the class title."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2017-09-30",
+        "2017-10-01"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2017-09-25-laser-sa-nationals",
+          "name": "2017 Laser National Champs",
+          "class_name": "",
+          "venue": "Victoria Lake Club",
+          "short_venue": "Victoria Lake",
+          "club": "VLC",
+          "start": "2017-09-22",
+          "end": "2017-09-25",
+          "winner": "Keagan Nel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "11",
+          "second_nett": "16",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 47,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 9,
+              "winner": "Keagan Nel"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 20,
+              "winner": "Calvin Gibbs"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 18,
+              "winner": "Marcello Marcia"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2017 Laser National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2017-10-02/sources/2017-09-25-laser-sa-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2017-09-25-laser-sa-nationals",
+      "type": "regatta_report",
+      "headline": "2017 Laser National Champs: fleet honours at Victoria Lake - VLC",
+      "deck": "2017 Laser National Champs @ Victoria Lake Club",
+      "event_title": "2017 Laser National Champs",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / ILCA 6 / ILCA 7  ·  VLC",
+      "published_at": "2017-10-02",
+      "event_id": "2017-09-25-laser-sa-nationals",
+      "layout": "photo-led",
+      "entries": 47,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2017 Laser National Champs at Victoria Lake Club brought together 47 entries across ILCA 4, Ilca 6 and Ilca 7."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel won the ILCA 4 fleet on 11 nett points. Robyn Hellstrom finished second on 14 nett points. Jason Muller finished third on 23 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Keagan Nel",
+              "SYC",
+              "",
+              "11"
+            ],
+            [
+              "2nd",
+              "Robyn Hellstrom",
+              "GLYC",
+              "",
+              "14"
+            ],
+            [
+              "3rd",
+              "Jason Muller",
+              "SYC",
+              "171060",
+              "23"
+            ]
+          ],
+          "as_of": "2017-10-02"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 20 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Calvin Gibbs won the Ilca 6 fleet on 16 nett points. Cullen Keytel finished second on 25 nett points. James Hellstrom finished third on 34 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Calvin Gibbs",
+              "TSC",
+              "",
+              "16"
+            ],
+            [
+              "2nd",
+              "Cullen Keytel",
+              "RCYC",
+              "191056",
+              "25"
+            ],
+            [
+              "3rd",
+              "James Hellstrom",
+              "GLYC",
+              "191057",
+              "34"
+            ]
+          ],
+          "as_of": "2017-10-02"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 18 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Marcello Marcia won the Ilca 7 fleet on 13 nett points. Stefano Marcia finished second on 17 nett points. Rudolph Holm finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Marcello Marcia",
+              "",
+              "",
+              "13"
+            ],
+            [
+              "2nd",
+              "Stefano Marcia",
+              "MAC",
+              "214129",
+              "17"
+            ],
+            [
+              "3rd",
+              "Rudolph Holm",
+              "",
+              "157662",
+              "23"
+            ]
+          ],
+          "as_of": "2017-10-02"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2017-09-25-laser-sa-nationals",
+          "title": "2017 Laser National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "VLC",
+      "class_name": "",
+      "start_date": "2017-09-22",
+      "end_date": "2017-09-25",
+      "week_fact": {
+        "id": "2017-09-25-laser-sa-nationals",
+        "name": "2017 Laser National Champs",
+        "class_name": "",
+        "venue": "Victoria Lake Club",
+        "short_venue": "Victoria Lake",
+        "club": "VLC",
+        "start": "2017-09-22",
+        "end": "2017-09-25",
+        "winner": "Keagan Nel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "11",
+        "second_nett": "16",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 47,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 9,
+            "winner": "Keagan Nel"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 20,
+            "winner": "Calvin Gibbs"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 18,
+            "winner": "Marcello Marcia"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2017-10-02/sources/2017-09-25-laser-sa-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2017-09-25-laser-sa-nationals"
+  ],
+  "enrichment": {
+    "2017-09-25-laser-sa-nationals": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T13:24:02.897424+00:00"
+}

@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-09-15",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-09-15",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-09-15",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "13–14 September 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-09-15",
+      "event_id": "sailing-2025-09-15",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stephen Du Toit won the Extra fleet at the ZVYC Southern Charter Cape Classic at Zeekoe Vlei, with 10 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2025 TSC Cape and ZVYC Cape Classic."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2025 TSC Cape",
+        "ZVYC Cape Classic"
+      ],
+      "weekend": [
+        "2025-09-13",
+        "2025-09-14"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-09-14-zvyc-southern-charter-cape-classic",
+          "name": "ZVYC Southern Charter Cape Classic",
+          "class_name": "",
+          "venue": "Zeekoe Vlei Yacht Club",
+          "short_venue": "Zeekoe Vlei",
+          "club": "ZVYC",
+          "start": "2025-09-13",
+          "end": "2025-09-14",
+          "winner": "Hayden Miller and Howard Leoto",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "9",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 8,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 61,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 5,
+              "winner": "Hayden Miller and Howard Leoto"
+            },
+            {
+              "fleet": "Dabchick",
+              "entries": 5,
+              "winner": "Sean Kavanagh"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 5,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 5,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 7,
+              "winner": "Grant Ekermans and Luke Liebrecht"
+            },
+            {
+              "fleet": "Open",
+              "entries": 8,
+              "winner": "Marco Tobin"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 8,
+              "winner": "Timothy Weaving"
+            },
+            {
+              "fleet": "Optimist B",
+              "entries": 6,
+              "winner": "Cameron Starke"
+            },
+            {
+              "fleet": "Tera Fleet",
+              "entries": 2,
+              "winner": "Thaakir Martin"
+            },
+            {
+              "fleet": "Extra",
+              "entries": 10,
+              "winner": "Stephen Du Toit"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "ZVYC Southern Charter Cape Classic",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-15/sources/2025-09-14-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-09-14-zvyc-southern-charter-cape-classic",
+      "type": "regatta_report",
+      "headline": "ZVYC Southern Charter Cape Classic 2025: fleet honours at Zeekoe Vlei - ZVYC",
+      "deck": "ZVYC Southern Charter Cape Classic @ Zeekoe Vlei Yacht Club",
+      "event_title": "ZVYC Southern Charter Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "420 / DABCHICK / ILCA 4 / ILCA 7 / MIRROR / FINN / OPTIMIST A / OPTIMIST B / RS TERA SPORT / EXTRA / SONNET / RS TERA PRO / ILCA 6  ·  ZVYC",
+      "published_at": "2025-09-15",
+      "event_id": "2025-09-14-zvyc-southern-charter-cape-classic",
+      "layout": "photo-led",
+      "entries": 61,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The ZVYC Southern Charter Cape Classic at Zeekoe Vlei Yacht Club brought together 61 entries across 420, Dabchick, ILCA 4, Ilca 7, Mirror, Open, Optimist A, Optimist B, Tera Fleet and Extra."
+        },
+        {
+          "type": "heading",
+          "text": "420 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hayden Miller and Howard Leoto won the 420 fleet on 9 nett points. Jemayne Wolmarans and Dillan Swarts finished second on 14 nett points. Lance Curtis and Achmat February finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hayden Miller",
+              "Howard Leoto",
+              "HBYC",
+              "53095",
+              "9"
+            ],
+            [
+              "2nd",
+              "Jemayne Wolmarans",
+              "Dillan Swarts",
+              "ZVYC",
+              "52997",
+              "14"
+            ],
+            [
+              "3rd",
+              "Lance Curtis",
+              "Achmat February",
+              "ZVYC",
+              "5304",
+              "20"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Dabchick · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh won the Dabchick fleet on 7 nett points. Joshua Nankin finished second on 19 nett points. Scarlet Celliers finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "SBYC",
+              "3451",
+              "7"
+            ],
+            [
+              "2nd",
+              "Joshua Nankin",
+              "ZVYC",
+              "34",
+              "19"
+            ],
+            [
+              "3rd",
+              "Scarlet Celliers",
+              "ZVYC",
+              "3449",
+              "24"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the ILCA 4 fleet on 7 nett points. Jens Dugas finished second on 18 nett points. Patrick Jackson finished third on 26 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "191080",
+              "7"
+            ],
+            [
+              "2nd",
+              "Jens Dugas",
+              "ZVYC",
+              "14",
+              "18"
+            ],
+            [
+              "3rd",
+              "Patrick Jackson",
+              "ZVYC",
+              "37113",
+              "26"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel won the Ilca 7 fleet on 9 nett points. Peter Wilson finished second on 15 nett points. Dylan le Roux finished third on 25 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "191090",
+              "9"
+            ],
+            [
+              "2nd",
+              "Peter Wilson",
+              "ZVYC",
+              "214130",
+              "15"
+            ],
+            [
+              "3rd",
+              "Dylan le Roux",
+              "SBYC",
+              "191065",
+              "25"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Grant Ekermans and Luke Liebrecht won the Mirror fleet on 7 nett points. Athenkosi Mahluma and Siyolise Myeki finished second on 14 nett points. Kayo Roberts and Zachary Ross finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Grant Ekermans",
+              "Luke Liebrecht",
+              "TSC",
+              "70846",
+              "7"
+            ],
+            [
+              "2nd",
+              "Athenkosi Mahluma",
+              "Siyolise Myeki",
+              "IZI",
+              "70842",
+              "14"
+            ],
+            [
+              "3rd",
+              "Kayo Roberts",
+              "Zachary Ross",
+              "IZI",
+              "70843",
+              "20"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Marco Tobin won the Open fleet on 7 nett points. Gordon Guthrie and Birgitta Weaving finished second on 18 nett points. Jacques Dugas finished third on 23 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Marco Tobin",
+              "",
+              "ZVYC",
+              "593",
+              "7"
+            ],
+            [
+              "2nd",
+              "Gordon Guthrie",
+              "Birgitta Weaving",
+              "HYC",
+              "589",
+              "18"
+            ],
+            [
+              "3rd",
+              "Jacques Dugas",
+              "",
+              "ZVYC",
+              "142919",
+              "23"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving won the Optimist A fleet on 9 nett points. Sean van Aswegen finished second on 12 nett points. Bazolele Mseswa finished third on 22 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "HYC",
+              "1365",
+              "9"
+            ],
+            [
+              "2nd",
+              "Sean van Aswegen",
+              "TSC",
+              "1379",
+              "12"
+            ],
+            [
+              "3rd",
+              "Bazolele Mseswa",
+              "HYC",
+              "1441",
+              "22"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist B · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cameron Starke won the Optimist B fleet on 8 nett points. Sebastian Fourie finished second on 12 nett points. Charles Schultz finished third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Cameron Starke",
+              "ZVYC",
+              "1267",
+              "8"
+            ],
+            [
+              "2nd",
+              "Sebastian Fourie",
+              "ZVYC",
+              "1390",
+              "12"
+            ],
+            [
+              "3rd",
+              "Charles Schultz",
+              "HYC",
+              "1481",
+              "30"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Tera Fleet · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thaakir Martin won the Tera Fleet fleet on 8 nett points. Edison Lu finished second on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Thaakir Martin",
+              "ZVYC",
+              "1524",
+              "8"
+            ],
+            [
+              "2nd",
+              "Edison Lu",
+              "MAC",
+              "1416",
+              "13"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        },
+        {
+          "type": "heading",
+          "text": "Extra · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stephen Du Toit won the Extra fleet on 8 nett points. Kevin Foreman finished second on 16 nett points. Richard Nankin finished third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Stephen Du Toit",
+              "VYC",
+              "895",
+              "8"
+            ],
+            [
+              "2nd",
+              "Kevin Foreman",
+              "MAC",
+              "905",
+              "16"
+            ],
+            [
+              "3rd",
+              "Richard Nankin",
+              "ZVYC",
+              "881",
+              "30"
+            ]
+          ],
+          "as_of": "2025-09-15"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-09-14-zvyc-southern-charter-cape-classic",
+          "title": "ZVYC Southern Charter Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ZVYC",
+      "class_name": "",
+      "start_date": "2025-09-13",
+      "end_date": "2025-09-14",
+      "week_fact": {
+        "id": "2025-09-14-zvyc-southern-charter-cape-classic",
+        "name": "ZVYC Southern Charter Cape Classic",
+        "class_name": "",
+        "venue": "Zeekoe Vlei Yacht Club",
+        "short_venue": "Zeekoe Vlei",
+        "club": "ZVYC",
+        "start": "2025-09-13",
+        "end": "2025-09-14",
+        "winner": "Hayden Miller and Howard Leoto",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "9",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 8,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 61,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 5,
+            "winner": "Hayden Miller and Howard Leoto"
+          },
+          {
+            "fleet": "Dabchick",
+            "entries": 5,
+            "winner": "Sean Kavanagh"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 5,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 5,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 7,
+            "winner": "Grant Ekermans and Luke Liebrecht"
+          },
+          {
+            "fleet": "Open",
+            "entries": 8,
+            "winner": "Marco Tobin"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 8,
+            "winner": "Timothy Weaving"
+          },
+          {
+            "fleet": "Optimist B",
+            "entries": 6,
+            "winner": "Cameron Starke"
+          },
+          {
+            "fleet": "Tera Fleet",
+            "entries": 2,
+            "winner": "Thaakir Martin"
+          },
+          {
+            "fleet": "Extra",
+            "entries": 10,
+            "winner": "Stephen Du Toit"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-09-15/sources/2025-09-14-zvyc-southern-charter-cape-classic-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2025 TSC Cape",
+    "ZVYC Cape Classic"
+  ],
+  "needs_external": [
+    "2025-09-14-zvyc-southern-charter-cape-classic"
+  ],
+  "enrichment": {
+    "2025-09-14-zvyc-southern-charter-cape-classic": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T15:51:48.055954+00:00"
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2019-04-29",
+  "title": "Weekly Roundup",
+  "edition_date": "2019-04-29",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2019-04-29",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "27–28 April 2019",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2019-04-29",
+      "event_id": "sailing-2019-04-29",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the 2019 Finn National Champs at Mykonos, scoring 12 nett points across 10 races in a 17-boat fleet."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-04-27-finn-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2019-04-27",
+        "2019-04-28"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2019-04-27-finn-national-championships",
+          "name": "2019 Finn National Champs",
+          "class_name": "Finn",
+          "venue": "Mykonos Yacht Club",
+          "short_venue": "Mykonos",
+          "club": "MYC",
+          "start": "2019-04-27",
+          "end": "2019-04-27",
+          "winner": "David Shilton",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "12",
+          "second_nett": "18",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "win",
+          "entries": 17,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Finn",
+              "entries": 17,
+              "winner": "David Shilton"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2019 Finn National Champs · 2019 Western Cape Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-04-29/sources/2019-04-27-finn-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2019-04-27-finn-national-championships",
+      "type": "regatta_report",
+      "headline": "2019 Finn National Champs won by David Shilton at Mykonos - MYC",
+      "deck": "2019 Finn National Champs @ Mykonos Yacht Club · 17 entries",
+      "event_title": "2019 Finn National Champs",
+      "byline": "SailingSA",
+      "kicker": "FINN  ·  MYC",
+      "published_at": "2019-04-29",
+      "event_id": "2019-04-27-finn-national-championships",
+      "layout": "photo-led",
+      "entries": 17,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the 2019 Finn National Champs at Mykonos Yacht Club over 27 April, scoring 12 nett points across 10 races in a 17-boat Finn fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Allardice finished second on 18 nett points, 6 points behind. Leo Davis finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2019-04-27-finn-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Shilton",
+              "KYC",
+              "594",
+              "12"
+            ],
+            [
+              "2nd",
+              "Paul Allardice",
+              "MAC",
+              "82",
+              "18"
+            ],
+            [
+              "3rd",
+              "Leo Davis",
+              "KYC",
+              "11",
+              "19"
+            ]
+          ],
+          "as_of": "2019-04-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-04-27-finn-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2019-04-27-finn-national-championships",
+          "title": "2019 Finn National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "MYC",
+      "class_name": "Finn",
+      "start_date": "2019-04-27",
+      "end_date": "2019-04-27",
+      "week_fact": {
+        "id": "2019-04-27-finn-national-championships",
+        "name": "2019 Finn National Champs",
+        "class_name": "Finn",
+        "venue": "Mykonos Yacht Club",
+        "short_venue": "Mykonos",
+        "club": "MYC",
+        "start": "2019-04-27",
+        "end": "2019-04-27",
+        "winner": "David Shilton",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "12",
+        "second_nett": "18",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "win",
+        "entries": 17,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Finn",
+            "entries": 17,
+            "winner": "David Shilton"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-04-29/sources/2019-04-27-finn-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2019-04-27-finn-national-championships"
+  ],
+  "enrichment": {
+    "2019-04-27-finn-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2019-04-24-western-cape-champs",
+      "title": "2019 Western Cape Champs",
+      "club": "Theewater Sports Club",
+      "text": "Fleet winners: 420: Ross Mackinnon and Alex Falcon; Finn: David Shilton; ILCA 4: Tristan Tomlinson; Ilca 6: Cullen Keytel; Ilca 7: Kai Leslie; Mirror: Grant Ekermans and Calum Houlihan.",
+      "url": "https://sailingsa.co.za/regatta/2019-04-24-western-cape-champs",
+      "as_of": "2019-04-24",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-04-24-western-cape-champs"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T13:09:02.155452+00:00"
+}

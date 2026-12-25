@@ -133,13 +133,18 @@ body {
 .site-header {
     background: #001f3f; /* Navy blue */
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem 0;
+    padding: 0;
+    height: 112px;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
     .site-header {
-        padding: 0.6rem 0;
+        padding: 0;
+        height: 84px;
         min-height: auto;
+        overflow: hidden;
     }
 }
 
@@ -169,16 +174,30 @@ body {
     }
 }
 
+.logo {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 2px 0;
+    box-sizing: border-box;
+}
 .logo img {
-    height: 40px;
+    height: 100%;
     width: auto;
-    max-width: none;
+    max-height: 108px;
+    max-width: min(400px, 78vw);
     object-fit: contain;
+    display: block;
 }
 
 @media (max-width: 768px) {
     .logo img {
-        height: 30px;
+        height: 100%;
+        width: auto;
+        max-height: 80px;
+        max-width: min(300px, 72vw);
+        object-fit: contain;
+        display: block;
     }
 }
 
@@ -692,7 +711,8 @@ label {
     /* Very small screens - make header even more compact */
     @media (max-width: 480px) {
         .site-header {
-            padding: 0.5rem 0;
+            padding: 0;
+            height: 80px;
         }
         
         .site-header .container {
@@ -735,9 +755,12 @@ label {
         }
         
         .logo img {
-            height: 28px;
+            height: 100%;
             width: auto;
-            max-width: none;
+            max-height: 76px;
+            max-width: min(280px, 75vw);
+            object-fit: contain;
+            display: block;
         }
     }
 }
@@ -1944,6 +1967,7 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
       line-height: 1.2;
     }
 
+
 .blank-breaking-news-card .bn-card__fleet-manual-quick-label {
       display: block;
       margin: 2px 0 1px 0;
@@ -2034,6 +2058,12 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
 .blank-breaking-news-card .bn-card__fleet-manual-tt {
       position: relative;
       width: 100%;
+      overflow: visible;
+      z-index: 1;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-tt:focus-within {
+      z-index: 9999;
     }
 
 .blank-breaking-news-card .bn-card__hub-tt {
@@ -2041,7 +2071,7 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
       left: 0;
       right: 0;
       top: 100%;
-      z-index: 80;
+      z-index: 10000;
       margin: 1px 0 0 0;
       padding: 0;
       list-style: none;
@@ -2115,22 +2145,104 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
       font-size: calc(0.38rem * 1.2);
     }
 
-.blank-breaking-news-card .bn-card__fleet-manual-saved {
+.blank-breaking-news-card .bn-card__fleet-manual-saved-scroll {
       margin: 2px 0 0 0;
-      padding: 0;
-      list-style: none;
+      max-height: none;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #fff;
     }
 
-.blank-breaking-news-card .bn-card__fleet-manual-saved__item {
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table {
+      margin: 0;
+      width: 100%;
       font-size: calc(0.38rem * 1.2);
-      margin: 2px 0;
-      line-height: 1.25;
-      color: #0f172a;
+      border-collapse: collapse;
+      background: #fff;
     }
 
-.blank-breaking-news-card .bn-card__fleet-manual-saved__fleet {
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 2px 6px;
+      line-height: 1.15;
       font-weight: 800;
       color: #0d47a1;
+      background: #bbdefb;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table tbody td {
+      padding: 3px 6px;
+      line-height: 1.25;
+      vertical-align: middle;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+      overflow: visible;
+      position: relative;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table,
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table tbody,
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table tr {
+      overflow: visible;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved__input {
+      min-width: 64px;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table__th-del,
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table__td-del {
+      width: auto;
+      white-space: nowrap;
+      text-align: center;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-row-save {
+      margin: 0 4px 0 0;
+      min-height: 28px;
+      padding: 2px 6px;
+      font-size: calc(0.36rem * 1.2);
+      font-weight: 600;
+      border: 1px solid #0d47a1;
+      color: #fff;
+      background: #0d47a1;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table__empty {
+      padding: 6px 4px;
+      font-style: italic;
+      color: #64748b;
+      text-align: center;
+    }
+
+.blank-breaking-news-card .bn-card__fleet-manual-saved-table .bn-card__fleet-manual-del {
+      margin: 0;
+      min-height: 28px;
+      padding: 2px 6px;
+      font-size: calc(0.36rem * 1.2);
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid #b91c1c;
+      color: #b91c1c;
+      background: #fff;
+      border-radius: 3px;
+      cursor: pointer;
     }
 
 .blank-breaking-news-card .bn-card__fleet-manual-del {
@@ -3024,9 +3136,13 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
       height: 0;
       margin: 0;
       border: none;
-      border-top: 1px solid #bdbdbd;
       width: 100%;
       flex-shrink: 0;
+    }
+
+    /* Grey rule under badge row only — not under coloured slot title (Breaking / Top News / …). */
+.blank-breaking-news-card .bn-card__hub-slot-bleed--rule-only .bn-card__hub-rule {
+      border-top: 1px solid #bdbdbd;
     }
 
 .blank-breaking-news-card .bn-card__slot-header {
@@ -3040,16 +3156,16 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
       text-transform: uppercase;
       color: #fff;
       text-align: center;
-      border-radius: 8px 8px 0 0;
+      border-radius: 8px;
     }
 
 .blank-app .blank-breaking-news-card > .bn-card-stack > [data-bncard-root]:first-child .bn-card__slot-header {
-      border-radius: 8px 8px 0 0;
+      border-radius: 8px;
     }
 
 @media (min-width: 400px) {
       .blank-app .blank-breaking-news-card > .bn-card-stack > [data-bncard-root]:first-child .bn-card__slot-header {
-        border-radius: 10px 10px 0 0;
+        border-radius: 10px;
       }
     }
 
@@ -3242,6 +3358,65 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
 .blank-breaking-news-card .bn-card__sa-url-btn:active {
     filter: brightness(0.96);
 }
+/* Results URL: input + Create (Upcoming Event) on one row; verification line below */
+.blank-breaking-news-card .bn-card__sa-results-url-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 6px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.blank-breaking-news-card .bn-card__sa-results-url-row .bn-card__sa-results-url-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+}
+.blank-breaking-news-card .bn-card__sa-results-url-row.bn-card__sa-results-url-row--upcoming .bn-card__sa-results-url-input {
+    flex: 1 1 55%;
+    max-width: min(100%, 72vw);
+}
+.blank-breaking-news-card .bn-card__sa-results-url-row .bn-card__sa-create-results-url-btn[hidden] {
+    display: none !important;
+}
+.blank-breaking-news-card .bn-card__sa-create-results-url-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 6px 8px;
+    min-height: 40px;
+}
+.blank-breaking-news-card .bn-card__sa-create-results-url-btn.bn-card__sa-create-results-url-btn--exists {
+    background: #ecfdf5;
+    border-color: #22c55e;
+    color: #14532d;
+}
+.blank-breaking-news-card .bn-card__sa-create-results-url-btn.bn-card__sa-create-results-url-btn--warn {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+.blank-breaking-news-card .bn-card__sa-url-verify {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    min-height: 1.2em;
+}
+.blank-breaking-news-card .bn-card__sa-url-verify--pending {
+    color: #64748b;
+}
+.blank-breaking-news-card .bn-card__sa-url-verify--ok {
+    color: #15803d;
+    font-weight: 600;
+}
+.blank-breaking-news-card .bn-card__sa-url-verify--bad {
+    color: #b91c1c;
+    font-weight: 600;
+}
 .blank-breaking-news-card .bn-card__sa-field--event-name > label {
     display: block;
     font-weight: 700;
@@ -3293,19 +3468,222 @@ button.sailor-club-flag-box.sailor-sa-club-flag-edit-trigger:focus-visible {
     cursor: pointer;
 }
 
-/* BN hub: section pill colours when driven by saved `blank_hub_news_badge_label` (any column) */
-.blank-breaking-news-card .bn-card__badge-row [data-bncard-section-badge].blank-hub-hero-badge--top-news {
-    background: #001f3f;
-    color: #fff;
+/* Hub MP4: below header; hides after Breaking ready + min time + post-first-card hold (hub-mp4-loader.js) */
+body.hub-mp4-lock {
+    overflow: hidden;
+}
+/* Header above MP4 overlay; overlay above hub cards (some BN UI uses z-index 80). */
+body.blank-landing-page.admin-dashboard-v10 .admin-v10-second-header {
+    z-index: 120;
+}
+#hubMp4Mount:not([hidden]) {
+    z-index: 100;
+    box-sizing: border-box;
+}
+/* Flat colour until `playing` — avoids frozen first frame before decode/play */
+#hubMp4Mount:not([hidden]).hub-mp4-mount--prep {
+    background-color: #f1f5f9;
+}
+.hub-mp4-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 1;
+    /* Smooth fade: one CSS transition from hub-mp4-loader.js (not stepped timers) */
+    will-change: opacity;
+}
+.hub-mp4-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.hub-mp4-out {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+/* Hub MP4: top-right countdown — ring + seconds only, no panel (over video; hub-mp4-loader.js) */
+.hub-mp4-countdown {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    box-sizing: border-box;
+    background: transparent;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+}
+.hub-mp4-countdown__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.hub-mp4-countdown__track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 5;
+}
+.hub-mp4-countdown__arc {
+    fill: none;
+    stroke: #dc2626;
+    stroke-width: 5;
+    stroke-linecap: round;
+    /* Start at top; scaleX(-1) so dashoffset advances read as clockwise (spinner + countdown match). */
+    transform: rotate(-90deg) scaleX(-1);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.35s linear;
+}
+.hub-mp4-countdown__num {
+    position: relative;
+    z-index: 1;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 800;
+    font-size: 1.85rem;
+    line-height: 1;
+    color: #dc2626;
+    letter-spacing: -0.03em;
+    text-shadow:
+        0 0 2px rgba(0, 0, 0, 0.95),
+        0 1px 3px rgba(0, 0, 0, 0.9),
+        0 0 10px rgba(0, 0, 0, 0.55);
+}
+/* Brand phase: flashing SA + indeterminate spinner until hub cards ready (then numeric countdown) */
+.hub-mp4-countdown--brand .hub-mp4-countdown__num {
+    font-size: 1.28rem;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    animation: hub-mp4-sa-flash 0.65s ease-in-out infinite;
+}
+@keyframes hub-mp4-sa-flash {
+    0%,
+    100% {
+        color: #ffffff;
+    }
+    50% {
+        color: #dc2626;
+    }
+}
+.hub-mp4-countdown--brand .hub-mp4-countdown__arc {
+    /* ~25% arc; dashoffset 0→C sweeps same winding as countdown (clockwise with scaleX flip) */
+    stroke-dasharray: 48 141;
+    stroke-dashoffset: 0;
+    transition: none;
+    animation: hub-mp4-brand-spinner 1.76s linear infinite;
+}
+@keyframes hub-mp4-brand-spinner {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        /* one full lap ≈ 2πr for r=30 — same winding as JS RING_C */
+        stroke-dashoffset: 188.5;
+    }
+}
+.hub-mp4-countdown:not(.hub-mp4-countdown--brand) .hub-mp4-countdown__arc {
     animation: none;
 }
-.blank-breaking-news-card .bn-card__badge-row [data-bncard-section-badge].blank-hub-hero-badge--hub-news {
-    background: #2e7d32;
-    color: #fff;
-    animation: none;
+.hub-mp4-countdown__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
-.blank-breaking-news-card .bn-card__badge-row [data-bncard-section-badge].blank-hub-hero-badge--hub-archive {
-    background: #546e7a;
-    color: #fff;
-    animation: none;
+
+
+/* New brand wordmark Jul2026 — replace old flag sprite slices */
+body.admin-dashboard-v10 .admin-v10-second-header__brand-slice {
+    background-size: contain !important;
+    background-position: center !important;
 }
+body.admin-dashboard-v10 .admin-v10-second-header__brand-slice--flags {
+    display: none !important;
+}
+body.admin-dashboard-v10 .admin-v10-second-header__brand-link {
+    --admin-v10-logo-h: 64px;
+    --admin-v10-bg-w: 180px;
+    --admin-v10-word-w: 180px;
+}
+@media (max-width: 768px) {
+    body.admin-dashboard-v10 .admin-v10-second-header__brand-link {
+        --admin-v10-logo-h: 48px;
+        --admin-v10-bg-w: 140px;
+        --admin-v10-word-w: 140px;
+    }
+}
+
+/* Mobile: stop iOS auto-zoom on focus (font-size < 16px triggers zoom). Site-wide. */
+@media screen and (max-width: 1023px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
+
+/* Gold results host mark: desktop gold 180 cap. Square/stacked club marks (AYC) must read. */
+@media (min-width: 769px) {
+    .regatta-page .header:not(.header--lipton) .regatta-header-club-logo-img {
+        max-height: min(34vw, 180px) !important;
+        max-width: min(62vw, 440px) !important;
+    }
+    .regatta-page .class-header-club-logo-col .class-header-logo-img {
+        max-height: min(22vw, 120px) !important;
+        max-width: min(28vw, 160px) !important;
+    }
+}
+
+/* PARENT_EVENT_LOGO_FIRST_PAINT_v1
+   Gold api.py still writes the fleet Class Logo (French Open) into the HTML.
+   Refresh paints that before deferred JS. Hide it here (head stylesheet)
+   when parent left is Event Logo. Dam Bottle fleet stays hidden until boot.
+*/
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Class Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Class%20Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Class%20Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Class Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) img.class-header-logo-img[src*="Open-Class-Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) img.class-header-logo-img[src*="Open-Class-Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) img.rs-fleet-title-logo[src*="Open-Class-Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) img.rs-fleet-title-logo[src*="Open-Class-Logo"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Event Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) .class-header-logo-col > img.class-header-logo-img[src*="Event%20Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event Logo"]) img.rs-fleet-title-logo[src*="Event Logo"],
+html:has(.regatta-header-left-logo-img[src*="Event%20Logo"]) img.rs-fleet-title-logo[src*="Event%20Logo"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.fleet-section[data-block-id="2026-10-10-hmyc-dam-bottle-sprints:open"] {
+    visibility: hidden;
+}
+html[data-dbs-ready="1"] .fleet-section[data-block-id="2026-10-10-hmyc-dam-bottle-sprints:open"] {
+    visibility: visible;
+}
+
+
+/* REA-SSA-CLS-MOBILE-ROUNDUP-20261115: initial empty card only; no change to populated card or >=481px */
+@media screen and (max-width:480px) and (orientation:portrait) {
+  html body #landing-top-card { min-height:307px !important; }
+  html body #landing-roundup-track:empty::before { height:307px !important; aspect-ratio:auto !important; padding:0 !important; box-sizing:border-box !important; }
+}
+
+
+/* Logged-in names in the shared site header. */
+.site-header :is(.user-center-row-name, .user-name, .user-name-value, #userNameDisplay), #adminV10SecondHeaderName { color: #fff !important; -webkit-text-fill-color: #fff !important; }

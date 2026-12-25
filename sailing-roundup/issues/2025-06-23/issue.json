@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-06-23",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-06-23",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-06-23",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "16–22 June 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-06-23",
+      "event_id": "sailing-2025-06-23",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Alex Schon won the Stadt 23 Nationals at Lake Deneys. DaJ won the J22 Nationals at Point."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were TuziTekwini Ocean Race 2025 and J22 CLASS NATIONAL CHAMPIONSHIPS 2025."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-06-16-stadt-23-nationals",
+        "https://sailingsa.co.za/regatta/2025-06-16-j22-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "TuziTekwini Ocean Race 2025",
+        "J22 CLASS NATIONAL CHAMPIONSHIPS 2025"
+      ],
+      "weekend": [
+        "2025-06-21",
+        "2025-06-22"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-06-16-stadt-23-nationals",
+          "name": "Stadt 23 Nationals",
+          "class_name": "Stadt 23",
+          "venue": "Lake Deneys Yacht Club",
+          "short_venue": "Lake Deneys",
+          "club": "LDYC",
+          "start": "2025-06-14",
+          "end": "2025-06-16",
+          "winner": "Alex Schon",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "8",
+          "second_nett": "9",
+          "winner_boat": "Mean Machine",
+          "second_boat": "Aero",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Stadt 23",
+              "entries": 12,
+              "winner": "Alex Schon"
+            }
+          ]
+        },
+        {
+          "id": "2025-06-16-j22-nationals",
+          "name": "J22 Nationals",
+          "class_name": "J22",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2025-06-16",
+          "end": "2025-06-16",
+          "winner": "DaJ",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "9",
+          "second_nett": "14",
+          "winner_boat": "DaJ",
+          "second_boat": "Casper",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 10,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "J22",
+              "entries": 10,
+              "winner": "DaJ and Dirk Manten"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Stadt 23 Nationals and J22 Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-06-23/sources/2025-06-16-stadt-23-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-06-16-stadt-23-nationals",
+      "type": "regatta_report",
+      "headline": "Stadt 23 Nationals 2025 dominated by Alex Schon at Lake Deneys - LDYC",
+      "deck": "Stadt 23 Nationals @ Lake Deneys Yacht Club · 12 entries",
+      "event_title": "Stadt 23 Nationals",
+      "byline": "SailingSA",
+      "kicker": "STADT 23  ·  LDYC",
+      "published_at": "2025-06-23",
+      "event_id": "2025-06-16-stadt-23-nationals",
+      "layout": "photo-led",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Alex Schon dominated the Stadt 23 Nationals at Lake Deneys Yacht Club over 14–16 June, scoring 8 nett points across 7 races in a 12-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio finished second on 9 nett points, 1 point behind. Hans Mantz finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-16-stadt-23-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alex Schon",
+              "LDYC",
+              "70",
+              "8"
+            ],
+            [
+              "2nd",
+              "Aaron Biagio",
+              "VLC",
+              "17",
+              "9"
+            ],
+            [
+              "3rd",
+              "Hans Mantz",
+              "BYC",
+              "53",
+              "20"
+            ]
+          ],
+          "as_of": "2025-06-23"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-06-16-stadt-23-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-06-16-stadt-23-nationals",
+          "title": "Stadt 23 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LDYC",
+      "class_name": "Stadt 23",
+      "start_date": "2025-06-14",
+      "end_date": "2025-06-16",
+      "week_fact": {
+        "id": "2025-06-16-stadt-23-nationals",
+        "name": "Stadt 23 Nationals",
+        "class_name": "Stadt 23",
+        "venue": "Lake Deneys Yacht Club",
+        "short_venue": "Lake Deneys",
+        "club": "LDYC",
+        "start": "2025-06-14",
+        "end": "2025-06-16",
+        "winner": "Alex Schon",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "8",
+        "second_nett": "9",
+        "winner_boat": "Mean Machine",
+        "second_boat": "Aero",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Stadt 23",
+            "entries": 12,
+            "winner": "Alex Schon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-06-23/sources/2025-06-16-stadt-23-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-06-16-j22-nationals",
+      "type": "regatta_report",
+      "headline": "J22 Nationals 2025 dominated by DaJ at Point - PYC",
+      "deck": "J22 Nationals @ Point Yacht Club · 10 entries",
+      "event_title": "J22 Nationals",
+      "byline": "SailingSA",
+      "kicker": "J22  ·  PYC",
+      "published_at": "2025-06-23",
+      "event_id": "2025-06-16-j22-nationals",
+      "layout": "split",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DaJ dominated the J22 Nationals at Point Yacht Club over 16 June, scoring 7 races in a 10-boat J22 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Casper finished second. Ullman Sails finished third."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-16-j22-nationals",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "DaJ",
+              "Dirk Manten",
+              "SPYC",
+              "9"
+            ],
+            [
+              "2nd",
+              "Casper",
+              "Alex Schon",
+              "LDYC",
+              "14"
+            ],
+            [
+              "3rd",
+              "Ullman Sails",
+              "Andrea Giovannini",
+              "",
+              "23"
+            ]
+          ],
+          "as_of": "2025-06-23"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-06-16-j22-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-06-16-j22-nationals",
+          "title": "J22 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "J22",
+      "start_date": "2025-06-16",
+      "end_date": "2025-06-16",
+      "week_fact": {
+        "id": "2025-06-16-j22-nationals",
+        "name": "J22 Nationals",
+        "class_name": "J22",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2025-06-16",
+        "end": "2025-06-16",
+        "winner": "DaJ",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "9",
+        "second_nett": "14",
+        "winner_boat": "DaJ",
+        "second_boat": "Casper",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 10,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "J22",
+            "entries": 10,
+            "winner": "DaJ and Dirk Manten"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-06-23/sources/2025-06-16-j22-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "TuziTekwini Ocean Race 2025",
+    "J22 CLASS NATIONAL CHAMPIONSHIPS 2025"
+  ],
+  "needs_external": [
+    "2025-06-16-stadt-23-nationals",
+    "2025-06-16-j22-nationals"
+  ],
+  "enrichment": {
+    "2025-06-16-stadt-23-nationals": "degraded",
+    "2025-06-16-j22-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:00:11.882338+00:00"
+}

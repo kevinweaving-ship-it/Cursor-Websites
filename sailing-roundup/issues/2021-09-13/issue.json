@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-09-13",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-09-13",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-09-13",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "11–12 September 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-09-13",
+      "event_id": "sailing-2021-09-13",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Christiaan Holm and DeonÃ© Prinsloo won the 2021 Dolphin National Champs at Aeolians, scoring 10 nett points across 9 races in a 12-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were MSC Week 2021 and ZVYC Cape Classic #1."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-12-dolphin-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "MSC Week 2021",
+        "ZVYC Cape Classic #1"
+      ],
+      "weekend": [
+        "2021-09-11",
+        "2021-09-12"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-09-12-dolphin-national-championships",
+          "name": "2021 Dolphin National Champs",
+          "class_name": "Dolphin",
+          "venue": "Aeolians Yacht Club",
+          "short_venue": "Aeolians",
+          "club": "AYC",
+          "start": "2021-09-11",
+          "end": "2021-09-12",
+          "winner": "Christiaan Holm and DeonÃ© Prinsloo",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "10",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 9,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 12,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dolphin",
+              "entries": 12,
+              "winner": "Christiaan Holm and DeonÃ© Prinsloo"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 Dolphin National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-13/sources/2021-09-12-dolphin-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-12-dolphin-national-championships",
+      "type": "regatta_report",
+      "headline": "2021 Dolphin National Champs dominated by Christiaan Holm and DeonÃ© Prinsloo at Aeolians - AYC",
+      "deck": "2021 Dolphin National Champs @ Aeolians Yacht Club · 12 entries",
+      "event_title": "2021 Dolphin National Champs",
+      "byline": "SailingSA",
+      "kicker": "DOLPHIN  ·  AYC",
+      "published_at": "2021-09-13",
+      "event_id": "2021-09-12-dolphin-national-championships",
+      "layout": "photo-led",
+      "entries": 12,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Christiaan Holm and DeonÃ© Prinsloo dominated the 2021 Dolphin National Champs at Aeolians Yacht Club over 11–12 September, scoring 10 nett points across 9 races in a 12-boat Dolphin fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Scott Quarmby and Romi Brammer finished second on 13 nett points, 3 points behind. Campbell Tiley and Lianne Tiley finished third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-12-dolphin-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Christiaan Holm",
+              "DeonÃ© Prinsloo",
+              "TUKS",
+              "15",
+              "10"
+            ],
+            [
+              "2nd",
+              "Scott Quarmby",
+              "Romi Brammer",
+              "PSC",
+              "76",
+              "13"
+            ],
+            [
+              "3rd",
+              "Campbell Tiley",
+              "Lianne Tiley",
+              "WITS",
+              "79",
+              "18"
+            ]
+          ],
+          "as_of": "2021-09-13"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-12-dolphin-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-12-dolphin-national-championships",
+          "title": "2021 Dolphin National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "AYC",
+      "class_name": "Dolphin",
+      "start_date": "2021-09-11",
+      "end_date": "2021-09-12",
+      "week_fact": {
+        "id": "2021-09-12-dolphin-national-championships",
+        "name": "2021 Dolphin National Champs",
+        "class_name": "Dolphin",
+        "venue": "Aeolians Yacht Club",
+        "short_venue": "Aeolians",
+        "club": "AYC",
+        "start": "2021-09-11",
+        "end": "2021-09-12",
+        "winner": "Christiaan Holm and DeonÃ© Prinsloo",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "10",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 9,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 12,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dolphin",
+            "entries": 12,
+            "winner": "Christiaan Holm and DeonÃ© Prinsloo"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-13/sources/2021-09-12-dolphin-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "MSC Week 2021",
+    "ZVYC Cape Classic #1"
+  ],
+  "needs_external": [
+    "2021-09-12-dolphin-national-championships"
+  ],
+  "enrichment": {
+    "2021-09-12-dolphin-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T10:12:15.217233+00:00"
+}

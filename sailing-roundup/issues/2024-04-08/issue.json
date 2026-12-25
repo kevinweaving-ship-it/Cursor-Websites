@@ -1,0 +1,1409 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-04-08",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-04-08",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-04-08",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "1–7 April 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-04-08",
+      "event_id": "sailing-2024-04-08",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the Finn Fleet at the WC Dinghy Champs at Mossel Bay Sailing, where Renier Delie won the Open Slow Fleet at the WC Dinghy Champs. Mark Hawksworth and Mika Malan won the Mirror Nationals at Mossel Bay. Matthew de Villiers and Chris Du Toit won the GP14 Nationals at George Lakes, while Richard Carter and Jesse Anderson led the Open Fleet 2 fleet in the provisional Overberg Sailing Champs standings at Theewater."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were FBYC Easter Regatta, WC Regional Champs and TSC Overberg Sailing District Championship."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+        "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+        "https://sailingsa.co.za/regatta/2024-04-07-overberg-championships",
+        "https://sailingsa.co.za/regatta/2024-04-01-mirror-nationals",
+        "https://sailingsa.co.za/regatta/2024-04-07-gp14-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "FBYC Easter Regatta",
+        "WC Regional Champs",
+        "TSC Overberg Sailing District Championship"
+      ],
+      "weekend": [
+        "2024-04-06",
+        "2024-04-07"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "name": "WC Dinghy Champs",
+          "class_name": "",
+          "venue": "Mossel Bay Sailing Club",
+          "short_venue": "Mossel Bay Sailing",
+          "club": "MBSC",
+          "start": "2024-04-01",
+          "end": "2024-04-01",
+          "winner": "Sean Kavanagh and Max Celliers",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "11",
+          "second_nett": "9",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 70,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er Fleet",
+              "entries": 9,
+              "winner": "Sean Kavanagh and Max Celliers"
+            },
+            {
+              "fleet": "505 Fleet",
+              "entries": 10,
+              "winner": "James Largier and Richard Hutton-Squire"
+            },
+            {
+              "fleet": "Finn Fleet",
+              "entries": 19,
+              "winner": "David Shilton"
+            },
+            {
+              "fleet": "Ilca 6 Fleet",
+              "entries": 19,
+              "winner": "Noah Clulow"
+            },
+            {
+              "fleet": "Ilca 7 Fleet",
+              "entries": 8,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mosquito Fleet",
+              "entries": 5,
+              "winner": "Pieter De Villiers"
+            }
+          ]
+        },
+        {
+          "id": "2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "name": "WC Dinghy Champs",
+          "class_name": "",
+          "venue": "Mossel Bay Sailing Club",
+          "short_venue": "Mossel Bay Sailing",
+          "club": "MBSC",
+          "start": "2024-04-01",
+          "end": "2024-04-01",
+          "winner": "Chiara Fruet",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "11",
+          "second_nett": "9",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 61,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 6,
+              "winner": "Chiara Fruet"
+            },
+            {
+              "fleet": "Mirror Fleet",
+              "entries": 9,
+              "winner": "Grant Ekermans and Luke Liebrecht"
+            },
+            {
+              "fleet": "Open Fast Fleet",
+              "entries": 6,
+              "winner": "Lance Curtis and Renton Gedult"
+            },
+            {
+              "fleet": "Open Slow Fleet",
+              "entries": 23,
+              "winner": "Renier Delie"
+            },
+            {
+              "fleet": "Optimist A Fleet",
+              "entries": 17,
+              "winner": "Joshua Keytel"
+            }
+          ]
+        },
+        {
+          "id": "2024-04-07-overberg-championships",
+          "name": "Overberg Sailing Champs",
+          "class_name": "",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2024-04-07",
+          "end": "2024-04-07",
+          "winner": "Anthony Largier and Henning Kock",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "5",
+          "second_nett": "6",
+          "winner_boat": "Tequila",
+          "second_boat": "",
+          "races": 3,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 22,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open Fleet 1",
+              "entries": 7,
+              "winner": "Anthony Largier and Henning Kock"
+            },
+            {
+              "fleet": "Open Fleet 2",
+              "entries": 15,
+              "winner": "Richard Carter and Jesse Anderson"
+            }
+          ]
+        },
+        {
+          "id": "2024-04-01-mirror-nationals",
+          "name": "Mirror Nationals",
+          "class_name": "Mirror",
+          "venue": "Mossel Bay Yacht Club",
+          "short_venue": "Mossel Bay",
+          "club": "MBYC",
+          "start": "2024-03-29",
+          "end": "2024-04-01",
+          "winner": "Mark Hawksworth and Mika Malan",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "6",
+          "second_nett": "14",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Mirror Fleet",
+              "entries": 20,
+              "winner": "Mark Hawksworth and Mika Malan"
+            }
+          ]
+        },
+        {
+          "id": "2024-04-07-gp14-nationals",
+          "name": "GP14 Nationals",
+          "class_name": "GP14",
+          "venue": "George Lakes Yacht Club",
+          "short_venue": "George Lakes",
+          "club": "GLYC",
+          "start": "2024-04-07",
+          "end": "2024-04-07",
+          "winner": "Matthew de Villiers and Chris Du Toit",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "9",
+          "second_nett": "18",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 11,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "GP14 Fleet",
+              "entries": 11,
+              "winner": "Matthew de Villiers and Chris Du Toit"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "WC Dinghy Champs, Overberg Sailing Champs, Mirror Nationals and GP14 Nationals",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-08/sources/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+      "type": "regatta_report",
+      "headline": "WC Dinghy Champs 2024: fleet honours at Mossel Bay Sailing - MBSC",
+      "deck": "WC Dinghy Champs @ Mossel Bay Sailing Club",
+      "event_title": "WC Dinghy Champs",
+      "byline": "SailingSA",
+      "kicker": "29ER / 505 / FINN / ILCA 6 / ILCA 7 / MOSQUITO  ·  MBSC",
+      "published_at": "2024-04-08",
+      "event_id": "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+      "layout": "photo-led",
+      "entries": 70,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The WC Dinghy Champs at Mossel Bay Sailing Club brought together 70 entries across 29er Fleet, 505 Fleet, Finn Fleet, Ilca 6 Fleet, Ilca 7 Fleet and Mosquito Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "29er Fleet · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean Kavanagh and Max Celliers won the 29er Fleet fleet on 11 nett points. Patrick Kessel and Theodor Scheder-Bieschin finished second on 12 nett points. Ingrid Holm and Lena Holm finished third on 24 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean Kavanagh",
+              "Max Celliers",
+              "SBYC",
+              "533",
+              "11"
+            ],
+            [
+              "2nd",
+              "Patrick Kessel",
+              "Theodor Scheder-Bieschin",
+              "MAC",
+              "1582",
+              "12"
+            ],
+            [
+              "3rd",
+              "Ingrid Holm",
+              "Lena Holm",
+              "SYC",
+              "1402",
+              "24"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "505 Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "James Largier and Richard Hutton-Squire won the 505 Fleet fleet on 9 nett points. Peter Funke and Thomas Funke finished second on 12 nett points. Ross Mackinnon and Alex Falcon finished third on 22 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "James Largier",
+              "Richard Hutton-Squire",
+              "TSC",
+              "9063",
+              "9"
+            ],
+            [
+              "2nd",
+              "Peter Funke",
+              "Thomas Funke",
+              "AYC",
+              "9094",
+              "12"
+            ],
+            [
+              "3rd",
+              "Ross Mackinnon",
+              "Alex Falcon",
+              "RCYC",
+              "6756",
+              "22"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Finn Fleet · 19 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the Finn Fleet fleet on 6 nett points. Georgou Divaris finished second on 8 nett points. Joe Schubert finished third on 18 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Shilton",
+              "KYC",
+              "594",
+              "6"
+            ],
+            [
+              "2nd",
+              "Georgou Divaris",
+              "KYC",
+              "584",
+              "8"
+            ],
+            [
+              "3rd",
+              "Joe Schubert",
+              "EGAA",
+              "1 RSA",
+              "18"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 Fleet · 19 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Ilca 6 Fleet fleet on 14 nett points. Rhys Whitfield finished second on 25 nett points. Amir Yaghya finished third on 36 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Noah Clulow",
+              "HMYC",
+              "144324",
+              "14"
+            ],
+            [
+              "2nd",
+              "Rhys Whitfield",
+              "IYC",
+              "180130",
+              "25"
+            ],
+            [
+              "3rd",
+              "Amir Yaghya",
+              "ZVYC",
+              "199426",
+              "36"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 Fleet · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel won the Ilca 7 Fleet fleet on 9 nett points. Alan Keen finished second on 15 nett points. Aaron Ward finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "",
+              "ZVYC",
+              "208177",
+              "9"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "",
+              "ZVYC",
+              "208174",
+              "15"
+            ],
+            [
+              "3rd",
+              "Aaron Ward",
+              "",
+              "ZVYC",
+              "191015",
+              "17"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Mosquito Fleet · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pieter De Villiers won the Mosquito Fleet fleet on 5 nett points. Gideon De Villiers and J Davidoff finished second on 12 nett points. Gideon Snyman finished third on 14 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Pieter De Villiers",
+              "",
+              "",
+              "1201",
+              "5"
+            ],
+            [
+              "2nd",
+              "Gideon De Villiers",
+              "J Davidoff",
+              "",
+              "2006",
+              "12"
+            ],
+            [
+              "3rd",
+              "Gideon Snyman",
+              "",
+              "",
+              "2007",
+              "14"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+          "title": "WC Dinghy Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "MBSC",
+      "class_name": "",
+      "start_date": "2024-04-01",
+      "end_date": "2024-04-01",
+      "week_fact": {
+        "id": "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+        "name": "WC Dinghy Champs",
+        "class_name": "",
+        "venue": "Mossel Bay Sailing Club",
+        "short_venue": "Mossel Bay Sailing",
+        "club": "MBSC",
+        "start": "2024-04-01",
+        "end": "2024-04-01",
+        "winner": "Sean Kavanagh and Max Celliers",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "11",
+        "second_nett": "9",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 70,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er Fleet",
+            "entries": 9,
+            "winner": "Sean Kavanagh and Max Celliers"
+          },
+          {
+            "fleet": "505 Fleet",
+            "entries": 10,
+            "winner": "James Largier and Richard Hutton-Squire"
+          },
+          {
+            "fleet": "Finn Fleet",
+            "entries": 19,
+            "winner": "David Shilton"
+          },
+          {
+            "fleet": "Ilca 6 Fleet",
+            "entries": 19,
+            "winner": "Noah Clulow"
+          },
+          {
+            "fleet": "Ilca 7 Fleet",
+            "entries": 8,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mosquito Fleet",
+            "entries": 5,
+            "winner": "Pieter De Villiers"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-08/sources/2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+      "type": "regatta_report",
+      "headline": "WC Dinghy Champs 2024: fleet honours at Mossel Bay Sailing - MBSC",
+      "deck": "WC Dinghy Champs @ Mossel Bay Sailing Club",
+      "event_title": "WC Dinghy Champs",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / MIRROR / 420 / TOPPER / OPTIMIST A / RS TERA SPORT / GP14 / RS QUBA / FIREBALL / TOPPER 4.2 / TOPAZ UNO / RS FEVA  ·  MBSC",
+      "published_at": "2024-04-08",
+      "event_id": "2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+      "layout": "split",
+      "entries": 61,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The WC Dinghy Champs at Mossel Bay Sailing Club brought together 61 entries across ILCA 4, Mirror Fleet, Open Fast Fleet, Open Slow Fleet and Optimist A Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chiara Fruet won the ILCA 4 fleet on 11 nett points. Olivia Purchase finished second on 17 nett points. Nika Du Preez finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Chiara Fruet",
+              "USYC",
+              "43792",
+              "11"
+            ],
+            [
+              "2nd",
+              "Olivia Purchase",
+              "MAC",
+              "168171",
+              "17"
+            ],
+            [
+              "3rd",
+              "Nika Du Preez",
+              "HYC",
+              "160102",
+              "17"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror Fleet · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Grant Ekermans and Luke Liebrecht won the Mirror Fleet fleet on 9 nett points. Brent October and Fatier Yon finished second on 19 nett points. Athenkosi Mahluma and Simankele Mtshofeni finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Grant Ekermans",
+              "Luke Liebrecht",
+              "TSC",
+              "70846",
+              "9"
+            ],
+            [
+              "2nd",
+              "Brent October",
+              "Fatier Yon",
+              "IZI",
+              "70843",
+              "19"
+            ],
+            [
+              "3rd",
+              "Athenkosi Mahluma",
+              "Simankele Mtshofeni",
+              "IZI",
+              "70842",
+              "21"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Open Fast Fleet · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lance Curtis and Renton Gedult won the Open Fast Fleet fleet on 16 nett points. Jemayne Wolmarans and Joshua September finished second on 20 nett points. Naqeeb Thompson finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lance Curtis",
+              "Renton Gedult",
+              "ZVYC",
+              "1",
+              "16"
+            ],
+            [
+              "2nd",
+              "Jemayne Wolmarans",
+              "Joshua September",
+              "ZVYC",
+              "52996",
+              "20"
+            ],
+            [
+              "3rd",
+              "Naqeeb Thompson",
+              "",
+              "ZVYC",
+              "52998",
+              "20"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Open Slow Fleet · 23 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Renier Delie won the Open Slow Fleet fleet on 8 nett points. Lilitha Malusi finished second on 19 nett points. Lulonke Lenks finished third on 31 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Renier Delie",
+              "",
+              "MBSC",
+              "47785",
+              "8"
+            ],
+            [
+              "2nd",
+              "Lilitha Malusi",
+              "",
+              "MBSC",
+              "47676",
+              "19"
+            ],
+            [
+              "3rd",
+              "Lulonke Lenks",
+              "",
+              "MBSC",
+              "14",
+              "31"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A Fleet · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the Optimist A Fleet fleet on 8 nett points. Ross Mukheiber finished second on 16 nett points. Ben Henshilwood finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "1480",
+              "8"
+            ],
+            [
+              "2nd",
+              "Ross Mukheiber",
+              "ZVYC",
+              "1452",
+              "16"
+            ],
+            [
+              "3rd",
+              "Ben Henshilwood",
+              "ZVYC",
+              "1444",
+              "24"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+          "title": "WC Dinghy Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "MBSC",
+      "class_name": "",
+      "start_date": "2024-04-01",
+      "end_date": "2024-04-01",
+      "week_fact": {
+        "id": "2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+        "name": "WC Dinghy Champs",
+        "class_name": "",
+        "venue": "Mossel Bay Sailing Club",
+        "short_venue": "Mossel Bay Sailing",
+        "club": "MBSC",
+        "start": "2024-04-01",
+        "end": "2024-04-01",
+        "winner": "Chiara Fruet",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "11",
+        "second_nett": "9",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 61,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 6,
+            "winner": "Chiara Fruet"
+          },
+          {
+            "fleet": "Mirror Fleet",
+            "entries": 9,
+            "winner": "Grant Ekermans and Luke Liebrecht"
+          },
+          {
+            "fleet": "Open Fast Fleet",
+            "entries": 6,
+            "winner": "Lance Curtis and Renton Gedult"
+          },
+          {
+            "fleet": "Open Slow Fleet",
+            "entries": 23,
+            "winner": "Renier Delie"
+          },
+          {
+            "fleet": "Optimist A Fleet",
+            "entries": 17,
+            "winner": "Joshua Keytel"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-08/sources/2024-04-01-wc-dinghy-champs-1-optimist-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-07-overberg-championships",
+      "type": "regatta_report",
+      "headline": "Overberg Sailing Champs 2024: provisional fleet leaders at Theewater - TSC",
+      "deck": "Overberg Sailing Champs @ Theewater Sports Club",
+      "event_title": "Overberg Sailing Champs",
+      "byline": "SailingSA",
+      "kicker": "STADT 23 / TOPAZ / MIRROR / FLAMENCA / OPEN / ILCA 6 / DABCHICK / ILCA 4  ·  TSC",
+      "published_at": "2024-04-08",
+      "event_id": "2024-04-07-overberg-championships",
+      "layout": "classic",
+      "entries": 22,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Overberg Sailing Champs at Theewater Sports Club brought together 22 entries across Open Fleet 1 and Open Fleet 2. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet 1 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Anthony Largier and Henning Kock led the provisional standings on 5 nett points. Diana Hutton-Squire and John Hutton-Squire was second on 7 nett points. Marcello Burricks and Kader Williams, Kenwin Daniels, Buhle Majavu was third on 11 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-07-overberg-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Anthony Largier",
+              "Henning Kock",
+              "TSC",
+              "24",
+              "5"
+            ],
+            [
+              "2nd",
+              "Diana Hutton-Squire",
+              "John Hutton-Squire",
+              "TSC",
+              "102",
+              "7"
+            ],
+            [
+              "3rd",
+              "Marcello Burricks",
+              "Kader Williams, Kenwin Daniels, Buhle Majavu",
+              "IZI",
+              "46",
+              "11"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        },
+        {
+          "type": "heading",
+          "text": "Open Fleet 2 · 15 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Richard Carter and Jesse Anderson led the provisional standings on 6 nett points. Grant Ekermans and Luke Liebrecht was second on 6 nett points. Jordan Daniels and Logan Oelf was third on 20 nett points. The top two were level on nett points; the published standings rank Richard Carter and Jesse Anderson first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-07-overberg-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Richard Carter",
+              "Jesse Anderson",
+              "TSA",
+              "9630",
+              "6"
+            ],
+            [
+              "2nd",
+              "Grant Ekermans",
+              "Luke Liebrecht",
+              "TSC",
+              "70846",
+              "6"
+            ],
+            [
+              "3rd",
+              "Jordan Daniels",
+              "Logan Oelf",
+              "IZI",
+              "70844",
+              "20"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-07-overberg-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-07-overberg-championships",
+          "title": "Overberg Sailing Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TSC",
+      "class_name": "",
+      "start_date": "2024-04-07",
+      "end_date": "2024-04-07",
+      "week_fact": {
+        "id": "2024-04-07-overberg-championships",
+        "name": "Overberg Sailing Champs",
+        "class_name": "",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2024-04-07",
+        "end": "2024-04-07",
+        "winner": "Anthony Largier and Henning Kock",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "5",
+        "second_nett": "6",
+        "winner_boat": "Tequila",
+        "second_boat": "",
+        "races": 3,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 22,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open Fleet 1",
+            "entries": 7,
+            "winner": "Anthony Largier and Henning Kock"
+          },
+          {
+            "fleet": "Open Fleet 2",
+            "entries": 15,
+            "winner": "Richard Carter and Jesse Anderson"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2024-04-01-mirror-nationals",
+      "type": "regatta_report",
+      "headline": "Mirror Nationals 2024 dominated by Mark Hawksworth and Mika Malan at Mossel Bay - MBYC",
+      "deck": "Mirror Nationals @ Mossel Bay Yacht Club · 20 entries",
+      "event_title": "Mirror Nationals",
+      "byline": "SailingSA",
+      "kicker": "MIRROR  ·  MBYC",
+      "published_at": "2024-04-08",
+      "event_id": "2024-04-01-mirror-nationals",
+      "layout": "compact",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mark Hawksworth and Mika Malan dominated the Mirror Nationals at Mossel Bay Yacht Club over 29 March–1 April, scoring 6 nett points across 6 races in a 20-boat Mirror fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Changuion and Polly Changuion finished second on 14 nett points, 8 points behind. Duncan Hawksworth and Maximilian Malan finished third on 18 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-01-mirror-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Mark Hawksworth",
+              "Mika Malan",
+              "HMYC",
+              "70415",
+              "6"
+            ],
+            [
+              "2nd",
+              "Paul Changuion",
+              "Polly Changuion",
+              "RNYC",
+              "70207",
+              "14"
+            ],
+            [
+              "3rd",
+              "Duncan Hawksworth",
+              "Maximilian Malan",
+              "HMYC",
+              "69840",
+              "18"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-01-mirror-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-01-mirror-nationals",
+          "title": "Mirror Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "MBYC",
+      "class_name": "Mirror",
+      "start_date": "2024-03-29",
+      "end_date": "2024-04-01",
+      "week_fact": {
+        "id": "2024-04-01-mirror-nationals",
+        "name": "Mirror Nationals",
+        "class_name": "Mirror",
+        "venue": "Mossel Bay Yacht Club",
+        "short_venue": "Mossel Bay",
+        "club": "MBYC",
+        "start": "2024-03-29",
+        "end": "2024-04-01",
+        "winner": "Mark Hawksworth and Mika Malan",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "6",
+        "second_nett": "14",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Mirror Fleet",
+            "entries": 20,
+            "winner": "Mark Hawksworth and Mika Malan"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-08/sources/2024-04-01-mirror-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-07-gp14-nationals",
+      "type": "regatta_report",
+      "headline": "GP14 Nationals 2024 dominated by Matthew de Villiers and Chris Du Toit at George Lakes - GLYC",
+      "deck": "GP14 Nationals @ George Lakes Yacht Club · 11 entries",
+      "event_title": "GP14 Nationals",
+      "byline": "SailingSA",
+      "kicker": "GP14  ·  GLYC",
+      "published_at": "2024-04-08",
+      "event_id": "2024-04-07-gp14-nationals",
+      "layout": "photo-led",
+      "entries": 11,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Matthew de Villiers and Chris Du Toit dominated the GP14 Nationals at George Lakes Yacht Club over 7 April, scoring 9 nett points across 10 races in an 11-boat GP14 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dudley Isaac and Connor Williams finished second on 18 nett points, 9 points behind. Alan Keen and Louis de Kock finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-07-gp14-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Matthew de Villiers",
+              "Chris Du Toit",
+              "GLYC",
+              "7646",
+              "9"
+            ],
+            [
+              "2nd",
+              "Dudley Isaac",
+              "Connor Williams",
+              "KYC",
+              "7486",
+              "18"
+            ],
+            [
+              "3rd",
+              "Alan Keen",
+              "Louis de Kock",
+              "ZVYC",
+              "5686",
+              "22"
+            ]
+          ],
+          "as_of": "2024-04-08"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-07-gp14-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-07-gp14-nationals",
+          "title": "GP14 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "GLYC",
+      "class_name": "GP14",
+      "start_date": "2024-04-07",
+      "end_date": "2024-04-07",
+      "week_fact": {
+        "id": "2024-04-07-gp14-nationals",
+        "name": "GP14 Nationals",
+        "class_name": "GP14",
+        "venue": "George Lakes Yacht Club",
+        "short_venue": "George Lakes",
+        "club": "GLYC",
+        "start": "2024-04-07",
+        "end": "2024-04-07",
+        "winner": "Matthew de Villiers and Chris Du Toit",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "9",
+        "second_nett": "18",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 11,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "GP14 Fleet",
+            "entries": 11,
+            "winner": "Matthew de Villiers and Chris Du Toit"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-08/sources/2024-04-07-gp14-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "FBYC Easter Regatta",
+    "WC Regional Champs",
+    "TSC Overberg Sailing District Championship"
+  ],
+  "needs_external": [
+    "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals",
+    "2024-04-01-wc-dinghy-champs-1-optimist-regionals",
+    "2024-04-07-overberg-championships",
+    "2024-04-01-mirror-nationals",
+    "2024-04-07-gp14-nationals"
+  ],
+  "enrichment": {
+    "2024-04-01-wc-dinghy-champs-2-ilca-finn-505-regionals": "degraded",
+    "2024-04-01-wc-dinghy-champs-1-optimist-regionals": "degraded",
+    "2024-04-07-overberg-championships": "degraded",
+    "2024-04-01-mirror-nationals": "degraded",
+    "2024-04-07-gp14-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:21:58.058100+00:00"
+}

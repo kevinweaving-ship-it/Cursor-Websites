@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm verification — SailingSA</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1 class="section-title">Confirm verification</h1>
+      <p>This link is not used until you confirm. Email and chat scanners cannot verify it by opening the page.</p>
+      <p id="status"></p>
+      <button type="button" class="btn-login btn-primary" id="confirmBtn">Confirm</button>
+    </div>
+  </div>
+  <script>
+    function ssaSafeReturnTo(value, fallback) {
+      var raw = String(value || "").trim();
+      var dest = fallback || "/";
+      if (!raw) return dest;
+      if (raw.charAt(0) !== "/" || raw.charAt(1) === "/") return dest;
+      if (raw.indexOf("://") !== -1 || raw.indexOf("\\") !== -1) return dest;
+      return raw;
+    }
+    function ssaFriendlyVerifyError(data) {
+      var generic = "Could not confirm this link. Try again or request a new email.";
+      if (!data || typeof data !== "object") return generic;
+      var msg = String(data.error || "");
+      if (/name '|Traceback|Exception|Error:/i.test(msg)) return generic;
+      if (data.expired) return msg || "This confirmation link has expired. Sign up again to get a new email.";
+      if (data.already_confirmed) return msg || "Your account is already confirmed, please log in";
+      return msg || generic;
+    }
+    var params = new URLSearchParams(location.search);
+    var token = params.get("token") || "";
+    var returnTo = ssaSafeReturnTo(params.get("returnTo") || "", "/");
+    document.getElementById("confirmBtn").onclick = async function () {
+      var status = document.getElementById("status");
+      status.textContent = "Confirming…";
+      try {
+        var res = await fetch("/auth/verify-link/confirm", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, returnTo: returnTo })
+        });
+        var data = {};
+        try { data = await res.json(); } catch (e1) { data = {}; }
+        if ((data && (data.success || data.ok)) && res.ok) {
+          status.textContent = "Verified. Taking you back…";
+          window.location.replace(ssaSafeReturnTo(data.return_to || returnTo, "/"));
+        } else {
+          status.textContent = ssaFriendlyVerifyError(data);
+          if (data && data.resend_url && String(data.resend_url).charAt(0) === "/" && String(data.resend_url).charAt(1) !== "/") {
+            status.appendChild(document.createTextNode(" "));
+            var a = document.createElement("a");
+            a.href = data.resend_url;
+            a.textContent = "Request a new email";
+            status.appendChild(a);
+          } else if (data && data.login_url && String(data.login_url).charAt(0) === "/" && String(data.login_url).charAt(1) !== "/") {
+            status.appendChild(document.createTextNode(" "));
+            var b = document.createElement("a");
+            b.href = data.login_url;
+            b.textContent = "Log in";
+            status.appendChild(b);
+          }
+        }
+      } catch (e) {
+        status.textContent = "Could not confirm this link. Try again or request a new email.";
+      }
+    };
+  </script>
+</body>
+</html>

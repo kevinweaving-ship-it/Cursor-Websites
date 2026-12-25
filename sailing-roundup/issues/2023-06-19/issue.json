@@ -1,0 +1,537 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-06-19",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-06-19",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-06-19",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "17–18 June 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-06-19",
+      "event_id": "sailing-2023-06-19",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Campbell Alexander and Ralph Thomas won the 2023 Flying Fifteen Grand Slam at Point. Des Fairbank won the 2023 DF95 EC Regionals at Algoa Bay. Steve Hegerstrom and Josh Pretorius won the 2023 Dart 18 KZN Regional Champs at Henley Midmar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were DART 18 KZN REGIONAL CHAMPIONSHIPS 2023, Henley Midmar Yacht Club - DART 18 KZN REGIONAL CHAMPIONSHIPS 2023, J22 Class Association South Africa - J22 KZN Regional Championships and J22 KZN Regional Championships."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-06-18-df95-ec-regionals",
+        "https://sailingsa.co.za/regatta/2023-06-18-dart-18-kzn-regional-championships",
+        "https://sailingsa.co.za/regatta/2023-06-18-flying-fifteen-grand-slam"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "DART 18 KZN REGIONAL CHAMPIONSHIPS 2023",
+        "Henley Midmar Yacht Club - DART 18 KZN REGIONAL CHAMPIONSHIPS 2023",
+        "J22 Class Association South Africa - J22 KZN Regional Championships",
+        "J22 KZN Regional Championships"
+      ],
+      "weekend": [
+        "2023-06-17",
+        "2023-06-18"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-06-18-df95-ec-regionals",
+          "name": "2023 DF95 EC Regionals",
+          "class_name": "DF95",
+          "venue": "Algoa Bay Yacht Club",
+          "short_venue": "Algoa Bay",
+          "club": "ABYC",
+          "start": "2023-06-16",
+          "end": "2023-06-18",
+          "winner": "Des Fairbank",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "48",
+          "second_nett": "74",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 21,
+          "sweep": false,
+          "angle": "win",
+          "entries": 19,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "DF95",
+              "entries": 19,
+              "winner": "Des Fairbank"
+            }
+          ]
+        },
+        {
+          "id": "2023-06-18-dart-18-kzn-regional-championships",
+          "name": "2023 Dart 18 KZN Regional Champs",
+          "class_name": "Dart 18",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2023-06-16",
+          "end": "2023-06-18",
+          "winner": "Steve Hegerstrom and Josh Pretorius",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "26",
+          "second_nett": "27",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 11,
+          "sweep": false,
+          "angle": "win",
+          "entries": 16,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18",
+              "entries": 16,
+              "winner": "Steve Hegerstrom and Josh Pretorius"
+            }
+          ]
+        },
+        {
+          "id": "2023-06-18-flying-fifteen-grand-slam",
+          "name": "2023 Flying Fifteen Grand Slam",
+          "class_name": "Flying 15",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2023-06-16",
+          "end": "2023-06-18",
+          "winner": "Campbell Alexander and Ralph Thomas",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "14",
+          "second_nett": "15",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 12,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 4,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Flying 15",
+              "entries": 4,
+              "winner": "Campbell Alexander and Ralph Thomas"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 DF95 EC Regionals, 2023 Dart 18 KZN Regional Champs and 2023 Flying Fifteen Grand Slam",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-06-19/sources/2023-06-18-df95-ec-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-06-18-df95-ec-regionals",
+      "type": "regatta_report",
+      "headline": "2023 DF95 EC Regionals won by Des Fairbank at Algoa Bay - ABYC",
+      "deck": "2023 DF95 EC Regionals @ Algoa Bay Yacht Club · 19 entries",
+      "event_title": "2023 DF95 EC Regionals",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  ABYC",
+      "published_at": "2023-06-19",
+      "event_id": "2023-06-18-df95-ec-regionals",
+      "layout": "photo-led",
+      "entries": 19,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Des Fairbank won the 2023 DF95 EC Regionals at Algoa Bay Yacht Club over 16–18 June, scoring 48 nett points across 21 races in a 19-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Michael Davies finished second on 74 nett points, 26 points behind. Andrew Bosworth finished third on 89 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-06-18-df95-ec-regionals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Des Fairbank",
+              "MRYC",
+              "1",
+              "48"
+            ],
+            [
+              "2nd",
+              "Michael Davies",
+              "None",
+              "7",
+              "74"
+            ],
+            [
+              "3rd",
+              "Andrew Bosworth",
+              "EPBC",
+              "96",
+              "89"
+            ]
+          ],
+          "as_of": "2023-06-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-06-18-df95-ec-regionals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-06-18-df95-ec-regionals",
+          "title": "2023 DF95 EC Regionals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "ABYC",
+      "class_name": "DF95",
+      "start_date": "2023-06-16",
+      "end_date": "2023-06-18",
+      "week_fact": {
+        "id": "2023-06-18-df95-ec-regionals",
+        "name": "2023 DF95 EC Regionals",
+        "class_name": "DF95",
+        "venue": "Algoa Bay Yacht Club",
+        "short_venue": "Algoa Bay",
+        "club": "ABYC",
+        "start": "2023-06-16",
+        "end": "2023-06-18",
+        "winner": "Des Fairbank",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "48",
+        "second_nett": "74",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 21,
+        "sweep": false,
+        "angle": "win",
+        "entries": 19,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "DF95",
+            "entries": 19,
+            "winner": "Des Fairbank"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-06-19/sources/2023-06-18-df95-ec-regionals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-06-18-dart-18-kzn-regional-championships",
+      "type": "regatta_report",
+      "headline": "2023 Dart 18 KZN Regional Champs won by Steve Hegerstrom and Josh Pretorius at Henley Midmar - HMYC",
+      "deck": "2023 Dart 18 KZN Regional Champs @ Henley Midmar Yacht Club · 16 entries",
+      "event_title": "2023 Dart 18 KZN Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "DART 18  ·  HMYC",
+      "published_at": "2023-06-19",
+      "event_id": "2023-06-18-dart-18-kzn-regional-championships",
+      "layout": "split",
+      "entries": 16,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Steve Hegerstrom and Josh Pretorius won the 2023 Dart 18 KZN Regional Champs at Henley Midmar Yacht Club over 16–18 June, scoring 26 nett points across 11 races in a 16-boat Dart 18 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clinton Wissekerke finished second on 27 nett points, 1 point behind. Murray May finished third on 36 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-06-18-dart-18-kzn-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Steve Hegerstrom",
+              "Josh Pretorius",
+              "HMYC",
+              "5416",
+              "26"
+            ],
+            [
+              "2nd",
+              "Clinton Wissekerke",
+              "",
+              "ZYC",
+              "7909",
+              "27"
+            ],
+            [
+              "3rd",
+              "Murray May",
+              "",
+              "HMYC",
+              "665",
+              "36"
+            ]
+          ],
+          "as_of": "2023-06-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-06-18-dart-18-kzn-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-06-18-dart-18-kzn-regional-championships",
+          "title": "2023 Dart 18 KZN Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "Dart 18",
+      "start_date": "2023-06-16",
+      "end_date": "2023-06-18",
+      "week_fact": {
+        "id": "2023-06-18-dart-18-kzn-regional-championships",
+        "name": "2023 Dart 18 KZN Regional Champs",
+        "class_name": "Dart 18",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2023-06-16",
+        "end": "2023-06-18",
+        "winner": "Steve Hegerstrom and Josh Pretorius",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "26",
+        "second_nett": "27",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 11,
+        "sweep": false,
+        "angle": "win",
+        "entries": 16,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18",
+            "entries": 16,
+            "winner": "Steve Hegerstrom and Josh Pretorius"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-06-19/sources/2023-06-18-dart-18-kzn-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-06-18-flying-fifteen-grand-slam",
+      "type": "regatta_report",
+      "headline": "2023 Flying Fifteen Grand Slam dominated by Campbell Alexander and Ralph Thomas at Point - PYC",
+      "deck": "2023 Flying Fifteen Grand Slam @ Point Yacht Club · 4 entries",
+      "event_title": "2023 Flying Fifteen Grand Slam",
+      "byline": "SailingSA",
+      "kicker": "FLYING 15  ·  PYC",
+      "published_at": "2023-06-19",
+      "event_id": "2023-06-18-flying-fifteen-grand-slam",
+      "layout": "classic",
+      "entries": 4,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Campbell Alexander and Ralph Thomas dominated the 2023 Flying Fifteen Grand Slam at Point Yacht Club over 16–18 June, scoring 14 nett points across 12 races in a 4-boat Flying 15 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Patrick Harris and Jeremy Kriek finished second on 15 nett points, 1 point behind. Myles White and Bryce Bower finished third on 28 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-06-18-flying-fifteen-grand-slam",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Campbell Alexander",
+              "Ralph Thomas",
+              "PYC",
+              "3993",
+              "14"
+            ],
+            [
+              "2nd",
+              "Patrick Harris",
+              "Jeremy Kriek",
+              "RNYC",
+              "3999",
+              "15"
+            ],
+            [
+              "3rd",
+              "Myles White",
+              "Bryce Bower",
+              "PYC",
+              "3867",
+              "28"
+            ]
+          ],
+          "as_of": "2023-06-19"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-06-18-flying-fifteen-grand-slam"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-06-18-flying-fifteen-grand-slam",
+          "title": "2023 Flying Fifteen Grand Slam",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "Flying 15",
+      "start_date": "2023-06-16",
+      "end_date": "2023-06-18",
+      "week_fact": {
+        "id": "2023-06-18-flying-fifteen-grand-slam",
+        "name": "2023 Flying Fifteen Grand Slam",
+        "class_name": "Flying 15",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2023-06-16",
+        "end": "2023-06-18",
+        "winner": "Campbell Alexander and Ralph Thomas",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "14",
+        "second_nett": "15",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 12,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 4,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Flying 15",
+            "entries": 4,
+            "winner": "Campbell Alexander and Ralph Thomas"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-06-19/sources/2023-06-18-flying-fifteen-grand-slam-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "DART 18 KZN REGIONAL CHAMPIONSHIPS 2023",
+    "Henley Midmar Yacht Club - DART 18 KZN REGIONAL CHAMPIONSHIPS 2023",
+    "J22 Class Association South Africa - J22 KZN Regional Championships",
+    "J22 KZN Regional Championships"
+  ],
+  "needs_external": [
+    "2023-06-18-df95-ec-regionals",
+    "2023-06-18-dart-18-kzn-regional-championships",
+    "2023-06-18-flying-fifteen-grand-slam"
+  ],
+  "enrichment": {
+    "2023-06-18-df95-ec-regionals": "degraded",
+    "2023-06-18-dart-18-kzn-regional-championships": "degraded",
+    "2023-06-18-flying-fifteen-grand-slam": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:59:33.466763+00:00"
+}

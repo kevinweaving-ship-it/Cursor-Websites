@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-04-21",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-04-21",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-04-21",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "19–20 April 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-04-21",
+      "event_id": "sailing-2025-04-21",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2025-04-20-ilca-nationals-hero.jpg",
+        "source_url": "https://www.elyc.co.za/photo-gallery/",
+        "caption": "South African ILCA National Championship 2025.",
+        "credit": "www.elyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2025-04-20-ilca-nationals"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Ilca 6 fleet at the National Champs - ILCA Classes at East London. James Komweibel and Harry Komweibel won the Marriott IMCA World Champs at Point."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Mirror World Championship and FBYC Easter Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals",
+        "https://sailingsa.co.za/regatta/2025-04-19-mirror-worlds"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Mirror World Championship",
+        "FBYC Easter Regatta"
+      ],
+      "weekend": [
+        "2025-04-19",
+        "2025-04-20"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-04-20-ilca-nationals",
+          "name": "National Champs - ILCA Classes",
+          "class_name": "",
+          "venue": "East London Yacht Club",
+          "short_venue": "East London",
+          "club": "ELYC",
+          "start": "2025-04-19",
+          "end": "2025-04-20",
+          "winner": "Joshua Keytel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "5",
+          "second_nett": "13.3",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 6,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 36,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 3,
+              "winner": "Joshua Keytel"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 22,
+              "winner": "Noah Clulow"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 11,
+              "winner": "Rudy McNeill"
+            }
+          ]
+        },
+        {
+          "id": "2025-04-19-mirror-worlds",
+          "name": "Marriott IMCA World Champs",
+          "class_name": "Mirror",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2025-04-14",
+          "end": "2025-04-19",
+          "winner": "James Komweibel and Harry Komweibel",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "9",
+          "second_nett": "19",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 33,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Mirror",
+              "entries": 33,
+              "winner": "James Komweibel and Harry Komweibel"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "National Champs - ILCA Classes and Marriott IMCA World Champs"
+    },
+    {
+      "id": "2025-04-20-ilca-nationals",
+      "type": "regatta_report",
+      "headline": "National Champs - ILCA Classes 2025: fleet honours at East London - ELYC",
+      "deck": "National Champs - ILCA Classes @ East London Yacht Club",
+      "event_title": "National Champs - ILCA Classes",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / ILCA 6 / ILCA 7  ·  ELYC",
+      "published_at": "2025-04-21",
+      "event_id": "2025-04-20-ilca-nationals",
+      "layout": "photo-led",
+      "entries": 36,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2025-04-20-ilca-nationals-hero.jpg",
+        "source_url": "https://www.elyc.co.za/photo-gallery/",
+        "caption": "South African ILCA National Championship 2025.",
+        "credit": "www.elyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2025-04-20-ilca-nationals-hero.jpg",
+          "alt": "South African ILCA National Championship 2025",
+          "caption": "South African ILCA National Championship 2025.",
+          "credit": "www.elyc.co.za",
+          "source_url": "https://www.elyc.co.za/photo-gallery/",
+          "rights_status": "source_attributed",
+          "content_hash": "c29321759ffedfd0bd005041414b2e85743c0583f6e91b29cc8804b88e1695d9",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9353486630938764,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9353486630938764,
+            "visible_text": "BSIP"
+          },
+          "event_verified": true,
+          "verified_event_id": "2025-04-20-ilca-nationals",
+          "source_identity_label": "South African ILCA National Championship 2025",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The National Champs - ILCA Classes at East London Yacht Club brought together 36 entries across ILCA 4, Ilca 6 and Ilca 7."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Joshua Keytel won the ILCA 4 fleet on 5 nett points. Jens Dugas finished second on 10 nett points. Matthew Macpherson finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Joshua Keytel",
+              "ZVYC",
+              "191080",
+              "5"
+            ],
+            [
+              "2nd",
+              "Jens Dugas",
+              "ZVYC",
+              "14",
+              "10"
+            ],
+            [
+              "3rd",
+              "Matthew Macpherson",
+              "HMYC",
+              "03",
+              "19"
+            ]
+          ],
+          "as_of": "2025-04-21"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 22 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Ilca 6 fleet on 13.3 nett points. Aaron Ward finished second on 15 nett points. Jacques Dugas finished third on 15 nett points. The margin between first and second was 1.7 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Noah Clulow",
+              "HMYC",
+              "144324",
+              "13.3"
+            ],
+            [
+              "2nd",
+              "Aaron Ward",
+              "ZVYC",
+              "191015",
+              "15"
+            ],
+            [
+              "3rd",
+              "Jacques Dugas",
+              "ZVYC",
+              "161599",
+              "15"
+            ]
+          ],
+          "as_of": "2025-04-21"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill won the Ilca 7 fleet on 5 nett points. Alistair Keytel finished second on 10 nett points. Dylan le Roux finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rudy McNeill",
+              "PYC",
+              "214133",
+              "5"
+            ],
+            [
+              "2nd",
+              "Alistair Keytel",
+              "ZVYC",
+              "208177",
+              "10"
+            ],
+            [
+              "3rd",
+              "Dylan le Roux",
+              "SBYC",
+              "191065",
+              "17"
+            ]
+          ],
+          "as_of": "2025-04-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-20-ilca-nationals",
+          "title": "National Champs - ILCA Classes",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "ELYC",
+      "class_name": "",
+      "start_date": "2025-04-19",
+      "end_date": "2025-04-20",
+      "week_fact": {
+        "id": "2025-04-20-ilca-nationals",
+        "name": "National Champs - ILCA Classes",
+        "class_name": "",
+        "venue": "East London Yacht Club",
+        "short_venue": "East London",
+        "club": "ELYC",
+        "start": "2025-04-19",
+        "end": "2025-04-20",
+        "winner": "Joshua Keytel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "5",
+        "second_nett": "13.3",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 6,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 36,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 3,
+            "winner": "Joshua Keytel"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 22,
+            "winner": "Noah Clulow"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 11,
+            "winner": "Rudy McNeill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2025-04-19-mirror-worlds",
+      "type": "regatta_report",
+      "headline": "Marriott IMCA World Champs 2025 dominated by James Komweibel and Harry Komweibel at Point - PYC",
+      "deck": "Marriott IMCA World Champs @ Point Yacht Club · 33 entries",
+      "event_title": "Marriott IMCA World Champs",
+      "byline": "SailingSA",
+      "kicker": "MIRROR  ·  PYC",
+      "published_at": "2025-04-21",
+      "event_id": "2025-04-19-mirror-worlds",
+      "layout": "split",
+      "entries": 33,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "James Komweibel and Harry Komweibel dominated the Marriott IMCA World Champs at Point Yacht Club over 14–19 April, scoring 9 nett points across 10 races in a 33-boat Mirror fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "David Meehan and Henry Olsen finished second on 19 nett points, 10 points behind. Thomas Funke and Kai Funke finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-04-19-mirror-worlds",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "James Komweibel",
+              "Harry Komweibel",
+              "",
+              "70812",
+              "9"
+            ],
+            [
+              "2nd",
+              "David Meehan",
+              "Henry Olsen",
+              "",
+              "69536",
+              "19"
+            ],
+            [
+              "3rd",
+              "Thomas Funke",
+              "Kai Funke",
+              "PYC",
+              "70207",
+              "20"
+            ]
+          ],
+          "as_of": "2025-04-21"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-04-19-mirror-worlds"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-04-19-mirror-worlds",
+          "title": "Marriott IMCA World Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "Mirror",
+      "start_date": "2025-04-14",
+      "end_date": "2025-04-19",
+      "week_fact": {
+        "id": "2025-04-19-mirror-worlds",
+        "name": "Marriott IMCA World Champs",
+        "class_name": "Mirror",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2025-04-14",
+        "end": "2025-04-19",
+        "winner": "James Komweibel and Harry Komweibel",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "9",
+        "second_nett": "19",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 33,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Mirror",
+            "entries": 33,
+            "winner": "James Komweibel and Harry Komweibel"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-04-21/sources/2025-04-19-mirror-worlds-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Mirror World Championship",
+    "FBYC Easter Regatta"
+  ],
+  "needs_external": [
+    "2025-04-20-ilca-nationals",
+    "2025-04-19-mirror-worlds"
+  ],
+  "enrichment": {
+    "2025-04-20-ilca-nationals": "degraded",
+    "2025-04-19-mirror-worlds": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T05:56:12.020151+00:00"
+}

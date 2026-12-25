@@ -1,0 +1,1664 @@
+
+.layout-three-col {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+}
+.ad-column-left,
+.ad-column-right {
+    display: none !important;
+}
+.main-column {
+    width: 100% !important;
+    max-width: 1100px !important;
+    flex: 0 1 1100px !important;
+    margin: 0 auto !important;
+}
+.main-column > .container {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+}
+#sailor-search-results .sailor-profile-tab[data-tab="media"],
+#sailor-search-results .sailor-profile-tab[data-tab="activity"],
+#sailor-search-results #sailor-tab-panel-media,
+#sailor-search-results #sailor-tab-panel-activity {
+    display: none !important;
+}
+.temp-landing-hero-image {
+    width: 100%;
+    max-width: 100%;
+    margin: 0.75rem 0 1rem;
+}
+.landing-top-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.landing-top-row {
+    width: 100%;
+    max-width: 100%;
+}
+.temp-landing-hero-image .landing-event-card + .landing-event-card {
+    margin-top: 12px;
+}
+@media screen and (min-width: 1024px),
+       screen and (max-width: 1023px) and (orientation: landscape) {
+    .landing-top-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: start;
+        margin: 0.75rem 0 1rem;
+    }
+    .landing-top-row > .landing-top-card,
+    .landing-top-row > .temp-landing-hero-image {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+    .landing-top-row > .temp-landing-hero-image .sa-home-regatta-top {
+        grid-template-columns: 82px minmax(0, 1fr);
+        grid-template-areas: "logo main" "logo host" "actions actions";
+        gap: 8px 10px;
+        align-items: start;
+    }
+    .landing-top-row > .temp-landing-hero-image .sa-home-regatta-event-logo-link {
+        width: 78px;
+        max-width: 78px;
+    }
+    .landing-top-row > .temp-landing-hero-image .sa-home-regatta-title { font-size: 14px; }
+    .landing-top-row > .temp-landing-hero-image .sa-home-regatta-actions { width: 100%; justify-content: flex-end; }
+    .landing-top-row > .temp-landing-hero-image .sa-home-regatta-btn { flex: 1; min-width: 0; }
+}
+
+@media screen and (min-width: 1024px),
+       screen and (max-width: 1023px) and (orientation: landscape) {
+    .landing-top-row { position: relative; }
+    .landing-top-row > .landing-top-card { grid-column: 1; grid-row: 1; }
+    .landing-top-row > .temp-landing-hero-image {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: calc((100% - 16px) / 2) !important;
+        max-width: none;
+        height: auto;
+        margin: 0;
+        overflow: hidden;
+    }
+    .landing-events-fit { transform-origin: top left; }
+}
+
+.landing-top-card-face {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background: #fff;
+    border: 2px solid #8aa2c6;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(15,23,42,.06);
+    height: auto;
+    overflow: hidden;
+}
+.landing-roundup-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.landing-roundup-hero {
+    display: block;
+    width: 100%;
+    line-height: 0;
+    background: #fff;
+}
+.landing-roundup-hero svg,
+.landing-roundup-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    background: #fff;
+}
+.landing-top-card-caption {
+    margin: 0;
+    padding: 8px 12px 4px;
+    color: #697078;
+    font: 10px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-wrap: anywhere;
+}
+.landing-roundup-link { container-type: inline-size; }
+.landing-roundup-title {
+    margin: 0;
+    padding: 2px 6px 0;
+    color: #001f3f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 800;
+    font-size: 8cqw;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+.landing-roundup-date {
+    margin: 0;
+    padding: 10px 12px 0;
+    color: #8b6c43;
+    font: 500 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: .025em;
+    white-space: normal;
+}
+.landing-roundup-copy {
+    padding: 14px 12px 8px;
+}
+.landing-roundup-copy p {
+    margin: 0 0 16px;
+    color: #172b3a;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+}
+.landing-roundup-copy p + p {
+    color: #697078;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.landing-roundup-copy p:last-child { margin-bottom: 12px; }
+.landing-roundup-more {
+    margin: 2px 12px 16px;
+    padding: 0;
+    text-align: center;
+}
+.landing-roundup-more span {
+    display: inline-block;
+    padding: 0 0 7px;
+    border-bottom: 2px solid #bf9760;
+    color: #001f3f;
+    font: 700 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.temp-landing-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.temp-landing-secondary-image {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 1rem;
+}
+.temp-landing-secondary-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+#temp-landing-claim-profile-banner > picture img,
+#temp-landing-claim-profile-banner > img {
+    aspect-ratio: 1024 / 512;
+}
+.temp-landing-secondary-image[role="link"] {
+    cursor: pointer;
+}
+.temp-landing-hero-image ~ .temp-landing-hero-image,
+.temp-landing-secondary-image ~ .temp-landing-secondary-image {
+    display: none !important;
+}
+/* LANDING_EVENT_CARD_CSS */
+
+/* Hero slots reuse All Regattas `.sa-home-regatta-card` tokens exactly. */
+.temp-landing-hero-image,
+.temp-landing-secondary-image,
+#landing-event-hero-2 {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+/* Hero 2 must stay visible even if a prior .temp-landing-secondary-image exists. */
+#landing-event-hero-2 {
+    display: block !important;
+}
+/* Banner-era `.temp-landing-*-image img { width:100%; display:block }` must not size the card. */
+.temp-landing-hero-image .landing-event-card img:not(.landing-event-inline-logo),
+.temp-landing-secondary-image .landing-event-card img:not(.landing-event-inline-logo),
+#landing-event-hero-2 .landing-event-card img:not(.landing-event-inline-logo) {
+    width: auto;
+    height: auto;
+    max-width: 78px;
+}
+.temp-landing-hero-image .sa-home-regatta-card,
+.temp-landing-secondary-image .sa-home-regatta-card,
+#landing-event-hero-2 .sa-home-regatta-card {
+    background: #fff;
+    border: 2px solid #8aa2c6;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(15,23,42,.06);
+    padding: 10px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    color: #142c78;
+    position: relative;
+}
+.temp-landing-hero-image .sa-home-regatta-card--live,
+.temp-landing-secondary-image .sa-home-regatta-card--live {
+    background: #fff1e6;
+    border-color: #f5ac86;
+}
+.temp-landing-hero-image .sa-home-regatta-top,
+.temp-landing-secondary-image .sa-home-regatta-top,
+#landing-event-hero-2 .sa-home-regatta-top {
+    display: grid;
+    grid-template-columns: 104px minmax(0,1fr) minmax(200px,252px) auto;
+    grid-template-areas: "logo main host actions";
+    gap: 14px;
+    align-items: center;
+}
+.temp-landing-hero-image .sa-home-regatta-event-logo-link,
+.temp-landing-secondary-image .sa-home-regatta-event-logo-link {
+    grid-area: logo;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+    line-height: 0;
+    min-width: 0;
+}
+.temp-landing-hero-image .sa-home-regatta-event-logo,
+.temp-landing-secondary-image .sa-home-regatta-event-logo,
+#landing-event-hero-2 .sa-home-regatta-event-logo {
+    display: block !important;
+    width: 78px !important;
+    height: 58px !important;
+    max-width: 78px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+    object-position: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+.temp-landing-hero-image .sa-home-regatta-top-main,
+.temp-landing-secondary-image .sa-home-regatta-top-main { grid-area: main; min-width: 0; }
+.temp-landing-hero-image .sa-home-regatta-title,
+.temp-landing-secondary-image .sa-home-regatta-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #142c78;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -.01em;
+}
+.temp-landing-hero-image .sa-home-regatta-meta,
+.temp-landing-secondary-image .sa-home-regatta-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #5b6780;
+    font-size: 11.5px;
+    margin-top: 6px;
+}
+.temp-landing-hero-image .sa-home-regatta-meta-pill,
+.temp-landing-secondary-image .sa-home-regatta-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    white-space: nowrap;
+    position: relative;
+}
+.temp-landing-hero-image .sa-home-regatta-meta-pill + .sa-home-regatta-meta-pill,
+.temp-landing-secondary-image .sa-home-regatta-meta-pill + .sa-home-regatta-meta-pill { padding-left: 10px; }
+.temp-landing-hero-image .sa-home-regatta-meta-pill + .sa-home-regatta-meta-pill:before,
+.temp-landing-secondary-image .sa-home-regatta-meta-pill + .sa-home-regatta-meta-pill:before {
+    content: "";
+    position: absolute;
+    left: 0; top: 2px; bottom: 2px;
+    width: 1px;
+    background: #cbd5e1;
+}
+.temp-landing-hero-image .sa-home-regatta-meta-ico,
+.temp-landing-secondary-image .sa-home-regatta-meta-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    color: #60708b;
+}
+.temp-landing-hero-image .sa-home-regatta-host,
+.temp-landing-secondary-image .sa-home-regatta-host {
+    grid-area: host;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+.temp-landing-hero-image .sa-home-regatta-host-logo,
+.temp-landing-secondary-image .sa-home-regatta-host-logo,
+#landing-event-hero-2 .sa-home-regatta-host-logo {
+    display: block !important;
+    width: 76px !important;
+    height: 36px !important;
+    max-width: 76px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
+    background: transparent;
+    flex: 0 0 auto;
+    padding: 0;
+}
+.temp-landing-hero-image .sa-home-regatta-host-text,
+.temp-landing-secondary-image .sa-home-regatta-host-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.temp-landing-hero-image .sa-home-regatta-host-code,
+.temp-landing-secondary-image .sa-home-regatta-host-code {
+    font-weight: 900;
+    color: #21356b;
+    font-size: 14px;
+    line-height: 1.05;
+}
+.temp-landing-hero-image .sa-home-regatta-host-name,
+.temp-landing-secondary-image .sa-home-regatta-host-name {
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+}
+.temp-landing-hero-image .sa-home-regatta-actions,
+.temp-landing-secondary-image .sa-home-regatta-actions,
+#landing-event-hero-2 .sa-home-regatta-actions {
+    grid-area: actions;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: stretch;
+    min-width: 126px;
+    width: 100%;
+}
+.temp-landing-hero-image .sa-home-regatta-single-class,
+.temp-landing-secondary-image .sa-home-regatta-single-class {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    text-decoration: none;
+}
+.temp-landing-hero-image .sa-home-regatta-chip-logo,
+.temp-landing-secondary-image .sa-home-regatta-chip-logo,
+#landing-event-hero-2 .sa-home-regatta-chip-logo {
+    display: block !important;
+    width: 46px !important;
+    height: 24px !important;
+    max-width: 46px !important;
+    max-height: 24px !important;
+    object-fit: contain !important;
+    background: transparent;
+    padding: 0;
+}
+.temp-landing-hero-image .sa-home-regatta-btn,
+.temp-landing-secondary-image .sa-home-regatta-btn,
+#landing-event-hero-2 .sa-home-regatta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #a5d7de;
+    background: #f9ffff;
+    color: #0f6d7a;
+    font-weight: 900;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 126px;
+    flex: 1 1 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+.temp-landing-hero-image .sa-home-regatta-btn--upcoming,
+.temp-landing-secondary-image .sa-home-regatta-btn--upcoming,
+#landing-event-hero-2 .sa-home-regatta-btn--upcoming,
+.sa-home-regatta-btn--upcoming {
+    background: #c2410c;
+    border-color: #c2410c;
+    color: #fff;
+}
+.temp-landing-hero-image .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
+.temp-landing-secondary-image .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
+#landing-event-hero-2 .sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico,
+.sa-home-regatta-btn--upcoming .sa-home-regatta-btn-ico { color: #fff; }
+.temp-landing-hero-image .sa-home-regatta-days-pill,
+.temp-landing-secondary-image .sa-home-regatta-days-pill,
+#landing-event-hero-2 .sa-home-regatta-days-pill,
+.sa-home-regatta-days-pill {
+    padding: 2px 7px !important;
+    margin-left: 2px;
+    border-radius: 4px;
+    background: #c2410c;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+.temp-landing-hero-image .sa-home-regatta-meta-pill.sa-home-regatta-days-pill:before,
+.temp-landing-secondary-image .sa-home-regatta-meta-pill.sa-home-regatta-days-pill:before,
+#landing-event-hero-2 .sa-home-regatta-meta-pill.sa-home-regatta-days-pill:before,
+.sa-home-regatta-meta-pill.sa-home-regatta-days-pill:before { content: none !important; width: 0; }
+.temp-landing-hero-image .sa-home-regatta-children,
+.temp-landing-secondary-image .sa-home-regatta-children {
+    margin: 0;
+    border: 1px solid #dbe3ef;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+}
+.temp-landing-hero-image .sa-home-regatta-children-head,
+.temp-landing-secondary-image .sa-home-regatta-children-head {
+    display: block;
+    padding: 8px 12px;
+    background: #eff5ff;
+}
+.landing-event-card-count {
+    display: inline-block;
+    margin: 0 0 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #142c78;
+    background: #e8eef8;
+    border: 1px solid #8aa2c6;
+    border-radius: 4px;
+}
+.landing-event-card--live .landing-event-card-count {
+    background: #fff1e6;
+    border-color: #f5ac86;
+    color: #9a3412;
+}
+
+.landing-event-card--live:has(a[href*="hmyc-midmar-cup"]) .landing-event-card-count {
+    animation: midmar-live-invert 2.8s ease-in-out infinite alternate;
+}
+@keyframes midmar-live-invert {
+    from {
+        background: #fff1e6;
+        border-color: #f5ac86;
+        color: #9a3412;
+    }
+    to {
+        background: #9a3412;
+        border-color: #9a3412;
+        color: #fff1e6;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .landing-event-card--live:has(a[href*="hmyc-midmar-cup"]) .landing-event-card-count {
+        animation: none;
+    }
+}
+.landing-event-card-story {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.4;
+    white-space: normal;
+}
+.landing-event-card-story a {
+    color: #1e3a6e;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: #94a3b8;
+    text-underline-offset: 2px;
+}
+.landing-event-story-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    color: #64748b;
+    flex: 0 0 12px;
+}
+.landing-event-story-ico svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+}
+.landing-event-last-label {
+    color: #64748b;
+}
+.landing-event-story-mark {
+    font-weight: 800;
+    color: #142c78;
+}
+.temp-landing-hero-image .landing-event-inline-logo,
+.temp-landing-secondary-image .landing-event-inline-logo,
+#landing-event-hero-2 .landing-event-inline-logo,
+.temp-landing-hero-image .landing-event-card-story img,
+.temp-landing-secondary-image .landing-event-card-story img,
+#landing-event-hero-2 .landing-event-card-story img,
+.landing-event-inline-logo {
+    display: inline !important;
+    width: 14px !important;
+    height: 11px !important;
+    max-width: 14px !important;
+    max-height: 11px !important;
+    object-fit: contain !important;
+    vertical-align: -2px;
+    margin: 0 3px 0 0 !important;
+    float: none !important;
+}
+.temp-landing-hero-image .landing-event-card-story-wrap,
+.temp-landing-secondary-image .landing-event-card-story-wrap,
+#landing-event-hero-2 .landing-event-card-story-wrap {
+    flex: 0 0 auto;
+}
+.temp-landing-hero-image .landing-event-card-story-wrap .sa-home-regatta-children-head,
+.temp-landing-secondary-image .landing-event-card-story-wrap .sa-home-regatta-children-head,
+#landing-event-hero-2 .landing-event-card-story-wrap .sa-home-regatta-children-head {
+    padding: 4px 22px 4px 8px;
+    line-height: 1.2;
+}
+
+.landing-event-card-story-wrap--with-cup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+.landing-event-card-story-wrap--with-cup .sa-home-regatta-children-head {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.temp-landing-hero-image .landing-event-cup-img,
+.temp-landing-secondary-image .landing-event-cup-img,
+#landing-event-hero-2 .landing-event-cup-img,
+.landing-event-cup-img {
+    display: block !important;
+    width: auto !important;
+    height: 72px !important;
+    max-width: 52px !important;
+    max-height: 72px !important;
+    object-fit: contain !important;
+    margin: 4px 0 4px 8px !important;
+    float: none !important;
+    background: transparent;
+    flex: 0 0 auto;
+}
+.landing-event-card-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.landing-event-card-open {
+    display: none !important;
+}
+.landing-event-last-head,
+.landing-event-last-podium,
+.landing-event-return {
+    display: block;
+    margin: 0;
+}
+.landing-event-last-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+.landing-event-last-podium,
+.landing-event-return {
+    margin-top: 2px;
+}
+.temp-landing-hero-image .landing-event-card a:not(.landing-event-card-hit),
+.temp-landing-secondary-image .landing-event-card a:not(.landing-event-card-hit),
+#landing-event-hero-2 .landing-event-card a:not(.landing-event-card-hit) {
+    position: relative;
+    z-index: 1;
+}
+@media (max-width: 480px) {
+    .temp-landing-hero-image .sa-home-regatta-card,
+    .temp-landing-secondary-image .sa-home-regatta-card,
+    #landing-event-hero-2 .sa-home-regatta-card { padding: 10px 10px 10px; border-radius: 6px; }
+    .temp-landing-hero-image .sa-home-regatta-top,
+    .temp-landing-secondary-image .sa-home-regatta-top,
+    #landing-event-hero-2 .sa-home-regatta-top {
+        grid-template-columns: 82px minmax(0,1fr);
+        grid-template-areas: "logo main" "logo host" "actions actions";
+        gap: 8px 10px;
+        align-items: start;
+    }
+    .temp-landing-hero-image .sa-home-regatta-event-logo-link,
+    .temp-landing-secondary-image .sa-home-regatta-event-logo-link,
+    #landing-event-hero-2 .sa-home-regatta-event-logo-link {
+        width: 78px; max-width: 78px;
+    }
+    .temp-landing-hero-image .sa-home-regatta-event-logo,
+    .temp-landing-secondary-image .sa-home-regatta-event-logo,
+    #landing-event-hero-2 .sa-home-regatta-event-logo {
+        width: 78px !important; max-width: 78px !important; height: 58px !important; max-height: 58px !important;
+    }
+    .temp-landing-hero-image .sa-home-regatta-title,
+    .temp-landing-secondary-image .sa-home-regatta-title,
+    #landing-event-hero-2 .sa-home-regatta-title { font-size: 14px; }
+    .temp-landing-hero-image .sa-home-regatta-host,
+    .temp-landing-secondary-image .sa-home-regatta-host,
+    #landing-event-hero-2 .sa-home-regatta-host { gap: 8px; }
+    .temp-landing-hero-image .sa-home-regatta-host-logo,
+    .temp-landing-secondary-image .sa-home-regatta-host-logo,
+    #landing-event-hero-2 .sa-home-regatta-host-logo { width: 76px !important; height: 36px !important; }
+    .temp-landing-hero-image .sa-home-regatta-actions,
+    .temp-landing-secondary-image .sa-home-regatta-actions,
+    #landing-event-hero-2 .sa-home-regatta-actions { width: 100%; justify-content: flex-end; }
+    .temp-landing-hero-image .sa-home-regatta-btn,
+    .temp-landing-secondary-image .sa-home-regatta-btn,
+    #landing-event-hero-2 .sa-home-regatta-btn { flex: 1; min-width: 0; padding: 9px 10px; }
+    .temp-landing-hero-image .sa-home-regatta-chip-logo,
+    .temp-landing-secondary-image .sa-home-regatta-chip-logo,
+    #landing-event-hero-2 .sa-home-regatta-chip-logo { width: 46px !important; height: 24px !important; max-width: 46px !important; }
+}
+.site-header .logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    padding: 0 16px 0 0 !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+}
+.site-header .logo img {
+    display: block !important;
+    max-width: 220px !important;
+    width: auto !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+.header-auth {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    min-width: 0;
+    width: auto !important;
+    max-width: 480px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 0 0 0 16px !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+}
+
+.header-user-center {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: stretch !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    translate: none !important;
+}
+.header-user-center .user-center-row-name {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 22px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+}
+.header-user-center .user-center-row-sas {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 !important;
+    line-height: 18px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: rgba(255,255,255,0.88) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+}
+.header-user-center .user-center-row-sas .sas-id-value {
+    font-weight: 600 !important;
+    color: rgba(255,255,255,0.92) !important;
+}
+
+#loggedInStatus {
+    display: none;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    height: 80px !important;
+    min-height: 80px !important;
+    max-height: 80px !important;
+    width: auto !important;
+    max-width: 560px !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    flex: 0 0 auto;
+}
+
+#loginBox {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+
+.user-info {
+    width: auto !important;
+    min-width: 0;
+    max-width: 420px !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    text-align: right;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex: 0 1 auto;
+}
+.user-name,
+.user-sas-id {
+    display: inline !important;
+    width: auto !important;
+    text-align: right;
+    max-width: none !important;
+    word-break: normal !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#loggedInStatus #authBtn {
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    max-width: 100%;
+}
+#loginBox #authBtn,
+#authBtn {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100%;
+}
+
+.site-header button,
+.site-header .btn-logout,
+.site-header .btn-primary,
+.site-header .btn,
+.site-header button[class*="btn-"]:not(.search-mode-btn),
+.site-header button[id="authBtn"],
+.site-header button#authBtn,
+.site-header #loggedInStatus button,
+.site-header #loginBox button,
+.site-header .header-auth button,
+.site-header [role="button"][class*="btn-"] {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #001f3f !important;
+    border-color: #f1f5f9 !important;
+    border-width: 3px !important;
+    border-style: solid !important;
+    border-radius: 10px !important;
+    -webkit-border-radius: 10px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    min-width: 96px !important;
+    width: auto !important;
+    padding: 0 10px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    margin: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    letter-spacing: normal !important;
+    transform: none !important;
+    translate: none !important;
+}
+.site-header button svg,
+.site-header button img,
+.site-header button span.logout-icon-wrap {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    color: #001f3f !important;
+    fill: #001f3f !important;
+    stroke: #001f3f !important;
+    flex: 0 0 16px !important;
+}
+.site-header button:hover,
+.site-header .btn-logout:hover,
+.site-header .btn-primary:hover,
+.site-header button#authBtn:hover,
+.site-header button[id="authBtn"]:hover {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #001f3f !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+.site-header button:active,
+.site-header button#authBtn:active {
+    background-color: #e2e8f0 !important;
+    background: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #001f3f !important;
+    box-shadow: none !important;
+}
+
+.site-header #loggedInStatus,
+.site-header #loginBox,
+.site-header .header-auth,
+.site-header .header-auth #loggedInStatus,
+.site-header .header-auth #loginBox {
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+
+.site-header button.search-mode-btn,
+.site-header .search-mode-btn[class*="btn-"] {
+    background: #1a365d !important;
+    background-color: #1a365d !important;
+    color: #ffffff !important;
+    border: 1px solid #1a365d !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 0.75rem !important;
+    height: auto !important;
+    min-height: unset !important;
+    min-width: unset !important;
+    width: 100% !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    line-height: inherit !important;
+}
+html.temp-landing-layout-pending .search-header-container.sailor-search-pills {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+#menuBtn {
+    display: none !important;
+}
+.temp-landing-search-stack {
+    display: block !important;
+    --temp-landing-pill-col: 96px;
+}
+.temp-landing-search-stack #sailor-search-section {
+    display: block !important;
+}
+.temp-landing-search-stack .search-icon {
+    color: #1a365d;
+    stroke: #1a365d;
+}
+.temp-landing-search-stack .sailor-search-input,
+.temp-landing-search-stack .temp-landing-regatta-input {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #0f172a !important;
+    caret-color: #0f172a !important;
+    height: 38px !important;
+    box-shadow: none !important;
+}
+.temp-landing-search-stack .sailor-search-input::placeholder,
+.temp-landing-search-stack .temp-landing-regatta-input::placeholder {
+    color: #64748b !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+.temp-landing-search-stack .sailor-search-input:focus,
+.temp-landing-search-stack .temp-landing-regatta-input:focus {
+    outline: none !important;
+    border-color: #1a365d !important;
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.12) !important;
+}
+.temp-landing-link-pills {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.1rem;
+}
+.temp-landing-link-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid #1a365d;
+    background: #1a365d;
+    color: #fff !important;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    box-shadow: none;
+}
+.temp-landing-link-pill:hover {
+    background: #24466b;
+    border-color: #24466b;
+}
+.temp-landing-search-row {
+    display: grid;
+    grid-template-columns: var(--temp-landing-pill-col) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+.temp-landing-search-row + .temp-landing-search-row {
+    margin-top: 0.5rem;
+}
+.temp-landing-search-row .search-mode-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center !important;
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    border: 1px solid #1a365d !important;
+    background: #1a365d !important;
+    color: #fff !important;
+}
+.temp-landing-search-row > .search-mode-btn {
+    grid-column: 1;
+}
+.temp-landing-search-row .sailor-search-form,
+.temp-landing-search-row .temp-landing-regatta-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.temp-landing-search-row > .sailor-search-form,
+.temp-landing-search-row > .temp-landing-regatta-form {
+    grid-column: 2;
+}
+.temp-landing-search-row .sailor-search-input-wrap,
+.temp-landing-search-row .temp-landing-regatta-input-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    position: relative;
+    width: 100%;
+    max-width: none;
+}
+.temp-landing-search-row .sailor-search-input,
+.temp-landing-search-row .temp-landing-regatta-input {
+    width: 100% !important;
+    max-width: none !important;
+}
+.temp-landing-regatta-input {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 12px 0 2.5rem !important;
+    font-size: 14px;
+    box-sizing: border-box;
+    text-align: left;
+}
+.temp-landing-search-row.is-active .search-mode-btn,
+.temp-landing-search-row .search-mode-btn.active,
+.temp-landing-search-row .search-mode-btn[aria-pressed="true"] {
+    background: #1a365d !important;
+    color: #fff !important;
+    border-color: #1a365d !important;
+    box-shadow: none !important;
+}
+.temp-landing-search-row.is-active .search-mode-btn:hover,
+.temp-landing-search-row .search-mode-btn.active:hover,
+.temp-landing-search-row .search-mode-btn[aria-pressed="true"]:hover {
+    background: #24466b !important;
+    color: #fff !important;
+    border-color: #24466b !important;
+}
+.temp-landing-search-row:not(.is-active) .search-mode-btn:hover,
+.temp-landing-link-pill:hover {
+    color: #fff !important;
+}
+@media (max-width: 767px) {
+    body, html { overflow-x: hidden !important; max-width: 100vw; }
+    .site-header .logo img {
+        max-width: 130px !important;
+    }
+    .header-auth {
+        flex: 1 1 auto !important;
+        max-width: 58% !important;
+        min-width: 0 !important;
+    }
+    #loggedInStatus,
+    #loginBox {
+        max-width: 100% !important;
+        width: 100% !important;
+        gap: 4px !important;
+    }
+    .user-info {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    .user-name,
+    .user-sas-id {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+        font-size: 12px !important;
+        line-height: 1.25 !important;
+        text-align: right !important;
+    }
+    .user-name { font-size: 13px !important; font-weight: 700 !important; }
+    #loggedInStatus #authBtn,
+    #loginBox #authBtn,
+    #authBtn {
+        max-width: 100% !important;
+        width: auto !important;
+        padding: 7px 11px !important;
+        font-size: 12px !important;
+    }
+    .temp-landing-search-stack {
+        --temp-landing-pill-col: 96px;
+    }
+    .temp-landing-link-pills {
+        gap: 0.4rem;
+        margin-bottom: 0.5rem;
+    }
+    .temp-landing-link-pill {
+        padding: 0.42rem 0.72rem;
+        font-size: 0.8rem;
+    }
+    .temp-landing-search-row {
+        gap: 0.4rem;
+    }
+    .temp-landing-regatta-input {
+        height: 34px !important;
+        font-size: 13px;
+    }
+}
+
+body { margin: 0 !important; padding-top: 0 !important; }
+:root { --sa-header-h: 80px; --sa-header-gap: 12px; --sa-header-push: calc(var(--sa-header-h) + var(--sa-header-gap)); }
+.site-header,
+header.site-header,
+header[class*="site-header"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: var(--sa-header-h) !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  z-index: 2147483647 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  transform: translate3d(0,0,0) !important;
+  will-change: top, transform !important;
+  backface-visibility: hidden !important;
+  contain: layout paint style !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.site-header .logo,
+header.site-header .logo {
+  flex: 0 0 auto;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+.site-header .logo img,
+header.site-header .logo img {
+  display: block !important;
+  max-width: 220px !important;
+  width: auto !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+}
+
+body::before {
+  content: '' !important;
+  display: block !important;
+  width: 100% !important;
+  height: var(--sa-header-push) !important;
+  min-height: var(--sa-header-push) !important;
+  max-height: var(--sa-header-push) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  flex: 0 0 var(--sa-header-push) !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  overflow: hidden !important;
+}
+
+body > header.site-header + *,
+body > header.site-header + * + *  {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body > main,
+body > div,
+body > section,
+body > article,
+body > header ~ * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+[class*="modal" i],
+[class*="overlay" i],
+[class*="popup" i],
+[role="dialog" i],
+#popup, .popup, .modal, .overlay,
+body > div[style*="position: fixed"] {
+  z-index: 2147483646 !important;
+}
+
+[class*="modal" i] > *, .overlay > *, [role="dialog"] { z-index: auto; }
+html, body { overflow-x: hidden !important; }
+main { display: block; }
+
+:root { --sa-header-h: 80px; --sa-header-gap: 12px; --sa-header-push: calc(var(--sa-header-h) + var(--sa-header-gap)); }
+body { margin: 0 !important; padding-top: 0 !important; }
+
+body::before {
+  content: '' !important;
+  display: block !important;
+  width: 100% !important;
+  height: var(--sa-header-push) !important;
+  min-height: var(--sa-header-push) !important;
+  max-height: var(--sa-header-push) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  flex: 0 0 var(--sa-header-push) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+header.site-header,
+.site-header {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  width: 100% !important;
+  height: var(--sa-header-h) !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  z-index: 2147483647 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  transform: translate3d(0,0,0) !important;
+  will-change: top, transform !important;
+  backface-visibility: hidden !important;
+  contain: layout paint style !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.site-header .logo,
+header.site-header .logo {
+  flex: 0 0 auto;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: var(--sa-header-h) !important;
+  max-height: var(--sa-header-h) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+.site-header .logo img,
+header.site-header .logo img {
+  display: block !important;
+  max-width: 220px !important;
+  width: auto !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  box-sizing: border-box !important;
+}
+body > header.site-header + *,
+body > header.site-header + * + *,
+body > main, body > div, body > section, body > article, body > header ~ * {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+[class*="modal" i],
+[class*="overlay" i],
+[class*="popup" i],
+[role="dialog" i],
+#popup, .popup, .modal, .overlay,
+body > div[style*="position:fixed" i],
+body > div[style*="position: fixed" i] {
+  z-index: 2147483646 !important;
+}
+html, body { overflow-x: hidden !important; }
+main { display: block; }
+
+header.site-header > .container,
+header.site-header .container {
+    align-items: center !important;
+    justify-items: stretch !important;
+}
+header.site-header #headerLogoLink,
+header.site-header #headerUserCenter,
+header.site-header #headerAuth {
+    display:         inline-flex !important;
+    align-items:     center !important;
+    align-self:      center !important;
+    margin:          0 !important;
+    padding:         0 !important;
+    height:          100% !important;
+    min-height:      80px !important;
+}
+header.site-header #headerLogoLink {
+    justify-content: flex-start !important;
+}
+header.site-header #headerUserCenter {
+    justify-content: center !important;
+}
+header.site-header #headerAuth {
+    position:        relative !important;
+    justify-content: flex-end !important;
+}
+header.site-header #loggedInStatus,
+header.site-header #loginBox {
+    align-items:     center !important;
+    justify-content: flex-end !important;
+    align-self:      center !important;
+    margin:          0 !important;
+    padding:         0 !important;
+    height:          auto !important;
+    min-height:      0 !important;
+    /* display: NEVER force — controlled by updateHeaderAuthStatus() inline style */
+}
+header.site-header #headerUserCenter > * {
+    text-align: center !important;
+}
+header.site-header button,
+header.site-header .btn-logout,
+header.site-header [id*="Btn"],
+header.site-header #goldHeaderSignUpBtn,
+header.site-header #goldHeaderSignInBtn {
+    display:          inline-flex !important;
+    align-items:      center !important;
+    justify-content:  center !important;
+    align-self:       center !important;
+    vertical-align:   middle !important;
+    margin:           0 !important;
+    padding-top:      0 !important;
+    padding-bottom:   0 !important;
+    line-height:      1 !important;
+}
+header.site-header #loggedInStatus button,
+header.site-header #headerAuth button {
+    transform: translateY(0) !important;
+    top: auto !important;
+    bottom: auto !important;
+}
+
+/* V2 Mobile Landscape: same Sign Up / Login lock as MP (right + vertically centered). */
+@media (orientation: landscape) and (max-width: 1023px) {
+    header.site-header > .container,
+    .site-header > .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 12px !important;
+        align-items: center !important;
+    }
+    header.site-header #headerAuth,
+    .header-auth {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        height: 80px !important;
+        min-height: 80px !important;
+        max-height: 80px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    /* NEVER force display — only one of loginBox / loggedInStatus may be visible. */
+    header.site-header #loginBox,
+    header.site-header #loggedInStatus {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        transform: none !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 6px !important;
+        overflow: hidden !important;
+    }
+    header.site-header #goldHeaderSignUpBtn,
+    header.site-header #goldHeaderSignInBtn,
+    header.site-header #authSignUpBtn,
+    header.site-header #authSignInBtn,
+    header.site-header #authBtn {
+        align-self: center !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+    }
+}
+
+.landing-roundup-viewport {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    width: 100%;
+}
+.landing-roundup-track {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+.landing-roundup-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+.landing-roundup-viewport .landing-roundup-hero {
+    max-height: min(52vw, 320px);
+    overflow: hidden;
+    background: #111;
+}
+.landing-roundup-viewport .landing-roundup-hero img,
+.landing-roundup-viewport .landing-roundup-hero svg {
+    height: min(52vw, 320px);
+    object-fit: cover;
+    object-position: center 28%;
+    background: #111;
+}
+.landing-roundup-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px 0;
+}
+.landing-roundup-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #c5d0e0;
+    cursor: pointer;
+}
+.landing-roundup-dot.is-active { background: #001f3f; }
+
+.landing-roundup-title {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-weight: 500 !important;
+    font-size: clamp(28px, 7vw, 40px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.03em !important;
+    white-space: normal !important;
+    padding: 10px 12px 0 !important;
+}
+.landing-roundup-link { container-type: normal !important; }
+.landing-roundup-viewport .landing-roundup-hero {
+    aspect-ratio: 16 / 9;
+    max-height: 220px;
+    overflow: hidden;
+    background: #111;
+}
+.landing-roundup-viewport .landing-roundup-hero img,
+.landing-roundup-viewport .landing-roundup-hero svg {
+    width: 100%;
+    height: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    object-position: center center;
+    background: #111;
+}
+
+/* Sailed-class row on the landing card. Same line as All Regattas. */
+.temp-landing-hero-image .sa-home-regatta-children-head,
+.temp-landing-secondary-image .sa-home-regatta-children-head,
+#landing-event-hero-2 .sa-home-regatta-children-head {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 8px 12px;
+    background: #eff5ff;
+}
+.temp-landing-hero-image .sa-home-regatta-children-note,
+.temp-landing-secondary-image .sa-home-regatta-children-note,
+#landing-event-hero-2 .sa-home-regatta-children-note {
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.temp-landing-hero-image .sa-home-regatta-children-chips,
+.temp-landing-secondary-image .sa-home-regatta-children-chips,
+#landing-event-hero-2 .sa-home-regatta-children-chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+}
+.temp-landing-hero-image .sa-home-regatta-children-chip,
+.temp-landing-secondary-image .sa-home-regatta-children-chip,
+#landing-event-hero-2 .sa-home-regatta-children-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #334155;
+}
+.temp-landing-hero-image .landing-event-card img.sa-home-regatta-chip-logo,
+.temp-landing-secondary-image .landing-event-card img.sa-home-regatta-chip-logo,
+#landing-event-hero-2 .landing-event-card img.sa-home-regatta-chip-logo {
+    width: 48px !important;
+    height: 22px !important;
+    max-width: 48px !important;
+    max-height: 22px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+.temp-landing-hero-image .sa-home-regatta-chip-n,
+.temp-landing-secondary-image .sa-home-regatta-chip-n,
+#landing-event-hero-2 .sa-home-regatta-chip-n {
+    font-size: 11px;
+    font-weight: 800;
+    color: #334155;
+}
+.temp-landing-hero-image .sa-home-regatta-children-chip.has-logo .sa-home-regatta-chip-text,
+.temp-landing-secondary-image .sa-home-regatta-children-chip.has-logo .sa-home-regatta-chip-text,
+#landing-event-hero-2 .sa-home-regatta-children-chip.has-logo .sa-home-regatta-chip-text {
+    display: none;
+}
+.landing-event-card:has(.sa-home-regatta-children) .eci-logos {
+    display: none !important;
+}
+.temp-landing-hero-image .landing-event-card img.eci-logo-img,
+.temp-landing-secondary-image .landing-event-card img.eci-logo-img {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    display: block !important;
+}

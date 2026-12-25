@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-01-22",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-01-22",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-01-22",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "20–21 January 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-01-22",
+      "event_id": "sailing-2024-01-22",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the Fast fleet at the Knysna Yacht Club InterClub at Knysna, while Lance Burger led the Offshore fleet in the provisional Round Robben Island Race standings at Royal Cape."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub",
+        "https://sailingsa.co.za/regatta/2024-01-20-round-robben-island"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-01-20",
+        "2024-01-21"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-01-21-kyc-interclub",
+          "name": "Knysna Yacht Club InterClub",
+          "class_name": "",
+          "venue": "Knysna Yacht Club",
+          "short_venue": "Knysna",
+          "club": "KYC",
+          "start": "2024-01-21",
+          "end": "2024-01-21",
+          "winner": "William Edwards and Lucinda Edwards",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "6",
+          "second_nett": "11",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 57,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Cats Fleet",
+              "entries": 10,
+              "winner": "William Edwards and Lucinda Edwards"
+            },
+            {
+              "fleet": "Fast",
+              "entries": 24,
+              "winner": "David Shilton"
+            },
+            {
+              "fleet": "Slow Fleet",
+              "entries": 23,
+              "winner": "Asakhile Mpumela"
+            }
+          ]
+        },
+        {
+          "id": "2024-01-20-round-robben-island",
+          "name": "Round Robben Island Race",
+          "class_name": "",
+          "venue": "Royal Cape Yacht Club",
+          "short_venue": "Royal Cape",
+          "club": "RCYC",
+          "start": "2024-01-20",
+          "end": "2024-01-20",
+          "winner": "Lance Burger",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 1,
+          "winner_nett": "1",
+          "second_nett": "2",
+          "winner_boat": "CuAI6",
+          "second_boat": "Gigi",
+          "races": 1,
+          "sweep": true,
+          "angle": "provisional",
+          "entries": 55,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Offshore",
+              "entries": 55,
+              "winner": "Lance Burger"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Knysna Yacht Club InterClub and Round Robben Island Race",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-01-22/sources/2024-01-21-kyc-interclub-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-01-21-kyc-interclub",
+      "type": "regatta_report",
+      "headline": "Knysna Yacht Club InterClub 2024: fleet honours at Knysna - KYC",
+      "deck": "Knysna Yacht Club InterClub @ Knysna Yacht Club",
+      "event_title": "Knysna Yacht Club InterClub",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16 / FINN / TOPPER 4.2 / OPTIMIST A / SONNET / TOPPER / HOBIE 14 / ILCA 7 / RS TERA SPORT / SPRINT / ILCA 6 / RS QUBA / RS FEVA / DABCHICK / SPROG / TOPAZ UNO / GP14  ·  KYC",
+      "published_at": "2024-01-22",
+      "event_id": "2024-01-21-kyc-interclub",
+      "layout": "photo-led",
+      "entries": 57,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Knysna Yacht Club InterClub at Knysna Yacht Club brought together 57 entries across Cats Fleet, Fast and Slow Fleet."
+        },
+        {
+          "type": "heading",
+          "text": "Cats Fleet · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "William Edwards and Lucinda Edwards won the Cats Fleet fleet on 6 nett points. Blaine Dodds and Lauren Van Halderen finished second on 11 nett points. Richard Ayres and Luca Lutolf finished third on 16 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "William Edwards",
+              "Lucinda Edwards",
+              "KYC",
+              "101",
+              "6"
+            ],
+            [
+              "2nd",
+              "Blaine Dodds",
+              "Lauren Van Halderen",
+              "KYC",
+              "8008",
+              "11"
+            ],
+            [
+              "3rd",
+              "Richard Ayres",
+              "Luca Lutolf",
+              "KYC",
+              "117251",
+              "16"
+            ]
+          ],
+          "as_of": "2024-01-22"
+        },
+        {
+          "type": "heading",
+          "text": "Fast · 24 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the Fast fleet on 11 nett points. Georgou Divaris finished second on 20 nett points. Tim Jones and Adam Jones finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Shilton",
+              "",
+              "KYC",
+              "1577",
+              "11"
+            ],
+            [
+              "2nd",
+              "Georgou Divaris",
+              "",
+              "KYC",
+              "14",
+              "20"
+            ],
+            [
+              "3rd",
+              "Tim Jones",
+              "Adam Jones",
+              "KYC",
+              "559",
+              "21"
+            ]
+          ],
+          "as_of": "2024-01-22"
+        },
+        {
+          "type": "heading",
+          "text": "Slow Fleet · 23 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Asakhile Mpumela won the Slow Fleet fleet on 17 nett points. GLYC finished second on 35 nett points. Owen Conradie finished third on 19.5 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Asakhile Mpumela",
+              "MBSC",
+              "P5",
+              "17"
+            ],
+            [
+              "2nd",
+              "GLYC",
+              "GLYC",
+              "",
+              "35"
+            ],
+            [
+              "3rd",
+              "Owen Conradie",
+              "GLYC",
+              "1357",
+              "19.5"
+            ]
+          ],
+          "as_of": "2024-01-22"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-01-21-kyc-interclub",
+          "title": "Knysna Yacht Club InterClub",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "KYC",
+      "class_name": "",
+      "start_date": "2024-01-21",
+      "end_date": "2024-01-21",
+      "week_fact": {
+        "id": "2024-01-21-kyc-interclub",
+        "name": "Knysna Yacht Club InterClub",
+        "class_name": "",
+        "venue": "Knysna Yacht Club",
+        "short_venue": "Knysna",
+        "club": "KYC",
+        "start": "2024-01-21",
+        "end": "2024-01-21",
+        "winner": "William Edwards and Lucinda Edwards",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "6",
+        "second_nett": "11",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 57,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Cats Fleet",
+            "entries": 10,
+            "winner": "William Edwards and Lucinda Edwards"
+          },
+          {
+            "fleet": "Fast",
+            "entries": 24,
+            "winner": "David Shilton"
+          },
+          {
+            "fleet": "Slow Fleet",
+            "entries": 23,
+            "winner": "Asakhile Mpumela"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-01-22/sources/2024-01-21-kyc-interclub-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-01-20-round-robben-island",
+      "type": "regatta_report",
+      "headline": "Round Robben Island Race 2024: provisional fleet leaders at Royal Cape - RCYC",
+      "deck": "Round Robben Island Race @ Royal Cape Yacht Club",
+      "event_title": "Round Robben Island Race",
+      "byline": "SailingSA",
+      "kicker": "CAPE 31 / MOUNT GAY 30 / LAVRANOS 34 / J-120 / JPK 1010 / LAVRANOS 52 / FARR 38 / J/99 / CHARGER 33 / OFFSHORE / MUMM 36 / SUN FAST 3200 / DEHLER 38 / J-111 / PACER 27 / MELGES 24 / SIMONIS 35 / J-133 / J-27 / VAN DE STADT 34 / FAST 42 / MIURA / OCEAN 31 / LAVRANOS 43 / SUN ODYSSEY 34.2 / LAVRANOS 39 / C&C 30 MK2 / SUN ODYSSEY 409 / BAVARIA 38 MATCH / HOLIDAY 23 / SUN ODYSSEY 39I / L36 / MONTEVIDEO 43  ·  RCYC",
+      "published_at": "2024-01-22",
+      "event_id": "2024-01-20-round-robben-island",
+      "layout": "split",
+      "entries": 55,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-01-20-round-robben-island-hero.jpg",
+        "source_url": "https://rcyc.co.za/12-10-2024-harken-round-robben-island/",
+        "caption": "12/10/2024 Harken Round Robben Island.",
+        "credit": "rcyc.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-01-20-round-robben-island-hero.jpg",
+          "alt": "12/10/2024 Harken Round Robben Island",
+          "caption": "12/10/2024 Harken Round Robben Island.",
+          "credit": "rcyc.co.za",
+          "source_url": "https://rcyc.co.za/12-10-2024-harken-round-robben-island/",
+          "rights_status": "source_attributed",
+          "content_hash": "6fe0887b247089456e7fec5e054dce3ec26ce9423c3ba4fd3c4392d6c56ac1ac",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.97205537725278,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.97205537725278,
+            "visible_text": "S le 914 ATERLINESYSTEMS WALLENIUS MARINE TOWARDSTRULYSUSTANABLESHPPNG"
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-01-20-round-robben-island",
+          "source_identity_label": "12/10/2024 Harken Round Robben Island",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Round Robben Island Race at Royal Cape Yacht Club brought together 55 entries across Offshore. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "Offshore · 55 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lance Burger led the provisional standings on 1 nett points. Jurie Fourie was second on 2 nett points. Chris King was third on 3 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-01-20-round-robben-island",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Lance Burger",
+              "",
+              "",
+              "SA31003",
+              "1"
+            ],
+            [
+              "2nd",
+              "Jurie Fourie",
+              "",
+              "",
+              "SA4387",
+              "2"
+            ],
+            [
+              "3rd",
+              "Chris King",
+              "",
+              "",
+              "SA7118",
+              "3"
+            ]
+          ],
+          "as_of": "2024-01-22"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-01-20-round-robben-island"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-01-20-round-robben-island",
+          "title": "Round Robben Island Race",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RCYC",
+      "class_name": "",
+      "start_date": "2024-01-20",
+      "end_date": "2024-01-20",
+      "week_fact": {
+        "id": "2024-01-20-round-robben-island",
+        "name": "Round Robben Island Race",
+        "class_name": "",
+        "venue": "Royal Cape Yacht Club",
+        "short_venue": "Royal Cape",
+        "club": "RCYC",
+        "start": "2024-01-20",
+        "end": "2024-01-20",
+        "winner": "Lance Burger",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 1,
+        "winner_nett": "1",
+        "second_nett": "2",
+        "winner_boat": "CuAI6",
+        "second_boat": "Gigi",
+        "races": 1,
+        "sweep": true,
+        "angle": "provisional",
+        "entries": 55,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Offshore",
+            "entries": 55,
+            "winner": "Lance Burger"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-01-21-kyc-interclub",
+    "2024-01-20-round-robben-island"
+  ],
+  "enrichment": {
+    "2024-01-21-kyc-interclub": "degraded",
+    "2024-01-20-round-robben-island": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:37:57.427454+00:00"
+}

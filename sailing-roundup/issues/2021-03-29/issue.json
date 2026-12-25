@@ -1,0 +1,774 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-03-29",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-03-29",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-03-29",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "22–28 March 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-03-29",
+      "event_id": "sailing-2021-03-29",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Benjamin Mienie and Shannon Brown won the 2021 Dart 18 Nationals at Stillbaai, where Benjamin Mienie also won the 2021 Dart 18 Single Handed Nationals. David Shilton won the 2021 Finn National Champs at George Lakes. Leon de Raay won the Open fleet at the 2021 North West Open Dinghy Champs at Transvaal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Eastern Cape Provincial Championships, Henley Midmar Yacht Club - SA Sailing KZN Hunter Regional Championships, SA Sailing KZN Hunter Regional Championships, SASKZN GRAND SLAM REGATTA - RICHARDS BAY and Sail Cape Town."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-22-dart-18-single-handed-nationals",
+        "https://sailingsa.co.za/regatta/2021-03-22-dart-18-nationals",
+        "https://sailingsa.co.za/regatta/2021-03-22-finn-national-championships",
+        "https://sailingsa.co.za/regatta/2021-03-28-north-west-open-dinghy-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Eastern Cape Provincial Championships",
+        "Henley Midmar Yacht Club - SA Sailing KZN Hunter Regional Championships",
+        "SA Sailing KZN Hunter Regional Championships",
+        "SASKZN GRAND SLAM REGATTA - RICHARDS BAY",
+        "Sail Cape Town"
+      ],
+      "weekend": [
+        "2021-03-27",
+        "2021-03-28"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-03-22-dart-18-single-handed-nationals",
+          "name": "2021 Dart 18 Single Handed Nationals",
+          "class_name": "Dart 18",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2021-03-20",
+          "end": "2021-03-22",
+          "winner": "Benjamin Mienie",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "17",
+          "second_nett": "30",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 9,
+          "sweep": false,
+          "angle": "win",
+          "entries": 31,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18",
+              "entries": 31,
+              "winner": "Benjamin Mienie"
+            }
+          ]
+        },
+        {
+          "id": "2021-03-22-dart-18-nationals",
+          "name": "2021 Dart 18 Nationals",
+          "class_name": "Dart 18",
+          "venue": "Stillbaai Yacht Club",
+          "short_venue": "Stillbaai",
+          "club": "SYC",
+          "start": "2021-03-20",
+          "end": "2021-03-22",
+          "winner": "Benjamin Mienie and Shannon Brown",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 5,
+          "winner_nett": "12",
+          "second_nett": "25",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 26,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Dart 18",
+              "entries": 26,
+              "winner": "Benjamin Mienie and Shannon Brown"
+            }
+          ]
+        },
+        {
+          "id": "2021-03-22-finn-national-championships",
+          "name": "2021 Finn National Champs",
+          "class_name": "Finn",
+          "venue": "George Lakes Yacht Club",
+          "short_venue": "George Lakes",
+          "club": "GLYC",
+          "start": "2021-03-20",
+          "end": "2021-03-22",
+          "winner": "David Shilton",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 9,
+          "winner_nett": "8",
+          "second_nett": "25",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 24,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Finn",
+              "entries": 24,
+              "winner": "David Shilton"
+            }
+          ]
+        },
+        {
+          "id": "2021-03-28-north-west-open-dinghy-championships",
+          "name": "2021 North West Open Dinghy Champs",
+          "class_name": "",
+          "venue": "Transvaal Yacht Club",
+          "short_venue": "Transvaal",
+          "club": "TYC",
+          "start": "2021-03-27",
+          "end": "2021-03-28",
+          "winner": "Leon de Raay",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "4",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 8,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Open",
+              "entries": 4,
+              "winner": "Leon de Raay"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 4,
+              "winner": "Adrian Rautenbach"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 Dart 18 Single Handed Nationals, 2021 Dart 18 Nationals, 2021 Finn National Champs and 2021 North West Open Dinghy Champs · 2021 ☀ 20-21 Weekdays Pt2 · 2021 ☀ Saturdays 2020",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-03-29/sources/2021-03-22-dart-18-single-handed-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-03-22-dart-18-single-handed-nationals",
+      "type": "regatta_report",
+      "headline": "2021 Dart 18 Single Handed Nationals won by Benjamin Mienie at Stillbaai - SYC",
+      "deck": "2021 Dart 18 Single Handed Nationals @ Stillbaai Yacht Club · 31 entries",
+      "event_title": "2021 Dart 18 Single Handed Nationals",
+      "byline": "SailingSA",
+      "kicker": "DART 18  ·  SYC",
+      "published_at": "2021-03-29",
+      "event_id": "2021-03-22-dart-18-single-handed-nationals",
+      "layout": "photo-led",
+      "entries": 31,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Benjamin Mienie won the 2021 Dart 18 Single Handed Nationals at Stillbaai Yacht Club over 20–22 March, scoring 17 nett points across 9 races in a 31-boat Dart 18 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel finished second on 30 nett points, 13 points behind. Michaela Robinson finished third on 43 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-03-22-dart-18-single-handed-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Benjamin Mienie",
+              "SYC",
+              "2451",
+              "17"
+            ],
+            [
+              "2nd",
+              "Keagan Nel",
+              "VLC",
+              "5402",
+              "30"
+            ],
+            [
+              "3rd",
+              "Michaela Robinson",
+              "WITS",
+              "5455",
+              "43"
+            ]
+          ],
+          "as_of": "2021-03-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-22-dart-18-single-handed-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-03-22-dart-18-single-handed-nationals",
+          "title": "2021 Dart 18 Single Handed Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SYC",
+      "class_name": "Dart 18",
+      "start_date": "2021-03-20",
+      "end_date": "2021-03-22",
+      "week_fact": {
+        "id": "2021-03-22-dart-18-single-handed-nationals",
+        "name": "2021 Dart 18 Single Handed Nationals",
+        "class_name": "Dart 18",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2021-03-20",
+        "end": "2021-03-22",
+        "winner": "Benjamin Mienie",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "17",
+        "second_nett": "30",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 9,
+        "sweep": false,
+        "angle": "win",
+        "entries": 31,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18",
+            "entries": 31,
+            "winner": "Benjamin Mienie"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-03-29/sources/2021-03-22-dart-18-single-handed-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-03-22-dart-18-nationals",
+      "type": "regatta_report",
+      "headline": "2021 Dart 18 Nationals dominated by Benjamin Mienie and Shannon Brown at Stillbaai - SYC",
+      "deck": "2021 Dart 18 Nationals @ Stillbaai Yacht Club · 26 entries",
+      "event_title": "2021 Dart 18 Nationals",
+      "byline": "SailingSA",
+      "kicker": "DART 18  ·  SYC",
+      "published_at": "2021-03-29",
+      "event_id": "2021-03-22-dart-18-nationals",
+      "layout": "split",
+      "entries": 26,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Benjamin Mienie and Shannon Brown dominated the 2021 Dart 18 Nationals at Stillbaai Yacht Club over 20–22 March, scoring 12 nett points across 10 races in a 26-boat Dart 18 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keagan Nel and Chiara Fruet finished second on 25 nett points, 13 points behind. Cameron Diesel finished third on 33 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-03-22-dart-18-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Benjamin Mienie",
+              "Shannon Brown",
+              "SYC",
+              "2451",
+              "12"
+            ],
+            [
+              "2nd",
+              "Keagan Nel",
+              "Chiara Fruet",
+              "SYC",
+              "5402",
+              "25"
+            ],
+            [
+              "3rd",
+              "Cameron Diesel",
+              "",
+              "SYC",
+              "5440",
+              "33"
+            ]
+          ],
+          "as_of": "2021-03-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-22-dart-18-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-03-22-dart-18-nationals",
+          "title": "2021 Dart 18 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SYC",
+      "class_name": "Dart 18",
+      "start_date": "2021-03-20",
+      "end_date": "2021-03-22",
+      "week_fact": {
+        "id": "2021-03-22-dart-18-nationals",
+        "name": "2021 Dart 18 Nationals",
+        "class_name": "Dart 18",
+        "venue": "Stillbaai Yacht Club",
+        "short_venue": "Stillbaai",
+        "club": "SYC",
+        "start": "2021-03-20",
+        "end": "2021-03-22",
+        "winner": "Benjamin Mienie and Shannon Brown",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 5,
+        "winner_nett": "12",
+        "second_nett": "25",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 26,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Dart 18",
+            "entries": 26,
+            "winner": "Benjamin Mienie and Shannon Brown"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-03-29/sources/2021-03-22-dart-18-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-03-22-finn-national-championships",
+      "type": "regatta_report",
+      "headline": "2021 Finn National Champs dominated by David Shilton at George Lakes - GLYC",
+      "deck": "2021 Finn National Champs @ George Lakes Yacht Club · 24 entries",
+      "event_title": "2021 Finn National Champs",
+      "byline": "SailingSA",
+      "kicker": "FINN  ·  GLYC",
+      "published_at": "2021-03-29",
+      "event_id": "2021-03-22-finn-national-championships",
+      "layout": "classic",
+      "entries": 24,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "David Shilton dominated the 2021 Finn National Champs at George Lakes Yacht Club over 20–22 March, scoring 8 nett points across 10 races in a 24-boat Finn fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Morgan Evans finished second on 25 nett points, 17 points behind. Georgou Divaris finished third on 36 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-03-22-finn-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Shilton",
+              "KYC",
+              "594",
+              "8"
+            ],
+            [
+              "2nd",
+              "Morgan Evans",
+              "RCYC",
+              "577",
+              "25"
+            ],
+            [
+              "3rd",
+              "Georgou Divaris",
+              "GLYC",
+              "11",
+              "36"
+            ]
+          ],
+          "as_of": "2021-03-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-22-finn-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-03-22-finn-national-championships",
+          "title": "2021 Finn National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "GLYC",
+      "class_name": "Finn",
+      "start_date": "2021-03-20",
+      "end_date": "2021-03-22",
+      "week_fact": {
+        "id": "2021-03-22-finn-national-championships",
+        "name": "2021 Finn National Champs",
+        "class_name": "Finn",
+        "venue": "George Lakes Yacht Club",
+        "short_venue": "George Lakes",
+        "club": "GLYC",
+        "start": "2021-03-20",
+        "end": "2021-03-22",
+        "winner": "David Shilton",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 9,
+        "winner_nett": "8",
+        "second_nett": "25",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 24,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Finn",
+            "entries": 24,
+            "winner": "David Shilton"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-03-29/sources/2021-03-22-finn-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-03-28-north-west-open-dinghy-championships",
+      "type": "regatta_report",
+      "headline": "2021 North West Open Dinghy Champs: fleet honours at Transvaal - TYC",
+      "deck": "2021 North West Open Dinghy Champs @ Transvaal Yacht Club",
+      "event_title": "2021 North West Open Dinghy Champs",
+      "byline": "SailingSA",
+      "kicker": "ILCA 7 / OPTIMIST A / ILCA 6 / OPEN / MIRROR  ·  TYC",
+      "published_at": "2021-03-29",
+      "event_id": "2021-03-28-north-west-open-dinghy-championships",
+      "layout": "compact",
+      "entries": 8,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2021 North West Open Dinghy Champs at Transvaal Yacht Club brought together 8 entries across Open and Optimist A."
+        },
+        {
+          "type": "heading",
+          "text": "Open · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Leon de Raay won the Open fleet on 4 nett points. Helen Jansen Van Vuuren finished second on 7 nett points. Noel Abendroth and Padii Abendroth finished third on 13 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-03-28-north-west-open-dinghy-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Leon de Raay",
+              "",
+              "TYC",
+              "214131",
+              "4"
+            ],
+            [
+              "2nd",
+              "Helen Jansen Van Vuuren",
+              "",
+              "TYC",
+              "160030",
+              "7"
+            ],
+            [
+              "3rd",
+              "Noel Abendroth",
+              "Padii Abendroth",
+              "TYC",
+              "77",
+              "13"
+            ]
+          ],
+          "as_of": "2021-03-29"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adrian Rautenbach won the Optimist A fleet on 4 nett points. Robert Clark finished second on 7 nett points. Aydin O'Hara finished third on 11 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-03-28-north-west-open-dinghy-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Adrian Rautenbach",
+              "TYC",
+              "1280",
+              "4"
+            ],
+            [
+              "2nd",
+              "Robert Clark",
+              "TYC",
+              "1379",
+              "7"
+            ],
+            [
+              "3rd",
+              "Aydin O'Hara",
+              "TYC",
+              "1377",
+              "11"
+            ]
+          ],
+          "as_of": "2021-03-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-28-north-west-open-dinghy-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-03-28-north-west-open-dinghy-championships",
+          "title": "2021 North West Open Dinghy Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "TYC",
+      "class_name": "",
+      "start_date": "2021-03-27",
+      "end_date": "2021-03-28",
+      "week_fact": {
+        "id": "2021-03-28-north-west-open-dinghy-championships",
+        "name": "2021 North West Open Dinghy Champs",
+        "class_name": "",
+        "venue": "Transvaal Yacht Club",
+        "short_venue": "Transvaal",
+        "club": "TYC",
+        "start": "2021-03-27",
+        "end": "2021-03-28",
+        "winner": "Leon de Raay",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "4",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 8,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Open",
+            "entries": 4,
+            "winner": "Leon de Raay"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 4,
+            "winner": "Adrian Rautenbach"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-03-29/sources/2021-03-28-north-west-open-dinghy-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Eastern Cape Provincial Championships",
+    "Henley Midmar Yacht Club - SA Sailing KZN Hunter Regional Championships",
+    "SA Sailing KZN Hunter Regional Championships",
+    "SASKZN GRAND SLAM REGATTA - RICHARDS BAY",
+    "Sail Cape Town"
+  ],
+  "needs_external": [
+    "2021-03-22-dart-18-single-handed-nationals",
+    "2021-03-22-dart-18-nationals",
+    "2021-03-22-finn-national-championships",
+    "2021-03-28-north-west-open-dinghy-championships"
+  ],
+  "enrichment": {
+    "2021-03-22-dart-18-single-handed-nationals": "ok",
+    "2021-03-22-dart-18-nationals": "ok",
+    "2021-03-22-finn-national-championships": "ok",
+    "2021-03-28-north-west-open-dinghy-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2021-03-24-summer-20-21-weekdays-pt2",
+      "title": "2021 ☀ 20-21 Weekdays Pt2",
+      "club": "Hout Bay Yacht Club",
+      "text": "1st: David Mills; 2nd: Paul Tomes and Mary-Clare Tomes; 3rd: Theo Yon.",
+      "url": "https://sailingsa.co.za/regatta/2021-03-24-summer-20-21-weekdays-pt2",
+      "as_of": "2021-03-24",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-24-summer-20-21-weekdays-pt2"
+      ]
+    },
+    {
+      "event_id": "2021-03-27-summer-saturdays-2020",
+      "title": "2021 ☀ Saturdays 2020",
+      "club": "Hout Bay Yacht Club",
+      "text": "1st: Paul Tomes and Mary-Clare Tomes; 2nd: James Ord and Chris Bellingham; 3rd: David Mills.",
+      "url": "https://sailingsa.co.za/regatta/2021-03-27-summer-saturdays-2020",
+      "as_of": "2021-03-27",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-03-27-summer-saturdays-2020"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T10:27:41.446285+00:00"
+}

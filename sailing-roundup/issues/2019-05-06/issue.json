@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2019-05-06",
+  "title": "Weekly Roundup",
+  "edition_date": "2019-05-06",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2019-05-06",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "29–5 May 2019",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2019-05-06",
+      "event_id": "sailing-2019-05-06",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nitro Juice won the 2019 J22 National Champs at Witbank Yacht and Aquatic. Paul Lagesse and Jayden Lagesse won the 2019 Hobie 16 National Champs at Point."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-05-05-j22-national-championships",
+        "https://sailingsa.co.za/regatta/2019-04-30-hobie-16-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2019-05-04",
+        "2019-05-05"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2019-05-05-j22-national-championships",
+          "name": "2019 J22 National Champs",
+          "class_name": "J22",
+          "venue": "Witbank Yacht and Aquatic Club",
+          "short_venue": "Witbank Yacht and Aquatic",
+          "club": "WYAC",
+          "start": "2019-05-03",
+          "end": "2019-05-05",
+          "winner": "Nitro Juice",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "15",
+          "second_nett": "17",
+          "winner_boat": "Nitro Juice",
+          "second_boat": "Laugh A Minute",
+          "races": 7,
+          "sweep": false,
+          "angle": "win",
+          "entries": 23,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "J22",
+              "entries": 23,
+              "winner": "Nitro Juice and David Ray"
+            }
+          ]
+        },
+        {
+          "id": "2019-04-30-hobie-16-national-championships",
+          "name": "2019 Hobie 16 National Champs",
+          "class_name": "Hobie 16",
+          "venue": "Point Yacht Club",
+          "short_venue": "Point",
+          "club": "PYC",
+          "start": "2019-04-27",
+          "end": "2019-04-30",
+          "winner": "Paul Lagesse and Jayden Lagesse",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 7,
+          "winner_nett": "22",
+          "second_nett": "24",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 16,
+          "sweep": false,
+          "angle": "win",
+          "entries": 21,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 21,
+              "winner": "Paul Lagesse and Jayden Lagesse"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2019 J22 National Champs and 2019 Hobie 16 National Champs",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-05-06/sources/2019-05-05-j22-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2019-05-05-j22-national-championships",
+      "type": "regatta_report",
+      "headline": "2019 J22 National Champs won by Nitro Juice at Witbank Yacht and Aquatic - WYAC",
+      "deck": "2019 J22 National Champs @ Witbank Yacht and Aquatic Club · 23 entries",
+      "event_title": "2019 J22 National Champs",
+      "byline": "SailingSA",
+      "kicker": "J22  ·  WYAC",
+      "published_at": "2019-05-06",
+      "event_id": "2019-05-05-j22-national-championships",
+      "layout": "photo-led",
+      "entries": 23,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nitro Juice won the 2019 J22 National Champs at Witbank Yacht and Aquatic Club over 3–5 May, scoring 15 nett points across 7 races in a 23-boat J22 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Laugh A Minute finished second on 17 nett points, 2 points behind. Advanced Valves finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2019-05-05-j22-national-championships",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Nitro Juice",
+              "David Ray",
+              "WYAC",
+              "15"
+            ],
+            [
+              "2nd",
+              "Laugh A Minute",
+              "John Bruckmann",
+              "WYAC",
+              "17"
+            ],
+            [
+              "3rd",
+              "Advanced Valves",
+              "Richard Wiederhold",
+              "LDYC",
+              "21"
+            ]
+          ],
+          "as_of": "2019-05-06"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-05-05-j22-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2019-05-05-j22-national-championships",
+          "title": "2019 J22 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "WYAC",
+      "class_name": "J22",
+      "start_date": "2019-05-03",
+      "end_date": "2019-05-05",
+      "week_fact": {
+        "id": "2019-05-05-j22-national-championships",
+        "name": "2019 J22 National Champs",
+        "class_name": "J22",
+        "venue": "Witbank Yacht and Aquatic Club",
+        "short_venue": "Witbank Yacht and Aquatic",
+        "club": "WYAC",
+        "start": "2019-05-03",
+        "end": "2019-05-05",
+        "winner": "Nitro Juice",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "15",
+        "second_nett": "17",
+        "winner_boat": "Nitro Juice",
+        "second_boat": "Laugh A Minute",
+        "races": 7,
+        "sweep": false,
+        "angle": "win",
+        "entries": 23,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "J22",
+            "entries": 23,
+            "winner": "Nitro Juice and David Ray"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-05-06/sources/2019-05-05-j22-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2019-04-30-hobie-16-national-championships",
+      "type": "regatta_report",
+      "headline": "2019 Hobie 16 National Champs won by Paul Lagesse and Jayden Lagesse at Point - PYC",
+      "deck": "2019 Hobie 16 National Champs @ Point Yacht Club · 21 entries",
+      "event_title": "2019 Hobie 16 National Champs",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  PYC",
+      "published_at": "2019-05-06",
+      "event_id": "2019-04-30-hobie-16-national-championships",
+      "layout": "split",
+      "entries": 21,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Jayden Lagesse won the 2019 Hobie 16 National Champs at Point Yacht Club over 27–30 April, scoring 22 nett points across 16 races in a 21-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Blaine Dodds and Roxanne Dodds finished second on 24 nett points, 2 points behind. Garth Loudon and Robbie Edouard Betsy finished third on 30 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2019-04-30-hobie-16-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Paul Lagesse",
+              "Jayden Lagesse",
+              "SAKA",
+              "91095",
+              "22"
+            ],
+            [
+              "2nd",
+              "Blaine Dodds",
+              "Roxanne Dodds",
+              "KYC",
+              "888",
+              "24"
+            ],
+            [
+              "3rd",
+              "Garth Loudon",
+              "Robbie Edouard Betsy",
+              "PYC",
+              "16",
+              "30"
+            ]
+          ],
+          "as_of": "2019-05-06"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2019-04-30-hobie-16-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2019-04-30-hobie-16-national-championships",
+          "title": "2019 Hobie 16 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "PYC",
+      "class_name": "Hobie 16",
+      "start_date": "2019-04-27",
+      "end_date": "2019-04-30",
+      "week_fact": {
+        "id": "2019-04-30-hobie-16-national-championships",
+        "name": "2019 Hobie 16 National Champs",
+        "class_name": "Hobie 16",
+        "venue": "Point Yacht Club",
+        "short_venue": "Point",
+        "club": "PYC",
+        "start": "2019-04-27",
+        "end": "2019-04-30",
+        "winner": "Paul Lagesse and Jayden Lagesse",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 7,
+        "winner_nett": "22",
+        "second_nett": "24",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 16,
+        "sweep": false,
+        "angle": "win",
+        "entries": 21,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 21,
+            "winner": "Paul Lagesse and Jayden Lagesse"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2019-05-06/sources/2019-04-30-hobie-16-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2019-05-05-j22-national-championships",
+    "2019-04-30-hobie-16-national-championships"
+  ],
+  "enrichment": {
+    "2019-05-05-j22-national-championships": "ok",
+    "2019-04-30-hobie-16-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T13:08:05.626587+00:00"
+}

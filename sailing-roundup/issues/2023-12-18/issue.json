@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-12-18",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-12-18",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-12-18",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "16–17 December 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-12-18",
+      "event_id": "sailing-2023-12-18",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "William Edwards and Lucinda Edwards won the Hobie 16 fleet at the 2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes at Plettenberg Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Robberg Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Robberg Regatta"
+      ],
+      "weekend": [
+        "2023-12-16",
+        "2023-12-17"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+          "name": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes",
+          "class_name": "",
+          "venue": "Plettenberg Bay Yacht Club",
+          "short_venue": "Plettenberg Bay",
+          "club": "PBYC",
+          "start": "2023-12-15",
+          "end": "2023-12-17",
+          "winner": "Martin Fraser-Mackenzie",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "13",
+          "second_nett": "13",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 9,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 20,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 14",
+              "entries": 3,
+              "winner": "Martin Fraser-Mackenzie"
+            },
+            {
+              "fleet": "Hobie 16",
+              "entries": 17,
+              "winner": "William Edwards and Lucinda Edwards"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-12-18/sources/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+      "type": "regatta_report",
+      "headline": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes: fleet honours at Plettenberg Bay - PBYC",
+      "deck": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes @ Plettenberg Bay Yacht Club",
+      "event_title": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 14 / HOBIE 16  ·  PBYC",
+      "published_at": "2023-12-18",
+      "event_id": "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+      "layout": "photo-led",
+      "entries": 20,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes at Plettenberg Bay Yacht Club brought together 20 entries across Hobie 14 and Hobie 16."
+        },
+        {
+          "type": "heading",
+          "text": "Hobie 14 · 3 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Martin Fraser-Mackenzie won the Hobie 14 fleet on 13 nett points. Peter Marsh finished second on 15 nett points. Sonja Stock finished third on 19 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Martin Fraser-Mackenzie",
+              "KYC",
+              "60424",
+              "13"
+            ],
+            [
+              "2nd",
+              "Peter Marsh",
+              "None",
+              "41273",
+              "15"
+            ],
+            [
+              "3rd",
+              "Sonja Stock",
+              "None",
+              "41357",
+              "19"
+            ]
+          ],
+          "as_of": "2023-12-18"
+        },
+        {
+          "type": "heading",
+          "text": "Hobie 16 · 17 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "William Edwards and Lucinda Edwards won the Hobie 16 fleet on 13 nett points. Blaine Dodds and Phillippa Edwards finished second on 15 nett points. Douglas Edwards and Lila Murzl finished third on 22 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "William Edwards",
+              "Lucinda Edwards",
+              "KYC",
+              "101",
+              "13"
+            ],
+            [
+              "2nd",
+              "Blaine Dodds",
+              "Phillippa Edwards",
+              "None",
+              "8008",
+              "15"
+            ],
+            [
+              "3rd",
+              "Douglas Edwards",
+              "Lila Murzl",
+              "MAC",
+              "11",
+              "22"
+            ]
+          ],
+          "as_of": "2023-12-18"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+          "title": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "PBYC",
+      "class_name": "",
+      "start_date": "2023-12-15",
+      "end_date": "2023-12-17",
+      "week_fact": {
+        "id": "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes",
+        "name": "2023 Robberg Fine Foods Classic Beach Regatta - Hobie Classes",
+        "class_name": "",
+        "venue": "Plettenberg Bay Yacht Club",
+        "short_venue": "Plettenberg Bay",
+        "club": "PBYC",
+        "start": "2023-12-15",
+        "end": "2023-12-17",
+        "winner": "Martin Fraser-Mackenzie",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "13",
+        "second_nett": "13",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 9,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 20,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 14",
+            "entries": 3,
+            "winner": "Martin Fraser-Mackenzie"
+          },
+          {
+            "fleet": "Hobie 16",
+            "entries": 17,
+            "winner": "William Edwards and Lucinda Edwards"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-12-18/sources/2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Robberg Regatta"
+  ],
+  "needs_external": [
+    "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes"
+  ],
+  "enrichment": {
+    "2023-12-17-robberg-fine-foods-classic-beach-regatta-hobie-classes": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:40:53.249939+00:00"
+}

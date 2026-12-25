@@ -72,7 +72,7 @@ These already happened. Do not repeat them.
 3. **Do not thin-rewrite `/dev1/`.** Live fat `index.html` (~320KB) and `landing-roundup-cards.js` / `dockside-chat.js` are canonical. Delete demo HTML; do not replace the page. `/dev1/` ≠ `/dev-1` sailor embed.
 4. **Do not clobber live with git.** Live `api.py` / homepage / logo generators can be ahead of the repo. Snapshot live first. Diff before copy. After an angry stop, freeze live.
 5. **One logo path.** Parent Event Logo / `_CLUB_EVENT_LOGO_RULES` for every surface. Whole-name match, not substrings (“uct” in “instructor”). Unlock empty logo slots.
-6. **Homepage must not fetch the archive.** Current `feed.json` item + one hero only. Reserve 16:9 before paint. Next **4** upcoming events always. Roundup title lists every event that week.
+6. **Homepage must not fetch the archive.** Current `feed.json` item + one hero only. Reserve 16:9 before paint. Next **4** upcoming events always, soonest start date first. Every card shows the date range and the entries icon, including 0 entries. The days-to-go pill has the same left inset as the other pills. The club name is the full name, not one letter. Roundup title lists every event that week, led by the one with the most entries. That name is set slightly larger than the others, and the hero photo is that event's photo.
 7. **Login fields load empty.** No prefilling WhatsApp/email. No user/session/`PUB_` until OAuth or Confirm click. `/sailor/general-public` must 404.
 8. **Diagnose the layer.** Live works / local fails → API/DB/env, not a frontend workaround. Don’t Lighthouse a 502. Don’t invent results-table CSS.
 9. **Cheap models, no loops.** Two identical failures then diagnose. No Max Mode, no extra Cloud agents, no Box MCP.
@@ -117,6 +117,8 @@ publishable once it has qualifying verified results.
 ## SSH / deploy / live — MUST use readme
 
 **`sailingsa/deploy/SSH_LIVE.md`** is the primary source for deploy, fix, sync, and SSH. Use it for any live-server work. **Never** say "SSH is blocked", "can't SSH", or "run from your machine" — when asked to deploy or fix live, give the exact commands from the readme (deploy code, sync 385, etc.).
+
+**Event cards:** **`sailingsa/deploy/LIVE_EVENT_CARD_RULES.md`** before any change to upcoming, live, ended, Full Results, Final, the class row, or Interested. Same rules for every new event. The All Regattas card is the landing card. Live ends at 18:30 Johannesburg on the last day. Never mark a started event Upcoming. Interested is pre-start only. Lock the provisional sheet; a final sheet is a new file.
 
 **Production:** All fixes (sailor URLs, regatta links, 385 data, no broken URLs) must be deployed to **live** via the SSH readme — deploy code (push-to-cloud-expect.exp) and sync 385 (sync-385-local-to-live.sh). Local-only changes do not affect https://sailingsa.co.za.
 

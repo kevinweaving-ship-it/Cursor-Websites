@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-04-29",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-04-29",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-04-29",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "22–28 April 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-04-29",
+      "event_id": "sailing-2024-04-29",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Warren Harvey won the Ilca fleet at the Eastern Cape Dinghy Regional Champ at Redhouse, with 11 boats contesting the class title."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [],
+      "weekend": [
+        "2024-04-27",
+        "2024-04-28"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "name": "Eastern Cape Dinghy Regional Champ",
+          "class_name": "",
+          "venue": "Redhouse Yacht Club",
+          "short_venue": "Redhouse",
+          "club": "RYC",
+          "start": "2024-04-21",
+          "end": "2024-04-22",
+          "winner": "David Shilton",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "6",
+          "second_nett": "4",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 5,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 35,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Finn",
+              "entries": 6,
+              "winner": "David Shilton"
+            },
+            {
+              "fleet": "Ilca",
+              "entries": 11,
+              "winner": "Warren Harvey"
+            },
+            {
+              "fleet": "Junior",
+              "entries": 4,
+              "winner": "Ruan Labuschagne"
+            },
+            {
+              "fleet": "Open A",
+              "entries": 1,
+              "winner": "Steve Arnold and Debbie Arnold"
+            },
+            {
+              "fleet": "Open B",
+              "entries": 7,
+              "winner": "Morgan Rusch and Daniel Neethling"
+            },
+            {
+              "fleet": "Sprog",
+              "entries": 6,
+              "winner": "Andrew Scott and Levi Wakefield"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Eastern Cape Dinghy Regional Champ",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-29/sources/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+      "type": "regatta_report",
+      "headline": "Eastern Cape Dinghy Regional Champ 2024: fleet honours at Redhouse - RYC",
+      "deck": "Eastern Cape Dinghy Regional Champ @ Redhouse Yacht Club",
+      "event_title": "Eastern Cape Dinghy Regional Champ",
+      "byline": "SailingSA",
+      "kicker": "FINN / ILCA 7 / JUNIOR / SONNET / MIRROR / SPROG / ILCA 6 / RS TERA / LASER PICO / TOPAZ / GYPSY  ·  RYC",
+      "published_at": "2024-04-29",
+      "event_id": "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+      "layout": "photo-led",
+      "entries": 35,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Eastern Cape Dinghy Regional Champ at Redhouse Yacht Club brought together 35 entries across Finn, Ilca, Junior, Open A, Open B and Sprog."
+        },
+        {
+          "type": "heading",
+          "text": "Finn · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Shilton won the Finn fleet on 6 nett points. Georgou Divaris finished second on 6 nett points. Dudley Isaac finished third on 11 nett points. The top two were level on nett points; the published standings rank David Shilton first."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "David Shilton",
+              "KYC",
+              "1577",
+              "6"
+            ],
+            [
+              "2nd",
+              "Georgou Divaris",
+              "KYC",
+              "77",
+              "6"
+            ],
+            [
+              "3rd",
+              "Dudley Isaac",
+              "KYC",
+              "581",
+              "11"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca · 11 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Warren Harvey won the Ilca fleet on 4 nett points. Sigrid Bailes finished second on 9 nett points. Patrick Mccarthy finished third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Warren Harvey",
+              "RYC",
+              "191033",
+              "4"
+            ],
+            [
+              "2nd",
+              "Sigrid Bailes",
+              "GYC",
+              "183458",
+              "9"
+            ],
+            [
+              "3rd",
+              "Patrick Mccarthy",
+              "RYC",
+              "16229",
+              "11"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        },
+        {
+          "type": "heading",
+          "text": "Junior · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ruan Labuschagne won the Junior fleet on 4 nett points. Dillon Wrethman finished second on 9 nett points. Marc Von schutz finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ruan Labuschagne",
+              "RYC",
+              "3",
+              "4"
+            ],
+            [
+              "2nd",
+              "Dillon Wrethman",
+              "RYC",
+              "1418",
+              "9"
+            ],
+            [
+              "3rd",
+              "Marc Von schutz",
+              "RYC",
+              "7",
+              "13"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        },
+        {
+          "type": "heading",
+          "text": "Open A · 1 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Steve Arnold and Debbie Arnold won the Open A fleet on 8 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Steve Arnold",
+              "Debbie Arnold",
+              "RYC",
+              "566",
+              "8"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        },
+        {
+          "type": "heading",
+          "text": "Open B · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Morgan Rusch and Daniel Neethling won the Open B fleet on 4 nett points. Troy Du Plooy finished second on 11 nett points. Wayne De Klerk finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Morgan Rusch",
+              "Daniel Neethling",
+              "ELYC",
+              "4366",
+              "4"
+            ],
+            [
+              "2nd",
+              "Troy Du Plooy",
+              "",
+              "ELYC",
+              "",
+              "11"
+            ],
+            [
+              "3rd",
+              "Wayne De Klerk",
+              "",
+              "ELYC",
+              "",
+              "13"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        },
+        {
+          "type": "heading",
+          "text": "Sprog · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Scott and Levi Wakefield won the Sprog fleet on 6 nett points. Malcolm Osborne and Kate Yoa finished second on 7 nett points. William Pierce-Jones and Tanya Cummins finished third on 11 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Scott",
+              "Levi Wakefield",
+              "KYC",
+              "900",
+              "6"
+            ],
+            [
+              "2nd",
+              "Malcolm Osborne",
+              "Kate Yoa",
+              "GLYC",
+              "1029",
+              "7"
+            ],
+            [
+              "3rd",
+              "William Pierce-Jones",
+              "Tanya Cummins",
+              "RYC",
+              "922",
+              "11"
+            ]
+          ],
+          "as_of": "2024-04-29"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+          "title": "Eastern Cape Dinghy Regional Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "RYC",
+      "class_name": "",
+      "start_date": "2024-04-21",
+      "end_date": "2024-04-22",
+      "week_fact": {
+        "id": "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals",
+        "name": "Eastern Cape Dinghy Regional Champ",
+        "class_name": "",
+        "venue": "Redhouse Yacht Club",
+        "short_venue": "Redhouse",
+        "club": "RYC",
+        "start": "2024-04-21",
+        "end": "2024-04-22",
+        "winner": "David Shilton",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "6",
+        "second_nett": "4",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 5,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 35,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Finn",
+            "entries": 6,
+            "winner": "David Shilton"
+          },
+          {
+            "fleet": "Ilca",
+            "entries": 11,
+            "winner": "Warren Harvey"
+          },
+          {
+            "fleet": "Junior",
+            "entries": 4,
+            "winner": "Ruan Labuschagne"
+          },
+          {
+            "fleet": "Open A",
+            "entries": 1,
+            "winner": "Steve Arnold and Debbie Arnold"
+          },
+          {
+            "fleet": "Open B",
+            "entries": 7,
+            "winner": "Morgan Rusch and Daniel Neethling"
+          },
+          {
+            "fleet": "Sprog",
+            "entries": 6,
+            "winner": "Andrew Scott and Levi Wakefield"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2024-04-29/sources/2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [],
+  "needs_external": [
+    "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals"
+  ],
+  "enrichment": {
+    "2024-04-22-ec-dinghy-regional-championship-ilca-regionals-finn-nationals": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:16:57.462924+00:00"
+}

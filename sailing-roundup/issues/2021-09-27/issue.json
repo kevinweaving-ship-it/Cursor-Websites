@@ -1,0 +1,876 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2021-09-27",
+  "title": "Weekly Roundup",
+  "edition_date": "2021-09-27",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2021-09-27",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "25–26 September 2021",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2021-09-27",
+      "event_id": "sailing-2021-09-27",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio won all 4 races in the 2021 Stadt 23 National Champs at Deneysville Aquatic, where Hay J also won the 2021 J/22 South African National Champs. Luke Wagner, Nick and Elana won the 2021 Soling Nationals at Henley Midmar. William Edwards and Lucinda Edwards won the 2021 WC/EC Hobie 16 Provincial Champs at Langebaan, while Ross Mackinnon and Alex Falcon led the provisional 2021 420 Nationals standings at Saldanha Bay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 2021 EUROSAF Mixed Two-Person ALILAURO Offshore European Championship, FBYC Spring Regatta and Inter-Schools Team Sailing Regatta."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-wc-ec-hobie-16-provincial-championships",
+        "https://sailingsa.co.za/regatta/2021-09-26-j22-south-african-national-championships",
+        "https://sailingsa.co.za/regatta/2021-09-26-420-nationals",
+        "https://sailingsa.co.za/regatta/2021-09-26-soling-nationals",
+        "https://sailingsa.co.za/regatta/2021-09-26-stadt-23-national-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "2021 EUROSAF Mixed Two-Person ALILAURO Offshore European Championship",
+        "FBYC Spring Regatta",
+        "Inter-Schools Team Sailing Regatta"
+      ],
+      "weekend": [
+        "2021-09-25",
+        "2021-09-26"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2021-09-26-wc-ec-hobie-16-provincial-championships",
+          "name": "2021 WC/EC Hobie 16 Provincial Champs",
+          "class_name": "Hobie 16",
+          "venue": "Langebaan Yacht Club",
+          "short_venue": "Langebaan",
+          "club": "LYC",
+          "start": "2021-09-24",
+          "end": "2021-09-26",
+          "winner": "William Edwards and Lucinda Edwards",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "16",
+          "second_nett": "18",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "win",
+          "entries": 24,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Hobie 16",
+              "entries": 24,
+              "winner": "William Edwards and Lucinda Edwards"
+            }
+          ]
+        },
+        {
+          "id": "2021-09-26-j22-south-african-national-championships",
+          "name": "2021 J/22 South African National Champs",
+          "class_name": "J22",
+          "venue": "Deneysville Aquatic Club",
+          "short_venue": "Deneysville Aquatic",
+          "club": "DAC",
+          "start": "2021-09-24",
+          "end": "2021-09-26",
+          "winner": "Hay J",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "14",
+          "second_nett": "20",
+          "winner_boat": "Hay J",
+          "second_boat": "Us n J",
+          "races": 4,
+          "sweep": false,
+          "angle": "win",
+          "entries": 19,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "J22",
+              "entries": 19,
+              "winner": "Hay J and Trevor Hulleman"
+            }
+          ]
+        },
+        {
+          "id": "2021-09-26-420-nationals",
+          "name": "2021 420 Nationals",
+          "class_name": "420",
+          "venue": "Saldanha Bay Yacht Club",
+          "short_venue": "Saldanha Bay",
+          "club": "SBYC",
+          "start": "2021-09-24",
+          "end": "2021-09-26",
+          "winner": "Ross Mackinnon and Alex Falcon",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 3,
+          "winner_nett": "13",
+          "second_nett": "22",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 10,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 14,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "420",
+              "entries": 14,
+              "winner": "Ross Mackinnon and Alex Falcon"
+            }
+          ]
+        },
+        {
+          "id": "2021-09-26-soling-nationals",
+          "name": "2021 Soling Nationals",
+          "class_name": "Soling",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2021-09-24",
+          "end": "2021-09-26",
+          "winner": "Luke Wagner, Nick and Elana",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "10",
+          "second_nett": "15",
+          "winner_boat": "Sintillate",
+          "second_boat": "Qui",
+          "races": 10,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 10,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Soling",
+              "entries": 10,
+              "winner": "Luke Wagner and Nick, Elana"
+            }
+          ]
+        },
+        {
+          "id": "2021-09-26-stadt-23-national-championships",
+          "name": "2021 Stadt 23 National Champs",
+          "class_name": "Stadt 23",
+          "venue": "Deneysville Aquatic Club",
+          "short_venue": "Deneysville Aquatic",
+          "club": "DAC",
+          "start": "2021-09-24",
+          "end": "2021-09-26",
+          "winner": "Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "4",
+          "second_nett": "12",
+          "winner_boat": "Aero",
+          "second_boat": "Whisper",
+          "races": 4,
+          "sweep": true,
+          "angle": "sweep",
+          "entries": 10,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Stadt 23",
+              "entries": 10,
+              "winner": "Aaron Biagio and Mark Biagio, Edmund Biagio, Ethan Biagio"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2021 WC/EC Hobie 16 Provincial Champs, 2021 J/22 South African National Champs, 2021 420 Nationals, 2021 Soling Nationals and 2021 Stadt 23 National Champs · 2021 29er Western Cape Champs · 2021 Dart 18 KZN Regionals",
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-wc-ec-hobie-16-provincial-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-26-wc-ec-hobie-16-provincial-championships",
+      "type": "regatta_report",
+      "headline": "2021 WC/EC Hobie 16 Provincial Champs won by William Edwards and Lucinda Edwards at Langebaan - LYC",
+      "deck": "2021 WC/EC Hobie 16 Provincial Champs @ Langebaan Yacht Club · 24 entries",
+      "event_title": "2021 WC/EC Hobie 16 Provincial Champs",
+      "byline": "SailingSA",
+      "kicker": "HOBIE 16  ·  LYC",
+      "published_at": "2021-09-27",
+      "event_id": "2021-09-26-wc-ec-hobie-16-provincial-championships",
+      "layout": "photo-led",
+      "entries": 24,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "William Edwards and Lucinda Edwards won the 2021 WC/EC Hobie 16 Provincial Champs at Langebaan Yacht Club over 24–26 September, scoring 16 nett points across 10 races in a 24-boat Hobie 16 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Lagesse and Jayden Lagesse finished second on 18 nett points, 2 points behind. Blaine Dodds and Roxanne Rein finished third on 20 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-26-wc-ec-hobie-16-provincial-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "William Edwards",
+              "Lucinda Edwards",
+              "None",
+              "117227",
+              "16"
+            ],
+            [
+              "2nd",
+              "Paul Lagesse",
+              "Jayden Lagesse",
+              "LYC",
+              "91095",
+              "18"
+            ],
+            [
+              "3rd",
+              "Blaine Dodds",
+              "Roxanne Rein",
+              "None",
+              "8008",
+              "20"
+            ]
+          ],
+          "as_of": "2021-09-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-wc-ec-hobie-16-provincial-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-26-wc-ec-hobie-16-provincial-championships",
+          "title": "2021 WC/EC Hobie 16 Provincial Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "LYC",
+      "class_name": "Hobie 16",
+      "start_date": "2021-09-24",
+      "end_date": "2021-09-26",
+      "week_fact": {
+        "id": "2021-09-26-wc-ec-hobie-16-provincial-championships",
+        "name": "2021 WC/EC Hobie 16 Provincial Champs",
+        "class_name": "Hobie 16",
+        "venue": "Langebaan Yacht Club",
+        "short_venue": "Langebaan",
+        "club": "LYC",
+        "start": "2021-09-24",
+        "end": "2021-09-26",
+        "winner": "William Edwards and Lucinda Edwards",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "16",
+        "second_nett": "18",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "win",
+        "entries": 24,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Hobie 16",
+            "entries": 24,
+            "winner": "William Edwards and Lucinda Edwards"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-wc-ec-hobie-16-provincial-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-26-j22-south-african-national-championships",
+      "type": "regatta_report",
+      "headline": "2021 J/22 South African National Champs won by Hay J at Deneysville Aquatic - DAC",
+      "deck": "2021 J/22 South African National Champs @ Deneysville Aquatic Club · 19 entries",
+      "event_title": "2021 J/22 South African National Champs",
+      "byline": "SailingSA",
+      "kicker": "J22  ·  DAC",
+      "published_at": "2021-09-27",
+      "event_id": "2021-09-26-j22-south-african-national-championships",
+      "layout": "split",
+      "entries": 19,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hay J won the 2021 J/22 South African National Champs at Deneysville Aquatic Club over 24–26 September, scoring 14 nett points across 4 races in a 19-boat J22 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Us n J finished second on 20 nett points, 6 points behind. Shambles finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-26-j22-south-african-national-championships",
+          "columns": [
+            "Rank",
+            "Boat",
+            "Helm",
+            "Club",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Hay J",
+              "Trevor Hulleman",
+              "DAC",
+              "14"
+            ],
+            [
+              "2nd",
+              "Us n J",
+              "Richard Wytrykowski",
+              "PYC",
+              "20"
+            ],
+            [
+              "3rd",
+              "Shambles",
+              "Shellee Nel",
+              "SYC",
+              "24"
+            ]
+          ],
+          "as_of": "2021-09-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-j22-south-african-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-26-j22-south-african-national-championships",
+          "title": "2021 J/22 South African National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "DAC",
+      "class_name": "J22",
+      "start_date": "2021-09-24",
+      "end_date": "2021-09-26",
+      "week_fact": {
+        "id": "2021-09-26-j22-south-african-national-championships",
+        "name": "2021 J/22 South African National Champs",
+        "class_name": "J22",
+        "venue": "Deneysville Aquatic Club",
+        "short_venue": "Deneysville Aquatic",
+        "club": "DAC",
+        "start": "2021-09-24",
+        "end": "2021-09-26",
+        "winner": "Hay J",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "14",
+        "second_nett": "20",
+        "winner_boat": "Hay J",
+        "second_boat": "Us n J",
+        "races": 4,
+        "sweep": false,
+        "angle": "win",
+        "entries": 19,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "J22",
+            "entries": 19,
+            "winner": "Hay J and Trevor Hulleman"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-j22-south-african-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-26-420-nationals",
+      "type": "regatta_report",
+      "headline": "2021 420 Nationals: Ross Mackinnon and Alex Falcon first in the provisional standings at Saldanha Bay - SBYC",
+      "deck": "2021 420 Nationals @ Saldanha Bay Yacht Club · 14 entries",
+      "event_title": "2021 420 Nationals",
+      "byline": "SailingSA",
+      "kicker": "420  ·  SBYC",
+      "published_at": "2021-09-27",
+      "event_id": "2021-09-26-420-nationals",
+      "layout": "classic",
+      "entries": 14,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ross Mackinnon and Alex Falcon finished first in the published 2021 420 Nationals standings at Saldanha Bay Yacht Club over 24–26 September, scoring 13 nett points across 10 races in a 14-boat 420 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tristan Tomlinson and Jack Cumming finished second on 22 nett points, 9 points behind. Howard Leoto and Lance Curtis finished third on 23 nett points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published results remain provisional."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-26-420-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ross Mackinnon",
+              "Alex Falcon",
+              "ZVYC",
+              "3",
+              "13"
+            ],
+            [
+              "2nd",
+              "Tristan Tomlinson",
+              "Jack Cumming",
+              "HYC",
+              "10",
+              "22"
+            ],
+            [
+              "3rd",
+              "Howard Leoto",
+              "Lance Curtis",
+              "ZVYC",
+              "11",
+              "23"
+            ]
+          ],
+          "as_of": "2021-09-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-420-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-26-420-nationals",
+          "title": "2021 420 Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "SBYC",
+      "class_name": "420",
+      "start_date": "2021-09-24",
+      "end_date": "2021-09-26",
+      "week_fact": {
+        "id": "2021-09-26-420-nationals",
+        "name": "2021 420 Nationals",
+        "class_name": "420",
+        "venue": "Saldanha Bay Yacht Club",
+        "short_venue": "Saldanha Bay",
+        "club": "SBYC",
+        "start": "2021-09-24",
+        "end": "2021-09-26",
+        "winner": "Ross Mackinnon and Alex Falcon",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 3,
+        "winner_nett": "13",
+        "second_nett": "22",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 10,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 14,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "420",
+            "entries": 14,
+            "winner": "Ross Mackinnon and Alex Falcon"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-420-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-26-soling-nationals",
+      "type": "regatta_report",
+      "headline": "2021 Soling Nationals dominated by Luke Wagner, Nick and Elana at Henley Midmar - HMYC",
+      "deck": "2021 Soling Nationals @ Henley Midmar Yacht Club · 10 entries",
+      "event_title": "2021 Soling Nationals",
+      "byline": "SailingSA",
+      "kicker": "SOLING  ·  HMYC",
+      "published_at": "2021-09-27",
+      "event_id": "2021-09-26-soling-nationals",
+      "layout": "compact",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Luke Wagner, Nick and Elana dominated the 2021 Soling Nationals at Henley Midmar Yacht Club over 24–26 September, scoring 10 nett points across 10 races in a 10-boat Soling fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "John Watt and Robin McIntosh finished second on 15 nett points, 5 points behind. Alec Holmden, Ed and Paul finished third on 29 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-26-soling-nationals",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Luke Wagner",
+              "Nick, Elana",
+              "HMYC",
+              "5",
+              "10"
+            ],
+            [
+              "2nd",
+              "John Watt",
+              "Robin McIntosh",
+              "HMYC",
+              "48",
+              "15"
+            ],
+            [
+              "3rd",
+              "Alec Holmden",
+              "Ed, Paul",
+              "HMYC",
+              "9",
+              "29"
+            ]
+          ],
+          "as_of": "2021-09-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-soling-nationals"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-26-soling-nationals",
+          "title": "2021 Soling Nationals",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "HMYC",
+      "class_name": "Soling",
+      "start_date": "2021-09-24",
+      "end_date": "2021-09-26",
+      "week_fact": {
+        "id": "2021-09-26-soling-nationals",
+        "name": "2021 Soling Nationals",
+        "class_name": "Soling",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2021-09-24",
+        "end": "2021-09-26",
+        "winner": "Luke Wagner, Nick and Elana",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "10",
+        "second_nett": "15",
+        "winner_boat": "Sintillate",
+        "second_boat": "Qui",
+        "races": 10,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 10,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Soling",
+            "entries": 10,
+            "winner": "Luke Wagner and Nick, Elana"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-soling-nationals-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    },
+    {
+      "id": "2021-09-26-stadt-23-national-championships",
+      "type": "regatta_report",
+      "headline": "2021 Stadt 23 National Champs dominated by Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio at Deneysville Aquatic - DAC",
+      "deck": "2021 Stadt 23 National Champs @ Deneysville Aquatic Club · 10 entries",
+      "event_title": "2021 Stadt 23 National Champs",
+      "byline": "SailingSA",
+      "kicker": "STADT 23  ·  DAC",
+      "published_at": "2021-09-27",
+      "event_id": "2021-09-26-stadt-23-national-championships",
+      "layout": "photo-led",
+      "entries": 10,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio swept the 2021 Stadt 23 National Champs at Deneysville Aquatic Club, winning all 4 races over 24–26 September, scoring 4 nett points in a 10-boat Stadt 23 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jessica Rossouw, Frank Lenz, H Reynerg and Leon Rossouw finished second on 12 nett points, 8 points behind. Ryan Hadley finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2021-09-26-stadt-23-national-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aaron Biagio",
+              "Mark Biagio, Edmund Biagio, Ethan Biagio",
+              "VCA",
+              "17",
+              "4"
+            ],
+            [
+              "2nd",
+              "Jessica Rossouw",
+              "Frank Lenz, H Reynerg, Leon Rossouw",
+              "VCA",
+              "4",
+              "12"
+            ],
+            [
+              "3rd",
+              "Ryan Hadley",
+              "",
+              "LDYC",
+              "55",
+              "19"
+            ]
+          ],
+          "as_of": "2021-09-27"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-stadt-23-national-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2021-09-26-stadt-23-national-championships",
+          "title": "2021 Stadt 23 National Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "DAC",
+      "class_name": "Stadt 23",
+      "start_date": "2021-09-24",
+      "end_date": "2021-09-26",
+      "week_fact": {
+        "id": "2021-09-26-stadt-23-national-championships",
+        "name": "2021 Stadt 23 National Champs",
+        "class_name": "Stadt 23",
+        "venue": "Deneysville Aquatic Club",
+        "short_venue": "Deneysville Aquatic",
+        "club": "DAC",
+        "start": "2021-09-24",
+        "end": "2021-09-26",
+        "winner": "Aaron Biagio, Mark Biagio, Edmund Biagio and Ethan Biagio",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "4",
+        "second_nett": "12",
+        "winner_boat": "Aero",
+        "second_boat": "Whisper",
+        "races": 4,
+        "sweep": true,
+        "angle": "sweep",
+        "entries": 10,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Stadt 23",
+            "entries": 10,
+            "winner": "Aaron Biagio and Mark Biagio, Edmund Biagio, Ethan Biagio"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "quick_archive_no_easy_verified_photo",
+        "evidence": "issues/2021-09-27/sources/2021-09-26-stadt-23-national-championships-media-fallback.json",
+        "quick_attempted": true,
+        "deep_search_waived_by_user": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "2021 EUROSAF Mixed Two-Person ALILAURO Offshore European Championship",
+    "FBYC Spring Regatta",
+    "Inter-Schools Team Sailing Regatta"
+  ],
+  "needs_external": [
+    "2021-09-26-wc-ec-hobie-16-provincial-championships",
+    "2021-09-26-j22-south-african-national-championships",
+    "2021-09-26-420-nationals",
+    "2021-09-26-soling-nationals",
+    "2021-09-26-stadt-23-national-championships"
+  ],
+  "enrichment": {
+    "2021-09-26-wc-ec-hobie-16-provincial-championships": "ok",
+    "2021-09-26-j22-south-african-national-championships": "ok",
+    "2021-09-26-420-nationals": "ok",
+    "2021-09-26-soling-nationals": "ok",
+    "2021-09-26-stadt-23-national-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2021-09-26-29er-western-cape-championships",
+      "title": "2021 29er Western Cape Champs",
+      "club": "Mossel Bay Yacht Club",
+      "text": "1st: Sean Kavanagh and Thomas Slater; 2nd: Tammy Holden and Bradon Kretzmann; 3rd: Khanya Mafuta and Oliver Holden.",
+      "url": "https://sailingsa.co.za/regatta/2021-09-26-29er-western-cape-championships",
+      "as_of": "2021-09-26",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-29er-western-cape-championships"
+      ]
+    },
+    {
+      "event_id": "2021-09-26-dart-18-kzn-regionals",
+      "title": "2021 Dart 18 KZN Regionals",
+      "club": "Henley Midmar Yacht Club",
+      "text": "1st: Kim Phillips; 2nd: Natasha Brown and Katie O'Hara; 3rd: Vernon Brown and Aydin O'Hara.",
+      "url": "https://sailingsa.co.za/regatta/2021-09-26-dart-18-kzn-regionals",
+      "as_of": "2021-09-26",
+      "kind": "result_brief",
+      "provisional": false,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2021-09-26-dart-18-kzn-regionals"
+      ]
+    }
+  ],
+  "updated_at": "2026-10-25T10:06:52.273316+00:00"
+}

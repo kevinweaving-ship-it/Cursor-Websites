@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2024-11-11",
+  "title": "Weekly Roundup",
+  "edition_date": "2024-11-11",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2024-11-11",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "4–10 November 2024",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2024-11-11",
+      "event_id": "sailing-2024-11-11",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2024-11-06-east-v-west-hero.jpg",
+        "source_url": "https://www.df95racing.com/news-sailing-gallery",
+        "caption": "Archive (2022): 2022 East v West.",
+        "credit": "Cape Radio Yachting",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2024-11-06-east-v-west"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the East v West DF95 at Garden Route Radio Sailing, scoring 22 nett points across 20 races in a 25-boat fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were GP 7 - Pursuit Race."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-11-06-east-v-west"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "GP 7 - Pursuit Race"
+      ],
+      "weekend": [
+        "2024-11-09",
+        "2024-11-10"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2024-11-06-east-v-west",
+          "name": "East v West DF95",
+          "class_name": "DF95",
+          "venue": "Garden Route Radio Sailing Club",
+          "short_venue": "Garden Route Radio Sailing",
+          "club": "GRSC",
+          "start": "2024-11-04",
+          "end": "2024-11-06",
+          "winner": "Roy Gardener",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 13,
+          "winner_nett": "22",
+          "second_nett": "88",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 20,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 25,
+          "mixed_class": false,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "Gold Fleet",
+              "entries": 13,
+              "winner": "Roy Gardener"
+            },
+            {
+              "fleet": "Silver Fleet",
+              "entries": 12,
+              "winner": "Neville Sharwood"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "East v West DF95"
+    },
+    {
+      "id": "2024-11-06-east-v-west",
+      "type": "regatta_report",
+      "headline": "East v West DF95 2024 dominated by Roy Gardener at Garden Route Radio Sailing - GRSC",
+      "deck": "East v West DF95 @ Garden Route Radio Sailing Club · 25 entries",
+      "event_title": "East v West DF95",
+      "byline": "SailingSA",
+      "kicker": "DF95  ·  GRSC",
+      "published_at": "2024-11-11",
+      "event_id": "2024-11-06-east-v-west",
+      "layout": "photo-led",
+      "entries": 25,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2024-11-06-east-v-west-hero.jpg",
+        "source_url": "https://www.df95racing.com/news-sailing-gallery",
+        "caption": "Archive (2022): 2022 East v West.",
+        "credit": "Cape Radio Yachting",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2024-11-06-east-v-west-hero.jpg",
+          "alt": "Archive (2022): 2022 East v West",
+          "caption": "Archive (2022): 2022 East v West.",
+          "credit": "Cape Radio Yachting",
+          "source_url": "https://www.df95racing.com/news-sailing-gallery",
+          "rights_status": "source_attributed",
+          "content_hash": "c7fb9bc2eb4380cae308df0899744b3675661ec58216ae7b1f41f7432c1349da",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.8840797216504029,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.8840797216504029,
+            "visible_text": "88 73"
+          },
+          "event_verified": true,
+          "verified_event_id": "2024-11-06-east-v-west",
+          "source_identity_label": "2022 East v West",
+          "source_class_namespace": "DF95",
+          "archive_year": 2022,
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener dominated the East v West DF95 at Garden Route Radio Sailing Club over 4–6 November, scoring 22 nett points across 20 races in a 25-boat DF95 fleet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Neville Sharwood finished second on 88 nett points, 66 points behind. Gerhard Ras finished third on 36 nett points."
+        },
+        {
+          "type": "heading",
+          "text": "Gold Fleet · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roy Gardener won the Gold Fleet fleet on 22 nett points. Gerhard Ras finished second on 36 nett points. Llewellyn Thomas finished third on 49 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-11-06-east-v-west",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Roy Gardener",
+              "CRYC",
+              "85",
+              "22"
+            ],
+            [
+              "2nd",
+              "Gerhard Ras",
+              "GRSC",
+              "9",
+              "36"
+            ],
+            [
+              "3rd",
+              "Llewellyn Thomas",
+              "",
+              "13",
+              "49"
+            ]
+          ],
+          "as_of": "2024-11-11"
+        },
+        {
+          "type": "heading",
+          "text": "Silver Fleet · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Neville Sharwood won the Silver Fleet fleet on 88 nett points. Clive Watson finished second on 101 nett points. Dave Oldham finished third on 105 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2024-11-06-east-v-west",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Neville Sharwood",
+              "",
+              "159",
+              "88"
+            ],
+            [
+              "2nd",
+              "Clive Watson",
+              "",
+              "43",
+              "101"
+            ],
+            [
+              "3rd",
+              "Dave Oldham",
+              "PERBC",
+              "56",
+              "105"
+            ]
+          ],
+          "as_of": "2024-11-11"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2024-11-06-east-v-west"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2024-11-06-east-v-west",
+          "title": "East v West DF95",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": "desk",
+      "club": "GRSC",
+      "class_name": "DF95",
+      "start_date": "2024-11-04",
+      "end_date": "2024-11-06",
+      "week_fact": {
+        "id": "2024-11-06-east-v-west",
+        "name": "East v West DF95",
+        "class_name": "DF95",
+        "venue": "Garden Route Radio Sailing Club",
+        "short_venue": "Garden Route Radio Sailing",
+        "club": "GRSC",
+        "start": "2024-11-04",
+        "end": "2024-11-06",
+        "winner": "Roy Gardener",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 13,
+        "winner_nett": "22",
+        "second_nett": "88",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 20,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 25,
+        "mixed_class": false,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "Gold Fleet",
+            "entries": 13,
+            "winner": "Roy Gardener"
+          },
+          {
+            "fleet": "Silver Fleet",
+            "entries": 12,
+            "winner": "Neville Sharwood"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "GP 7 - Pursuit Race"
+  ],
+  "needs_external": [
+    "2024-11-06-east-v-west"
+  ],
+  "enrichment": {
+    "2024-11-06-east-v-west": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-25T07:55:00.525878+00:00"
+}

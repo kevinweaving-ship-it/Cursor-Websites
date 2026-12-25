@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2023-10-23",
+  "title": "Weekly Roundup",
+  "edition_date": "2023-10-23",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2023-10-23",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "21–22 October 2023",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2023-10-23",
+      "event_id": "sailing-2023-10-23",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Ilca 6 fleet at the 2023 KZN Mirror Class & ILCA Regional Champ at Henley Midmar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Henley Midmar Yacht Club - 2023 LASER KZN REGIONAL CHAMPIONSHIPS, Henley Midmar Yacht Club - 2023 MIRROR KZN REGIONAL CHAMPIONSHIPS, 2023 LASER KZN REGIONAL CHAMPIONSHIPS, 2023 MIRROR KZN REGIONAL CHAMPIONSHIPS and IOM Nationals."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Henley Midmar Yacht Club - 2023 LASER KZN REGIONAL CHAMPIONSHIPS",
+        "Henley Midmar Yacht Club - 2023 MIRROR KZN REGIONAL CHAMPIONSHIPS",
+        "2023 LASER KZN REGIONAL CHAMPIONSHIPS",
+        "2023 MIRROR KZN REGIONAL CHAMPIONSHIPS",
+        "IOM Nationals"
+      ],
+      "weekend": [
+        "2023-10-21",
+        "2023-10-22"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2023-10-22-kzn-mirror-ilca-regional-championship",
+          "name": "2023 KZN Mirror Class & ILCA Regional Champ",
+          "class_name": "",
+          "venue": "Henley Midmar Yacht Club",
+          "short_venue": "Henley Midmar",
+          "club": "HMYC",
+          "start": "2023-10-21",
+          "end": "2023-10-22",
+          "winner": "Benjamin Blom",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 4,
+          "winner_nett": "8",
+          "second_nett": "7",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 35,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "ILCA 4",
+              "entries": 4,
+              "winner": "Benjamin Blom"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 13,
+              "winner": "Noah Clulow"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 12,
+              "winner": "Rudy McNeill"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 6,
+              "winner": "Steve Hegerstrom and Josh Pretorius"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "2023 KZN Mirror Class & ILCA Regional Champ",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-10-23/sources/2023-10-22-kzn-mirror-ilca-regional-championship-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2023-10-22-kzn-mirror-ilca-regional-championship",
+      "type": "regatta_report",
+      "headline": "2023 KZN Mirror Class & ILCA Regional Champ: fleet honours at Henley Midmar - HMYC",
+      "deck": "2023 KZN Mirror Class & ILCA Regional Champ @ Henley Midmar Yacht Club",
+      "event_title": "2023 KZN Mirror Class & ILCA Regional Champ",
+      "byline": "SailingSA",
+      "kicker": "ILCA 4 / ILCA 6 / ILCA 7 / MIRROR  ·  HMYC",
+      "published_at": "2023-10-23",
+      "event_id": "2023-10-22-kzn-mirror-ilca-regional-championship",
+      "layout": "photo-led",
+      "entries": 35,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2023 KZN Mirror Class & ILCA Regional Champ at Henley Midmar Yacht Club brought together 35 entries across ILCA 4, Ilca 6, Ilca 7 and Mirror."
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Benjamin Blom won the ILCA 4 fleet on 8 nett points. Reece Brooke finished second on 13 nett points. John-Alan Harding finished third on 19 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Benjamin Blom",
+              "PYC",
+              "160049",
+              "8"
+            ],
+            [
+              "2nd",
+              "Reece Brooke",
+              "HMYC",
+              "160018",
+              "13"
+            ],
+            [
+              "3rd",
+              "John-Alan Harding",
+              "PYC",
+              "11",
+              "19"
+            ]
+          ],
+          "as_of": "2023-10-23"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Noah Clulow won the Ilca 6 fleet on 7 nett points. Connor Mcloughlin finished second on 18 nett points. Robert Clark finished third on 21 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Noah Clulow",
+              "HMYC",
+              "184813",
+              "7"
+            ],
+            [
+              "2nd",
+              "Connor Mcloughlin",
+              "HMYC",
+              "191008",
+              "18"
+            ],
+            [
+              "3rd",
+              "Robert Clark",
+              "VLC",
+              "191076",
+              "21"
+            ]
+          ],
+          "as_of": "2023-10-23"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 12 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rudy McNeill won the Ilca 7 fleet on 8 nett points. Luke Wagner finished second on 21 nett points. Paul Changuion finished third on 24 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Rudy McNeill",
+              "PYC",
+              "183463",
+              "8"
+            ],
+            [
+              "2nd",
+              "Luke Wagner",
+              "HMYC",
+              "85",
+              "21"
+            ],
+            [
+              "3rd",
+              "Paul Changuion",
+              "HMYC",
+              "191055",
+              "24"
+            ]
+          ],
+          "as_of": "2023-10-23"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 6 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Steve Hegerstrom and Josh Pretorius won the Mirror fleet on 10 nett points. Mark Flack and Tara Quayle finished second on 18 nett points. Taylor Pretorius and Cailee Pretorius finished third on 22 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Steve Hegerstrom",
+              "Josh Pretorius",
+              "HMYC",
+              "70410",
+              "10"
+            ],
+            [
+              "2nd",
+              "Mark Flack",
+              "Tara Quayle",
+              "HMYC",
+              "69522",
+              "18"
+            ],
+            [
+              "3rd",
+              "Taylor Pretorius",
+              "Cailee Pretorius",
+              "HMYC",
+              "50552",
+              "22"
+            ]
+          ],
+          "as_of": "2023-10-23"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2023-10-22-kzn-mirror-ilca-regional-championship",
+          "title": "2023 KZN Mirror Class & ILCA Regional Champ",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "HMYC",
+      "class_name": "",
+      "start_date": "2023-10-21",
+      "end_date": "2023-10-22",
+      "week_fact": {
+        "id": "2023-10-22-kzn-mirror-ilca-regional-championship",
+        "name": "2023 KZN Mirror Class & ILCA Regional Champ",
+        "class_name": "",
+        "venue": "Henley Midmar Yacht Club",
+        "short_venue": "Henley Midmar",
+        "club": "HMYC",
+        "start": "2023-10-21",
+        "end": "2023-10-22",
+        "winner": "Benjamin Blom",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 4,
+        "winner_nett": "8",
+        "second_nett": "7",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 35,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "ILCA 4",
+            "entries": 4,
+            "winner": "Benjamin Blom"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 13,
+            "winner": "Noah Clulow"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 12,
+            "winner": "Rudy McNeill"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 6,
+            "winner": "Steve Hegerstrom and Josh Pretorius"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2023-10-23/sources/2023-10-22-kzn-mirror-ilca-regional-championship-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Henley Midmar Yacht Club - 2023 LASER KZN REGIONAL CHAMPIONSHIPS",
+    "Henley Midmar Yacht Club - 2023 MIRROR KZN REGIONAL CHAMPIONSHIPS",
+    "2023 LASER KZN REGIONAL CHAMPIONSHIPS",
+    "2023 MIRROR KZN REGIONAL CHAMPIONSHIPS",
+    "IOM Nationals"
+  ],
+  "needs_external": [
+    "2023-10-22-kzn-mirror-ilca-regional-championship"
+  ],
+  "enrichment": {
+    "2023-10-22-kzn-mirror-ilca-regional-championship": "degraded"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T17:47:18.112845+00:00"
+}

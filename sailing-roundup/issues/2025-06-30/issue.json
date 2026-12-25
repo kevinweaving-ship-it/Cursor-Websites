@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2025-06-30",
+  "title": "Weekly Roundup",
+  "edition_date": "2025-06-30",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2025-06-30",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "28–29 June 2025",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2025-06-30",
+      "event_id": "sailing-2025-06-30",
+      "layout": "lead",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Andrew Thorburn won the Open fleet at the Gauteng Regional Champs at Aeolians, with 14 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were 505  and F15 Regional Championships."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "505  and F15 Regional Championships"
+      ],
+      "weekend": [
+        "2025-06-28",
+        "2025-06-29"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2025-06-29-gauteng-regional-championships",
+          "name": "Gauteng Regional Champs",
+          "class_name": "",
+          "venue": "Aeolians Yacht Club",
+          "short_venue": "Aeolians",
+          "club": "AYC",
+          "start": "2025-06-29",
+          "end": "2025-06-29",
+          "winner": "Peter Funke and Thomas Funke",
+          "status": "final",
+          "tied_first": false,
+          "winner_wins": 6,
+          "winner_nett": "6",
+          "second_nett": "6",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 7,
+          "sweep": false,
+          "angle": "dominate",
+          "entries": 44,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "505",
+              "entries": 7,
+              "winner": "Peter Funke and Thomas Funke"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 10,
+              "winner": "Brett Clark"
+            },
+            {
+              "fleet": "Open",
+              "entries": 14,
+              "winner": "Andrew Thorburn"
+            },
+            {
+              "fleet": "Optimist A",
+              "entries": 13,
+              "winner": "Kai Law"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "Gauteng Regional Champs",
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-06-30/sources/2025-06-29-gauteng-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    },
+    {
+      "id": "2025-06-29-gauteng-regional-championships",
+      "type": "regatta_report",
+      "headline": "Gauteng Regional Champs 2025: fleet honours at Aeolians - AYC",
+      "deck": "Gauteng Regional Champs @ Aeolians Yacht Club",
+      "event_title": "Gauteng Regional Champs",
+      "byline": "SailingSA",
+      "kicker": "505 / ILCA 6 / ILCA 7 / OPTIMIST A / DABCHICK / ILCA 4 / PHANTOM  ·  AYC",
+      "published_at": "2025-06-30",
+      "event_id": "2025-06-29-gauteng-regional-championships",
+      "layout": "photo-led",
+      "entries": 44,
+      "media_layout": "hero-support",
+      "hero_image": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Gauteng Regional Champs at Aeolians Yacht Club brought together 44 entries across 505, Ilca 6, Open and Optimist A."
+        },
+        {
+          "type": "heading",
+          "text": "505 · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Peter Funke and Thomas Funke won the 505 fleet on 6 nett points. Aaron Biagio and Mark Biagio finished second on 12 nett points. Terence Grossmith and Warwick Ham finished third on 28 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Peter Funke",
+              "Thomas Funke",
+              "AYC",
+              "9094",
+              "6"
+            ],
+            [
+              "2nd",
+              "Aaron Biagio",
+              "Mark Biagio",
+              "VLC",
+              "8520",
+              "12"
+            ],
+            [
+              "3rd",
+              "Terence Grossmith",
+              "Warwick Ham",
+              "PSC",
+              "8789",
+              "28"
+            ]
+          ],
+          "as_of": "2025-06-30"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 10 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Brett Clark won the Ilca 6 fleet on 6 nett points. Helen Jansen Van Vuuren finished second on 12 nett points. Aydin O'Hara finished third on 13 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Brett Clark",
+              "VLC",
+              "188028",
+              "6"
+            ],
+            [
+              "2nd",
+              "Helen Jansen Van Vuuren",
+              "VLC",
+              "160030",
+              "12"
+            ],
+            [
+              "3rd",
+              "Aydin O'Hara",
+              "SYC",
+              "160127",
+              "13"
+            ]
+          ],
+          "as_of": "2025-06-30"
+        },
+        {
+          "type": "heading",
+          "text": "Open · 14 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrew Thorburn won the Open fleet on 9 nett points. Leon de Raay finished second on 17 nett points. Ethan Biagio finished third on 17 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrew Thorburn",
+              "AYC",
+              "160103",
+              "9"
+            ],
+            [
+              "2nd",
+              "Leon de Raay",
+              "PSC",
+              "214131",
+              "17"
+            ],
+            [
+              "3rd",
+              "Ethan Biagio",
+              "VLC",
+              "3452",
+              "17"
+            ]
+          ],
+          "as_of": "2025-06-30"
+        },
+        {
+          "type": "heading",
+          "text": "Optimist A · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kai Law won the Optimist A fleet on 8 nett points. James Tanner finished second on 9 nett points. Mika Malan finished third on 18 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Kai Law",
+              "ZYC",
+              "1410",
+              "8"
+            ],
+            [
+              "2nd",
+              "James Tanner",
+              "SYC",
+              "166",
+              "9"
+            ],
+            [
+              "3rd",
+              "Mika Malan",
+              "VLC",
+              "1367",
+              "18"
+            ]
+          ],
+          "as_of": "2025-06-30"
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2025-06-29-gauteng-regional-championships",
+          "title": "Gauteng Regional Champs",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [],
+      "review_status": "rewritten",
+      "third_party": false,
+      "needs_external": true,
+      "ai_writer": null,
+      "club": "AYC",
+      "class_name": "",
+      "start_date": "2025-06-29",
+      "end_date": "2025-06-29",
+      "week_fact": {
+        "id": "2025-06-29-gauteng-regional-championships",
+        "name": "Gauteng Regional Champs",
+        "class_name": "",
+        "venue": "Aeolians Yacht Club",
+        "short_venue": "Aeolians",
+        "club": "AYC",
+        "start": "2025-06-29",
+        "end": "2025-06-29",
+        "winner": "Peter Funke and Thomas Funke",
+        "status": "final",
+        "tied_first": false,
+        "winner_wins": 6,
+        "winner_nett": "6",
+        "second_nett": "6",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 7,
+        "sweep": false,
+        "angle": "dominate",
+        "entries": 44,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "505",
+            "entries": 7,
+            "winner": "Peter Funke and Thomas Funke"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 10,
+            "winner": "Brett Clark"
+          },
+          {
+            "fleet": "Open",
+            "entries": 14,
+            "winner": "Andrew Thorburn"
+          },
+          {
+            "fleet": "Optimist A",
+            "entries": 13,
+            "winner": "Kai Law"
+          }
+        ]
+      },
+      "media_exception": {
+        "reason": "no_verified_event_photo",
+        "evidence": "issues/2025-06-30/sources/2025-06-29-gauteng-regional-championships-media-fallback.json",
+        "current_attempted": true,
+        "archive_attempted": true
+      }
+    }
+  ],
+  "unlisted_events": [
+    "505  and F15 Regional Championships"
+  ],
+  "needs_external": [
+    "2025-06-29-gauteng-regional-championships"
+  ],
+  "enrichment": {
+    "2025-06-29-gauteng-regional-championships": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [],
+  "updated_at": "2026-10-24T16:00:55.660820+00:00"
+}

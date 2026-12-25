@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "2026-11-30",
+  "title": "Weekly Roundup",
+  "edition_date": "2026-11-30",
+  "status": "draft",
+  "articles": [
+    {
+      "id": "sailing-2026-11-30",
+      "type": "feature",
+      "headline": "Weekly Roundup",
+      "deck": "28–29 November 2026",
+      "byline": "SailingSA",
+      "kicker": "SAILING",
+      "published_at": "2026-11-30",
+      "event_id": "sailing-2026-11-30",
+      "layout": "lead",
+      "hero_image": {
+        "url": "media/2026-11-28-tsc-cape-classic-hero.jpg",
+        "source_url": "https://www.theewater.co.za/gallery/events-functions/ranmore-cape-classic-2026/",
+        "caption": "Ranmore Cape Classic 2026 Photos & Videos - TSC.",
+        "credit": "www.theewater.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null,
+        "event_id": "2026-11-28-tsc-cape-classic"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jacques Dugas led the Ilca 6 fleet in the provisional TSC Cape Classic standings at Theewater, with 13 boats contesting the class title."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events in the past week were Dassen Island Race."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic"
+      ],
+      "review_status": "rewritten",
+      "unlisted_events": [
+        "Dassen Island Race"
+      ],
+      "weekend": [
+        "2026-11-28",
+        "2026-11-29"
+      ],
+      "ai_writer": "desk",
+      "week_cards": [
+        {
+          "id": "2026-11-28-tsc-cape-classic",
+          "name": "TSC Cape Classic",
+          "class_name": "",
+          "venue": "Theewater Sports Club",
+          "short_venue": "Theewater",
+          "club": "TSC",
+          "start": "2026-11-28",
+          "end": "2026-11-29",
+          "winner": "Ben Henshilwood and Thomas Henshilwood",
+          "status": "provisional",
+          "tied_first": false,
+          "winner_wins": 2,
+          "winner_nett": "7",
+          "second_nett": "5",
+          "winner_boat": "",
+          "second_boat": "",
+          "races": 4,
+          "sweep": false,
+          "angle": "provisional",
+          "entries": 66,
+          "mixed_class": true,
+          "overall": false,
+          "fleet_winners": [
+            {
+              "fleet": "29er",
+              "entries": 4,
+              "winner": "Ben Henshilwood and Thomas Henshilwood"
+            },
+            {
+              "fleet": "420",
+              "entries": 5,
+              "winner": "Timothy Weaving and Hayden Miller"
+            },
+            {
+              "fleet": "Hobie16",
+              "entries": 5,
+              "winner": "Gordon Guthrie and Rob Skinner"
+            },
+            {
+              "fleet": "ILCA 4",
+              "entries": 8,
+              "winner": "Sean van Aswegen"
+            },
+            {
+              "fleet": "Ilca 6",
+              "entries": 13,
+              "winner": "Jacques Dugas"
+            },
+            {
+              "fleet": "Ilca 7",
+              "entries": 4,
+              "winner": "Alistair Keytel"
+            },
+            {
+              "fleet": "Mirror",
+              "entries": 7,
+              "winner": "Andrea Giovannini and Max Giovannini"
+            },
+            {
+              "fleet": "Open1",
+              "entries": 5,
+              "winner": "Aaron Biagio and Joshua Young"
+            },
+            {
+              "fleet": "Open2",
+              "entries": 2,
+              "winner": "Jay Carter and Jesse Anderson"
+            },
+            {
+              "fleet": "OptimistA",
+              "entries": 9,
+              "winner": "Ben Madel"
+            },
+            {
+              "fleet": "OptimistB",
+              "entries": 4,
+              "winner": "Jemima Smuts"
+            }
+          ]
+        }
+      ],
+      "editorial_headline": "TSC Cape Classic and Dassen Island Race"
+    },
+    {
+      "id": "2026-11-28-tsc-cape-classic",
+      "type": "regatta_report",
+      "headline": "TSC Cape Classic 2026: provisional fleet leaders at Theewater - TSC",
+      "deck": "TSC Cape Classic @ Theewater Sports Club",
+      "event_title": "TSC Cape Classic",
+      "byline": "SailingSA",
+      "kicker": "29ER / 420 / HOBIE 16 / ILCA 4 / ILCA 6 / ILCA 7 / MIRROR / 505 / TOPAZ / OPTIMIST / OPTIMIST B / DABCHICK / DART 18  ·  TSC",
+      "published_at": "2026-11-30",
+      "event_id": "2026-11-28-tsc-cape-classic",
+      "layout": "photo-led",
+      "entries": 66,
+      "media_layout": "hero-support",
+      "hero_image": {
+        "url": "media/2026-11-28-tsc-cape-classic-hero.jpg",
+        "source_url": "https://www.theewater.co.za/gallery/events-functions/ranmore-cape-classic-2026/",
+        "caption": "Ranmore Cape Classic 2026 Photos & Videos - TSC.",
+        "credit": "www.theewater.co.za",
+        "verification": "vision_and_event_source",
+        "focus": null
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "url": "media/2026-11-28-tsc-cape-classic-hero.jpg",
+          "alt": "Ranmore Cape Classic 2026 Photos & Videos - TSC",
+          "caption": "Ranmore Cape Classic 2026 Photos & Videos - TSC.",
+          "credit": "www.theewater.co.za",
+          "source_url": "https://www.theewater.co.za/gallery/events-functions/ranmore-cape-classic-2026/",
+          "rights_status": "source_attributed",
+          "content_hash": "9a00dd299d176a33c8ea20feb9251797e00fa352460798ef08f083332e0bfe90",
+          "vision": {
+            "category": "on-water",
+            "role": "lead",
+            "relevance": 0.9196613375713333,
+            "description": "",
+            "reasons": "Conservative local pixel classification and OCR; event provenance checked separately.",
+            "provider": "local_clip_ocr",
+            "classification_confidence": 0.9196613375713333,
+            "visible_text": "406 0165"
+          },
+          "event_verified": true,
+          "verified_event_id": "2026-11-28-tsc-cape-classic",
+          "source_identity_label": "Ranmore Cape Classic 2026 Photos & Videos - TSC",
+          "source_class_namespace": "",
+          "role": "hero",
+          "category": "on-water",
+          "verification": "vision_and_event_source"
+        },
+        {
+          "type": "paragraph",
+          "text": "The TSC Cape Classic at Theewater Sports Club brought together 66 entries across 29er, 420, Hobie16, ILCA 4, Ilca 6, Ilca 7, Mirror, Open1, Open2, OptimistA and OptimistB. The published results remain provisional."
+        },
+        {
+          "type": "heading",
+          "text": "29er · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ben Henshilwood and Thomas Henshilwood led the provisional standings on 7 nett points. Scarlet Celliers and James Rae was second on 8 nett points. Dale Rae and Ross Walton was third on 9 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ben Henshilwood",
+              "Thomas Henshilwood",
+              "HYC",
+              "3178",
+              "7"
+            ],
+            [
+              "2nd",
+              "Scarlet Celliers",
+              "James Rae",
+              "HYC/ZVYC",
+              "2864",
+              "8"
+            ],
+            [
+              "3rd",
+              "Dale Rae",
+              "Ross Walton",
+              "HYC",
+              "1754",
+              "9"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "420 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Timothy Weaving and Hayden Miller led the provisional standings on 5 nett points. Kamva Mgcubhe and Maddison Smit was second on 7 nett points. Zubair Davids and Cassidy Comberg was third on 15 nett points. The margin between first and second was 2 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Timothy Weaving",
+              "Hayden Miller",
+              "HYC/RNYC",
+              "5905",
+              "5"
+            ],
+            [
+              "2nd",
+              "Kamva Mgcubhe",
+              "Maddison Smit",
+              "MAC",
+              "54809",
+              "7"
+            ],
+            [
+              "3rd",
+              "Zubair Davids",
+              "Cassidy Comberg",
+              "IZIVUNGU",
+              "52998",
+              "15"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Hobie16 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gordon Guthrie and Rob Skinner led the provisional standings on 4 nett points. John Ryall and Hellen Haering was second on 9 nett points. Jean Olivier and Jonathan Olivier was third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Gordon Guthrie",
+              "Rob Skinner",
+              "HYC",
+              "91116",
+              "4"
+            ],
+            [
+              "2nd",
+              "John Ryall",
+              "Hellen Haering",
+              "RCYC",
+              "117256",
+              "9"
+            ],
+            [
+              "3rd",
+              "Jean Olivier",
+              "Jonathan Olivier",
+              "TSC",
+              "104825",
+              "11"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "ILCA 4 · 8 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sean van Aswegen led the provisional standings on 5 nett points. Josephine Smuts was second on 10 nett points. Arthur Watson was third on 12 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Sean van Aswegen",
+              "TSC",
+              "154683",
+              "5"
+            ],
+            [
+              "2nd",
+              "Josephine Smuts",
+              "TSC",
+              "153512",
+              "10"
+            ],
+            [
+              "3rd",
+              "Arthur Watson",
+              "GLYC",
+              "188051",
+              "12"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 6 · 13 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jacques Dugas led the provisional standings on 5 nett points. Blake Madel was second on 9 nett points. Joshua Keytel was third on 15 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jacques Dugas",
+              "ZVYC",
+              "142919",
+              "5"
+            ],
+            [
+              "2nd",
+              "Blake Madel",
+              "ZVYC/HYC",
+              "188566",
+              "9"
+            ],
+            [
+              "3rd",
+              "Joshua Keytel",
+              "ZVYC",
+              "188083",
+              "15"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Ilca 7 · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alistair Keytel led the provisional standings on 6 nett points. Alan Keen was second on 9 nett points. Dealtry Pickford was third on 12 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Alistair Keytel",
+              "ZVYC",
+              "191080",
+              "6"
+            ],
+            [
+              "2nd",
+              "Alan Keen",
+              "ZVYC",
+              "208174",
+              "9"
+            ],
+            [
+              "3rd",
+              "Dealtry Pickford",
+              "VYC",
+              "209409",
+              "12"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Mirror · 7 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Andrea Giovannini and Max Giovannini led the provisional standings on 12 nett points. Grant Ekermans and Shamier Abrahams was second on 13 nett points. Luke Liebrecht and Jordan van Dyk was third on 17 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Andrea Giovannini",
+              "Max Giovannini",
+              "RNYC",
+              "70844",
+              "12"
+            ],
+            [
+              "2nd",
+              "Grant Ekermans",
+              "Shamier Abrahams",
+              "TSC",
+              "70846",
+              "13"
+            ],
+            [
+              "3rd",
+              "Luke Liebrecht",
+              "Jordan van Dyk",
+              "TSC",
+              "48530",
+              "17"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Open1 · 5 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aaron Biagio and Joshua Young led the provisional standings on 4 nett points. Faith Lyons was second on 9 nett points. Hayley Rae was third on 11 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Aaron Biagio",
+              "Joshua Young",
+              "RCYC",
+              "8406",
+              "4"
+            ],
+            [
+              "2nd",
+              "Faith Lyons",
+              "",
+              "ZVYC",
+              "3442",
+              "9"
+            ],
+            [
+              "3rd",
+              "Hayley Rae",
+              "",
+              "HYC",
+              "3437",
+              "11"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "Open2 · 2 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jay Carter and Jesse Anderson led the provisional standings on 3 nett points. Pascal Allers was second on 9 nett points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Crew",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jay Carter",
+              "Jesse Anderson",
+              "TSC",
+              "9630",
+              "3"
+            ],
+            [
+              "2nd",
+              "Pascal Allers",
+              "",
+              "TSC",
+              "9791",
+              "9"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "OptimistA · 9 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ben Madel led the provisional standings on 5 nett points. Benjamin Hudson was second on 6 nett points. Cameron Starke was third on 12 nett points. The margin between first and second was 1 point."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Ben Madel",
+              "ZVYC/HYC",
+              "1431",
+              "5"
+            ],
+            [
+              "2nd",
+              "Benjamin Hudson",
+              "HYC",
+              "1368",
+              "6"
+            ],
+            [
+              "3rd",
+              "Cameron Starke",
+              "ZVYC",
+              "1365",
+              "12"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "heading",
+          "text": "OptimistB · 4 entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jemima Smuts led the provisional standings on 3 nett points. Hanwen Lu was second on 6 nett points. Matthew Starke was third on 9 nett points. The margin between first and second was 3 points."
+        },
+        {
+          "type": "results",
+          "source_event_url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "columns": [
+            "Rank",
+            "Helm",
+            "Club",
+            "Sail No",
+            "Nett"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Jemima Smuts",
+              "TSC",
+              "1336",
+              "3"
+            ],
+            [
+              "2nd",
+              "Hanwen Lu",
+              "ZVYC",
+              "1468",
+              "6"
+            ],
+            [
+              "3rd",
+              "Matthew Starke",
+              "ZVYC",
+              "1267",
+              "9"
+            ]
+          ],
+          "as_of": "2026-11-30"
+        },
+        {
+          "type": "paragraph",
+          "text": "Theewater Sports Club scheduled its Ranmore Cape Classic round of the Cape Classic Series across two courses on Theewaterskloof Dam. The notice invited dinghies and multihulls up to 16 feet."
+        }
+      ],
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://sailingsa.co.za/regatta/2026-11-28-tsc-cape-classic",
+          "title": "TSC Cape Classic",
+          "text": ""
+        }
+      ],
+      "enrichment_evidence": [
+        {
+          "reviewer": "audit",
+          "event_year": "2026",
+          "source_url": "https://www.theewater.co.za/news/ranmore-cape-classic-2026/",
+          "evidence": "The fleet will be split over two courses.",
+          "text": "Theewater Sports Club scheduled its Ranmore Cape Classic round of the Cape Classic Series across two courses on Theewaterskloof Dam. The notice invited dinghies and multihulls up to 16 feet."
+        }
+      ],
+      "review_status": "rewritten",
+      "third_party": true,
+      "needs_external": false,
+      "ai_writer": null,
+      "club": "TSC",
+      "class_name": "",
+      "start_date": "2026-11-28",
+      "end_date": "2026-11-29",
+      "week_fact": {
+        "id": "2026-11-28-tsc-cape-classic",
+        "name": "TSC Cape Classic",
+        "class_name": "",
+        "venue": "Theewater Sports Club",
+        "short_venue": "Theewater",
+        "club": "TSC",
+        "start": "2026-11-28",
+        "end": "2026-11-29",
+        "winner": "Ben Henshilwood and Thomas Henshilwood",
+        "status": "provisional",
+        "tied_first": false,
+        "winner_wins": 2,
+        "winner_nett": "7",
+        "second_nett": "5",
+        "winner_boat": "",
+        "second_boat": "",
+        "races": 4,
+        "sweep": false,
+        "angle": "provisional",
+        "entries": 66,
+        "mixed_class": true,
+        "overall": false,
+        "fleet_winners": [
+          {
+            "fleet": "29er",
+            "entries": 4,
+            "winner": "Ben Henshilwood and Thomas Henshilwood"
+          },
+          {
+            "fleet": "420",
+            "entries": 5,
+            "winner": "Timothy Weaving and Hayden Miller"
+          },
+          {
+            "fleet": "Hobie16",
+            "entries": 5,
+            "winner": "Gordon Guthrie and Rob Skinner"
+          },
+          {
+            "fleet": "ILCA 4",
+            "entries": 8,
+            "winner": "Sean van Aswegen"
+          },
+          {
+            "fleet": "Ilca 6",
+            "entries": 13,
+            "winner": "Jacques Dugas"
+          },
+          {
+            "fleet": "Ilca 7",
+            "entries": 4,
+            "winner": "Alistair Keytel"
+          },
+          {
+            "fleet": "Mirror",
+            "entries": 7,
+            "winner": "Andrea Giovannini and Max Giovannini"
+          },
+          {
+            "fleet": "Open1",
+            "entries": 5,
+            "winner": "Aaron Biagio and Joshua Young"
+          },
+          {
+            "fleet": "Open2",
+            "entries": 2,
+            "winner": "Jay Carter and Jesse Anderson"
+          },
+          {
+            "fleet": "OptimistA",
+            "entries": 9,
+            "winner": "Ben Madel"
+          },
+          {
+            "fleet": "OptimistB",
+            "entries": 4,
+            "winner": "Jemima Smuts"
+          }
+        ]
+      }
+    }
+  ],
+  "unlisted_events": [
+    "Dassen Island Race"
+  ],
+  "needs_external": [],
+  "enrichment": {
+    "2026-11-28-tsc-cape-classic": "ok"
+  },
+  "ai_tools": {
+    "writer": null,
+    "writers": [],
+    "search": [],
+    "search_html": "bing",
+    "openai_model": null,
+    "vision_model": "local-clip-ocr-v1",
+    "media_news_keys": [],
+    "wired": true
+  },
+  "brief_results": [
+    {
+      "event_id": "2026-11-26-pnyc-club-championship",
+      "title": "PNYC Club Championship",
+      "club": "Pennant Nine Yacht Club",
+      "text": "Published fleet leaders: Club Championship: Upstadt.",
+      "url": "https://sailingsa.co.za/regatta/2026-11-26-pnyc-club-championship",
+      "as_of": "2026-11-26",
+      "kind": "result_brief",
+      "provisional": true,
+      "sources": [
+        "https://sailingsa.co.za/regatta/2026-11-26-pnyc-club-championship"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-01T04:02:58.333527+00:00"
+}
