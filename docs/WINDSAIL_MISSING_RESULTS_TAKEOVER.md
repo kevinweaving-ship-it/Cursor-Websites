@@ -84,6 +84,7 @@ SAS pass completed 25 Dec 2026, newest first:
 - Sid 23 Tiger Nationals 2014 then went live. Sid 16 J22 Nationals stayed manual hold because Windsail prints no host club.
 - Club batch of the newest 10 published sid 561 only. The other 9 are mixed club handicap sheets with unmapped boat classes and are manual hold.
 - Next 25 club sheets: 9 published live where every class already mapped. 16 stayed manual hold.
+- Last club batch published 28 more sheets live where every class mapped, dates and host were on Windsail, and SSA did not already have the event. Remaining club sheets are manual hold.
 
 Already on SSA:
 
@@ -94,7 +95,17 @@ Already on SSA:
 | 307 | Same 2022 Freestate Dinghy Provincials, matching helms |
 | 291 | Same 2021 L26 Nationals, matching boats and helms |
 
-Club pass followed SAS, newest first. Light name/year check found no club sheet already on SSA. All **154** club sheets are staged hold, not live.
+Club pass followed SAS, newest first. Light name/year check found no club sheet already on SSA.
+
+Current live / hold after the last batch on 25 Dec 2026:
+
+| Bucket | Count |
+| --- | ---: |
+| SAS published live | 29 |
+| SAS already on SSA | 4 |
+| SAS manual hold | 3 |
+| Club published live | 38 |
+| Club manual hold | 116 |
 
 ## How to continue
 
@@ -284,9 +295,54 @@ Newest remaining club sheets after sid 561. Published only where every Windsail 
 
 Backup before this club publish: `/root/windsail-missing-stage-20261225/backup/pre_club9_publish.sql`
 
+## Last club batch — 25 Dec 2026
+
+Published every remaining club sheet that had mapped classes, Windsail dates, a printed host, and no SSA duplicate. Sid 122 bare Optimist went to Optimist A because 6 of 10 matched sailors usually sail A.
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 584 | 2026 John Lee Ultra Flag Officers Cup | Live `2026-10-10-ldyc-john-lee-ultra-flag-officers-cup`. 6 boats. 9–10 Oct 2026 LDYC. |
+| 566 | 2026 LDYC Spring Series Keelers | Live `2026-10-19-ldyc-spring-series-keelers`. 8 boats. 13 Sep–19 Oct 2026 LDYC. |
+| 548 | 2026 Mint Interiors Brass Monkey Series Keeler | Live `2026-08-23-ldyc-mint-interiors-brass-monkey-series-keeler`. 8 boats. 24 May–23 Aug 2026 LDYC. |
+| 535 | 2026 LDYC Ancient Mariners | Live `2026-03-21-ldyc-ancient-mariners`. 9 boats. 21 Mar 2026 LDYC. |
+| 349 | 2022 Ultra Round The Island | Live `2022-11-26-ldyc-ultra-round-the-island`. 6 boats. 26 Nov 2022 LDYC. |
+| 325 | Texwise Brass Monkey Series | Live `2022-09-04-ldyc-texwise-brass-monkey-series`. 17 boats. 22 May–4 Sep 2022 LDYC. |
+| 300 | 2021 LDYC Ladies RTIR | Live `2021-12-16-ldyc-ladies-rtir`. 7 boats. 16 Dec 2021 LDYC. |
+| 297 | 2021 LDYC 100 Miler/24 HR | Live `2021-11-20-ldyc-100-miler-24-hr`. 7 boats. 20 Nov 2021 LDYC. |
+| 264 | 2021 Ancient Mariners | Live `2021-03-06-ldyc-ancient-mariners`. 5 boats. 6 Mar 2021 LDYC. |
+| 255 | 2020 LDYC Ladies RTIR | Live `2020-12-16-ldyc-ladies-rtir`. 5 boats. 16 Dec 2020 LDYC. |
+| 253 | 2020 LDYC 100 Miler | Live `2020-12-03-ldyc-100-miler`. 4 boats. 28 Nov–3 Dec 2020 LDYC. |
+| 250 | 2020 LDYC Night Race | Live `2020-10-31-ldyc-night-race`. 6 boats. 31 Oct 2020 LDYC. |
+| 228 | LDYC VR Winter Series | Live `2020-05-24-ldyc-vr-winter-series`. 25 boats. 24 May 2020 LDYC. |
+| 213 | 2019 LDYC Ladies Round the Island | Live `2019-12-16-ldyc-ladies-round-the-island`. 8 boats. 16 Dec 2019 LDYC. |
+| 188 | 2019 LDYC Easter Warmup | Live `2019-04-19-ldyc-easter-regatta-warmup`. 7 boats. 19 Apr 2019 LDYC. |
+| 159 | 2018 LDYC 100 Miler | Live `2018-10-28-ldyc-100-miler`. 7 boats. 27–28 Oct 2018 LDYC. |
+| 123 | 2017 LDYC Night Race | Live `2017-12-02-ldyc-night-race`. 8 boats. 2 Dec 2017 LDYC. |
+| 122 | VLC Cup 2017 | Live `2017-12-02-vlc-cup`. 37 boats. 2 Dec 2017 VLC. Optimist A. |
+| 119 | 2017 LDYC 100 Miler | Live `2017-10-28-ldyc-100-miler`. 10 boats. 28 Oct 2017 LDYC. |
+| 107 | 2017 LDYC Easter Regatta | Live `2017-04-18-ldyc-easter-regatta`. 11 boats. 14–18 Apr 2017 LDYC. |
+| 96 | 2016 LDYC Ladies RTIR | Live `2016-12-16-ldyc-ladies-rtir`. 9 boats. 16 Dec 2016 LDYC. |
+| 95 | Hobie GP 5 | Live `2016-12-04-ldyc-hobie-gp-5`. 8 boats. 3–4 Dec 2016 LDYC. |
+| 94 | 2016 LDYC Night Race | Live `2016-12-04-ldyc-night-race`. 5 boats. 3–4 Dec 2016 LDYC. |
+| 88 | 2016 LDYC 100 Miler | Live `2016-11-13-ldyc-100-miler`. 7 boats. 12–13 Nov 2016 LDYC. |
+| 85 | Hobie GP 2 2016 | Live `2016-10-01-ldyc-hobie-gp-2`. 16 boats. 1 Oct 2016 LDYC. |
+| 52 | 2015 J22 Youth Inter Club | Live `2015-06-16-tyc-j22-youth-inter-club-regatta`. 12 boats. 13–16 Jun 2015 TYC. |
+| 30 | PYC Bay Winter Series 2014 | Live `2014-08-24-pyc-bay-winter-series`. 14 boats. 23–24 Aug 2014 PYC. |
+| 26 | South African Hobie 14 Open Class | Live `2014-05-06-lyc-south-african-hobie-14-open-class`. 4 boats. 6 May 2014 LYC. Race 1 undated. |
+
+Held from this last pass:
+
+| sid | Event | Why |
+| --- | --- | --- |
+| 424 | 2024 J22 Test | 1 boat, and race dates run 9 Aug then 7 Aug 2024. |
+| 18 | J22 Worlds | Dates 24–29 Apr 2014 Vaal Dam confirmed, but Windsail prints no host club. |
+| 114 other club sheets | Mixed club results | At least one boat class does not match a live class or alias. Some also still have ENT leftover rows. |
+
+Backup before this last publish: `/root/windsail-missing-stage-20261225/backup/pre_rest_publish.sql`
+
 ## Next action
 
 1. SAS publishable sheets are done. Manual SAS holds: 77, 37, 16.
-2. Club: continue newest first from the remaining staged hold rows. Publish only sheets whose classes already map.
+2. Club cheap publishes are done. Remaining 116 club sheets need manual class, host, or date review.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
 4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
