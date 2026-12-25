@@ -77,6 +77,7 @@ SAS pass completed 25 Dec 2026, newest first:
 - **32 SAS staged hold**, not live
 - **4 SAS already on SSA**, left alone: 442, 352, 307, 291
 - Batch 1 later published 9 SAS sheets live. Sid 361 then published live as Optimist A. Remaining SAS staged hold: 22.
+- SAS batch 2 published 6 more sheets live. Four batch-2 sheets stayed hold. Remaining SAS staged hold: 16.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 
 Already on SSA:
@@ -92,7 +93,7 @@ Club pass followed SAS, newest first. Light name/year check found no club sheet 
 
 ## How to continue
 
-SAS and club staging are done. SAS batch 1 was re-gated on 25 Dec 2026 under the Windsail-truth rule. Nine sheets went live first. Sid 361 later went live after bare `Optimist` was stored as `Optimist A`.
+SAS and club staging are done. SAS batch 1 was re-gated on 25 Dec 2026 under the Windsail-truth rule. Nine sheets went live first. Sid 361 later went live after bare `Optimist` was stored as `Optimist A`. SAS batch 2 then published 6 more sheets.
 
 1. Read `docs/windsail_missing_register.csv`.
 2. Publish SAS first, newest sid first.
@@ -201,8 +202,27 @@ Backup before sid 361 publish: `/root/windsail-missing-stage-20261225/backup/pre
 
 Unmatched on sid 361, left without a SAS ID on purpose: Robert Clark, Michael Bill, Rudolph Holm, and crew names Michael, Glen, Sandra.
 
+## SAS batch 2 — 25 Dec 2026
+
+Next 10 SAS sheets, newest first. Windsail dates, scores, ranks, and nett were stored as printed. `as_at_time` left null.
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 157 | H14 Nationals | Live `2018-09-23-ldyc-hobie-14-nationals`. 20 boats. 22–23 Sep 2018 LDYC. |
+| 156 | H14 Northern Region Provincials | Live `2018-09-02-ldyc-hobie-14-northern-region-provincials`. 14 boats. 1–2 Sep 2018 LDYC. |
+| 150 | 2018 Interclub Youth Keelboat Championships | Live `2018-07-29-ldyc-interclub-youth-keelboat-championships`. 5 J22s. 28–29 Jul 2018 LDYC. |
+| 148 | 2018 SASNR Combined Keelboat provincials | Live `2018-08-09-ldyc-sasnr-combined-keelboat-provincials`. 39 boats, 6 fleets. 9 Aug 2018 LDYC. |
+| 141 | L26 Nationals 2018 | Live `2018-05-01-ldyc-l26-nationals`. 10 boats. 27 Apr–1 May 2018 LDYC. |
+| 136 | 2018 SASNR Autumn Grand Slam | Hold. RS100, Regatta, and blank class rows have no race class. |
+| 118 | 2017 SASNR Summer Grand Slam | Hold. Quagga has no race class. |
+| 114 | SASNR Spring Grand slam 2017 | Hold. Regatta class rows have no race class. |
+| 100 | Dolphin National Champs 2017 | Hold. Extra fleets print `Sailed:1, Discards:2, To count:-1`. |
+| 91 | 2016 Northern Region Hobie Tiger Provincials | Live `2016-11-05-ldyc-northern-region-hobie-tiger-provincials`. 15 boats. 5 Nov 2016 LDYC. |
+
+Backup before batch 2 publish: `/root/windsail-missing-stage-20261225/backup/pre_batch2_publish.sql`
+
 ## Next action
 
-1. Next SAS batch starts at sid 157.
+1. Next SAS batch starts at sid 87.
 2. Club: 154 staged hold. Publish SAS before club.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
