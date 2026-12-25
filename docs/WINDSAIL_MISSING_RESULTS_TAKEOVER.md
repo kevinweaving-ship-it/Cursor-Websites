@@ -24,8 +24,8 @@ Light pass of Windsail `sid=001` to `sid=604` against live `sailors_master.regat
 | Scored or mixed | 212 |
 | Already on SSA, left alone | 22 |
 | Potential missing after name/year match | 190 |
-| Of those, SAS-looking | 35 |
-| Of those, club | 155 |
+| Of those, SAS | 36 |
+| Of those, club | 154 |
 
 Register: `docs/windsail_missing_register.csv`
 
@@ -72,33 +72,30 @@ Leave these alone. SSA already has them:
 - SASNR 2020/2019 sids 220, 195, 193
 - 2018 Youth Nationals sid 165
 
-Cheap SAS checks on 25 Dec 2026:
+SAS pass completed 25 Dec 2026, newest first:
 
-| sid | Type | Status | Why |
-| --- | --- | --- | --- |
-| 538 | SAS | staged hold | 2026 Hunter 19 FS Provincials. SSA has Hunter Nationals and Mpumalanga, not FS. |
-| 489 | SAS | staged hold | Calendar has Stadt 23 FS Provincials 19–20 Jul 2025, but no 2025 results regatta. |
-| 361 | SAS | staged hold | Calendar has Free State Dinghy Champs 18–19 Mar 2023, but no 2023 results regatta. |
-| 442 | SAS | review | SSA already has 2023 Hobie Tiger FS Provincials, 8 boats. Confirm year before staging. |
-| 352 | SAS | review | SSA already has 2022 75th anniversary sheets. |
-| 307 | SAS | review | SSA already has 2022 Freestate Dinghy Provincials. |
+- **32 SAS staged hold**, not live
+- **4 SAS already on SSA**, left alone: 442, 352, 307, 291
+- Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 
-Batch 1 newest 10: only **538** is SAS. The other nine are club and low priority:
+Already on SSA:
 
-584, 566, 564, 561, 559, 548, 546, 540, 535.
+| sid | Why |
+| --- | --- |
+| 442 | Same 2023 Hobie Tiger FS Provincials, matching skippers and sails |
+| 352 | 2022 75th anniversary nationals already on SSA |
+| 307 | Same 2022 Freestate Dinghy Provincials, matching helms |
+| 291 | Same 2021 L26 Nationals, matching boats and helms |
+
+Club pass followed SAS, newest first. Light name/year check found no club sheet already on SSA. All **154** club sheets are staged hold, not live.
 
 ## How to continue
 
-Work SAS first, newest sid first. Batches of 10 only if doing club later.
+SAS and club staging are done. Next work is publication only after date, host, and identities are confirmed.
 
 1. Read `docs/windsail_missing_register.csv`.
-2. Take the next SAS rows with status `sas_queue` or `missing_confirmed`.
-3. Light check live DB:
-   - `regattas.event_name`, `year`, `start_date`, `source_url`, result count
-   - `events.event_name`, `start_date`, `source`, `category`, `regatta_id`
-4. If SSA already has that championship and year, mark `have` and stop.
-5. If missing, stage only. Do not insert live `results` yet.
-6. Club rows stay `P3` unless a later pass is cheap.
+2. Publish SAS first, newest sid first.
+3. Club publish is optional and later.
 
 ### Live DB
 
@@ -143,8 +140,8 @@ Private staging only.
 Existing older stage: `/root/windsail-backfill-20261220/stage/`  
 That pack is hold-only. Do not upload it through club Sailwave ingest.
 
-Current SAS hold stage: `/root/windsail-missing-stage-20261225/`  
-Contains sids 538, 489, 361 only. Club sheets were not staged.
+Current hold stage: `/root/windsail-missing-stage-20261225/`  
+SAS sheets are in that folder. All 154 club sheets are in `/root/windsail-missing-stage-20261225/club/`.
 
 New missing SAS rows should be staged as:
 
@@ -178,6 +175,6 @@ Then use only authorised verbs. Do not use Box MCP.
 
 ## Next action
 
-1. SAS sids **538**, **489**, **361** are staged hold only. Confirm dates/identities before any live publish.
-2. Continue remaining `sas_queue` rows, newest first.
-3. Club rows only after SAS, and only if cheap.
+1. SAS: 32 staged hold, 4 already on SSA.
+2. Club: 154 staged hold.
+3. Do not publish live until date, host, and identities are confirmed. Publish SAS before club.
