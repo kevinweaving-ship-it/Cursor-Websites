@@ -1,0 +1,6 @@
+# Fetch new scored Windsail series and add them to SailingSA.
+# Historical holds at sid 604 and below are not retried by this job.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+CRON_TZ=Africa/Johannesburg
+12 * * * * root /usr/bin/flock -n /run/lock/sailingsa-windsail-harvest.lock /usr/bin/timeout 300 /usr/bin/sudo -u postgres /usr/bin/python3 /var/www/sailingsa/deploy/windsail_auto_harvest.py --apply >> /var/log/sailingsa-windsail-harvest.log 2>&1

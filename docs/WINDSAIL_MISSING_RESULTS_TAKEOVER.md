@@ -374,7 +374,17 @@ Frequent unmapped names include `T7`, `Nacra F20`, `H14`, `Optimist`, `Halcat 2u
 
 ## Auto harvest going forward
 
-There is no standing job that finds a new Windsail event and creates it on SailingSA.
+Hourly job: `/var/www/sailingsa/deploy/windsail_auto_harvest.py`
+Cron: `/etc/cron.d/sailingsa_windsail_harvest` at minute 12, Africa/Johannesburg.
+Log: `/var/log/sailingsa-windsail-harvest.log`
+State: `/var/lib/sailingsa/windsail-harvest/state.json`
+
+It watches Windsail sids after 604, and retries any later sid it held. It publishes only a scored sheet with dates, complete ranks, and classes that already map. Blank, entry-only, reversed dates, and unmapped classes stay held. Events already on SailingSA are left alone. Host stays blank when Windsail named no club that matches a live club. Historical holds at sid 604 and below are not retried by this job.
+
+Dry run: `sudo -u postgres python3 /var/www/sailingsa/deploy/windsail_auto_harvest.py`
+Probe one sid: `python3 /var/www/sailingsa/deploy/windsail_auto_harvest.py --probe 604`
+
+Older discovery tools stay unused for ingest:
 
 - `/var/www/sailingsa/deploy/windsail_catalogue_tool.py` is discovery only. It says never auto-ingest. Last catalogue file is 26 Jul 2026. No cron runs it.
 - `/opt/arial-whatsapp-poc/gb_yn_windsail_sync.py` updates Youth Nationals 2026 fleets sid 599–604 only. Cron is every 3 minutes on 20–21 Dec only. Last log line is 21 Dec 2026 23:57 SAST.
