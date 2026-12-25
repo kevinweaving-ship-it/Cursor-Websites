@@ -80,6 +80,9 @@ SAS pass completed 25 Dec 2026, newest first:
 - SAS batch 2 published 6 more sheets live. Four batch-2 sheets stayed hold. Remaining SAS staged hold: 16.
 - The four batch-2 holds were later published as mixed handicap divisions. Remaining SAS staged hold: 12.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
+- SAS batch 3 published 8 sheets live. Sid 77 and sid 37 stayed manual hold. Remaining SAS after that batch: 4.
+- Sid 23 Tiger Nationals 2014 then went live. Sid 16 J22 Nationals stayed manual hold because Windsail prints no host club.
+- Club batch of the newest 10 published sid 561 only. The other 9 are mixed club handicap sheets with unmapped boat classes and are manual hold.
 
 Already on SSA:
 
@@ -229,9 +232,41 @@ Backup before the four division holds were published: `/root/windsail-missing-st
 
 Temp classes added only where nothing close existed: RS100, Quagga, Regatta, F30 Scape, Melges 24, J27, Hobie 23.
 
+## SAS batch 3 — 25 Dec 2026
+
+Next 10 SAS sheets, newest first. Too-hard sheets were left for manual later.
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 87 | Hobie 16 SA Nationals 2016 | Live `2016-10-20-ldyc-hobie-16-sa-nationals`. 41 boats. 20 Oct 2016 LDYC. |
+| 86 | Hobie 16 NR Provincials 2016 | Live `2016-10-16-ldyc-hobie-16-nr-provincials`. 28 boats. 15–16 Oct 2016 LDYC. |
+| 83 | SASNR Hobie 14 Provincials | Live `2016-09-25-ldyc-sasnr-hobie-14-provincials`. 16 boats. 24–25 Sep 2016 LDYC. |
+| 77 | SASNR Spring Grand Slam 2016 | Manual hold. Series is `0.0 ENT` and race pages have no finish times. |
+| 51 | Flying Fifteen KZN Provincials | Live `2015-06-14-pyc-flying-fifteen-kzn-provincials`. 8 boats. 13–14 Jun 2015 PYC. |
+| 37 | 2014 SAS Youth Nationals | Manual hold. Series sheet is ENT-only. |
+| 31 | KZN Youth Provincial 2014 | Live `2014-09-14-pyc-kzn-youth-provincial`. 37 boats. Bare Optimist stored as Optimist A. Hobie Dragoon added as temp class. 13–14 Sep 2014 PYC. |
+| 29 | Hobie 14 Nationals 2014 | Live `2014-06-13-elyc-hobie-14-nationals`. 21 boats. Open Fleet kept as mixed Dart/Tiger. 13 Jun 2014 ELYC. |
+| 25 | Ladies Hobie 16 Nationals | Live `2014-05-06-lyc-ladies-hobie-16-nationals`. 10 boats. 6 May 2014 LYC. |
+| 24 | South Africa Mirror Nationals | Live `2014-05-06-tsc-south-africa-mirror-nationals`. 30 boats. 6 May 2014 TSC. |
+
+Backup before batch 3 publish: `/root/windsail-missing-stage-20261225/backup/pre_batch3_publish.sql`
+
+## Last SAS sheets and first club batch — 25 Dec 2026
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 23 | South African Tiger Nationals 2014 | Live `2014-05-06-lyc-south-african-tiger-nationals`. 19 boats. 6 May 2014 LYC. |
+| 16 | J22 Nationals | Manual hold. Dates 18–20 Apr 2014 Vaal Dam are confirmed, but Windsail prints `seriesorganiser` and no host club. |
+| 561 | 2026 Youth LDYC Fun Regatta | Live `2026-08-02-ldyc-youth-fun-regatta`. 12 boats. Oppi A / Oppi B kept. 1–2 Aug 2026 LDYC. |
+| 584, 566, 564, 559, 548, 546, 540, 535, 533 | Newest club sheets | Manual hold. Mixed club handicap divisions with unmapped boat classes such as Seacart, Hunter, Tornado 24m2 Spinnaker, JS9000. |
+
+Backup before sid 23: `/root/windsail-missing-stage-20261225/backup/pre_sid23_publish.sql`
+
+Backup before sid 561: `/root/windsail-missing-stage-20261225/backup/pre_sid561_publish.sql`
+
 ## Next action
 
-1. Next SAS batch starts at sid 87.
-2. Club: 154 staged hold. Publish SAS before club.
+1. SAS publishable sheets are done. Manual SAS holds: 77, 37, 16.
+2. Club: continue newest first. Publish only sheets whose classes already map. Leave mixed boat-name handicap sheets for manual review.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
 4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
