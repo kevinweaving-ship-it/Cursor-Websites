@@ -357,6 +357,28 @@ Staged and hidden. These events exist. Do not publish them until another real re
 | 77 | SASNR Spring Grand Slam 2016 | 17 Sep 2016, AYC, Vaal Dam, 48 boats. Stage `/root/windsail-missing-stage-20261225/77/`. | Windsail entry list only. All `0.0 ENT`, no places or times. |
 | 37 | 2014 SAS Youth Nationals | 13 Dec 2014, VLC, Vaal Dam, 88 boats. Stage `/root/windsail-missing-stage-20261225/37/`. | Windsail series unscored. Race page places blank. |
 
+## Catch-up check — 25 Dec 2026
+
+Windsail currently ends at sid 604. Sid 605 and above are empty.
+
+Scored or mixed Windsail series are accounted for: already on SSA, published in this job, or held in the register. No scored series is completely absent.
+
+Still not live:
+
+| Bucket | Count | Why |
+| --- | ---: | --- |
+| SAS staged hidden | 2 | Sid 77 and sid 37. Windsail published no usable scores. |
+| Club manual hold | 115 | 114 sheets still have boat class names the mapper does not accept. Sid 424 is a 1-boat J22 Test with dates 9 Aug then 7 Aug 2024. |
+
+Frequent unmapped names include `T7`, `Nacra F20`, `H14`, `Optimist`, `Halcat 2up`, `Stadt 34 Standard Fractional`, `Laser 2`, and `ZZUnknown`. Some are close to an existing class. Some have no class on SSA.
+
+## Auto harvest going forward
+
+There is no standing job that finds a new Windsail event and creates it on SailingSA.
+
+- `/var/www/sailingsa/deploy/windsail_catalogue_tool.py` is discovery only. It says never auto-ingest. Last catalogue file is 26 Jul 2026. No cron runs it.
+- `/opt/arial-whatsapp-poc/gb_yn_windsail_sync.py` updates Youth Nationals 2026 fleets sid 599–604 only. Cron is every 3 minutes on 20–21 Dec only. Last log line is 21 Dec 2026 23:57 SAST.
+
 ## Next action
 
 1. SAS sheets with usable Windsail scores are done. Keep sid 77 and sid 37 staged and hidden until another real results source is found.
