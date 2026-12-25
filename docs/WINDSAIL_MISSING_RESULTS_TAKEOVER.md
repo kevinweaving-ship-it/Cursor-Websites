@@ -81,7 +81,7 @@ SAS pass completed 25 Dec 2026, newest first:
 - The four batch-2 holds were later published as mixed handicap divisions. Remaining SAS staged hold: 12.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 - SAS batch 3 published 8 sheets live. Sid 77 and sid 37 stayed manual hold. Remaining SAS after that batch: 4.
-- Sid 23 Tiger Nationals 2014 then went live. Sid 16 J22 Nationals stayed manual hold because Windsail prints no host club.
+- Sid 23 Tiger Nationals 2014 then went live. Sid 16 J22 Nationals was held at first because Windsail prints no host club, then published with host left blank.
 - Club batch of the newest 10 published sid 561 only. The other 9 are mixed club handicap sheets with unmapped boat classes and are manual hold.
 - Next 25 club sheets: 9 published live where every class already mapped. 16 stayed manual hold.
 - Last club batch published 28 more sheets live where every class mapped, dates and host were on Windsail, and SSA did not already have the event. Remaining club sheets are manual hold.
@@ -101,11 +101,11 @@ Current live / hold after the last batch on 25 Dec 2026:
 
 | Bucket | Count |
 | --- | ---: |
-| SAS published live | 29 |
+| SAS published live | 30 |
 | SAS already on SSA | 4 |
-| SAS manual hold | 3 |
-| Club published live | 38 |
-| Club manual hold | 116 |
+| SAS manual hold | 2 |
+| Club published live | 39 |
+| Club manual hold | 115 |
 
 ## How to continue
 
@@ -268,7 +268,7 @@ Backup before batch 3 publish: `/root/windsail-missing-stage-20261225/backup/pre
 | sid | Event | Result |
 | --- | --- | --- |
 | 23 | South African Tiger Nationals 2014 | Live `2014-05-06-lyc-south-african-tiger-nationals`. 19 boats. 6 May 2014 LYC. |
-| 16 | J22 Nationals | Manual hold. Dates 18–20 Apr 2014 Vaal Dam are confirmed, but Windsail prints `seriesorganiser` and no host club. |
+| 16 | J22 Nationals | Later published live as `2014-04-20-j22-nationals` with host left blank, because Windsail printed `seriesorganiser` only. |
 | 561 | 2026 Youth LDYC Fun Regatta | Live `2026-08-02-ldyc-youth-fun-regatta`. 12 boats. Oppi A / Oppi B kept. 1–2 Aug 2026 LDYC. |
 | 584, 566, 564, 559, 548, 546, 540, 535, 533 | Newest club sheets | Manual hold. Mixed club handicap divisions with unmapped boat classes such as Seacart, Hunter, Tornado 24m2 Spinnaker, JS9000. |
 
@@ -335,14 +335,31 @@ Held from this last pass:
 | sid | Event | Why |
 | --- | --- | --- |
 | 424 | 2024 J22 Test | 1 boat, and race dates run 9 Aug then 7 Aug 2024. |
-| 18 | J22 Worlds | Dates 24–29 Apr 2014 Vaal Dam confirmed, but Windsail prints no host club. |
-| 114 other club sheets | Mixed club results | At least one boat class does not match a live class or alias. Some also still have ENT leftover rows. |
+| 115 other club sheets | Mixed club results | At least one boat class does not match a live class or alias. Some also still have ENT leftover rows. Sid 424 J22 Test stays hold: 1 boat and dates run 9 Aug then 7 Aug 2024. |
 
 Backup before this last publish: `/root/windsail-missing-stage-20261225/backup/pre_rest_publish.sql`
 
+## Minor Windsail host gap — 25 Dec 2026
+
+Windsail printed `seriesorganiser` and no host club. Scores, ranks, and dates were complete, so both sheets went live with host left blank.
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 16 | J22 Nationals 2014 | Live `2014-04-20-j22-nationals`. 32 boats. 18–20 Apr 2014 Vaal Dam. |
+| 18 | J22 Worlds 2014 | Live `2014-05-01-j22-worlds`. 43 boats. 24 Apr–1 May 2014 Vaal Dam. |
+
+Backup: `/root/windsail-missing-stage-20261225/backup/pre_j22_nohost_publish.sql`
+
+Still no usable Windsail results:
+
+| sid | Event | What Windsail actually published |
+| --- | --- | --- |
+| 77 | SASNR Spring Grand Slam 2016 | Entry list only. 48 boats, all `0.0 ENT`, totals 0. Race 1 on 17 Sep 2016 AYC Vaal Dam has no times and no places. |
+| 37 | 2014 SAS Youth Nationals | Series is not scored. 65 ENT, others 0.0 or codes. Race page 13 Dec 2014 VLC has blank places; only 16 Dabchicks have 1–20 second placeholder times. |
+
 ## Next action
 
-1. SAS publishable sheets are done. Manual SAS holds: 77, 37, 16.
-2. Club cheap publishes are done. Remaining 116 club sheets need manual class, host, or date review.
+1. SAS sheets with usable Windsail scores are done. Manual SAS holds: 77 and 37, because Windsail never published places or real scores.
+2. Club cheap publishes are done. Remaining 115 club sheets need manual class review.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
 4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
