@@ -78,6 +78,7 @@ SAS pass completed 25 Dec 2026, newest first:
 - **4 SAS already on SSA**, left alone: 442, 352, 307, 291
 - Batch 1 later published 9 SAS sheets live. Sid 361 then published live as Optimist A. Remaining SAS staged hold: 22.
 - SAS batch 2 published 6 more sheets live. Four batch-2 sheets stayed hold. Remaining SAS staged hold: 16.
+- The four batch-2 holds were later published as mixed handicap divisions. Remaining SAS staged hold: 12.
 - Sid 51 Flying Fifteen KZN Provincials was reclassified from club to SAS and staged
 
 Already on SSA:
@@ -160,6 +161,9 @@ New missing SAS rows should be staged as:
 - Windsail ranks, scores, total, nett, and discard header are the result truth
 - class labels mapped to an exact `classes.class_name` or `class_aliases` row
 - if Windsail lists only `Optimist` with no A/B, or ILCA/Laser with no 4/6/7, keep one fleet and assign the designation that more than 50% of those sailors normally sail
+- mixed Grand Slam / open divisions are divisions, not one-design fleets; keep the Windsail division and store `TIME_HANDICAP` when the header is TCF or Portsmouth
+- copy the format of a previous same-name or same-type event where it fits
+- add a temp race class only when nothing close already exists
 - sailor IDs resolved to SAS when unique; otherwise left unmatched on purpose
 - matched sailors stored with the SAS recorded name and spelling
 - ranks and scores copied from the Windsail sheet
@@ -213,16 +217,21 @@ Next 10 SAS sheets, newest first. Windsail dates, scores, ranks, and nett were s
 | 150 | 2018 Interclub Youth Keelboat Championships | Live `2018-07-29-ldyc-interclub-youth-keelboat-championships`. 5 J22s. 28–29 Jul 2018 LDYC. |
 | 148 | 2018 SASNR Combined Keelboat provincials | Live `2018-08-09-ldyc-sasnr-combined-keelboat-provincials`. 39 boats, 6 fleets. 9 Aug 2018 LDYC. |
 | 141 | L26 Nationals 2018 | Live `2018-05-01-ldyc-l26-nationals`. 10 boats. 27 Apr–1 May 2018 LDYC. |
-| 136 | 2018 SASNR Autumn Grand Slam | Hold. RS100, Regatta, and blank class rows have no race class. |
-| 118 | 2017 SASNR Summer Grand Slam | Hold. Quagga has no race class. |
-| 114 | SASNR Spring Grand slam 2017 | Hold. Regatta class rows have no race class. |
-| 100 | Dolphin National Champs 2017 | Hold. Extra fleets print `Sailed:1, Discards:2, To count:-1`. |
+| 136 | 2018 SASNR Autumn Grand Slam | Live `2018-04-21-syc-sasnr-autumn-grand-slam`. 64 boats. Mixed TCF divisions. 21 Apr 2018 SYC. |
+| 118 | 2017 SASNR Summer Grand Slam | Live `2017-10-28-byc-sasnr-summer-grand-slam`. 36 boats. Portsmouth mixed divisions. 28 Oct 2017 BYC. |
+| 114 | SASNR Spring Grand slam 2017 | Live `2017-09-10-ldyc-sasnr-spring-grand-slam`. 74 boats. 9–10 Sep 2017 LDYC. |
+| 100 | Dolphin National Champs 2017 | Live `2017-03-18-psc-dolphin-national-champs`. 55 boats. Extra unnamed TCF divisions stored as Open Fleet 1–3. 18 Mar 2017 PSC. |
 | 91 | 2016 Northern Region Hobie Tiger Provincials | Live `2016-11-05-ldyc-northern-region-hobie-tiger-provincials`. 15 boats. 5 Nov 2016 LDYC. |
 
 Backup before batch 2 publish: `/root/windsail-missing-stage-20261225/backup/pre_batch2_publish.sql`
+
+Backup before the four division holds were published: `/root/windsail-missing-stage-20261225/backup/pre_held_division_publish.sql`
+
+Temp classes added only where nothing close existed: RS100, Quagga, Regatta, F30 Scape, Melges 24, J27, Hobie 23.
 
 ## Next action
 
 1. Next SAS batch starts at sid 87.
 2. Club: 154 staged hold. Publish SAS before club.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
+4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
