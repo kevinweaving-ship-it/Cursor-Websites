@@ -83,6 +83,7 @@ SAS pass completed 25 Dec 2026, newest first:
 - SAS batch 3 published 8 sheets live. Sid 77 and sid 37 stayed manual hold. Remaining SAS after that batch: 4.
 - Sid 23 Tiger Nationals 2014 then went live. Sid 16 J22 Nationals stayed manual hold because Windsail prints no host club.
 - Club batch of the newest 10 published sid 561 only. The other 9 are mixed club handicap sheets with unmapped boat classes and are manual hold.
+- Next 25 club sheets: 9 published live where every class already mapped. 16 stayed manual hold.
 
 Already on SSA:
 
@@ -264,9 +265,28 @@ Backup before sid 23: `/root/windsail-missing-stage-20261225/backup/pre_sid23_pu
 
 Backup before sid 561: `/root/windsail-missing-stage-20261225/backup/pre_sid561_publish.sql`
 
+## Club batch of 25 — 25 Dec 2026
+
+Newest remaining club sheets after sid 561. Published only where every Windsail class already mapped to a live class or alias. Mixed sheets with unmapped boat names stayed manual hold.
+
+| sid | Event | Result |
+| --- | --- | --- |
+| 532 | 2026 NKS 100 Miler GP09 | Live `2026-03-07-ldyc-nks-100-miler-gp09`. 4 boats. 7 Mar 2026 LDYC. |
+| 519 | 2025-6 LDYC Summer Series | Live `2025-11-30-ldyc-summer-series`. 8 boats. 30 Nov 2025 LDYC. |
+| 509 | 2025 LDYC Ladies RTIR | Live `2025-12-16-ldyc-ladies-rtir`. 7 boats. 16 Dec 2025 LDYC. |
+| 473 | 2025 Mint Interiors Brass Monkey Series | Live `2025-08-24-ldyc-mint-interiors-brass-monkey-series`. 7 boats. 25 May–24 Aug 2025 LDYC. |
+| 465 | 2025 LDYC Round the Clubs | Live `2025-04-19-ldyc-round-the-clubs`. 12 boats. 19 Apr 2025 LDYC. |
+| 457 | Margo MacKay Night Race | Live `2025-03-15-vca-margo-mackay-night-race`. 12 boats. 15 Mar 2025 VCA. |
+| 453 | 2025 100 Miler LDYC GP8 | Live `2025-02-22-ldyc-100-miler-gp8`. 7 boats. 22 Feb 2025 LDYC. |
+| 447 | 2024-5 Picolinos Summer Series | Live `2025-03-25-ldyc-picolinos-summer-series`. 6 boats. 15 Dec 2024–25 Mar 2025 LDYC. |
+| 444 | 2024 Stadt 23 Owners Challenge | Live `2024-11-17-ldyc-stadt-23-owners-challenge`. 4 boats. Dated races 16–17 Nov 2024 LDYC. |
+| 522, 521, 515, 498, 494, 478, 466, 460, 450, 446, 432, 429, 424, 416, 410, 404 | Mixed or incomplete club sheets | Manual hold. Unmapped boat classes, blank class, Laser 2, T7, or the J22 Test date order. |
+
+Backup before this club publish: `/root/windsail-missing-stage-20261225/backup/pre_club9_publish.sql`
+
 ## Next action
 
 1. SAS publishable sheets are done. Manual SAS holds: 77, 37, 16.
-2. Club: continue newest first. Publish only sheets whose classes already map. Leave mixed boat-name handicap sheets for manual review.
+2. Club: continue newest first from the remaining staged hold rows. Publish only sheets whose classes already map.
 3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
 4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
