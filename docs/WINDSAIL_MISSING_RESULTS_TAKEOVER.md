@@ -91,7 +91,7 @@ Club pass followed SAS, newest first. Light name/year check found no club sheet 
 
 ## How to continue
 
-SAS and club staging are done. Next work is publication only after date, host, and identities are confirmed.
+SAS and club staging are done. SAS batch 1 (sids 538, 489, 361, 332, 266, 211, 208, 206, 203, 182) was gated on 25 Dec 2026 and remains hold. Next work is publication only after date, host, class, identities, discard/nett checksum, and as-at all pass.
 
 1. Read `docs/windsail_missing_register.csv`.
 2. Publish SAS first, newest sid first.
@@ -173,8 +173,27 @@ If named `ops_*` tools are missing, run:
 
 Then use only authorised verbs. Do not use Box MCP.
 
+## SAS batch 1 (newest 10) — 25 Dec 2026
+
+Checked newest first. None of these 10 passed the full publication gate. Nothing from this batch was written live.
+
+| sid | Event | Hold reason |
+| --- | --- | --- |
+| 538 | 2026 Hunter 19 FS Provincials | Dates/host/race checksum pass. Header Discards:1 but every nett equals total. No Windsail as-at time. |
+| 489 | 2025 Stadt 23 FS Champs | Race dates 9–10 Aug 2025. Calendar row 907 says 19–20 Jul 2025. Discards:1 with nett=total. |
+| 361 | 2023 Free State Dinghy Provincials | Mixed fleet. `Optimist` is a family class (`is_race_class=false`). Bare `Laser` has no exact class/alias. |
+| 332 | 2022 SAS Northern Region Keelboat | Discards:1 with nett=total. Open Class fleet. `F1` alias exists, but discard gate fails. |
+| 266 | L26 Northern Region Championship | Title says postponed. All 4 boats are DNC. No boat raced. |
+| 211 | Hobie 16 Northern Region Provincials | Discards:1 with nett=total. Class label `H16` has no exact class/alias. |
+| 208 | Hobie Tiger Northern Region Provincials | Discards:1 with nett=total. |
+| 206 | SASNR Hobie 14 Provincials 2019 | Discards:0 and 4 races checksum internally. Class label `H14` has no exact class/alias. No as-at time. |
+| 203 | 2019 Stadt 23 Nationals | Race dates 25 and 27 Oct 2019. Calendar event 110 says 26–27 Oct 2019. Discards:1 with nett=total. |
+| 182 | 2019 Hunter Nationals | Header Sailed:1, but series rows have 3 score columns. Rank 1 is `0.0 ENT`. Not on SSA. |
+
+Windsail series pages in this batch never print an as-at time. Do not invent one from the end date.
+
 ## Next action
 
-1. SAS: 32 staged hold, 4 already on SSA.
+1. SAS batch 1 is gated and still hold. Next SAS batch starts at sid 157.
 2. Club: 154 staged hold.
-3. Do not publish live until date, host, and identities are confirmed. Publish SAS before club.
+3. Do not publish live until date, host, class, identities, discard/nett checksum, and as-at all pass. Publish SAS before club.
