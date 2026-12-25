@@ -103,7 +103,7 @@ Current live / hold after the last batch on 25 Dec 2026:
 | --- | ---: |
 | SAS published live | 30 |
 | SAS already on SSA | 4 |
-| SAS manual hold | 2 |
+| SAS staged hidden | 2 |
 | Club published live | 39 |
 | Club manual hold | 115 |
 
@@ -341,7 +341,7 @@ Backup before this last publish: `/root/windsail-missing-stage-20261225/backup/p
 
 ## Minor Windsail host gap — 25 Dec 2026
 
-Windsail printed `seriesorganiser` and no host club. Scores, ranks, and dates were complete, so both sheets went live with host left blank.
+Windsail printed `seriesorganiser` and no host club. Scores, ranks, and dates were complete, so both sheets went live. Stored host stays blank until the real host club is found.
 
 | sid | Event | Result |
 | --- | --- | --- |
@@ -350,16 +350,19 @@ Windsail printed `seriesorganiser` and no host club. Scores, ranks, and dates we
 
 Backup: `/root/windsail-missing-stage-20261225/backup/pre_j22_nohost_publish.sql`
 
-Still no usable Windsail results:
+Staged and hidden. These events exist. Do not publish them until another real results source is found.
 
-| sid | Event | What Windsail actually published |
-| --- | --- | --- |
-| 77 | SASNR Spring Grand Slam 2016 | Entry list only. 48 boats, all `0.0 ENT`, totals 0. Race 1 on 17 Sep 2016 AYC Vaal Dam has no times and no places. |
-| 37 | 2014 SAS Youth Nationals | Series is not scored. 65 ENT, others 0.0 or codes. Race page 13 Dec 2014 VLC has blank places; only 16 Dabchicks have 1–20 second placeholder times. |
+| sid | Event | Known facts | Why hidden |
+| --- | --- | --- | --- |
+| 77 | SASNR Spring Grand Slam 2016 | 17 Sep 2016, AYC, Vaal Dam, 48 boats. Stage `/root/windsail-missing-stage-20261225/77/`. | Windsail entry list only. All `0.0 ENT`, no places or times. |
+| 37 | 2014 SAS Youth Nationals | 13 Dec 2014, VLC, Vaal Dam, 88 boats. Stage `/root/windsail-missing-stage-20261225/37/`. | Windsail series unscored. Race page places blank. |
 
 ## Next action
 
-1. SAS sheets with usable Windsail scores are done. Manual SAS holds: 77 and 37, because Windsail never published places or real scores.
-2. Club cheap publishes are done. Remaining 115 club sheets need manual class review.
-3. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
-4. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
+1. SAS sheets with usable Windsail scores are done. Keep sid 77 and sid 37 staged and hidden until another real results source is found.
+2. J22 Nationals 2014 and J22 Worlds 2014 stay live with stored host blank until the real host is found.
+3. Club cheap publishes are done. Remaining 115 club sheets need manual class review.
+4. Apply the Optimist/ILCA majority-fleet rule on later sheets that print only the family name.
+5. Treat later Grand Slam / open sheets as mixed handicap divisions when Windsail prints TCF or Portsmouth.
+
+The live J22 pages currently fill a blank stored host from the most common boat club, so they show TYC. That guess is not the stored host.
