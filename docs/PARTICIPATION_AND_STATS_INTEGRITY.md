@@ -88,6 +88,17 @@ These were **not** duplicated. Classification:
 
 Repair the canonical parent; do not create another event.
 
+## Empty `/regatta/` URLs from staging (do not publish)
+
+Staging may insert a `regattas` row (`import_status=pending` / `result_status=event_page`) for:
+
+* an **upcoming** calendar event that has not happened and has no entries, or
+* a **past** source whose scores were never parsed.
+
+Those rows must stay staged and hidden. Public `/regatta/{id}` is **404** until the event has entries, parsed results, or is a parent hub whose merged child fleets contain rows. Upcoming listing stays on `/events`. Do not delete the staged row.
+
+Independent live check (26 Dec 2026): 32 upcoming 2027 pending shells, 14 past empty shells (Ullman `event_page`, Triple Crown, IOM illegible, VLC Winter, …) were returning HTTP 200 empty pages (~245 KB). Parent hubs and Sonnet Nationals (21 entries) stay public.
+
 ## Shared statistics
 
 Identical definitions (dashboard rings and `/stats` where labelled the same):

@@ -103,6 +103,14 @@ def test_insert_queue_defaults_false():
     assert raced_bool_for_insert(race_scores={"R1": "11.0 DNC"}) is False
 
 
+def test_empty_fleets_are_not_public_content():
+    from sailingsa.backend.participation import fleets_have_public_content
+
+    assert fleets_have_public_content([]) is False
+    assert fleets_have_public_content([{"name": "Open", "rows": []}]) is False
+    assert fleets_have_public_content([{"name": "Open", "rows": [{"rank": 1}]}]) is True
+
+
 def test_entries_closed_hidden_when_completed_races():
     rows = [
         {"raced": True, "race_scores": {"R1": "1.0", "R2": "2.0"}},

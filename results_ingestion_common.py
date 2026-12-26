@@ -854,6 +854,11 @@ def detect_new_regattas_from_results(result_items, dry_run: bool = True, apply: 
     """
     Detect result files that map to existing regattas or require a new pending regatta row.
 
+    Pending rows stay staged/hidden. Public /regatta/{id} is 404 until the event
+    has entries or parsed results (or is a parent hub with child results).
+    Do not create a public empty URL for an upcoming event or a past source
+    with no scores. Calendar listing stays on /events.
+
     Rules:
     - dry_run=True by default
     - apply=False by default

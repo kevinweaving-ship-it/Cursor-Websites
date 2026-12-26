@@ -83,6 +83,8 @@ try:
         raced_bool_for_insert as _raced_bool_for_insert,
         validate_results_publish as _validate_results_publish,
         fleet_has_completed_races as _fleet_has_completed_races,
+        fleets_have_public_content as _fleets_have_public_content,
+        PUBLIC_REGATTA_IDS_SQL as _PUBLIC_REGATTA_IDS_SQL,
     )
 except ImportError:
     _INTEGRITY_ACTIVE_SAILORS_SQL = None
@@ -94,6 +96,8 @@ except ImportError:
     _raced_bool_for_insert = None
     _validate_results_publish = None
     _fleet_has_completed_races = None
+    _fleets_have_public_content = None
+    _PUBLIC_REGATTA_IDS_SQL = None
 
 NAME_SIM_THRESHOLD = 0.75
 
@@ -7770,10 +7774,6 @@ def _yearly_events_page_html() -> str:
                     if h_has_results and h_rid:
                         hist.append(
                             f'<a class="yl-year-card yl-year-card--has-results" href="/regatta/{html_module.escape(h_rid)}">{card_inner}</a>'
-                        )
-                    elif h_rid:
-                        hist.append(
-                            f'<a class="yl-year-card yl-year-card--pending yl-year-card--linked" href="/regatta/{html_module.escape(h_rid)}">{card_inner}</a>'
                         )
                     else:
                         hist.append(
@@ -19407,6 +19407,39 @@ def _attach_event_card_left_logos(cards: list, cur) -> None:
             c["event_logo_url"] = _public_artwork_url(path) or path
 
 
+def _regatta_id_is_public_content(regatta_id: str) -> bool:
+    """True when /regatta/{id} has entries, results, or child-hub results. Cached 2 min."""
+    rid = str(regatta_id or "").strip()
+    if not rid:
+        return False
+    cached = get_cached("public_regatta_ids_v1", ttl_seconds=120)
+    if isinstance(cached, set):
+        return rid in cached
+    ids: set = set()
+    conn = None
+    try:
+        sql = _PUBLIC_REGATTA_IDS_SQL or """
+            SELECT g.regatta_id FROM regattas g
+            WHERE EXISTS (SELECT 1 FROM results x WHERE x.regatta_id = g.regatta_id)
+               OR EXISTS (SELECT 1 FROM results x WHERE x.regatta_id LIKE g.regatta_id || '-%')
+        """
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute(sql)
+        ids = {str(r.get("regatta_id") or "").strip() for r in (cur.fetchall() or []) if r.get("regatta_id")}
+        cur.close()
+        set_cached("public_regatta_ids_v1", ids, ttl_seconds=120)
+    except Exception:
+        ids = set()
+    finally:
+        if conn:
+            try:
+                return_db_connection(conn)
+            except Exception:
+                pass
+    return rid in ids
+
+
 def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regattas_with_results=None, conn=None):
     """Build one event card dict. Club link when host_club_id set or club resolved from host_display. Host line = Host: {abbrev} ({fullname}) or host_display. Result line = tick when results exist (past), else cross. Host parsing: if host_club_name_raw contains · or • or |, only the text AFTER the separator is used for club resolution; never the association part."""
     # Host: when raw contains ·/•/| use only part after separator; else venue_raw when association-like. Never match association to clubs.
@@ -19472,12 +19505,13 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     image_url = (r.get("image_url") or "").strip() or ""
     map_link = ""  # No map link on card
     if is_upcoming:
-        # MIDMAR_CUP_EVENT_URL_v1: Upcoming Details → Event URL when linked.
+        # Upcoming Details → /regatta only when entries or results exist. Staging
+        # pending rows for events that have not happened must not get an empty URL.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
-        details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
+        details_url = ("/regatta/" + reg_id) if (reg_id and _regatta_id_is_public_content(reg_id)) else (source_url or "")
     else:
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
-        details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
+        details_url = ("/regatta/" + reg_id) if (reg_id and _regatta_id_is_public_content(reg_id)) else (source_url or "")
     has_regatta_link = bool(details_url and details_url.startswith("/regatta/"))
     # Real results detection: green tick only when this regatta has rows in results table
     if is_upcoming:
@@ -80239,6 +80273,14 @@ def serve_regatta_standalone(slug: str, request: Request):
         if _fleet_parent_redir is not None:
             return _fleet_parent_redir
         return _regatta_not_found_response(slug)
+    _fleets_probe = data[4] if isinstance(data, (list, tuple)) and len(data) > 4 else None
+    _has_public = False
+    if _fleets_have_public_content:
+        _has_public = _fleets_have_public_content(_fleets_probe)
+    else:
+        _has_public = any(bool((fl or {}).get("rows")) for fl in (_fleets_probe or []) if isinstance(fl, dict))
+    if not _has_public:
+        return _regatta_not_found_response(slug)
     try:
         if len(data) >= 10:
             ev_name, host_club_legacy, start_d, end_d, fleets, result_status, as_at_time, host_club_province, host_club_abbrev, host_club_fullname = data[:10]
@@ -80974,11 +81016,23 @@ def _sitemap_regatta_slugs():
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         try:
-            cur.execute("""
-                SELECT event_name, regatta_id, end_date, start_date FROM regattas
-                WHERE event_name IS NOT NULL AND TRIM(event_name) != ''
-                ORDER BY regatta_id
-            """)
+            if _PUBLIC_REGATTA_IDS_SQL:
+                cur.execute("""
+                    SELECT g.event_name, g.regatta_id, g.end_date, g.start_date
+                    FROM regattas g
+                    WHERE g.event_name IS NOT NULL AND TRIM(g.event_name) != ''
+                      AND (
+                        EXISTS (SELECT 1 FROM results x WHERE x.regatta_id = g.regatta_id)
+                        OR EXISTS (SELECT 1 FROM results x WHERE x.regatta_id LIKE g.regatta_id || '-%')
+                      )
+                    ORDER BY g.regatta_id
+                """)
+            else:
+                cur.execute("""
+                    SELECT event_name, regatta_id, end_date, start_date FROM regattas
+                    WHERE event_name IS NOT NULL AND TRIM(event_name) != ''
+                    ORDER BY regatta_id
+                """)
             for r in cur.fetchall() or []:
                 name = (r.get("event_name") or "").strip()
                 if not name:

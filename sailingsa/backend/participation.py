@@ -446,6 +446,30 @@ def validate_results_publish(cur, regatta_id: str) -> Dict[str, Any]:
     }
 
 
+def fleets_have_public_content(fleets: Optional[Iterable[Dict[str, Any]]]) -> bool:
+    """True when a /regatta page has entries or results to show.
+
+    Staging may insert a pending regatta row for an upcoming calendar event or a
+    past source with no parsed scores. Those must not get a public empty URL.
+    Parent hubs count once their merged fleets contain rows.
+    """
+    for fl in fleets or []:
+        if not isinstance(fl, dict):
+            continue
+        rows = fl.get("rows") or fl.get("results") or []
+        if rows:
+            return True
+    return False
+
+
+PUBLIC_REGATTA_IDS_SQL = """
+SELECT g.regatta_id
+FROM regattas g
+WHERE EXISTS (SELECT 1 FROM results x WHERE x.regatta_id = g.regatta_id)
+   OR EXISTS (SELECT 1 FROM results x WHERE x.regatta_id LIKE g.regatta_id || '-%')
+"""
+
+
 def fleet_has_completed_races(rows: Iterable[Dict[str, Any]]) -> bool:
     """True when any result in the fleet actually raced (hide Entries Closed)."""
     for r in rows or []:
