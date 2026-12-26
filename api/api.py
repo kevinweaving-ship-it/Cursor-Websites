@@ -19521,13 +19521,13 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     image_url = (r.get("image_url") or "").strip() or ""
     map_link = ""  # No map link on card
     if is_upcoming:
-        # Upcoming Details → /regatta only when entries or results exist. Staging
-        # pending rows for events that have not happened must not get an empty URL.
+        # Upcoming may have no results yet. Keep /regatta/{id} so the event stays listed.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
-        details_url = ("/regatta/" + reg_id) if (reg_id and _regatta_id_is_public_content(reg_id)) else (source_url or "")
+        details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     else:
+        # Past events with no results stay listed as missing so sources can be matched later.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
-        details_url = ("/regatta/" + reg_id) if (reg_id and _regatta_id_is_public_content(reg_id)) else (source_url or "")
+        details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     has_regatta_link = bool(details_url and details_url.startswith("/regatta/"))
     # Real results detection: green tick only when this regatta has rows in results table
     if is_upcoming:
@@ -79569,6 +79569,36 @@ def _merge_youth_nationals_2024_hub_fleets(regatta_id: str, data):
     return tuple(lst)
 
 
+def _regatta_missing_or_upcoming_card_html(start_d, end_d) -> str:
+    """Compact .card when the event page has no entries or results yet."""
+    today = datetime.now(ZoneInfo("Africa/Johannesburg")).date()
+
+    def _as_date(d):
+        if d is None:
+            return None
+        if isinstance(d, datetime):
+            return d.date()
+        if isinstance(d, date):
+            return d
+        try:
+            return date.fromisoformat(str(d)[:10])
+        except Exception:
+            return None
+
+    end = _as_date(end_d) or _as_date(start_d)
+    upcoming = end is None or end >= today
+    if upcoming:
+        title = "Results"
+        body = "This event has not been sailed yet."
+    else:
+        title = "Results missing"
+        body = "No results are on SailingSA yet. They may still be found."
+    return (
+        f'<div class="card"><h2 class="section-title">{html_module.escape(title)}</h2>'
+        f"<p>{html_module.escape(body)}</p></div>"
+    )
+
+
 def _regatta_not_found_response(slug: str = "") -> HTMLResponse:
     """Unknown/broken regatta slug — 404, never cache a redirect to /events."""
     hint = f" ({html_module.escape(str(slug).strip())})" if str(slug).strip() else ""
@@ -80302,14 +80332,6 @@ def serve_regatta_standalone(slug: str, request: Request):
         if _fleet_parent_redir is not None:
             return _fleet_parent_redir
         return _regatta_not_found_response(slug)
-    _fleets_probe = data[4] if isinstance(data, (list, tuple)) and len(data) > 4 else None
-    _has_public = False
-    if _fleets_have_public_content:
-        _has_public = _fleets_have_public_content(_fleets_probe)
-    else:
-        _has_public = any(bool((fl or {}).get("rows")) for fl in (_fleets_probe or []) if isinstance(fl, dict))
-    if not _has_public:
-        return _regatta_not_found_response(slug)
     try:
         if len(data) >= 10:
             ev_name, host_club_legacy, start_d, end_d, fleets, result_status, as_at_time, host_club_province, host_club_abbrev, host_club_fullname = data[:10]
@@ -80606,6 +80628,11 @@ def serve_regatta_standalone(slug: str, request: Request):
                 late_ext_html = lx
         fleets_inner = "\n".join(fleet_section_parts)
         fleet_joined = fleets_inner
+        _empty_rows = not any(
+            bool((fl or {}).get("rows")) for fl in (fleets or []) if isinstance(fl, dict)
+        )
+        if _empty_rows:
+            fleet_joined = _regatta_missing_or_upcoming_card_html(start_d, end_d)
         if _regatta_slug_is_sa_pilot_standalone(str(regatta_id)) and is_sa:
             wc_slug_js = json.dumps(str(regatta_id))
             fleet_joined = (
@@ -81045,19 +81072,7 @@ def _sitemap_regatta_slugs():
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         try:
-            if _PUBLIC_REGATTA_IDS_SQL:
-                cur.execute("""
-                    SELECT g.event_name, g.regatta_id, g.end_date, g.start_date
-                    FROM regattas g
-                    WHERE g.event_name IS NOT NULL AND TRIM(g.event_name) != ''
-                      AND (
-                        EXISTS (SELECT 1 FROM results x WHERE x.regatta_id = g.regatta_id)
-                        OR EXISTS (SELECT 1 FROM results x WHERE x.regatta_id LIKE g.regatta_id || '-%')
-                      )
-                    ORDER BY g.regatta_id
-                """)
-            else:
-                cur.execute("""
+            cur.execute("""
                     SELECT event_name, regatta_id, end_date, start_date FROM regattas
                     WHERE event_name IS NOT NULL AND TRIM(event_name) != ''
                     ORDER BY regatta_id

@@ -88,16 +88,15 @@ These were **not** duplicated. Classification:
 
 Repair the canonical parent; do not create another event.
 
-## Empty `/regatta/` URLs from staging (do not publish)
+## Empty `/regatta/` URLs (keep listed)
 
-Staging may insert a `regattas` row (`import_status=pending` / `result_status=event_page`) for:
+Staging may insert a `regattas` row for an upcoming event or a past source with no parsed scores.
 
-* an **upcoming** calendar event that has not happened and has no entries, or
-* a **past** source whose scores were never parsed.
+* **Upcoming:** no results is expected. Keep `/regatta/{id}` listed.
+* **Past with no results:** keep listed as **missing** so Windsail / Sailwave / club pages can be matched later. See `docs/MISSING_RESULTS_SOURCES.md`.
+* Do not delete the row. Do not 404 it away. The page shows a compact “not sailed yet” or “results missing” card.
 
-Those rows must stay staged and hidden. Public `/regatta/{id}` is **404** until the event has entries, parsed results, or is a parent hub whose merged child fleets contain rows. Upcoming listing stays on `/events`. Do not delete the staged row.
-
-Independent live check (26 Dec 2026): 32 upcoming 2027 pending shells, 14 past empty shells (Ullman `event_page`, Triple Crown, IOM illegible, VLC Winter, …) were returning HTTP 200 empty pages (~245 KB). Parent hubs and Sonnet Nationals (21 entries) stay public.
+Parent hubs and events with entries stay as normal result pages.
 
 ## Shared statistics
 
