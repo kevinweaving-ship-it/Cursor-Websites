@@ -20,6 +20,12 @@ from urllib.parse import urlparse
 
 import psycopg2
 
+try:
+    from sailingsa.backend.participation import raced_bool_for_insert, validate_results_publish
+except ImportError:
+    raced_bool_for_insert = None
+    validate_results_publish = None
+
 ROOT = Path(__file__).resolve().parent
 RESULTS_PDF_ROOT = ROOT / "data" / "results_pdfs"
 SAS_RESULTS_REFERER = "https://www.sailing.org.za/"
