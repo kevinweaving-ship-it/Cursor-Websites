@@ -85,6 +85,7 @@ Times: **21 Nov 2026 ~02:21–02:22 Africa/Johannesburg** (SAST on the box).
 | **21 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot **active**; disk **91%** with **7.3G** free. |
 | **25 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot **active**; disk **92%** with **6.6G** free. |
 | **26 Dec 2026 02:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot **active**; disk **92%** with **6.6G** free. |
+| **26 Dec 2026 14:00** | still **1** — same NDR; Spam empty | **none** from Var / REJA24 / Lefkada. Dovecot **active**; disk **92%** with **6.6G** free. |
 
 Timer continues every 12h (~35 days since send; MX still empty). Ticks from 21 Dec 14:00 through 25 Dec 02:00 were not logged by this agent. Mailbox at the 25 Dec 14:00 check still held only the NDR.
 
