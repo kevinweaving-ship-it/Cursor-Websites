@@ -72,6 +72,49 @@ try:
 except ImportError:
     _boat_names_directory = None
 
+try:
+    from sailingsa.backend.participation import (
+        ACTIVE_SAILORS_SQL as _INTEGRITY_ACTIVE_SAILORS_SQL,
+        CLASSES_SAILED_SQL as _INTEGRITY_CLASSES_SAILED_SQL,
+        REGATTAS_SAILED_SQL as _INTEGRITY_REGATTAS_SAILED_SQL,
+        RACES_COMPLETED_SQL as _INTEGRITY_RACES_COMPLETED_SQL,
+        TOTAL_SAILORS_REGISTERED_SQL as _INTEGRITY_TOTAL_REGISTERED_SQL,
+        classify_result_participation as _classify_result_participation,
+        raced_bool_for_insert as _raced_bool_for_insert,
+        raced_decision_for_write as _raced_decision_for_write,
+        apply_participation_on_insert as _apply_participation_on_insert,
+        validate_results_publish as _validate_results_publish,
+        fleet_has_completed_races as _fleet_has_completed_races,
+        fleets_have_public_content as _fleets_have_public_content,
+        PUBLIC_REGATTA_IDS_SQL as _PUBLIC_REGATTA_IDS_SQL,
+    )
+except ImportError:
+    _INTEGRITY_ACTIVE_SAILORS_SQL = None
+    _INTEGRITY_CLASSES_SAILED_SQL = None
+    _INTEGRITY_REGATTAS_SAILED_SQL = None
+    _INTEGRITY_RACES_COMPLETED_SQL = None
+    _INTEGRITY_TOTAL_REGISTERED_SQL = None
+    _classify_result_participation = None
+    _raced_bool_for_insert = None
+    _raced_decision_for_write = None
+    _apply_participation_on_insert = None
+    _validate_results_publish = None
+    _fleet_has_completed_races = None
+    _fleets_have_public_content = None
+    _PUBLIC_REGATTA_IDS_SQL = None
+
+def _require_participation_classifier():
+    """Write/publish paths must not proceed if the classifier failed to load."""
+    if (
+        _raced_decision_for_write is None
+        or _apply_participation_on_insert is None
+        or _validate_results_publish is None
+    ):
+        raise HTTPException(
+            status_code=503,
+            detail="participation classifier unavailable; refusing to write raced flags",
+        )
+
 NAME_SIM_THRESHOLD = 0.75
 
 # Align default with config.postgres.env (sailors_user)
@@ -7747,10 +7790,6 @@ def _yearly_events_page_html() -> str:
                     if h_has_results and h_rid:
                         hist.append(
                             f'<a class="yl-year-card yl-year-card--has-results" href="/regatta/{html_module.escape(h_rid)}">{card_inner}</a>'
-                        )
-                    elif h_rid:
-                        hist.append(
-                            f'<a class="yl-year-card yl-year-card--pending yl-year-card--linked" href="/regatta/{html_module.escape(h_rid)}">{card_inner}</a>'
                         )
                     else:
                         hist.append(
@@ -19384,6 +19423,39 @@ def _attach_event_card_left_logos(cards: list, cur) -> None:
             c["event_logo_url"] = _public_artwork_url(path) or path
 
 
+def _regatta_id_is_public_content(regatta_id: str) -> bool:
+    """True when /regatta/{id} has entries, results, or child-hub results. Cached 2 min."""
+    rid = str(regatta_id or "").strip()
+    if not rid:
+        return False
+    cached = get_cached("public_regatta_ids_v1", ttl_seconds=120)
+    if isinstance(cached, set):
+        return rid in cached
+    ids: set = set()
+    conn = None
+    try:
+        sql = _PUBLIC_REGATTA_IDS_SQL or """
+            SELECT g.regatta_id FROM regattas g
+            WHERE EXISTS (SELECT 1 FROM results x WHERE x.regatta_id = g.regatta_id)
+               OR EXISTS (SELECT 1 FROM results x WHERE x.regatta_id LIKE g.regatta_id || '-%')
+        """
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute(sql)
+        ids = {str(r.get("regatta_id") or "").strip() for r in (cur.fetchall() or []) if r.get("regatta_id")}
+        cur.close()
+        set_cached("public_regatta_ids_v1", ids, ttl_seconds=120)
+    except Exception:
+        ids = set()
+    finally:
+        if conn:
+            try:
+                return_db_connection(conn)
+            except Exception:
+                pass
+    return rid in ids
+
+
 def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regattas_with_results=None, conn=None):
     """Build one event card dict. Club link when host_club_id set or club resolved from host_display. Host line = Host: {abbrev} ({fullname}) or host_display. Result line = tick when results exist (past), else cross. Host parsing: if host_club_name_raw contains · or • or |, only the text AFTER the separator is used for club resolution; never the association part."""
     # Host: when raw contains ·/•/| use only part after separator; else venue_raw when association-like. Never match association to clubs.
@@ -19449,10 +19521,11 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
     image_url = (r.get("image_url") or "").strip() or ""
     map_link = ""  # No map link on card
     if is_upcoming:
-        # MIDMAR_CUP_EVENT_URL_v1: Upcoming Details → Event URL when linked.
+        # Upcoming may have no results yet. Keep /regatta/{id} so the event stays listed.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
         details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     else:
+        # Past events with no results stay listed as missing so sources can be matched later.
         reg_id = (r.get("regatta_id") or "").strip() if has_regatta_id else ""
         details_url = ("/regatta/" + reg_id) if reg_id else (source_url or "")
     has_regatta_link = bool(details_url and details_url.startswith("/regatta/"))
@@ -19570,15 +19643,21 @@ def _event_row_to_card(r, has_regatta_id, has_host_club_id, is_upcoming, regatta
 
 def _get_public_stats():
     """Aggregated counts and top lists for public /stats page. Uses existing tables only. Lightweight, limited rows.
-    Data validation: total_regattas = COUNT(regattas), total_races = COUNT(results). No placeholders; totals match canonical DB."""
-    _pub_stats_ck = "public_stats_full_v1"
+    total_regattas = COUNT(regattas). total_races = unique completed races (not result rows).
+    total_sailors = participating SAS IDs (raced). total_registered_sailors = sas_id_personal.
+    See docs/PARTICIPATION_AND_STATS_INTEGRITY.md."""
+    _pub_stats_ck = "public_stats_full_v2"
     _cached_pub = get_cached(_pub_stats_ck, ttl_seconds=180)
     if _cached_pub is not None:
         return _cached_pub
     out = {
         "total_sailors": 0,
+        "active_sailors": 0,
+        "total_registered_sailors": 0,
         "total_regattas": 0,
+        "regattas_sailed": 0,
         "total_races": 0,
+        "classes_sailed": 0,
         "total_classes": 0,
         "total_clubs": 0,
         "total_distinct_sail_numbers": 0,
@@ -19595,26 +19674,55 @@ def _get_public_stats():
     try:
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        # Total sailors: distinct helm + crew from results
+        # Participating sailors (helm+crew+crew2+crew3, raced) vs registered SAS IDs.
         if table_exists("results"):
-            cur.execute("""
-                SELECT COUNT(DISTINCT sailor_id) AS n FROM (
-                    SELECT helm_sa_sailing_id::text AS sailor_id FROM results WHERE helm_sa_sailing_id IS NOT NULL
-                    UNION ALL
-                    SELECT crew_sa_sailing_id::text AS sailor_id FROM results WHERE crew_sa_sailing_id IS NOT NULL
-                ) u
-            """)
+            if _INTEGRITY_ACTIVE_SAILORS_SQL:
+                cur.execute(_INTEGRITY_ACTIVE_SAILORS_SQL)
+                row = cur.fetchone()
+                n_active = int(row["n"]) if row and row.get("n") is not None else 0
+            else:
+                cur.execute("""
+                    SELECT COUNT(DISTINCT sailor_id) AS n FROM (
+                        SELECT helm_sa_sailing_id::text AS sailor_id FROM results
+                        WHERE raced IS TRUE AND helm_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT crew_sa_sailing_id::text FROM results
+                        WHERE raced IS TRUE AND crew_sa_sailing_id IS NOT NULL
+                    ) u
+                """)
+                row = cur.fetchone()
+                n_active = int(row["n"]) if row and row.get("n") is not None else 0
+            out["total_sailors"] = n_active
+            out["active_sailors"] = n_active
+        if table_exists("sas_id_personal"):
+            if _INTEGRITY_TOTAL_REGISTERED_SQL:
+                cur.execute(_INTEGRITY_TOTAL_REGISTERED_SQL)
+            else:
+                cur.execute("SELECT COUNT(*) AS n FROM sas_id_personal")
             row = cur.fetchone()
-            out["total_sailors"] = int(row["n"]) if row and row.get("n") is not None else 0
+            out["total_registered_sailors"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("regattas"):
             cur.execute("SELECT COUNT(*) AS n FROM regattas")
             row = cur.fetchone()
             out["total_regattas"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("results"):
-            cur.execute("SELECT COUNT(*) AS n FROM results")
-            row = cur.fetchone()
-            out["total_races"] = int(row["n"]) if row and row.get("n") is not None else 0
+            if _INTEGRITY_REGATTAS_SAILED_SQL:
+                cur.execute(_INTEGRITY_REGATTAS_SAILED_SQL)
+                row = cur.fetchone()
+                out["regattas_sailed"] = int(row["n"]) if row and row.get("n") is not None else 0
+            if _INTEGRITY_RACES_COMPLETED_SQL:
+                cur.execute(_INTEGRITY_RACES_COMPLETED_SQL)
+                row = cur.fetchone()
+                out["total_races"] = int(row["n"]) if row and row.get("n") is not None else 0
+            else:
+                cur.execute("SELECT COUNT(*) AS n FROM results WHERE raced IS TRUE")
+                row = cur.fetchone()
+                out["total_races"] = int(row["n"]) if row and row.get("n") is not None else 0
         if table_exists("classes"):
+            if _INTEGRITY_CLASSES_SAILED_SQL:
+                cur.execute(_INTEGRITY_CLASSES_SAILED_SQL)
+                row = cur.fetchone()
+                out["classes_sailed"] = int(row["n"]) if row and row.get("n") is not None else 0
             cur.execute("SELECT COUNT(*) AS n FROM classes")
             row = cur.fetchone()
             out["total_classes"] = int(row["n"]) if row and row.get("n") is not None else 0
@@ -19649,14 +19757,18 @@ def _get_public_stats():
                 WITH class_races AS (
                     SELECT r.class_id, COUNT(*)::int AS total_races
                     FROM results r
-                    WHERE r.class_id IS NOT NULL
+                    WHERE r.class_id IS NOT NULL AND r.raced IS TRUE
                     GROUP BY r.class_id
                 ),
                 class_sailors AS (
                     SELECT class_id, COUNT(DISTINCT sailor_id)::int AS total_sailors FROM (
-                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND helm_sa_sailing_id IS NOT NULL
-                        UNION ALL
-                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id FROM results WHERE class_id IS NOT NULL AND crew_sa_sailing_id IS NOT NULL
+                        SELECT class_id, helm_sa_sailing_id::text AS sailor_id FROM results WHERE raced IS TRUE AND class_id IS NOT NULL AND helm_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew_sa_sailing_id::text AS sailor_id FROM results WHERE raced IS TRUE AND class_id IS NOT NULL AND crew_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew2_sa_sailing_id::text AS sailor_id FROM results WHERE raced IS TRUE AND class_id IS NOT NULL AND crew2_sa_sailing_id IS NOT NULL
+                        UNION
+                        SELECT class_id, crew3_sa_sailing_id::text AS sailor_id FROM results WHERE raced IS TRUE AND class_id IS NOT NULL AND crew3_sa_sailing_id IS NOT NULL
                     ) t GROUP BY class_id
                 )
                 SELECT c.class_id, c.class_name, cr.total_races, COALESCE(cs.total_sailors, 0) AS total_sailors
@@ -19718,6 +19830,14 @@ def _get_public_stats():
                         SELECT r.crew_sa_sailing_id, r.regatta_id,
                                COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
                         FROM results r WHERE r.raced = TRUE AND r.crew_sa_sailing_id IS NOT NULL
+                        UNION ALL
+                        SELECT r.crew2_sa_sailing_id, r.regatta_id,
+                               COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
+                        FROM results r WHERE r.raced = TRUE AND r.crew2_sa_sailing_id IS NOT NULL
+                        UNION ALL
+                        SELECT r.crew3_sa_sailing_id, r.regatta_id,
+                               COALESCE(NULLIF(r.races_sailed, 0), (SELECT COUNT(*) FROM jsonb_object_keys(COALESCE(r.race_scores, '{}'::jsonb)) k WHERE k ~ '^R[0-9]'))::int
+                        FROM results r WHERE r.raced = TRUE AND r.crew3_sa_sailing_id IS NOT NULL
                     ) t
                     GROUP BY sailor_id
                 )
@@ -19901,9 +20021,27 @@ def _stats_page_html(data: dict) -> str:
 </div></header>
 <main class="main-content" id="stats-dashboard"><div class="container">
 """
-    card_links = ("/sailors", "/regattas", "/stats?races=1", "/classes", "/clubs")
-    cards = data.get("total_sailors", 0), data.get("total_regattas", 0), data.get("total_races", 0), data.get("total_classes", 0), data.get("total_clubs", 0)
-    labels = ("Total Sailors", "Total Regattas", "Total Races", "Total Classes", "Total Clubs")
+    card_links = ("/sailors", "/sailors", "/regattas", "/regattas", "/stats?races=1", "/classes", "/classes", "/clubs")
+    cards = (
+        data.get("active_sailors", data.get("total_sailors", 0)),
+        data.get("total_registered_sailors", 0),
+        data.get("regattas_sailed", 0),
+        data.get("total_regattas", 0),
+        data.get("total_races", 0),
+        data.get("classes_sailed", 0),
+        data.get("total_classes", 0),
+        data.get("total_clubs", 0),
+    )
+    labels = (
+        "Participating sailors",
+        "Registered sailors",
+        "Regattas sailed",
+        "Total regattas",
+        "Races completed",
+        "Classes sailed",
+        "Total classes",
+        "Clubs",
+    )
     body = '<div class="card stats-section"><h2 class="section-title">Database Overview</h2><div class="stats-overview">'
     for (val, label), link in zip(zip(cards, labels), card_links):
         body += f'<a href="{html_module.escape(link)}" class="stats-card-link"><div class="stats-card"><div class="stats-value">{val}</div><div class="stats-label">{label}</div></div></a>'
@@ -29449,56 +29587,71 @@ def health():
 
 
 def _get_site_stats():
-    """Single source for the 4 homepage stats. Cached 5min. Returns active_sailors, classes_sailed, regattas_sailed, races_raced. Used by /api/site-stats and /admin/dashboard-data."""
-    cached = get_cached("site_stats", ttl_seconds=300)
+    """Single source for the 4 homepage stats. Cached 5min. Returns active_sailors, classes_sailed, regattas_sailed, races_raced. Used by /api/site-stats and /admin/dashboard-data.
+
+    races_raced is unique completed races (regatta × fleet × race key), not result-row count.
+    active_sailors includes helm, crew, crew2 and crew3. See docs/PARTICIPATION_AND_STATS_INTEGRITY.md.
+    """
+    cached = get_cached("site_stats_v2", ttl_seconds=300)
     if cached is not None:
         return cached
+    conn = None
     try:
         with db_connection() as conn:
             cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-            # Sailors: same filter as admin_active_sailors (regatta must have a date so badge count = table rows)
-            cur.execute("""
-                SELECT COUNT(DISTINCT sailor_id) AS active_sailors
-                FROM (
-                    SELECT r.helm_sa_sailing_id AS sailor_id FROM results r
-                    JOIN regattas reg ON reg.regatta_id = r.regatta_id
-                    WHERE r.raced = TRUE AND r.helm_sa_sailing_id IS NOT NULL AND r.helm_sa_sailing_id::text != ''
-                      AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
-                    UNION ALL
-                    SELECT r.crew_sa_sailing_id AS sailor_id FROM results r
-                    JOIN regattas reg ON reg.regatta_id = r.regatta_id
-                    WHERE r.raced = TRUE AND r.crew_sa_sailing_id IS NOT NULL AND r.crew_sa_sailing_id::text != ''
-                      AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
-                ) u
-            """)
-            row = cur.fetchone()
-            val = row.get("active_sailors") if row else None
-            active_sailors = int(val) if val is not None else 0
-            # Classes Sailed: distinct class_name in results, excluding Unknown
-            cur.execute("""
-                SELECT COUNT(DISTINCT c.class_name) AS n
-                FROM results r
-                JOIN classes c ON c.class_id = r.class_id
-                WHERE c.class_name <> 'Unknown'
-            """)
-            row_cl = cur.fetchone()
-            classes_sailed = int(row_cl["n"]) if row_cl and row_cl.get("n") is not None else 0
-            # Regattas: only those with results (matches regattas/with-counts list)
-            cur.execute("""
-                SELECT COUNT(DISTINCT r.regatta_id) AS regattas_sailed
-                FROM regattas r
-                JOIN results res ON res.regatta_id = r.regatta_id
-                WHERE res.raced = TRUE
-            """)
-            row3 = cur.fetchone()
-            val3 = row3.get("regattas_sailed") if row3 else None
-            regattas_sailed = int(val3) if val3 is not None else 0
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
-            row4 = cur.fetchone()
-            val4 = row4.get("races_raced") if row4 else None
-            races_raced = int(val4) if val4 is not None else 0
+
+            def _n(sql, fallback_sql=None):
+                try:
+                    cur.execute(sql)
+                    row = cur.fetchone() or {}
+                    return int(row.get("n") or row.get("active_sailors") or row.get("regattas_sailed") or row.get("races_raced") or 0)
+                except Exception:
+                    if fallback_sql:
+                        cur.execute(fallback_sql)
+                        row = cur.fetchone() or {}
+                        return int(row.get("n") or 0)
+                    raise
+
+            if _INTEGRITY_ACTIVE_SAILORS_SQL:
+                active_sailors = _n(_INTEGRITY_ACTIVE_SAILORS_SQL)
+                classes_sailed = _n(_INTEGRITY_CLASSES_SAILED_SQL)
+                regattas_sailed = _n(_INTEGRITY_REGATTAS_SAILED_SQL)
+                races_raced = _n(_INTEGRITY_RACES_COMPLETED_SQL)
+            else:
+                cur.execute("""
+                    SELECT COUNT(DISTINCT sailor_id) AS n
+                    FROM (
+                        SELECT r.helm_sa_sailing_id AS sailor_id FROM results r
+                        JOIN regattas reg ON reg.regatta_id = r.regatta_id
+                        WHERE r.raced = TRUE AND r.helm_sa_sailing_id IS NOT NULL AND r.helm_sa_sailing_id::text != ''
+                          AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
+                        UNION
+                        SELECT r.crew_sa_sailing_id FROM results r
+                        JOIN regattas reg ON reg.regatta_id = r.regatta_id
+                        WHERE r.raced = TRUE AND r.crew_sa_sailing_id IS NOT NULL AND r.crew_sa_sailing_id::text != ''
+                          AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
+                    ) u
+                """)
+                active_sailors = int((cur.fetchone() or {}).get("n") or 0)
+                cur.execute("""
+                    SELECT COUNT(DISTINCT c.class_name) AS n
+                    FROM results r
+                    JOIN classes c ON c.class_id = r.class_id
+                    WHERE r.raced IS TRUE AND c.class_name <> 'Unknown'
+                """)
+                classes_sailed = int((cur.fetchone() or {}).get("n") or 0)
+                cur.execute("""
+                    SELECT COUNT(DISTINCT r.regatta_id) AS n
+                    FROM regattas r
+                    JOIN results res ON res.regatta_id = r.regatta_id
+                    WHERE res.raced = TRUE
+                """)
+                regattas_sailed = int((cur.fetchone() or {}).get("n") or 0)
+                cur.execute("SELECT COUNT(*) AS n FROM results r WHERE r.raced = TRUE")
+                races_raced = int((cur.fetchone() or {}).get("n") or 0)
             cur.close()
             result = {"active_sailors": active_sailors, "classes_sailed": classes_sailed, "regattas_sailed": regattas_sailed, "races_raced": races_raced}
+            set_cached("site_stats_v2", result, ttl_seconds=300)
             set_cached("site_stats", result, ttl_seconds=300)
             return result
     except Exception as e:
@@ -30259,32 +30412,7 @@ def _warm_site_stats_cache():
     """Warm site-stats cache in background so first page load is instant."""
     def _run():
         try:
-            conn = get_db_connection()
-            cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-            cur.execute("""
-                SELECT COUNT(DISTINCT sailor_id) AS active_sailors
-                FROM (
-                    SELECT r.helm_sa_sailing_id AS sailor_id FROM results r
-                    JOIN regattas reg ON reg.regatta_id = r.regatta_id
-                    WHERE r.raced = TRUE AND r.helm_sa_sailing_id IS NOT NULL AND r.helm_sa_sailing_id::text != ''
-                      AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
-                    UNION ALL
-                    SELECT r.crew_sa_sailing_id AS sailor_id FROM results r
-                    JOIN regattas reg ON reg.regatta_id = r.regatta_id
-                    WHERE r.raced = TRUE AND r.crew_sa_sailing_id IS NOT NULL AND r.crew_sa_sailing_id::text != ''
-                      AND (reg.end_date IS NOT NULL OR reg.start_date IS NOT NULL)
-                ) u
-            """)
-            a = int(cur.fetchone().get("active_sailors") or 0)
-            cur.execute("SELECT COUNT(DISTINCT c.class_name) AS n FROM results r JOIN classes c ON c.class_id = r.class_id WHERE c.class_name <> 'Unknown'")
-            b = int((cur.fetchone() or {}).get("n") or 0)
-            cur.execute("SELECT COUNT(DISTINCT r.regatta_id) AS regattas_sailed FROM regattas r JOIN results res ON res.regatta_id = r.regatta_id WHERE res.raced = TRUE")
-            c = int(cur.fetchone().get("regattas_sailed") or 0)
-            cur.execute("SELECT COUNT(*) AS races_raced FROM results r WHERE r.raced = TRUE")
-            d = int(cur.fetchone().get("races_raced") or 0)
-            cur.close()
-            return_db_connection(conn)
-            set_cached("site_stats", {"active_sailors": a, "classes_sailed": b, "regattas_sailed": c, "races_raced": d}, ttl_seconds=300)
+            _get_site_stats()
             print("[site-stats] cache warmed successfully")
         except Exception as e:
             print(f"[site-stats] warm failed: {e}")
@@ -36792,6 +36920,13 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
             as_at = ra["as_at_time"] if ra else None
 
             class_orig_ins = (co or (row["class_original"] or "") or "").strip()
+            _require_participation_classifier()
+            _part_row = {
+                "race_scores": rs_out,
+                "total_points_raw": tot,
+                "nett_points_raw": net,
+            }
+            raced_ins = _raced_decision_for_write(_part_row)["stored_raced"]
 
             cur.execute(
                 """
@@ -36807,7 +36942,7 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
                     %s, %s, %s, %s,
                     %s, NULLIF(TRIM(%s), ''), NULL,
                     %s, NULL, %s, NULL,
-                    %s::jsonb, %s, %s, TRUE, %s
+                    %s::jsonb, %s, %s, %s, %s
                 )
                 RETURNING result_id
                 """,
@@ -36825,11 +36960,14 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
                     rs_json,
                     tot,
                     net,
+                    raced_ins,
                     as_at,
                 ),
             )
             new_id_row = cur.fetchone()
-            _ = int(new_id_row["result_id"]) if new_id_row else 0
+            new_id = int(new_id_row["result_id"]) if new_id_row else 0
+            if new_id:
+                _apply_participation_on_insert(cur, new_id, regatta_id, _part_row)
 
         _recalculate_fleet_block_scoring_and_ranks(conn, bid_db, regatta_id)
         conn.commit()
@@ -46082,7 +46220,7 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
         crew_sas,
         club_id,
         club_raw,
-        True,
+        False,
         "{}",
     ]
     if column_exists("results", "entry_source"):
@@ -46091,6 +46229,16 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
     ph = []
     for col in cols:
         ph.append("%s::jsonb" if col == "race_scores" else "%s")
+    _require_participation_classifier()
+    _entry_row = {
+        "race_scores": "{}",
+        "helm_name": helm_name,
+        "helm_sa_sailing_id": helm_sas,
+        "entry_source": entry_source,
+    }
+    raced_flag = _raced_decision_for_write(_entry_row)["stored_raced"]
+    raced_idx = cols.index("raced")
+    vals[raced_idx] = raced_flag
     cur.execute(
         "INSERT INTO public.results (%s) VALUES (%s) RETURNING result_id"
         % (", ".join(cols), ", ".join(ph)),
@@ -46098,7 +46246,9 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
     )
     row = cur.fetchone()
     result_id = _row_get(row, "result_id") if "_row_get" in globals() else (row["result_id"] if isinstance(row, dict) else row[0])
-    return int(result_id)
+    result_id = int(result_id)
+    _apply_participation_on_insert(cur, result_id, rid, _entry_row)
+    return result_id
 
 
 def _phase3_prepare_entry(cur, rid, item, *, default_club_id, forced_sas=None, entry_source):
@@ -46469,6 +46619,13 @@ def api_club_result_status(regatta_id: str, request: Request, payload: dict):
                 raise HTTPException(status_code=404, detail="Regatta not found")
             if not _session_can_manage_host(request, reg.get("host_club_id")):
                 raise HTTPException(status_code=403, detail="Not the host club for this regatta")
+            _require_participation_classifier()
+            gate = _validate_results_publish(cur, rid)
+            if gate.get("failed"):
+                raise HTTPException(
+                    status_code=409,
+                    detail="results_publish_blocked: " + "; ".join(gate.get("errors") or []),
+                )
             if as_at:
                 cur.execute(
                     "UPDATE public.regattas SET result_status = %s, as_at_time = %s WHERE regatta_id = %s",
@@ -70777,8 +70934,18 @@ def _render_result_sheet_fleet(
     _fleet_left_col, _fleet_right_col = ("", "")
     if show_fleet_header_logos:
         _fleet_left_col, _fleet_right_col = _fleet_class_header_logo_columns_html(fleet, regatta_id)
+    _has_completed = False
+    if _fleet_has_completed_races:
+        try:
+            _has_completed = _fleet_has_completed_races(rows)
+        except Exception:
+            _has_completed = False
+    else:
+        _has_completed = any((r.get("raced") is True) for r in (rows or []))
     _closed_badge = (
-        '<span class="fleet-entries-closed-badge">Entries closed</span>' if entries_closed else ""
+        '<span class="fleet-entries-closed-badge">Entries closed</span>'
+        if entries_closed and not _has_completed
+        else ""
     )
     if sa_fleet_ops and (block_id or "").strip():
         _bid_esc = html_module.escape(str(block_id), quote=True)
@@ -79402,6 +79569,36 @@ def _merge_youth_nationals_2024_hub_fleets(regatta_id: str, data):
     return tuple(lst)
 
 
+def _regatta_missing_or_upcoming_card_html(start_d, end_d) -> str:
+    """Compact .card when the event page has no entries or results yet."""
+    today = datetime.now(ZoneInfo("Africa/Johannesburg")).date()
+
+    def _as_date(d):
+        if d is None:
+            return None
+        if isinstance(d, datetime):
+            return d.date()
+        if isinstance(d, date):
+            return d
+        try:
+            return date.fromisoformat(str(d)[:10])
+        except Exception:
+            return None
+
+    end = _as_date(end_d) or _as_date(start_d)
+    upcoming = end is None or end >= today
+    if upcoming:
+        title = "Results"
+        body = "This event has not been sailed yet."
+    else:
+        title = "Results missing"
+        body = "No results are on SailingSA yet. They may still be found."
+    return (
+        f'<div class="card"><h2 class="section-title">{html_module.escape(title)}</h2>'
+        f"<p>{html_module.escape(body)}</p></div>"
+    )
+
+
 def _regatta_not_found_response(slug: str = "") -> HTMLResponse:
     """Unknown/broken regatta slug — 404, never cache a redirect to /events."""
     hint = f" ({html_module.escape(str(slug).strip())})" if str(slug).strip() else ""
@@ -80431,6 +80628,11 @@ def serve_regatta_standalone(slug: str, request: Request):
                 late_ext_html = lx
         fleets_inner = "\n".join(fleet_section_parts)
         fleet_joined = fleets_inner
+        _empty_rows = not any(
+            bool((fl or {}).get("rows")) for fl in (fleets or []) if isinstance(fl, dict)
+        )
+        if _empty_rows:
+            fleet_joined = _regatta_missing_or_upcoming_card_html(start_d, end_d)
         if _regatta_slug_is_sa_pilot_standalone(str(regatta_id)) and is_sa:
             wc_slug_js = json.dumps(str(regatta_id))
             fleet_joined = (
@@ -80871,10 +81073,10 @@ def _sitemap_regatta_slugs():
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         try:
             cur.execute("""
-                SELECT event_name, regatta_id, end_date, start_date FROM regattas
-                WHERE event_name IS NOT NULL AND TRIM(event_name) != ''
-                ORDER BY regatta_id
-            """)
+                    SELECT event_name, regatta_id, end_date, start_date FROM regattas
+                    WHERE event_name IS NOT NULL AND TRIM(event_name) != ''
+                    ORDER BY regatta_id
+                """)
             for r in cur.fetchall() or []:
                 name = (r.get("event_name") or "").strip()
                 if not name:

@@ -2,6 +2,8 @@
 
 Manual parsed-results ingestion (scripts that insert into `results`, e.g. `add_regatta_385_420_fleet.py`) uses **strict class resolution**. No fuzzy matching, no auto-creation of classes, no guessing.
 
+**Participation (`results.raced`):** every insert MUST call `finalize_inserted_result` / `apply_participation_on_insert` (`results_ingestion_common.py` / `sailingsa/backend/participation.py`). That classifies the row, stores raced, and writes unresolved decisions to `participation_validation_queue`. Do not hardcode `raced=TRUE`. Do not set raced from `races_sailed > 0`. Do not leave queue decisions as silent FALSE. Failed `validate_results_publish` / `assert_can_publish_results` blocks Provisional/Final. See `docs/PARTICIPATION_AND_STATS_INTEGRITY.md`.
+
 ---
 
 ## 🔐 Canonical URL & Date Authority Rules (LOCKED)

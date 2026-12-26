@@ -24,6 +24,14 @@ from zoneinfo import ZoneInfo
 import psycopg2
 import psycopg2.extras
 
+_ROOT = Path(__file__).resolve().parents[2]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from sailingsa.backend.participation import (  # noqa: E402
+    apply_participation_on_insert,
+    raced_decision_for_write,
+)
+
 RID = "2026-12-05-hyc-club-racing"
 EVENT_NAME = "HYC Club Racing"
 HOST_CLUB_ID = 10
@@ -405,6 +413,7 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
                   %s,%s,%s,%s,
                   %s,%s,%s,%s,%s
                 )
+                RETURNING result_id
                 """,
                 (
                     RID, bid, r["rank"], fleet_label,
@@ -412,12 +421,31 @@ def replace_named_fleets(cur, tails, as_at_default) -> None:
                     r["sail_number"], r["boat_name"],
                     club, clubs.get(club.upper()),
                     r["helm_name"] or "", r["helm_id"], r["helm_temp_id"], "",
-                    spec["races_sailed"], spec["discard_count"], spec["races_sailed"], True,
+                    spec["races_sailed"], spec["discard_count"], spec["races_sailed"],
+                    raced_decision_for_write(
+                        race_scores=r["scores"],
+                        rank=r.get("rank"),
+                        total_points_raw=r.get("total"),
+                        nett_points_raw=r.get("nett"),
+                    )["stored_raced"],
                     json.dumps(r["scores"]), r["total"], r["nett"], r.get("handicap"),
                     r["identity_status"], r["match_status_helm"], "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
                 ),
             )
+            new_id = (cur.fetchone() or {}).get("result_id")
+            if new_id:
+                apply_participation_on_insert(
+                    cur,
+                    int(new_id),
+                    RID,
+                    {
+                        "race_scores": r["scores"],
+                        "rank": r.get("rank"),
+                        "total_points_raw": r.get("total"),
+                        "nett_points_raw": r.get("nett"),
+                    },
+                )
         print("replaced", tail, "rows", len(rows))
     cur.execute(
         """
@@ -649,18 +677,39 @@ def main() -> int:
                   %s,%s,%s,%s,
                   %s,%s,%s,%s,%s
                 )
+                RETURNING result_id
                 """,
                 (
                     RID, carioca_bid, r["rank"], "Carioca Schultz Single Handed",
                     "Carioca", "Carioca", 295, r["sail_number"], r["boat_name"],
                     HOST_CLUB_CODE, HOST_CLUB_ID,
                     r["helm_name"], r["helm_id"], r["helm_temp_id"], "",
-                    6, 1, 6, True,
+                    6, 1, 6,
+                    raced_decision_for_write(
+                        race_scores=r["scores"],
+                        rank=r.get("rank"),
+                        total_points_raw=r.get("total"),
+                        nett_points_raw=r.get("nett"),
+                    )["stored_raced"],
                     json.dumps(r["scores"]), r["total"], r["nett"],
                     r["identity_status"], r["match_status_helm"], "Provisional", as_at,
                     EVENT_NAME, START, END, HOST_CLUB_NAME, ENTRY_SOURCE,
                 ),
             )
+            got = cur.fetchone()
+            new_id = got["result_id"] if isinstance(got, dict) else (got[0] if got else None)
+            if new_id:
+                apply_participation_on_insert(
+                    cur,
+                    int(new_id),
+                    RID,
+                    {
+                        "race_scores": r["scores"],
+                        "rank": r.get("rank"),
+                        "total_points_raw": r.get("total"),
+                        "nett_points_raw": r.get("nett"),
+                    },
+                )
 
         json_paths = upsert_header_json()
         if dry:
