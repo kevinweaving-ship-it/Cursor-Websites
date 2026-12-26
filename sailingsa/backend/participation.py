@@ -234,12 +234,91 @@ def classify_result_participation(row: Optional[Dict[str, Any]] = None, **kwargs
     }
 
 
-def raced_bool_for_insert(row: Optional[Dict[str, Any]] = None, **kwargs: Any) -> bool:
-    """Value to store on INSERT. Queue/ambiguous defaults to FALSE (not published as sailed)."""
+PUBLISH_CHECK_NAMES = (
+    "source_document_checksum",
+    "event_identity_duplicate",
+    "sas_id_canonical_name",
+    "race_score_format",
+    "individual_participation",
+    "race_and_discard_counts",
+    "ranking_scoring_checksum",
+    "regatta_status",
+    "db_public_reconciliation",
+)
+
+
+def raced_decision_for_write(row: Optional[Dict[str, Any]] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Classifier result plus the boolean stored on INSERT.
+
+    Unresolved rows are stored raced=FALSE and must be written to
+    participation_validation_queue via apply_participation_on_insert.
+    They are not published as sailed.
+    """
     decision = classify_result_participation(row, **kwargs)
-    if decision["queue"]:
-        return False
-    return bool(decision["raced"])
+    stored = False if decision["queue"] else bool(decision["raced"])
+    out = dict(decision)
+    out["stored_raced"] = stored
+    return out
+
+
+def raced_bool_for_insert(row: Optional[Dict[str, Any]] = None, **kwargs: Any) -> bool:
+    """Stored raced boolean for INSERT. Unresolved is FALSE — also enqueue via apply_participation_on_insert."""
+    return raced_decision_for_write(row, **kwargs)["stored_raced"]
+
+
+def record_participation_decision(
+    cur,
+    result_id: Optional[int],
+    regatta_id: str,
+    decision: Dict[str, Any],
+    row: Optional[Dict[str, Any]] = None,
+) -> None:
+    """Insert an OPEN queue row for unresolved decisions. No-op when not queued."""
+    if not decision.get("queue"):
+        return
+    ensure_integrity_tables(cur=cur)
+    evidence = {
+        "reason": decision.get("reason"),
+        "codes": decision.get("codes") or [],
+        "races_sailed": (row or {}).get("races_sailed"),
+        "rank": (row or {}).get("rank"),
+    }
+    cur.execute(
+        """
+        INSERT INTO participation_validation_queue
+          (result_id, regatta_id, reason, evidence, current_raced, proposed_raced, status)
+        VALUES (%s, %s, %s, %s::jsonb, %s, NULL, 'OPEN')
+        """,
+        (
+            result_id,
+            str(regatta_id or "").strip() or None,
+            str(decision.get("reason") or "ambiguous_incomplete"),
+            json.dumps(evidence, default=str),
+            (row or {}).get("raced"),
+        ),
+    )
+
+
+def apply_participation_on_insert(
+    cur,
+    result_id: int,
+    regatta_id: str,
+    row: Optional[Dict[str, Any]] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Required immediately after every INSERT INTO results.
+
+    Sets raced from the classifier and writes unresolved rows to the queue.
+    """
+    payload = dict(row or {})
+    payload.update(kwargs)
+    decision = raced_decision_for_write(payload)
+    cur.execute(
+        "UPDATE results SET raced = %s WHERE result_id = %s",
+        (decision["stored_raced"], int(result_id)),
+    )
+    record_participation_decision(cur, int(result_id), str(regatta_id), decision, payload)
+    return decision
 
 
 # --- Shared statistics SQL (dashboard rings and /stats where definitions match) ---
@@ -333,8 +412,13 @@ WHERE NOT EXISTS (SELECT 1 FROM results r WHERE r.regatta_id = g.regatta_id)
 """
 
 
-def ensure_integrity_tables(conn) -> None:
-    cur = conn.cursor()
+def ensure_integrity_tables(conn=None, cur=None) -> None:
+    own = False
+    if cur is None:
+        if conn is None:
+            raise ValueError("ensure_integrity_tables requires conn or cur")
+        cur = conn.cursor()
+        own = True
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS participation_flag_audit (
@@ -364,76 +448,269 @@ def ensure_integrity_tables(conn) -> None:
         )
         """
     )
-    conn.commit()
-    cur.close()
+    for stmt in (
+        "GRANT ALL ON TABLE participation_flag_audit TO PUBLIC",
+        "GRANT ALL ON TABLE participation_validation_queue TO PUBLIC",
+        "GRANT ALL ON SEQUENCE participation_flag_audit_id_seq TO PUBLIC",
+        "GRANT ALL ON SEQUENCE participation_validation_queue_id_seq TO PUBLIC",
+        """
+        CREATE OR REPLACE VIEW participation_validation_queue_public AS
+        SELECT id, result_id, regatta_id, reason, current_raced, proposed_raced,
+               status, created_at, evidence
+        FROM participation_validation_queue
+        """,
+        "GRANT SELECT ON participation_validation_queue_public TO PUBLIC",
+    ):
+        try:
+            cur.execute("SAVEPOINT integrity_grant")
+            cur.execute(stmt)
+            cur.execute("RELEASE SAVEPOINT integrity_grant")
+        except Exception:
+            try:
+                cur.execute("ROLLBACK TO SAVEPOINT integrity_grant")
+            except Exception:
+                pass
+    if own:
+        conn.commit()
+        cur.close()
 
 
-def validate_results_publish(cur, regatta_id: str) -> Dict[str, Any]:
-    """Nine pre-publish checks. failed=True must block publishing."""
-    rid = str(regatta_id or "").strip()
+def _cell_numeric_for_nett(val: Any) -> Optional[float]:
+    if val is None:
+        return None
+    s = str(val).strip()
+    if not s or (s.startswith("(") and s.endswith(")")):
+        return None
+    m = NUM_RE.search(s)
+    if not m:
+        return None
+    try:
+        return float(m.group(0))
+    except (TypeError, ValueError):
+        return None
+
+
+def _nett_from_race_scores(scores: Any, discard_count: Any = 0) -> Optional[float]:
+    cells = _cells(scores)
+    nums: List[float] = []
+    for _k, val in cells:
+        n = _cell_numeric_for_nett(val)
+        if n is not None:
+            nums.append(n)
+    if not nums:
+        return None
+    try:
+        d = int(discard_count or 0)
+    except (TypeError, ValueError):
+        d = 0
+    if d > 0 and len(nums) > d:
+        nums = sorted(nums)[d:]
+    return round(sum(nums), 4)
+
+
+def _score_format_issue(scores: Any) -> Optional[str]:
+    if scores is None or scores in ("", {}, "null", "[]"):
+        return None
+    if isinstance(scores, str):
+        raw = scores.strip()
+        if not raw or raw in ("{}", "[]", "null"):
+            return None
+        try:
+            json.loads(raw)
+        except Exception:
+            return "race_scores_not_json"
+        return None
+    if isinstance(scores, list):
+        return None
+    if isinstance(scores, dict):
+        for k in scores.keys():
+            ks = str(k)
+            if RACE_KEY_RE.match(ks) or ks.lower() in ("elapsed", "corrected", "laps", "raw"):
+                continue
+            if not re.match(r"^[A-Za-z][A-Za-z0-9_-]{0,20}$", ks):
+                return f"invalid_score_key:{ks}"
+        return None
+    return "race_scores_unknown_type"
+
+
+def evaluate_publish_checks(bundle: Dict[str, Any]) -> Dict[str, Any]:
+    """Nine named pre-publish checks. failed=True must block publishing."""
     errors: List[str] = []
     warnings: List[str] = []
+    checks: Dict[str, str] = {name: "ok" for name in PUBLISH_CHECK_NAMES}
+
+    def fail(name: str, msg: str) -> None:
+        checks[name] = "fail"
+        errors.append(f"{name}: {msg}")
+
+    def warn(name: str, msg: str) -> None:
+        if checks[name] == "ok":
+            checks[name] = "warn"
+        warnings.append(f"{name}: {msg}")
+
+    rid = str(bundle.get("regatta_id") or "").strip()
     if not rid:
-        return {"ok": False, "failed": True, "errors": ["missing_regatta_id"], "warnings": []}
+        fail("event_identity_duplicate", "missing_regatta_id")
+        return {
+            "ok": False,
+            "failed": True,
+            "errors": errors,
+            "warnings": warnings,
+            "checks": checks,
+            "result_rows": 0,
+            "scored_raced_rows": 0,
+        }
 
-    cur.execute("SELECT COUNT(*) AS n FROM results WHERE regatta_id = %s", (rid,))
-    n_res = int((cur.fetchone() or {}).get("n") or 0)
-    cur.execute(
-        "SELECT COUNT(*) AS n FROM results WHERE regatta_id = %s AND raced IS NULL",
-        (rid,),
-    )
-    n_null = int((cur.fetchone() or {}).get("n") or 0)
+    rows = list(bundle.get("results") or [])
+    blocks = set(str(b) for b in (bundle.get("block_ids") or []) if b)
+    n_child = int(bundle.get("child_result_count") or 0)
+    n_queue = int(bundle.get("open_queue_count") or 0)
+    status = str(bundle.get("result_status") or "")
+    source_url = str(bundle.get("source_url") or "").strip()
+    doc_hash = str(bundle.get("doc_hash") or "").strip()
+    entry_sources = {str(r.get("entry_source") or "") for r in rows}
+
+    # 1. Source document checksum
+    live_like = bool(entry_sources & {"club_entry", "live", "sa_pilot", "manual_live"})
+    if source_url and not doc_hash:
+        warn("source_document_checksum", "source_url_without_doc_hash")
+    elif not source_url and not doc_hash and not live_like and rows:
+        warn("source_document_checksum", "no_source_checksum")
+
+    # 2. Event identity / duplicate sail in one fleet
+    seen_sails = {}
+    for r in rows:
+        bid = str(r.get("block_id") or "")
+        sail = str(r.get("sail_number") or "").strip().upper()
+        if not sail:
+            continue
+        key = (bid, sail)
+        if key in seen_sails:
+            fail("event_identity_duplicate", f"duplicate_sail {sail} in block {bid}")
+            break
+        seen_sails[key] = True
+
+    # 3. SAS ID and canonical name
+    for r in rows:
+        if r.get("raced") is not True:
+            continue
+        helm = str(r.get("helm_name") or "").strip()
+        sas = r.get("helm_sa_sailing_id")
+        temp = str(r.get("helm_temp_id") or "").strip()
+        if not helm:
+            fail("sas_id_canonical_name", f"raced row {r.get('result_id')} has empty helm_name")
+            break
+        if not sas and not temp:
+            warn("sas_id_canonical_name", f"raced row {r.get('result_id')} unmatched SAS ID")
+
+    # 4. Race-score format
+    for r in rows:
+        issue = _score_format_issue(r.get("race_scores"))
+        if issue:
+            fail("race_score_format", f"result {r.get('result_id')} {issue}")
+            break
+
+    # 5. Individual participation
+    n_null = sum(1 for r in rows if r.get("raced") is None)
     if n_null:
-        errors.append(f"{n_null} results have raced NULL")
-
-    cur.execute(
-        """
-        SELECT COUNT(*) AS n FROM participation_validation_queue
-        WHERE status = 'OPEN' AND regatta_id = %s
-        """,
-        (rid,),
-    )
-    try:
-        n_q = int((cur.fetchone() or {}).get("n") or 0)
-    except Exception:
-        n_q = 0
-    if n_q:
-        errors.append(f"{n_q} open participation queue rows")
-
-    cur.execute(
-        """
-        SELECT COUNT(*) AS n FROM results
-        WHERE regatta_id = %s AND raced IS TRUE
-          AND race_scores IS NOT NULL AND race_scores <> '{}'::jsonb
-        """,
-        (rid,),
-    )
-    n_scored = int((cur.fetchone() or {}).get("n") or 0)
-    cur.execute(
-        "SELECT result_status FROM regattas WHERE regatta_id = %s LIMIT 1",
-        (rid,),
-    )
-    row = cur.fetchone() or {}
-    status = str(row.get("result_status") or "")
-
-    if n_res == 0 and status in ("Final", "Provisional", "published", "Published"):
-        warnings.append("complete_status_without_direct_results")
-
-    cur.execute(
-        """
-        SELECT COUNT(*) AS n FROM results r
-        WHERE r.regatta_id = %s AND r.raced IS TRUE
-          AND COALESCE(r.races_sailed, 0) > 0
-          AND (r.race_scores IS NULL OR r.race_scores = '{}'::jsonb)
-          AND COALESCE(r.finish_time, '') = ''
-          AND COALESCE(r.duration_time, '') = ''
-          AND r.total_points_raw IS NULL
-        """,
-        (rid,),
-    )
-    n_blind = int((cur.fetchone() or {}).get("n") or 0)
+        fail("individual_participation", f"{n_null} results have raced NULL")
+    if n_queue:
+        fail("individual_participation", f"{n_queue} open participation queue rows")
+    n_mismatch = 0
+    n_blind = 0
+    for r in rows:
+        d = classify_result_participation(r)
+        stored = r.get("raced")
+        if d["queue"]:
+            continue
+        if d["raced"] is True and stored is not True:
+            n_mismatch += 1
+        elif d["raced"] is False and stored is True:
+            n_mismatch += 1
+        if stored is True:
+            cells = _cells(r.get("race_scores"))
+            timed = _nonempty_text(
+                r.get("finish_time"), r.get("duration_time"), r.get("corrected_time"), r.get("delta_time")
+            )
+            points = _positive_number(r.get("total_points_raw")) or _positive_number(r.get("nett_points_raw"))
+            if not cells and not timed and not points:
+                try:
+                    rs_n = int(r.get("races_sailed") or 0)
+                except (TypeError, ValueError):
+                    rs_n = 0
+                if rs_n > 0 or r.get("rank") is not None:
+                    n_blind += 1
+    if n_mismatch:
+        fail("individual_participation", f"{n_mismatch} raced flags disagree with classifier")
     if n_blind:
-        errors.append(f"{n_blind} raced rows lack scores, times and points")
+        fail("individual_participation", f"{n_blind} raced rows lack scores, times and points")
+
+    # 6. Race and discard counts
+    for r in rows:
+        try:
+            raced_n = int(r.get("races_sailed") or 0)
+            disc = int(r.get("discard_count") or 0)
+        except (TypeError, ValueError):
+            continue
+        if disc > raced_n > 0:
+            fail("race_and_discard_counts", f"result {r.get('result_id')} discard_count {disc} > races_sailed {raced_n}")
+            break
+
+    # 7. Ranking / scoring checksum
+    ranks_by_block: Dict[str, List[int]] = {}
+    for r in rows:
+        if r.get("rank") is None:
+            continue
+        try:
+            rk = int(r.get("rank"))
+        except (TypeError, ValueError):
+            continue
+        ranks_by_block.setdefault(str(r.get("block_id") or ""), []).append(rk)
+    for bid, ranks in ranks_by_block.items():
+        if len(ranks) != len(set(ranks)):
+            fail("ranking_scoring_checksum", f"duplicate ranks in block {bid}")
+            break
+    for r in rows:
+        nett = r.get("nett_points_raw")
+        if nett is None or nett == "":
+            continue
+        calc = _nett_from_race_scores(r.get("race_scores"), r.get("discard_count"))
+        if calc is None:
+            continue
+        try:
+            if abs(float(nett) - calc) > 0.06:
+                warn("ranking_scoring_checksum", f"result {r.get('result_id')} nett {nett} vs scores {calc}")
+        except (TypeError, ValueError):
+            continue
+
+    # 8. Regatta status
+    allowed_status = {
+        "",
+        "Provisional",
+        "Final",
+        "published",
+        "Published",
+        "event_page",
+        "pending",
+        "Unknown",
+    }
+    if status and status not in allowed_status:
+        fail("regatta_status", f"invalid result_status {status}")
+    if not rows and n_child == 0 and status in ("Final", "Provisional", "published", "Published"):
+        fail("regatta_status", "complete_status_without_results_or_children")
+
+    # 9. DB vs public page reconciliation
+    if blocks:
+        for r in rows:
+            bid = str(r.get("block_id") or "")
+            if bid and bid not in blocks:
+                fail("db_public_reconciliation", f"orphan block_id {bid}")
+                break
+    n_scored = sum(
+        1
+        for r in rows
+        if r.get("raced") is True and _cells(r.get("race_scores"))
+    )
 
     failed = bool(errors)
     return {
@@ -441,9 +718,95 @@ def validate_results_publish(cur, regatta_id: str) -> Dict[str, Any]:
         "failed": failed,
         "errors": errors,
         "warnings": warnings,
-        "result_rows": n_res,
+        "checks": checks,
+        "result_rows": len(rows),
         "scored_raced_rows": n_scored,
+        "open_queue_count": n_queue,
+        "child_result_count": n_child,
     }
+
+
+def fetch_publish_bundle(cur, regatta_id: str) -> Dict[str, Any]:
+    rid = str(regatta_id or "").strip()
+    bundle: Dict[str, Any] = {
+        "regatta_id": rid,
+        "results": [],
+        "block_ids": [],
+        "child_result_count": 0,
+        "open_queue_count": 0,
+        "result_status": "",
+        "source_url": "",
+        "doc_hash": "",
+    }
+    if not rid:
+        return bundle
+    try:
+        cur.execute("SAVEPOINT pub_regatta_cols")
+        cur.execute(
+            """
+            SELECT result_status, COALESCE(source_url,'') AS source_url,
+                   COALESCE(doc_hash,'') AS doc_hash
+            FROM regattas WHERE regatta_id = %s LIMIT 1
+            """,
+            (rid,),
+        )
+        reg = cur.fetchone() or {}
+        cur.execute("RELEASE SAVEPOINT pub_regatta_cols")
+    except Exception:
+        try:
+            cur.execute("ROLLBACK TO SAVEPOINT pub_regatta_cols")
+        except Exception:
+            pass
+        cur.execute(
+            """
+            SELECT result_status, COALESCE(source_url,'') AS source_url
+            FROM regattas WHERE regatta_id = %s LIMIT 1
+            """,
+            (rid,),
+        )
+        reg = cur.fetchone() or {}
+    bundle["result_status"] = str(reg.get("result_status") or "")
+    bundle["source_url"] = str(reg.get("source_url") or "")
+    bundle["doc_hash"] = str(reg.get("doc_hash") or "")
+    cur.execute(
+        """
+        SELECT result_id, regatta_id, block_id, rank, sail_number, helm_name,
+               helm_sa_sailing_id, helm_temp_id, raced, races_sailed, discard_count,
+               race_scores, total_points_raw, nett_points_raw,
+               finish_time, duration_time, corrected_time, delta_time, laps,
+               entry_source
+        FROM results WHERE regatta_id = %s
+        """,
+        (rid,),
+    )
+    bundle["results"] = [dict(r) for r in (cur.fetchall() or [])]
+    try:
+        cur.execute("SELECT block_id FROM regatta_blocks WHERE regatta_id = %s", (rid,))
+        bundle["block_ids"] = [r.get("block_id") for r in (cur.fetchall() or [])]
+    except Exception:
+        bundle["block_ids"] = []
+    cur.execute(
+        "SELECT COUNT(*) AS n FROM results WHERE regatta_id LIKE %s",
+        (rid + "-%",),
+    )
+    bundle["child_result_count"] = int((cur.fetchone() or {}).get("n") or 0)
+    try:
+        cur.execute(
+            """
+            SELECT COUNT(*) AS n FROM participation_validation_queue
+            WHERE status = 'OPEN' AND regatta_id = %s
+            """,
+            (rid,),
+        )
+        bundle["open_queue_count"] = int((cur.fetchone() or {}).get("n") or 0)
+    except Exception:
+        bundle["open_queue_count"] = 0
+    return bundle
+
+
+def validate_results_publish(cur, regatta_id: str) -> Dict[str, Any]:
+    """Nine pre-publish checks. failed=True must block publishing."""
+    return evaluate_publish_checks(fetch_publish_bundle(cur, regatta_id))
 
 
 def fleets_have_public_content(fleets: Optional[Iterable[Dict[str, Any]]]) -> bool:

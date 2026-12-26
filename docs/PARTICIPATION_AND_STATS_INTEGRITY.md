@@ -120,35 +120,64 @@ Identical definitions (dashboard rings and `/stats` where labelled the same):
 
 ## Import pipelines (must not regress)
 
-Every insert or publish path must call `classify_result_participation` /
-`raced_bool_for_insert` and `validate_results_publish` before
-Provisional/Final/published:
+Every insert or publish path must call `apply_participation_on_insert` /
+`finalize_inserted_result` (which classifies, stores raced, and **writes
+unresolved rows to `participation_validation_queue`**). Unresolved is stored
+`raced=FALSE` and queued — it must not silently disappear as FALSE.
 
-1. Source document checksum  
-2. Event identity / duplicate check  
-3. SAS ID and canonical name  
+`validate_results_publish` / `assert_can_publish_results` runs all nine checks
+before Provisional/Final/published:
+
+1. Source document checksum (`regattas.doc_hash` when `source_url` is set)  
+2. Event identity / duplicate sail in one fleet  
+3. SAS ID and canonical helm name  
 4. Race-score format  
-5. Individual participation  
+5. Individual participation (NULL raced, classifier mismatch, open queue)  
 6. Race and discard counts  
-7. Ranking / scoring checksum  
-8. Regatta status  
-9. DB vs public page reconciliation  
+7. Ranking / scoring checksum (unique ranks; nett vs race cells)  
+8. Regatta status (no Final/Provisional with zero results and no children)  
+9. DB vs public page reconciliation (orphan `block_id`)  
 
 Failed validation blocks publish. Open queue rows block publish of **new**
 imports. Historical Final parents with child results stay as-is.
+
+API write paths **hard-fail** (HTTP 503) if the classifier module did not load.
+There is no `raced = bool(scores)` fallback.
 
 **Entries Closed** must not render on a fleet that already has completed race
 results (`fleet_has_completed_races`). A later source update must not move a
 completed event back to pre-event entry status.
 
-Covered call sites:
+Covered call sites (enforced by `tests/test_importer_participation_gate.py`):
 
-- `api.py` results INSERT (SA pilot / live) — uses classifier, not hardcoded TRUE.
-- `api.py` result-status PATCH — `validate_results_publish`.
-- `results_ingestion_common.py` — `raced_bool_for_insert`.
-- Windsail / Sailwave / SAS / club / PDF / HTML / spreadsheet / manual /
-  live / backfill / scheduled jobs: import through those helpers. Direct
-  `INSERT INTO results` without the classifier is a defect.
+- `api.py` SA-pilot INSERT — `raced_decision_for_write` + `apply_participation_on_insert`
+- `api.py` `_phase3_insert_result` (entries) — classifier, not hardcoded TRUE
+- `api.py` result-status PATCH — `validate_results_publish` required
+- `results_ingestion_common.py` — `finalize_inserted_result` / `assert_can_publish_results`
+- `sailingsa/deploy/create_2026_12_05_hyc_club_racing.py` — same helpers
+- Dump generator `export_regatta_385_data.py` is not a live importer
+
+Inspect the queue (PUBLIC SELECT, including `rea-ro`):
+
+```
+python3 scripts/list_participation_queue.py
+SELECT * FROM participation_validation_queue_public WHERE status = 'OPEN';
+```
+
+## Open queue (live, 26 Dec 2026) — 44 rows
+
+These stayed queued on purpose. Do not guess them to TRUE.
+
+| Count | Why | Events |
+|---|---|---|
+| 24 | rank, no scores (`ambiguous_incomplete`) | 2026 MAC 24 Hour Challenge |
+| 12 | rank + races_sailed, no scores | 2026 PNYC Club Championship |
+| 2 | rank, empty scores | Howard Leoto rows (Gimco Mirror / Mirror Africans) |
+| 1 | rank, 0 points, no helm | 2026-12-06 MAC TSL |
+| 5 | event shells, no result rows | VLC Winter 2021, IOM Nationals illegible, Triple Crown, Ullman 2025 series shell, Ullman 2026 day-1 duplicate slug |
+
+Grant: `GRANT ALL … TO PUBLIC` on the queue and audit tables, plus view
+`participation_validation_queue_public`.
 
 ## Repair procedure (production)
 

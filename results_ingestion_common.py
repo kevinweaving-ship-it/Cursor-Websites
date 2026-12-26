@@ -20,11 +20,12 @@ from urllib.parse import urlparse
 
 import psycopg2
 
-try:
-    from sailingsa.backend.participation import raced_bool_for_insert, validate_results_publish
-except ImportError:
-    raced_bool_for_insert = None
-    validate_results_publish = None
+from sailingsa.backend.participation import (
+    apply_participation_on_insert,
+    raced_bool_for_insert,
+    raced_decision_for_write,
+    validate_results_publish,
+)
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_PDF_ROOT = ROOT / "data" / "results_pdfs"
@@ -632,6 +633,30 @@ def record_ingestion_log(conn, new_regattas: int, new_results_rows: int, parse_f
         )
 
 
+def raced_value_for_new_result(payload: dict) -> bool:
+    """Stored raced flag for a parsed results INSERT. Does not skip the queue."""
+    return raced_decision_for_write(payload)["stored_raced"]
+
+
+def finalize_inserted_result(cur, result_id, payload: dict) -> dict:
+    """Required immediately after INSERT INTO results ... RETURNING result_id.
+
+    Classifies participation, stores raced, and writes unresolved rows to
+    participation_validation_queue. Call this from every ingest script that
+    inserts result rows (do not insert raced=TRUE by default).
+    """
+    rid = (payload or {}).get("regatta_id")
+    return apply_participation_on_insert(cur, int(result_id), str(rid or ""), payload or {})
+
+
+def assert_can_publish_results(cur, regatta_id: str) -> dict:
+    """Block Provisional/Final when any of the nine publish checks fail."""
+    gate = validate_results_publish(cur, regatta_id)
+    if gate.get("failed"):
+        raise ValueError("results_publish_blocked: " + "; ".join(gate.get("errors") or []))
+    return gate
+
+
 def stage_new_sas_results_with_local_pdfs(result_items, dry_run: bool = True, apply: bool = False):
     """
     Stage only new SAS result PDFs into results_staging and store them locally.
@@ -854,10 +879,9 @@ def detect_new_regattas_from_results(result_items, dry_run: bool = True, apply: 
     """
     Detect result files that map to existing regattas or require a new pending regatta row.
 
-    Pending rows stay staged/hidden. Public /regatta/{id} is 404 until the event
-    has entries or parsed results (or is a parent hub with child results).
-    Do not create a public empty URL for an upcoming event or a past source
-    with no scores. Calendar listing stays on /events.
+    Pending rows stay staged. Parsed rows must go through
+    finalize_inserted_result so unresolved participation is queued.
+    Calendar listing stays on /events.
 
     Rules:
     - dry_run=True by default

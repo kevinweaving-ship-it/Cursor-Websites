@@ -6,6 +6,9 @@ do not trust races_sailed alone; unresolved rows queue.
 from sailingsa.backend.participation import (
     classify_result_participation,
     raced_bool_for_insert,
+    raced_decision_for_write,
+    evaluate_publish_checks,
+    PUBLISH_CHECK_NAMES,
     fleet_has_completed_races,
 )
 
@@ -101,6 +104,79 @@ def test_insert_queue_defaults_false():
     assert raced_bool_for_insert(race_scores={}, rank=3) is False
     assert raced_bool_for_insert(race_scores={"R1": "1.0"}) is True
     assert raced_bool_for_insert(race_scores={"R1": "11.0 DNC"}) is False
+
+
+def test_unresolved_write_decision_is_queued_not_sailed():
+    d = raced_decision_for_write(race_scores={}, rank=3)
+    assert d["queue"] is True
+    assert d["raced"] is None
+    assert d["stored_raced"] is False
+    assert d["reason"] == "ambiguous_incomplete"
+
+
+def test_nine_publish_checks_are_named():
+    assert len(PUBLISH_CHECK_NAMES) == 9
+    bundle = {
+        "regatta_id": "test-event",
+        "results": [
+            {
+                "result_id": 1,
+                "block_id": "b1",
+                "sail_number": "1",
+                "helm_name": "Ada",
+                "helm_sa_sailing_id": 1,
+                "raced": True,
+                "race_scores": {"R1": "1.0"},
+                "rank": 1,
+                "races_sailed": 1,
+                "discard_count": 0,
+                "nett_points_raw": 1.0,
+            }
+        ],
+        "block_ids": ["b1"],
+        "child_result_count": 0,
+        "open_queue_count": 0,
+        "result_status": "Provisional",
+        "source_url": "https://example.test/sheet.pdf",
+        "doc_hash": "abc",
+    }
+    out = evaluate_publish_checks(bundle)
+    assert out["failed"] is False
+    assert set(out["checks"]) == set(PUBLISH_CHECK_NAMES)
+
+
+def test_open_queue_blocks_publish():
+    out = evaluate_publish_checks(
+        {
+            "regatta_id": "queued-event",
+            "results": [],
+            "block_ids": [],
+            "child_result_count": 0,
+            "open_queue_count": 2,
+            "result_status": "Provisional",
+            "source_url": "",
+            "doc_hash": "",
+        }
+    )
+    assert out["failed"] is True
+    assert any("open participation queue" in e for e in out["errors"])
+
+
+def test_complete_without_results_blocks_publish():
+    out = evaluate_publish_checks(
+        {
+            "regatta_id": "empty-final",
+            "results": [],
+            "block_ids": [],
+            "child_result_count": 0,
+            "open_queue_count": 0,
+            "result_status": "Final",
+            "source_url": "",
+            "doc_hash": "",
+        }
+    )
+    assert out["failed"] is True
+    assert out["checks"]["regatta_status"] == "fail"
 
 
 def test_empty_fleets_are_not_public_content():

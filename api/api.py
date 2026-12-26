@@ -81,6 +81,8 @@ try:
         TOTAL_SAILORS_REGISTERED_SQL as _INTEGRITY_TOTAL_REGISTERED_SQL,
         classify_result_participation as _classify_result_participation,
         raced_bool_for_insert as _raced_bool_for_insert,
+        raced_decision_for_write as _raced_decision_for_write,
+        apply_participation_on_insert as _apply_participation_on_insert,
         validate_results_publish as _validate_results_publish,
         fleet_has_completed_races as _fleet_has_completed_races,
         fleets_have_public_content as _fleets_have_public_content,
@@ -94,10 +96,24 @@ except ImportError:
     _INTEGRITY_TOTAL_REGISTERED_SQL = None
     _classify_result_participation = None
     _raced_bool_for_insert = None
+    _raced_decision_for_write = None
+    _apply_participation_on_insert = None
     _validate_results_publish = None
     _fleet_has_completed_races = None
     _fleets_have_public_content = None
     _PUBLIC_REGATTA_IDS_SQL = None
+
+def _require_participation_classifier():
+    """Write/publish paths must not proceed if the classifier failed to load."""
+    if (
+        _raced_decision_for_write is None
+        or _apply_participation_on_insert is None
+        or _validate_results_publish is None
+    ):
+        raise HTTPException(
+            status_code=503,
+            detail="participation classifier unavailable; refusing to write raced flags",
+        )
 
 NAME_SIM_THRESHOLD = 0.75
 
@@ -36904,14 +36920,13 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
             as_at = ra["as_at_time"] if ra else None
 
             class_orig_ins = (co or (row["class_original"] or "") or "").strip()
-            if _raced_bool_for_insert:
-                raced_ins = _raced_bool_for_insert(
-                    race_scores=rs_out,
-                    total_points_raw=tot,
-                    nett_points_raw=net,
-                )
-            else:
-                raced_ins = bool(rs_out)
+            _require_participation_classifier()
+            _part_row = {
+                "race_scores": rs_out,
+                "total_points_raw": tot,
+                "nett_points_raw": net,
+            }
+            raced_ins = _raced_decision_for_write(_part_row)["stored_raced"]
 
             cur.execute(
                 """
@@ -36950,7 +36965,9 @@ def wc_create_late_entry_result(request: Request, block_id: str, body: dict = Bo
                 ),
             )
             new_id_row = cur.fetchone()
-            _ = int(new_id_row["result_id"]) if new_id_row else 0
+            new_id = int(new_id_row["result_id"]) if new_id_row else 0
+            if new_id:
+                _apply_participation_on_insert(cur, new_id, regatta_id, _part_row)
 
         _recalculate_fleet_block_scoring_and_ranks(conn, bid_db, regatta_id)
         conn.commit()
@@ -46203,7 +46220,7 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
         crew_sas,
         club_id,
         club_raw,
-        True,
+        False,
         "{}",
     ]
     if column_exists("results", "entry_source"):
@@ -46212,6 +46229,16 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
     ph = []
     for col in cols:
         ph.append("%s::jsonb" if col == "race_scores" else "%s")
+    _require_participation_classifier()
+    _entry_row = {
+        "race_scores": "{}",
+        "helm_name": helm_name,
+        "helm_sa_sailing_id": helm_sas,
+        "entry_source": entry_source,
+    }
+    raced_flag = _raced_decision_for_write(_entry_row)["stored_raced"]
+    raced_idx = cols.index("raced")
+    vals[raced_idx] = raced_flag
     cur.execute(
         "INSERT INTO public.results (%s) VALUES (%s) RETURNING result_id"
         % (", ".join(cols), ", ".join(ph)),
@@ -46219,7 +46246,9 @@ def _phase3_insert_result(cur, *, rid, block, helm_name, helm_sas, crew_name, cr
     )
     row = cur.fetchone()
     result_id = _row_get(row, "result_id") if "_row_get" in globals() else (row["result_id"] if isinstance(row, dict) else row[0])
-    return int(result_id)
+    result_id = int(result_id)
+    _apply_participation_on_insert(cur, result_id, rid, _entry_row)
+    return result_id
 
 
 def _phase3_prepare_entry(cur, rid, item, *, default_club_id, forced_sas=None, entry_source):
@@ -46590,13 +46619,13 @@ def api_club_result_status(regatta_id: str, request: Request, payload: dict):
                 raise HTTPException(status_code=404, detail="Regatta not found")
             if not _session_can_manage_host(request, reg.get("host_club_id")):
                 raise HTTPException(status_code=403, detail="Not the host club for this regatta")
-            if _validate_results_publish:
-                gate = _validate_results_publish(cur, rid)
-                if gate.get("failed"):
-                    raise HTTPException(
-                        status_code=409,
-                        detail="results_publish_blocked: " + "; ".join(gate.get("errors") or []),
-                    )
+            _require_participation_classifier()
+            gate = _validate_results_publish(cur, rid)
+            if gate.get("failed"):
+                raise HTTPException(
+                    status_code=409,
+                    detail="results_publish_blocked: " + "; ".join(gate.get("errors") or []),
+                )
             if as_at:
                 cur.execute(
                     "UPDATE public.regattas SET result_status = %s, as_at_time = %s WHERE regatta_id = %s",
