@@ -126,13 +126,15 @@ While the sheet is provisional:
 - The live window still closes at 18:30 on the last day.
 - The card button is Full Results, not Live and not Upcoming.
 
-When a final sheet is issued and `result_status` is final:
+When a final sheet is issued **or** the latest verified complete standings of a finished event are promoted to effective Final (even if the original Sailwave/PDF heading still says Provisional) and `result_status` is Final:
 
 - The results page says Final.
 - The card stays Full Results.
 - It still must not say Live or Upcoming.
 
-Do not write scraped or replacement results straight over the live rows for a sheet that is already locked. Stage the new sheet, keep the original, then publish the final as its own update.
+Do not require a new PDF with a Final heading when an organiser post (or equivalent) already identifies the attached complete sheet as the final results. Keep the original file, URL, SHA-256 and source label. Never promote a Day 1, intermediate, or “one race still to go” snapshot. See **`docs/RESULTS_FINALITY_RULE.md`**.
+
+Do not write scraped or replacement results straight over the live rows for a sheet that is already locked. Stage the new sheet, keep the original, then publish the final as its own source version.
 
 ---
 

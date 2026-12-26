@@ -73,3 +73,7 @@ Additional discovery inputs on SailingSA:
 All below /var/lib/sailingsa-results-backfill/. These are source leads, not a count of missing events. Validate against live data. FBYC handicap views and provisional/final snapshots must not become duplicate parent events. Official SAS 2015/2016 Youth PDFs remain SAS sources. Hunter archive needs exact event dates; ABYC 2014 Hobie summary lacks race-by-race scores, so do not fabricate them.
 
 Report actual archived, audited, duplicates, published and manual counts separately. No blanket publication enablement before existing validation gates pass.
+
+## Completed-event finality (26 December 2026)
+
+A source heading of “Provisional” is a source label, not a publication blocker. For a completed event, the latest verified complete standings are published as **Final** when completion evidence exists. Organiser posts that call an attached provisional-labelled document the final results are valid evidence. Incomplete Day 1 / intermediate / outstanding-race snapshots stay Provisional. Tool: `sailingsa/deploy/result_finality.py`. Rule: `docs/RESULTS_FINALITY_RULE.md`.

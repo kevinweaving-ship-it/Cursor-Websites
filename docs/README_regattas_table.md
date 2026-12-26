@@ -33,6 +33,7 @@ CREATE TABLE regattas (
 
 ### Result Status Codes (CRITICAL - Database Format)
 - **Store as FULL WORDS**: 'Provisional', 'Final', 'Time' (NOT 'P', 'F', 'T')
+- Store the **effective** published status. For completed events, the latest verified complete standings are `Final` even if the original sheet heading still says Provisional. Preserve the source label on the artifact. Incomplete snapshots stay Provisional. See **`docs/RESULTS_FINALITY_RULE.md`**.
 - HTML displays directly from database - no conversion needed
 - **Format in HTML**: "Results are Provisional as at 04 October 2025 at 13:50"
   - Day: DD (leading zero: 04, not 4)

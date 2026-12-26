@@ -18,7 +18,7 @@
   `Results are Provisional as at 15 February 2026 at 14:20`
 
 - **Source (database):**  
-  - `regattas.result_status` (e.g. `'Provisional'`, `'Final'`).  
+  - `regattas.result_status` — **effective** published status (`'Provisional'` or `'Final'`). A completed event with verified complete standings uses `Final` even when the original document heading still says Provisional. The source label is stored on the artifact, not as a display blocker. See **`docs/RESULTS_FINALITY_RULE.md`**.
   - `regattas.as_at_time` as timestamp (e.g. `'2026-02-15 14:20:00'`).  
   - API may fall back to `results.result_status` / `results.as_at_time` when regattas is null.
 

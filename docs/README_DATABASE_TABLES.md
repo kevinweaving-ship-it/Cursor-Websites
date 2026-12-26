@@ -12,7 +12,7 @@ This document describes the database schema and data flow for the SA Sailing reg
 - `event_name`: Full regatta name
 - `year`: Year of the regatta
 - `host_club_code`: Club abbreviation (e.g., "ZVYC")
-- `result_status`: "P" (Provisional) or "F" (Final)
+- `result_status`: full words `Provisional` or `Final` (not `P`/`F`). For completed events the latest verified complete standings are published as `Final` even if the original document still says Provisional. See `docs/RESULTS_FINALITY_RULE.md`.
 - `as_at_time`: Timestamp of results
 
 ### 2. `regatta_blocks` - Fleet Information
