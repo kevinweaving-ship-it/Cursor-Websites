@@ -52,12 +52,15 @@ This document defines the **exact format** for every column in every table to en
 - **HTML expects**: Displayed directly in header
 
 ### `result_status` (TEXT)
-**Format**: Single letter
-**Values**: `P` (Provisional) or `F` (Final)
+**Format**: Full words (live database)
+**Values**: `Provisional` or `Final`
 **Rules**:
-- Only `P` or `F`
-- Uppercase
-- **HTML expects**: Displayed as "Provisional" or "Final" (HTML adds word)
+- Store effective published status as full words, not `P`/`F`
+- Completed events: latest verified complete standings are `Final` even if the original sheet heading still says Provisional
+- Preserve the original source label on the artifact (URL, SHA-256, timestamp)
+- Never promote a known incomplete snapshot
+- **HTML expects**: `Results are [Provisional|Final] as at DD Month YYYY at HH:MM`
+- See `docs/RESULTS_FINALITY_RULE.md`
 
 ### `as_at_time` (TIMESTAMP WITH TIME ZONE)
 **Format**: ISO 8601 timestamp
@@ -595,12 +598,15 @@ This document defines the **exact format** for every column in every table to en
 - **HTML expects**: Displayed directly in header
 
 ### `result_status` (TEXT)
-**Format**: Single letter
-**Values**: `P` (Provisional) or `F` (Final)
+**Format**: Full words (live database)
+**Values**: `Provisional` or `Final`
 **Rules**:
-- Only `P` or `F`
-- Uppercase
-- **HTML expects**: Displayed as "Provisional" or "Final" (HTML adds word)
+- Store effective published status as full words, not `P`/`F`
+- Completed events: latest verified complete standings are `Final` even if the original sheet heading still says Provisional
+- Preserve the original source label on the artifact (URL, SHA-256, timestamp)
+- Never promote a known incomplete snapshot
+- **HTML expects**: `Results are [Provisional|Final] as at DD Month YYYY at HH:MM`
+- See `docs/RESULTS_FINALITY_RULE.md`
 
 ### `as_at_time` (TIMESTAMP WITH TIME ZONE)
 **Format**: ISO 8601 timestamp
