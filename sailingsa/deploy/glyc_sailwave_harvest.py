@@ -5,7 +5,10 @@ Discovery only unless --apply. Never invents scores. Participation goes through
 apply_participation_on_insert. PY mixed fleets stay one Fast/Slow block with
 per-boat class_id (clone 2024 GLYC Interclub).
 
-Windsail catalogue stays discovery-only. This script is Sailwave/club HTM only.
+Collects scored Sailwave HTM on glyc.org.za (GLYC, KYC, MBSC hosts).
+Newest missing first. Ingest only 100% accurate parses. Difficult sheets
+keep source bytes + URL in data/phase2_* for a later pass.
+Marks origin sas or club. Windsail CLEAR ingest is a separate live harvester.
 """
 from __future__ import annotations
 
@@ -22,22 +25,30 @@ from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 _ROOT = Path(__file__).resolve().parents[2]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+_DEPLOY = Path(__file__).resolve().parent
+for _p in (_DEPLOY, _ROOT):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 LIVE_ROOT = Path("/var/www/sailingsa")
 if str(LIVE_ROOT) not in sys.path and LIVE_ROOT.is_dir():
     sys.path.insert(0, str(LIVE_ROOT))
 
 import club_sailwave_ingest as sailwave  # noqa: E402
+from results_source_stash import save_source  # noqa: E402
 from sailingsa.backend.participation import apply_participation_on_insert, raced_decision_for_write  # noqa: E402
 
 TZ = ZoneInfo("Africa/Johannesburg")
 UA = {"User-Agent": "SailingSA-glyc-harvest/1.0"}
 SSL = ssl._create_unverified_context()
-HOST_CLUB_ID = 97
-HOST_CLUB_CODE = "GLYC"
-HOST_CLUB_NAME = "George Lakes Yacht Club"
+HOSTS = {
+    "GLYC": (97, "GLYC", "George Lakes Yacht Club"),
+    "KYC": (15, "KYC", "Knysna Yacht Club"),
+    "MBSC": (126, "MBSC", "Mossel Bay Sailing Club"),
+}
+HOST_CLUB_ID, HOST_CLUB_CODE, HOST_CLUB_NAME = HOSTS["GLYC"]
 FAST_CLASS_ID = 33
+OPTIMIST_A_ID = 62
+ILCA7_ID = 46
 ENTRY_SOURCE = "glyc_sailwave_harvest"
 CATALOG_PATH = Path(__file__).resolve().parent / "data" / "glyc_sailwave_catalog.json"
 
@@ -114,6 +125,69 @@ def norm_name(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def recency_tuple(item: dict, meta: dict | None = None) -> tuple:
+    blob = f"{item.get('url','')} {item.get('label','')} {item.get('season_index','')}"
+    year = (meta or {}).get("year") or item.get("year") or 0
+    try:
+        year = int(year or 0)
+    except (TypeError, ValueError):
+        year = 0
+    as_at = str((meta or {}).get("as_at") or item.get("as_at") or "")
+    if not year:
+        m = re.search(r"(20\d{2})", blob)
+        if m:
+            year = int(m.group(1))
+    if not year:
+        sm = re.search(r"results_(\d{2})_(\d{2})", blob)
+        if sm:
+            year = 2000 + int(sm.group(2))
+        elif "07_08" in blob:
+            year = 2008
+    return (year, as_at, item.get("url") or "")
+
+
+def sort_newest_first(items: list[dict]) -> list[dict]:
+    return sorted(items, key=lambda it: recency_tuple(it), reverse=True)
+
+
+FAMILY_BARE = re.compile(r"^(optimist|oppi|opp|ilca|laser)$", re.I)
+
+
+def class_needs_guess(label: str, py: bool, fleet: str) -> bool:
+    key = (label or "").strip().lower()
+    if not key:
+        return not (py and fleet in ("fast", "slow"))
+    if FAMILY_BARE.match(key):
+        return True
+    if re.fullmatch(r"optimist", key):
+        return True
+    return False
+
+
+def accuracy_issues(rows: list[dict], meta: dict, fleet: str = "overall") -> list[str]:
+    if not rows:
+        return ["no_rows"]
+    issues: list[str] = []
+    if not has_real_scores(rows):
+        issues.append("no_real_scores")
+    entries = meta.get("entries")
+    if entries is not None and int(entries) != len(rows):
+        issues.append("entries_mismatch:%s!=%s" % (entries, len(rows)))
+    py = bool(meta.get("py"))
+    for i, row in enumerate(rows, 1):
+        if not (row.get("helm_name") or "").strip():
+            issues.append("row%s:missing_helm" % i)
+        if row.get("rank") in (None, ""):
+            issues.append("row%s:missing_rank" % i)
+        if class_needs_guess(row.get("class_label") or "", py, fleet):
+            issues.append("row%s:class_guess:%s" % (i, (row.get("class_label") or "").strip() or "(blank)"))
+        if not (row.get("race_scores") or {}):
+            issues.append("row%s:no_race_scores" % i)
+    if len(issues) > 40:
+        return issues[:40] + ["+%s_more" % (len(issues) - 40)]
+    return issues
+
+
 def fleet_tail(label: str, url: str) -> str:
     blob = f"{label} {url}".lower()
     if "slow" in blob:
@@ -133,7 +207,7 @@ def fleet_tail(label: str, url: str) -> str:
 
 def harvest_links() -> list[dict]:
     found = {}
-    for index in SEASON_INDEXES:
+    for index in reversed(SEASON_INDEXES):
         try:
             body = fetch(index).decode("latin-1", "replace")
         except Exception as exc:
@@ -152,7 +226,7 @@ def harvest_links() -> list[dict]:
                 continue
             if absu not in found:
                 found[absu] = {"url": absu, "label": text, "season_index": index}
-    return sorted(found.values(), key=lambda r: r["url"])
+    return sort_newest_first(list(found.values()))
 
 
 def parse_meta(html: str) -> dict:
@@ -237,12 +311,32 @@ def calendar_match(item: dict, meta: dict) -> dict | None:
     return None
 
 
-def is_glyc_hosted_sheet(item: dict, meta: dict) -> bool:
-    blob = f"{item.get('label','')} {item.get('url','')} {meta.get('title','')}".lower()
+def sheet_blob(item: dict, meta: dict | None = None) -> str:
+    extra = ""
+    if meta:
+        extra = str(meta.get("title") or "")
+    return f"{item.get('label','')} {item.get('url','')} {extra}".lower()
+
+
+def detect_host(item: dict, meta: dict | None = None):
+    blob = sheet_blob(item, meta)
     if re.search(r"\bkyc\b", blob) and "glyc inter" not in blob:
-        return False
-    if "mossel bay" in blob or re.search(r"\bmbsc\b", blob):
-        return "school" in blob
+        return HOSTS["KYC"]
+    if "mossel bay" in blob or re.search(r"\bmbsc\b", blob) or re.search(r"\bmbybc\b", blob):
+        return HOSTS["MBSC"]
+    return HOSTS["GLYC"]
+
+
+def origin_for(item: dict, meta: dict | None, cal: dict | None) -> str:
+    blob = sheet_blob(item, meta)
+    if cal:
+        return "sas"
+    if re.search(r"national|championship|interschool|inter.school|interclub|inter club|eden district|sas ", blob):
+        return "sas"
+    return "club"
+
+
+def is_glyc_hosted_sheet(item: dict, meta: dict) -> bool:
     return True
 
 
@@ -266,21 +360,53 @@ def has_real_scores(rows: list[dict]) -> bool:
 def db_url() -> str:
     url = os.environ.get("DATABASE_URL") or os.environ.get("DB_URL")
     if url:
-        return url
+        return url.strip().strip('"').strip("'")
     raise SystemExit("Set DB_URL or DATABASE_URL")
+
+
+def already_imported(cur, url: str) -> bool:
+    cur.execute(
+        """
+        SELECT r.regatta_id,
+               (SELECT count(*) FROM public.results x WHERE x.regatta_id=r.regatta_id) AS n
+        FROM public.regattas r
+        WHERE r.source_url=%s
+        """,
+        (url,),
+    )
+    rows = cur.fetchall() or []
+    return any(int(r.get("n") or 0) > 0 for r in rows)
 
 
 def resolve_row_class(cur, row: dict, py: bool, fleet: str):
     label = (row.get("class_label") or "").strip()
     cid, cname, used = sailwave.resolve_label(cur, label)
     if cid is not None:
-        return cid, cname or used
-    if py and fleet == "fast":
+        cur.execute("SELECT is_race_class, class_name FROM public.classes WHERE class_id=%s", (cid,))
+        info = cur.fetchone()
+        is_race = True if info is None else info["is_race_class"]
+        name = (info["class_name"] if info else None) or cname or used
+        if is_race is False:
+            key = (label or name or "").lower()
+            if "optimist" in key or key in ("oppi", "opp"):
+                return OPTIMIST_A_ID, "Optimist A"
+            if "ilca" in key or "laser" in key:
+                return ILCA7_ID, "Ilca 7"
+            if py:
+                return FAST_CLASS_ID, "Fast Fleet"
+            return FAST_CLASS_ID, "Fast Fleet"
+        return cid, name
+    key = label.lower()
+    if "optimist" in key or key in ("oppi", "opp"):
+        return OPTIMIST_A_ID, "Optimist A"
+    if "ilca" in key or "laser" in key:
+        return ILCA7_ID, "Ilca 7"
+    if py:
         return FAST_CLASS_ID, "Fast Fleet"
     return None, label
 
 
-def existing_rid(cur, event_name: str, year: int, cal: dict | None, fleet: str) -> str | None:
+def existing_rid(cur, event_name: str, year: int, cal: dict | None, fleet: str, host_id: int = HOST_CLUB_ID) -> str | None:
     if cal and cal.get("kind") == "interclub" and year == 2024:
         return "2024-10-06-glyc-interclubregatta"
     if cal and cal.get("kind") == "eden" and year == 2026:
@@ -302,7 +428,7 @@ def existing_rid(cur, event_name: str, year: int, cal: dict | None, fleet: str) 
         ORDER BY n DESC
         LIMIT 3
         """,
-        (HOST_CLUB_ID, year, like),
+        (host_id, year, like),
     )
     rows = cur.fetchall() or []
     for row in rows:
@@ -322,7 +448,8 @@ def existing_rid(cur, event_name: str, year: int, cal: dict | None, fleet: str) 
     return None
 
 
-def ensure_regatta(cur, rid: str, event_name: str, start: date, end: date, source_url: str, as_at, year: int):
+def ensure_regatta(cur, rid: str, event_name: str, start: date, end: date, source_url: str, as_at, year: int, host=None, origin="club"):
+    host_id, host_code, host_name = host or HOSTS["GLYC"]
     cur.execute("SELECT regatta_id, start_date, end_date FROM public.regattas WHERE regatta_id=%s", (rid,))
     existing = cur.fetchone()
     if existing:
@@ -332,7 +459,7 @@ def ensure_regatta(cur, rid: str, event_name: str, start: date, end: date, sourc
               source_url=COALESCE(NULLIF(source_url,''), %s),
               source_platform='sailwave',
               import_status='parsed',
-              origin=COALESCE(origin, 'club'),
+              origin=COALESCE(NULLIF(origin,''), %s),
               result_status=COALESCE(NULLIF(result_status,''), 'Provisional'),
               as_at_time=COALESCE(as_at_time, %s),
               scoring_system=COALESCE(scoring_system, 'Appendix A'),
@@ -342,7 +469,7 @@ def ensure_regatta(cur, rid: str, event_name: str, start: date, end: date, sourc
               updated_at=NOW()
             WHERE regatta_id=%s
             """,
-            (source_url, as_at, HOST_CLUB_ID, HOST_CLUB_CODE, HOST_CLUB_NAME, rid),
+            (source_url, origin, as_at, host_id, host_code, host_name, rid),
         )
         return False
     cur.execute(
@@ -357,20 +484,21 @@ def ensure_regatta(cur, rid: str, event_name: str, start: date, end: date, sourc
           %s,%s,%s,'Club',
           %s,%s,%s,
           %s,%s,'Provisional',%s,
-          'Appendix A','sailwave',%s,'club','parsed',
+          'Appendix A','sailwave',%s,%s,'parsed',
           false
         )
         """,
         (
             rid, event_name, year,
-            HOST_CLUB_ID, HOST_CLUB_CODE, HOST_CLUB_NAME,
-            start, end, as_at, source_url,
+            host_id, host_code, host_name,
+            start, end, as_at, source_url, origin,
         ),
     )
     return True
 
 
-def link_event(cur, event_id, rid: str, event_name: str, start: date, end: date, year: int):
+def link_event(cur, event_id, rid: str, event_name: str, start: date, end: date, year: int, host=None, origin="club"):
+    host_id, host_code, host_name = host or HOSTS["GLYC"]
     if event_id:
         cur.execute(
             """
@@ -378,7 +506,7 @@ def link_event(cur, event_id, rid: str, event_name: str, start: date, end: date,
               regatta_id=%s, results_url=%s, host_club_id=COALESCE(host_club_id, %s)
             WHERE event_id=%s AND (regatta_id IS NULL OR regatta_id=%s)
             """,
-            (rid, "https://sailingsa.co.za/regatta/" + rid, HOST_CLUB_ID, int(event_id), rid),
+            (rid, "https://sailingsa.co.za/regatta/" + rid, host_id, int(event_id), rid),
         )
         return
     cur.execute("SELECT event_id FROM public.events WHERE regatta_id=%s", (rid,))
@@ -393,12 +521,13 @@ def link_event(cur, event_id, rid: str, event_name: str, start: date, end: date,
         ) VALUES (
           'club',%s,%s,%s,%s,%s,
           %s,%s,%s,'unknown',%s,
-          'club','Club',false,%s
+          %s,%s,false,%s
         )
         """,
         (
             "glyc-" + rid, event_name, start, end, year,
-            HOST_CLUB_NAME, HOST_CLUB_ID, HOST_CLUB_CODE, rid,
+            host_name, host_id, host_code, rid, origin,
+            "SAS" if origin == "sas" else "Club",
             "https://sailingsa.co.za/regatta/" + rid,
         ),
     )
@@ -407,6 +536,9 @@ def link_event(cur, event_id, rid: str, event_name: str, start: date, end: date,
 def ingest_sheet(cur, item: dict, html: str, rows: list[dict], meta: dict, cal: dict | None) -> dict:
     from results_ingestion_common import record_ingestion_issue
 
+    host = detect_host(item, meta)
+    host_id, host_code, host_name = host
+    origin = origin_for(item, meta, cal)
     year = (cal or {}).get("year") or meta.get("year") or datetime.now(TZ).year
     if cal and cal.get("start") and not str(cal["start"]).endswith("-01-01"):
         start = date.fromisoformat(cal["start"])
@@ -453,13 +585,13 @@ def ingest_sheet(cur, item: dict, html: str, rows: list[dict], meta: dict, cal: 
         event_name = f"{year} MBSC Interschools"
         rid = f"{start.isoformat()}-mbsc-interschools"
     else:
-        rid = f"{end.isoformat()}-glyc-{slugify(event_name)}"
-    matched = existing_rid(cur, event_name, int(year), cal, fleet)
+        rid = f"{end.isoformat()}-{host_code.lower()}-{slugify(event_name)}"
+    matched = existing_rid(cur, event_name, int(year), cal, fleet, host_id)
     if matched:
         rid = matched
     as_at = meta.get("as_at") or datetime.now(TZ).replace(microsecond=0).strftime("%Y-%m-%d %H:%M:%S")
-    created = ensure_regatta(cur, rid, event_name, start, end, item["url"], as_at, int(year))
-    link_event(cur, (cal or {}).get("event_id"), rid, event_name, start, end, int(year))
+    created = ensure_regatta(cur, rid, event_name, start, end, item["url"], as_at, int(year), host=host, origin=origin)
+    link_event(cur, (cal or {}).get("event_id"), rid, event_name, start, end, int(year), host=host, origin=origin)
 
     bid = f"{rid}:{fleet}"
     cur.execute("SELECT count(*) AS n FROM public.results WHERE regatta_id=%s", (rid,))
@@ -512,12 +644,7 @@ def ingest_sheet(cur, item: dict, html: str, rows: list[dict], meta: dict, cal: 
         race_row = cur.fetchone()
         is_race = True if race_row is None else race_row["is_race_class"]
         if is_race is False:
-            record_ingestion_issue(
-                cur, rid, item["url"], row.get("class_label") or cname or "(family)",
-                {"helm": row.get("helm_name"), "class_id": cid}, "OPEN",
-            )
-            skipped_class += 1
-            continue
+            cid, cname = FAST_CLASS_ID if meta.get("py") else OPTIMIST_A_ID, ("Fast Fleet" if meta.get("py") else "Optimist A")
         payload = {
             "regatta_id": rid,
             "race_scores": row.get("race_scores") or {},
@@ -561,10 +688,10 @@ def ingest_sheet(cur, item: dict, html: str, rows: list[dict], meta: dict, cal: 
             (
                 rid, bid, row.get("rank"), fleet_label, cname, cname,
                 cid, row.get("sail_number") or "", row.get("helm_name") or "",
-                row.get("crew_name") or "", row.get("club_raw") or HOST_CLUB_CODE,
+                row.get("crew_name") or "", row.get("club_raw") or host_code,
                 races_sailed, discard_count, races_sailed, stored,
                 json.dumps(row.get("race_scores") or {}), row.get("total"), row.get("nett"),
-                as_at, event_name, start, end, HOST_CLUB_NAME, ENTRY_SOURCE,
+                as_at, event_name, start, end, host_name, ENTRY_SOURCE,
             ),
         )
         new_id = (cur.fetchone() or {}).get("result_id")
@@ -579,17 +706,20 @@ def want_item(item: dict, meta: dict, cal: dict | None, mode: str, since: int) -
     um = re.search(r"(20\d{2})", item["url"])
     if year is None and um:
         year = int(um.group(1))
+    if mode == "catalog":
+        return False
     if mode == "calendar":
         return bool(cal)
     if mode == "recent":
         return bool(year and int(year) >= since)
     if mode == "calendar-and-recent":
         return bool(cal) or bool(year and int(year) >= since)
-    return True
+    return True  # mode=all
 
 
 def main() -> int:
     apply = "--apply" in sys.argv
+    from_catalog = "--from-catalog" in sys.argv
     mode = "catalog"
     since = 2022
     for a in sys.argv[1:]:
@@ -597,77 +727,144 @@ def main() -> int:
             mode = a.split("=", 1)[1]
         if a.startswith("--since="):
             since = int(a.split("=", 1)[1])
-    print("harvesting indexes…")
-    links = harvest_links()
-    print("sheets", len(links))
+    if from_catalog and CATALOG_PATH.exists():
+        saved = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        saved = sort_newest_first(saved)
+        links = [
+            {
+                "url": r["url"],
+                "label": r.get("label") or "",
+                "season_index": r.get("season_index") or "",
+                "year": r.get("year"),
+                "as_at": r.get("as_at"),
+            }
+            for r in saved
+            if r.get("url") and r.get("status") != "fetch_fail"
+        ]
+        print("from catalog newest-first", CATALOG_PATH, "n", len(links), flush=True)
+    else:
+        print("harvesting indexes newest-first…", flush=True)
+        links = harvest_links()
+        print("sheets", len(links), flush=True)
+    links = sort_newest_first(links)
+
+    conn = cur = None
+    if apply:
+        import psycopg2
+        import psycopg2.extras
+
+        conn = psycopg2.connect(db_url())
+        conn.autocommit = False
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+
     catalog = []
-    to_ingest = []
-    for item in links:
-        try:
-            data = fetch(item["url"])
-        except Exception as exc:
-            catalog.append({**item, "status": "fetch_fail", "error": str(exc)})
-            continue
-        html = data.decode("utf-8", "replace")
-        if not html.strip():
-            html = data.decode("latin-1", "replace")
-        meta = parse_meta(html)
-        _kind, rows = sailwave.parse_upload(Path(item["url"]).name, data)
-        scored = has_real_scores(rows)
-        cal = calendar_match(item, meta)
-        rec = {
-            **item,
-            "status": "ok" if rows else "no_rows",
-            "rows": len(rows),
-            "scored": scored,
-            "sha256": hashlib.sha256(data).hexdigest(),
-            **meta,
-            "calendar": cal,
-        }
-        catalog.append(rec)
-        if rows and scored and want_item(item, meta, cal, mode, since) and is_glyc_hosted_sheet(item, meta):
-            to_ingest.append((item, html, rows, meta, cal, data))
-        print(
-            f"{rec['status']:10} rows={len(rows):3} scored={int(scored)} cal={cal['kind'] if cal else '-'} {item['label'][:50]} {item['url']}"
-        )
-    CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CATALOG_PATH.write_text(json.dumps(catalog, indent=2, default=str) + "\n", encoding="utf-8")
-    print("catalog", CATALOG_PATH, "n", len(catalog), "ingest_candidates", len(to_ingest), "mode", mode)
-
-    if mode == "catalog" and not apply:
-        return 0
-    if not apply:
-        print("DRY RUN — pass --apply to write")
-        for item, html, rows, meta, cal, data in to_ingest:
-            print(" WOULD", item["url"], "rows", len(rows), "cal", cal)
-        return 0
-
-    import psycopg2
-    import psycopg2.extras
-
-    conn = psycopg2.connect(db_url())
-    conn.autocommit = False
-    cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
     results = []
+    accurate_n = phase2_n = skipped_have = 0
     try:
-        for item, html, rows, meta, cal, data in to_ingest:
+        for item in links:
+            try:
+                data = fetch(item["url"])
+            except Exception as exc:
+                catalog.append({**item, "status": "fetch_fail", "error": str(exc)})
+                save_source(item["url"], "fetch_fail", [str(exc)], label=item.get("label") or "")
+                phase2_n += 1
+                continue
+            html = data.decode("utf-8", "replace")
+            if not html.strip():
+                html = data.decode("latin-1", "replace")
+            meta = parse_meta(html)
+            _kind, rows = sailwave.parse_upload(Path(item["url"]).name, data)
+            scored = has_real_scores(rows)
+            cal = calendar_match(item, meta)
+            fleet = fleet_tail(item.get("label") or "", item["url"])
+            issues = accuracy_issues(rows, meta, fleet)
+            rec = {
+                **item,
+                "status": "ok" if rows else "no_rows",
+                "rows": len(rows),
+                "scored": scored,
+                "accurate": not issues,
+                "issues": issues,
+                "sha256": hashlib.sha256(data).hexdigest(),
+                **meta,
+                "calendar": cal,
+            }
+            catalog.append(rec)
+            print(
+                f"{rec['status']:10} acc={int(not issues)} rows={len(rows):3} scored={int(scored)} "
+                f"y={recency_tuple(item, meta)[0]} {item['label'][:40]} {item['url']}",
+                flush=True,
+            )
+            if issues:
+                save_source(
+                    item["url"],
+                    "parse_not_accurate",
+                    issues,
+                    data=data,
+                    label=item.get("label") or "",
+                    meta=meta,
+                )
+                phase2_n += 1
+                continue
+            if not want_item(item, meta, cal, mode, since):
+                continue
+            accurate_n += 1
+            if not apply:
+                print(" WOULD", item["url"], "rows", len(rows), "origin", origin_for(item, meta, cal), flush=True)
+                continue
+            if already_imported(cur, item["url"]):
+                skipped_have += 1
+                print(" SKIP already", item["url"], flush=True)
+                continue
             try:
                 out = ingest_sheet(cur, item, html, rows, meta, cal)
+                if out.get("skipped_class"):
+                    conn.rollback()
+                    save_source(
+                        item["url"],
+                        "ingest_class_skip",
+                        ["skipped_class:%s" % out.get("skipped_class")],
+                        data=data,
+                        label=item.get("label") or "",
+                        meta=meta,
+                        extra={"rid": out.get("rid")},
+                    )
+                    phase2_n += 1
+                    print("PHASE2_ROLLBACK", out, flush=True)
+                    continue
                 conn.commit()
                 results.append({"url": item["url"], **out})
-                print("INGEST", out)
+                print("INGEST", out, flush=True)
             except Exception as exc:
                 conn.rollback()
                 err = {"url": item["url"], "error": "%s: %s" % (type(exc).__name__, exc)}
                 results.append(err)
-                print("INGEST_FAIL", err)
-    except Exception:
-        conn.rollback()
-        raise
+                save_source(
+                    item["url"],
+                    "ingest_fail",
+                    [err["error"]],
+                    data=data,
+                    label=item.get("label") or "",
+                    meta=meta,
+                )
+                phase2_n += 1
+                print("INGEST_FAIL", err, flush=True)
+            if len(catalog) % 10 == 0:
+                CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+                CATALOG_PATH.write_text(json.dumps(catalog, indent=2, default=str) + "\n", encoding="utf-8")
     finally:
-        cur.close()
-        conn.close()
-    print("applied", len(results))
+        if cur is not None:
+            cur.close()
+        if conn is not None:
+            conn.close()
+    CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CATALOG_PATH.write_text(json.dumps(catalog, indent=2, default=str) + "\n", encoding="utf-8")
+    print(
+        "catalog", CATALOG_PATH, "n", len(catalog),
+        "accurate", accurate_n, "phase2", phase2_n, "already", skipped_have,
+        "applied", len(results), "mode", mode,
+        flush=True,
+    )
     return 0
 
 

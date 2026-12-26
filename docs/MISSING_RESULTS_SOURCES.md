@@ -8,9 +8,21 @@ Do not invent scores. Do not 404 the event URL away.
 Upcoming events may have no results. That is expected.
 
 Canonical ingest helpers: `finalize_inserted_result` / `apply_participation_on_insert`.
-Windsail catalogue is discovery-only (`windsail_catalogue_tool.py` — never auto-ingest).
+Collect every scored SA sheet from Windsail, Sailwave, RCYC, GLYC (and KYC/MBSC
+HTM hosted on glyc.org.za) onto SailingSA. Mark origin `sas` or `club`.
+Skip ENT-only / unscored sheets. Do not invent scores.
+
 GLYC Sailwave harvest: `sailingsa/deploy/glyc_sailwave_harvest.py`
-(default catalog only; `--mode=calendar --apply` or `--mode=recent --since=2022 --apply`).
+`--mode=all --apply` (optional `--from-catalog`). Newest missing first.
+Ingest only 100% accurate parses. Difficult sheets: source file + URL in
+`sailingsa/deploy/data/phase2_sources/` and `phase2_queue.json` for a later pass.
+Default without `--apply` is catalog only.
+
+Windsail: `sailingsa/deploy/windsail_auto_harvest.py --apply` walks CLEAR
+sids newest first. Family-only Optimist/ILCA, ENT-only, rank gaps, unmapped
+classes, and assist REVIEW stay in phase 2 with HTML + URL.
+RCYC Ullman image PDFs: `sailingsa/deploy/rcyc_phase2_stash.py` saves the
+source PDFs for later OCR.
 
 Index of club sheets: https://www.glyc.org.za/racing.htm (seasons 2007/08–2026/27).
 
@@ -43,8 +55,10 @@ gives exact days. Slugs stay stable.
 `sailingsa/deploy/data/glyc_sailwave_catalog.json`: **343** linked sheets.
 **192** parse with real scores (**3805** rows). **147** fetch-fail (spaces, XLS, dead links). **4** empty tables.
 
-KYC / MBSC sheets hosted on glyc.org.za are **not** GLYC-hosted. Leave them for
-those clubs. Do not ingest them as George Lakes.
+KYC / MBSC sheets hosted on glyc.org.za **are ingested** with host KYC (15) or
+MBSC (126), not as George Lakes. Origin is `sas` for champs/interclub/interschools,
+otherwise `club`. Family Optimist → Optimist A (62), ILCA/Laser → Ilca 7 (46),
+PY fallback Fast Fleet (33).
 
 **Club trophy series still on glyc.org.za, not in SailingSA** (scored, host GLYC):
 Sothebys 2025/26, NYR 2022 and 2026, Frostbite / Verhagen / Commodore / Realty
